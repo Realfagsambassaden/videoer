@@ -164,11 +164,11 @@ function del1(){ // 202.7–262: to klasser betingelser
  likn([['PDE-problem = ',KRITT],['PDE',KRITT],[' + ',KRITT],['betingelser',GUL]],100,270,54,a,pv(205.0,1.4));
  // «to klasser» høyt over hodet til læreren, med de to klassene i avrundede bokser rett under (de kommer når de nevnes).
  // En kort pil (ca. 1 s) fra boksen ned til klokka / linjalen på tavla.
- {const k=vis(214.4,262.1);if(k>0){const s=pop(214.4);g.save();g.translate(1540,215);g.scale(s,s);tx('to klasser',0,0,48,GUL,k,1,'center');g.restore()}
+ {const k=vis(214.4,262.1);if(k>0){const s=pop(214.4);g.save();g.translate(1540,190);g.scale(s,s);tx('to klasser',0,0,48,GUL,k,1,'center');g.restore()}
   const kl2=(t0,yb,txt,col)=>{const a=vis(t0,262.1);if(a<=0)return;const w=maal(txt,44)+50;const s=pop(t0);g.save();g.translate(1540,yb);g.scale(s,s);boks(-w/2,-46,w,64,col,a,true);tx(txt,0,0,44,col,a,1,'center');g.restore()};
-  kl2(223.0,300,'initialbetingelse',TURKIS);kl2(233.4,384,'randbetingelse',ORANSJE);
-  qpil(1350,284,760,330,222,902,TURKIS,pv(223.3,0.5),vis(223.3,224.6));
-  qpil(1370,368,800,250,292,428,ORANSJE,pv(233.7,0.5),vis(233.7,235.0))}
+  kl2(223.0,300,'initialbetingelse',TURKIS);kl2(233.4,400,'randbetingelse',ORANSJE);
+  qpil(1362,300,760,330,222,902,TURKIS,pv(223.3,0.5),vis(223.3,224.6));
+  qpil(1362,390,800,250,292,428,ORANSJE,pv(233.7,0.5),vis(233.7,235.0))}
  // x–t-ramme
  const x0=160,y0=850,W=520,H=380;const ra=vis(221.2,262.1);
  if(ra>0){g.save();g.globalAlpha=ra*0.25;g.fillStyle=GRA;g.fillRect(x0,y0-H,W,H);g.restore();akser(x0,y0,W+50,H+50,'x','t',ra);
