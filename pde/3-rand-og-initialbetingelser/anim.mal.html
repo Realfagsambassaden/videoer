@@ -114,7 +114,7 @@ function form(x,y,w,h,seed,col,a){if(a<=0)return;g.save();g.globalAlpha=a;g.stro
 // streng med gitt form og fart
 // plukket streng: u(s,τ) = ½[F(s−τ) + F(s+τ)], F = startformen (trekant med topp ved 0.35) utvidet odde og 2-periodisk
 function F0(s){s=((s%2)+2)%2;if(s>1)return -F0(2-s);return s<0.35?s/0.35:(1-s)/0.65}
-function plukk(s,tau){let u=0;const p=0.35;for(let n=1;n<=7;n++){const b=2*Math.sin(n*Math.PI*p)/(n*n*Math.PI*Math.PI*p*(1-p))*Math.exp(-0.09*n*n);u+=b*Math.sin(n*Math.PI*s)*Math.cos(n*Math.PI*tau)}return u/0.78}
+function plukk(s,tau){let u=0;const p=0.35;for(let n=1;n<=40;n++){const b=2*Math.sin(n*Math.PI*p)/(n*n*Math.PI*Math.PI*p*(1-p))*Math.exp(-0.025*n*n*tau);u+=b*Math.sin(n*Math.PI*s)*Math.cos(n*Math.PI*tau)}return u}
 // bøyd pil (kvadratisk bue)
 function bpil(x0,y0,x1,y1,bue,col,w,fr,a){if(a<=0||fr<=0)return;const mx=(x0+x1)/2+bue,my=(y0+y1)/2-Math.abs(bue)*0.3;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x0,y0);const N=24;let px=x0,py=y0,qx=x0,qy=y0;for(let i=1;i<=N*fr;i++){const t=i/N;qx=px;qy=py;px=(1-t)*(1-t)*x0+2*(1-t)*t*mx+t*t*x1;py=(1-t)*(1-t)*y0+2*(1-t)*t*my+t*t*y1;g.lineTo(px,py)}g.stroke();if(fr>=1){const an=Math.atan2(py-qy,px-qx);g.fillStyle=col;g.beginPath();g.moveTo(px,py);g.lineTo(px-16*Math.cos(an-0.45),py-16*Math.sin(an-0.45));g.lineTo(px-16*Math.cos(an+0.45),py-16*Math.sin(an+0.45));g.closePath();g.fill()}g.restore()}
 // pil langs en kvadratisk kurve med kontrollpunkt (cx,cy)
@@ -162,17 +162,20 @@ function del1(){ // 202.7–262: to klasser betingelser
  if(tv<M(202.12)||tv>M(262.1)+UT)return;
  const a=vis(202.7,262.1);
  likn([['PDE-problem = ',KRITT],['PDE',KRITT],[' + ',KRITT],['betingelser',GUL]],100,270,54,a,pv(205.0,1.4));
- // «to klasser» høyt over hodet til læreren, med bøyde piler ned til de to klassene etter hvert som de nevnes
- {const k=vis(214.4,262.1);if(k>0){const s=pop(214.4);g.save();g.translate(1540,240);g.scale(s,s);tx('to klasser',0,0,50,GUL,k,1,'center');g.restore()}
-  qpil(1450,262,1000,330,560,418,ORANSJE,pv(233.4,0.6),vis(233.4,262.1));
-  cpil(1420,292,1200,500,1080,1010,500,940,TURKIS,pv(223.0,0.8),vis(223.0,262.1))}
+ // «to klasser» høyt over hodet til læreren, med de to klassene i avrundede bokser rett under (de kommer når de nevnes).
+ // En kort pil (ca. 1 s) fra boksen ned til klokka / linjalen på tavla.
+ {const k=vis(214.4,262.1);if(k>0){const s=pop(214.4);g.save();g.translate(1540,215);g.scale(s,s);tx('to klasser',0,0,48,GUL,k,1,'center');g.restore()}
+  const kl2=(t0,yb,txt,col)=>{const a=vis(t0,262.1);if(a<=0)return;const w=maal(txt,44)+50;const s=pop(t0);g.save();g.translate(1540,yb);g.scale(s,s);boks(-w/2,-46,w,64,col,a,true);tx(txt,0,0,44,col,a,1,'center');g.restore()};
+  kl2(223.0,300,'initialbetingelse',TURKIS);kl2(233.4,384,'randbetingelse',ORANSJE);
+  qpil(1350,284,760,330,222,902,TURKIS,pv(223.3,0.5),vis(223.3,224.6));
+  qpil(1370,368,800,250,292,428,ORANSJE,pv(233.7,0.5),vis(233.7,235.0))}
  // x–t-ramme
  const x0=160,y0=850,W=520,H=380;const ra=vis(221.2,262.1);
  if(ra>0){g.save();g.globalAlpha=ra*0.25;g.fillStyle=GRA;g.fillRect(x0,y0-H,W,H);g.restore();akser(x0,y0,W+50,H+50,'x','t',ra);
    strek(x0,y0,x0+W,y0,TURKIS,9,pv(221.2,0.8),ra);
-   const ib=vis(223.2,262.1);klokke2(x0+30,y0+80,28,TURKIS,ib);tx('initialbetingelse',x0+75,y0+92,38,TURKIS,ib,pv(223.2,0.8));
+   const ib=vis(223.2,262.1);klokke2(x0+30,y0+80,28,TURKIS,ib);
    const rb=vis(232.8,262.1);if(rb>0){strek(x0,y0,x0,y0-H,ORANSJE,9,pv(232.8,0.8),rb);strek(x0+W,y0,x0+W,y0-H,ORANSJE,9,pv(233.2,0.8),rb)}
-   linjal(x0+20,y0-H-40,100,ORANSJE,rb);tx('randbetingelse',x0+140,y0-H-30,38,ORANSJE,rb,pv(233.6,0.8))}
+   linjal(x0+20,y0-H-40,100,ORANSJE,rb);}
  // gitarstreng
  const gs=vis(227.9,262.1);if(gs>0){strengform(820,470,380,90,0,TURKIS,gs);{const v=vis(227.9,262.1);klokke2(850,600,26,TURKIS,v);tx('t = 0',890,612,38,TURKIS,v)}}
  const ge=vis(241.5,262.1);if(ge>0){g.save();g.globalAlpha=ge;g.fillStyle=ORANSJE;g.shadowColor=ORANSJE;g.shadowBlur=20;g.beginPath();g.arc(820,470,13,0,7);g.arc(1200,470,13,0,7);g.fill();g.restore();{const v=vis(241.5,262.1);tx('u = 0',780,420,38,ORANSJE,v);tx('u = 0',1160,420,38,ORANSJE,v)}}
