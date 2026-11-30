@@ -15,7 +15,7 @@ def last(f):
     if r!=sr: y=resample_poly(y,sr,r).astype('float32')
     return y
 sv,po,bd,sm,pl,sp,sl=last('overgang-svosj.wav'),last('pop.wav'),last('badumtss.wav'),last('smokk.wav'),last('pling.wav'),last('slapp.wav'),last('overgang-svosj-med-slag.wav')
-SVISJ=[220.4,232.6,262.1,294.4,306.05,408.1,571.0,785.9,836.7,924.0,972.3,1012.7,1033.0,1048.5,1091.7,1133.8,1217.8,1242.85]
+SVISJ=[262.1,294.4,306.05,408.1,571.0,785.9,836.7,924.0,972.3,1012.7,1033.0,1048.5,1091.7,1133.8,1217.8,1242.85]
 POP=[429.7,454.8,1016.0,1243.0,305.6,309.4]
 SMOKK=[71.4,72.6,73.9]
 PLING=[74.6]
