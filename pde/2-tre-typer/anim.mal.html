@@ -14,7 +14,7 @@ canvas{position:absolute;left:0;top:0}
 </style></head><body>
 <div id="bg"></div>
 <canvas id="c" width="1920" height="1080"></canvas>
-<img id="logo" src="../../_verktoy/ben/ben-neon-transparent.svg">
+<img id="logo" src="../../_verktoy/ben/ben-neon-skarp.svg">
 <img id="fh" src="../../_verktoy/fh-logo-linje.png">
 <div id="sone"></div>
 <div style="position:absolute;left:-999px;font-family:AD">Aa λξη</div><div style="position:absolute;left:-999px;font:900 20px Mont">Aa</div>
@@ -60,6 +60,11 @@ function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.
 function strek(x1,y1,x2,y2,col,lw,fr=1,alpha=1){if(fr<=0||alpha<=0)return;g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=lw;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+(x2-x1)*fr,y1+(y2-y1)*fr);g.stroke();g.restore()}
 function pil(x1,y1,x2,y2,col,lw,fr=1,alpha=1,hode=18){if(fr<=0||alpha<=0)return;const ex=x1+(x2-x1)*fr,ey=y1+(y2-y1)*fr;strek(x1,y1,ex,ey,col,lw,1,alpha);const a=Math.atan2(ey-y1,ex-x1);g.save();g.globalAlpha=alpha;g.fillStyle=col;g.beginPath();g.moveTo(ex+Math.cos(a)*4,ey+Math.sin(a)*4);g.lineTo(ex-hode*Math.cos(a-0.45),ey-hode*Math.sin(a-0.45));g.lineTo(ex-hode*Math.cos(a+0.45),ey-hode*Math.sin(a+0.45));g.closePath();g.fill();g.restore()}
 function stempel(s,x,y,col,t0,t1,sz=34){const a=vis(t0,t1);if(a<=0)return;const sc=pop(t0);g.save();g.translate(x,y);g.rotate(-0.06);g.scale(sc,sc);g.globalAlpha=a;g.font=`${sz}px Mont`;g.font=`900 ${sz}px Mont`;const w=g.measureText(s).width;g.strokeStyle=col;g.lineWidth=4;g.shadowColor=col;g.shadowBlur=12;rr(-w/2-18,-sz*0.95,w+36,sz*1.45,10);g.stroke();g.shadowBlur=0;g.fillStyle=col;g.textAlign='center';g.fillText(s,0,sz*0.18);g.restore()}
+function klamme(x0,x1,y,col,alpha,fr=1,d=24){if(alpha<=0||fr<=0)return;const xm=(x0+x1)/2;g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=4;g.lineCap='round';g.lineJoin='round';g.shadowColor=col;g.shadowBlur=10;
+ const P=new Path2D();P.moveTo(x0,y);P.quadraticCurveTo(x0,y+d/2,x0+d,y+d/2);P.lineTo(xm-d,y+d/2);P.quadraticCurveTo(xm,y+d/2,xm,y+d);P.quadraticCurveTo(xm,y+d/2,xm+d,y+d/2);P.lineTo(x1-d,y+d/2);P.quadraticCurveTo(x1,y+d/2,x1,y);
+ const L=2*(x1-x0)+4*d;g.setLineDash([L*fr,L]);g.stroke(P);g.restore()}
+// «dette er A»: krøllparentes under matrisen, pil ned og A
+function erA(x0,x1,y,t0,t1,sz=52){const a=vis(t0,t1);if(a<=0)return;const xm=(x0+x1)/2;klamme(x0,x1,y,GRONN,a,pv(t0,0.5));pil(xm,y+30,xm,y+72,GRONN,4,pv(t0+0.4,0.35),a,14);const s=pop(t0+0.7);g.save();g.translate(xm,y+72+sz*0.95);g.scale(s,s);g.shadowColor=GRONN;g.shadowBlur=16;tx('A',0,0,sz,GRONN,a*Math.min(1,s),1,'center');g.restore()}
 function matrise(rader,x,y,sz,col,alpha,cw=110,rh=null){if(alpha<=0)return;rh=rh||sz*1.25;const n=rader.length,m=rader[0].length;const W=cw*m,H=rh*n;g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=3.5;g.lineCap='round';
  g.beginPath();g.moveTo(x+14,y-sz);g.lineTo(x,y-sz);g.lineTo(x,y-sz+H+10);g.lineTo(x+14,y-sz+H+10);g.stroke();g.beginPath();g.moveTo(x+W+16,y-sz);g.lineTo(x+W+30,y-sz);g.lineTo(x+W+30,y-sz+H+10);g.lineTo(x+W+16,y-sz+H+10);g.stroke();g.restore();
  for(let i=0;i<n;i++)for(let j=0;j<m;j++){const c=rader[i][j];if(c==null)continue;const [s,cc,aa]=Array.isArray(c)?c:[c,col,1];tx(s,x+15+cw*j+cw/2,y+i*rh+rh*0.12,sz,cc,alpha*(aa??1),1,'center')}}
@@ -191,11 +196,11 @@ function del1(){ // 62.2–575: andre orden, generell form, matrisen A
  // C: matriseformen – gang ut alt, samle leddene, pakk inn igjen
  const ca=vis(428.4,575.0);
  if(ca>0){
-   const y=400;const inn=ease(pv(482.6,0.9));
+   const y=440;const inn=ease(pv(482.6,0.9));
    tx('[ ∂_{x}  ∂_{y} ]',100,y,52,KRITT,vis(444.8,575.0),pv(444.8,0.8));
    const ma=vis(435.2,575.0);
    matrise([['1',['a/2',TURKIS],],[['a/2',TURKIS],['b',TURKIS]]],380,y-20,48,KRITT,ma,110,62);
-   tx('A',505,y-62,40,GRONN,ma,1,'center');
+   erA(384,626,y+80,436.2,575.0);
    const sk=vis(447.0,575.0);if(sk>0){matrise([['∂_{x}'],['∂_{y}']],680,y-20,48,KRITT,sk,70,62)}
    const ua=vis(454.8,575.0);if(ua>0){const fl=Math.sin(Math.PI*kl((tv-M(455.8))/0.9));g.save();g.translate(800,y);g.scale(1+0.6*fl,1+0.6*fl);g.shadowColor=TURKIS;g.shadowBlur=30*fl;tx('u',-15,12,56,TURKIS,ua,pv(454.8,0.4));g.restore();tx('= (lavere orden)',850,y+12,48,GRA,ua,pv(455.2,0.8))}
    // rad 3: alt ganget ut med en gang
@@ -203,20 +208,20 @@ function del1(){ // 62.2–575: andre orden, generell form, matrisen A
    const D=[['= ',KRITT],['u_{xx}',GUL],[' + ',KRITT],['a/2·u_{xy}',GUL],[' + ',KRITT],['a_{x}/2·u_{y}',ROSA],[' + ',KRITT],['a/2·u_{yx}',GUL],[' + ',KRITT],['a_{y}/2·u_{x}',ROSA],[' + ',KRITT],['b·u_{yy}',GUL],[' + ',KRITT],['b_{y}·u_{y}',ROSA]];
    const flyG=ease(pv(461.6,0.9)), flyR=ease(pv(466.6,0.9));
    let p3=null;
-   if(r3>0||tv<M(470.6)){likn([['= ∂_{x}(u_{x} + a/2·u_{y}) + ∂_{y}(a/2·u_{x} + b·u_{y})',KRITT]],100,700,40,r3,pv(457.6,1.0));
+   if(r3>0||tv<M(470.6)){likn([['= ∂_{x}(u_{x} + a/2·u_{y}) + ∂_{y}(a/2·u_{x} + b·u_{y})',KRITT]],100,800,40,r3,pv(457.6,1.0));
      const DD=D.map((d,i)=>[d[0],d[1],(d[1]===GUL&&tv>=M(461.6))||(d[1]===ROSA&&tv>=M(466.6))?0.25:1]);
-     p3=likn(DD,100,790,40,vis(458.6,470.6),pv(458.6,1.6));
-     lapp('(produktregelen)',100,870,ROSA,465.6,470.6,38)}
+     p3=likn(DD,100,880,40,vis(458.6,470.6),pv(458.6,1.6));
+     lapp('(produktregelen)',100,950,ROSA,465.6,470.6,38)}
    // rad 2: samlet
-   const y2=530-(530-y)*inn, r2=vis(462.4,575.0)*(1-inn), yb=y2+12;
+   const y2=720-(720-y)*inn, r2=vis(462.4,575.0)*(1-inn), yb=y2+12;
    // rad 2 står rett under rad 1: «=» på samme x (850), og alt fra og med «=» likt med linja over
    const LP=[['u_{xx} + ',GUL],['a',TURKIS],['·u_{xy} + ',GUL],['b',TURKIS],['·u_{yy}',GUL]];
    const WL=LP.reduce((s,d)=>s+maal(d[0],46),0), X0=850-20-(WL+40+250+10);
    const lhs=likn(LP,X0,yb,46,r2);
    const xe=X0+WL+10;
-   if(p3&&tv>=M(461.6)&&flyG<1){[1,3,7,11].forEach((i,k)=>{const x0=p3[i][0],x1=[X0,lhs[1][0],lhs[1][0],lhs[3][0]][k];g.save();g.shadowColor=GUL;g.shadowBlur=14;tx(D[i][0],x0+(x1-x0)*flyG,790+(yb-790)*flyG,40,GUL,1-flyG*0.7);g.restore()})}
+   if(p3&&tv>=M(461.6)&&flyG<1){[1,3,7,11].forEach((i,k)=>{const x0=p3[i][0],x1=[X0,lhs[1][0],lhs[1][0],lhs[3][0]][k];g.save();g.shadowColor=GUL;g.shadowBlur=14;tx(D[i][0],x0+(x1-x0)*flyG,880+(yb-880)*flyG,40,GUL,1-flyG*0.7);g.restore()})}
    {const hk=vis(462.8,466.0)*r2;if(hk>0){hake(850,yb-14,hk);tx('= PDE-en',900,yb,40,GRONN,hk)}}
-   if(p3&&tv>=M(466.6)&&flyR<1){[5,9,13].forEach(i=>{const x0=p3[i][0],x1=xe+60;g.save();g.shadowColor=ROSA;g.shadowBlur=14;tx(D[i][0],x0+(x1-x0)*flyR,790+(yb-790)*flyR,40,ROSA,1-flyR*0.5);g.restore()})}
+   if(p3&&tv>=M(466.6)&&flyR<1){[5,9,13].forEach(i=>{const x0=p3[i][0],x1=xe+60;g.save();g.shadowColor=ROSA;g.shadowBlur=14;tx(D[i][0],x0+(x1-x0)*flyR,880+(yb-880)*flyR,40,ROSA,1-flyR*0.5);g.restore()})}
    if(tv>=M(467.4)&&r2>0){tx('+',xe,yb,46,KRITT,r2);E1(xe+40,yb,r2,pop(467.4))}
    const rh=vis(470.9,575.0)*r2;if(rh>0){tx('= (lavere orden)',850,yb,48,GRA,rh,pv(470.9,0.5));tx('+',1222,yb,48,KRITT,rh);E1(1262,yb,rh,pop(471.3))}
    if(r2>0){strek(xe+30,yb+6,xe+300,yb-40,KRITT,6,pv(474.7,0.4),r2);strek(1252,yb+6,1522,yb-40,KRITT,6,pv(475.1,0.4),r2)}
@@ -247,9 +252,9 @@ function del2(){ // 575–724: rotasjon, egenverdier, tre muligheter
    const d=ease(pv(600.4,1.0));
    matrise([['1',['a/2',TURKIS]],[['a/2',TURKIS],['b',TURKIS]]],740,620,46,KRITT,vis(577.0,668.0)*(1-d),110,60);
    matrise([[['λ_{1}',GRONN],'0'],['0',['λ_{2}',GRONN]]],740,620,46,KRITT,vis(600.4,668.0)*d,110,60);
-   tx('A',700,660,46,GRONN,vis(577.0,668.0));
-   lapp('egenverdiene: tall på diagonalen',700,800,GRONN,614.8,668.0,38);
-   const fo=vis(617.4,668.0);if(fo>0){tx('fortegn?',700,880,48,GUL,fo,pv(617.4,0.6))}
+   erA(744,986,718,577.4,668.0,48);
+   lapp('egenverdiene: tall på diagonalen',700,900,GRONN,614.8,668.0,38);
+   const fo=vis(617.4,668.0);if(fo>0){tx('fortegn?',700,970,48,GUL,fo,pv(617.4,0.6))}
  }
  });
  // λ-ligningen og tre muligheter
