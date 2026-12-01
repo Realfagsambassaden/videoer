@@ -18,7 +18,9 @@ Tre idéer: (1) numerikk: gi avkall på eksakthet, men ha kontroll på feilen, (
 **[Du: kikker mistenksomt på en kalkulator (eller mobilen) i hånda.]**
 *På skjermen:* En kalkulator med knappene + − × ÷ og et grått «d/dx» som blir strøket over (lyd: «dunk»).
 
-> Vel, vi kan lære datamaskinen regler, sånn at den kan løse ting symbolsk, uten egentlig å forstå hva den holder på med (litt som studentene mine). Det er et viktig og mye brukt verktøy – biblioteket SymPy i Python er for eksempel god på sånt. Men noen ganger er det vanskelig, eller til og med umulig, å løse PDE-er eksakt, uansett hvor mange triks og regler du har i puggeboka di. Og da finnes det en annen metode, som vi skal se på her: NUMERIKK!
+> Vel, vi kan lære datamaskinen regler, sånn at den kan løse ting symbolsk, uten egentlig å forstå hva den holder på med (litt som studentene mine).
+
+>Biblioteket SymPy i Python er for eksempel god på sånt. Men noen ganger er det vanskelig, eller til og med umulig, å løse PDE-er eksakt, uansett hvor mange triks og regler du har i regelboka di. Og da finnes det en annen metode, som vi skal se på her: NUMERIKK!
 
 **[Du: ta-da-armer ved «NUMERIKK!».]**
 *På skjermen:* Ved «regler»: en liten SymPy-linje som skrives fram, «integrate(x**2) → x**3/3» (grønn hake). Ved «umulig»: en stor, rotete PDE med et rødt «?». Ved «NUMERIKK!»: ordet spretter inn i oransje med stjerner rundt (pop + ta-da-lyd).
@@ -31,7 +33,7 @@ Tre idéer: (1) numerikk: gi avkall på eksakthet, men ha kontroll på feilen, (
 ### 1. Diskretisere (0:50–1:20)
 *Kartet:* lyser på «endelige differanser».
 
-> Punkt én: Vi må være litt diskré! Altså *diskretisere* problemet vårt. Det gjør vi ved å legge et rutenett med avstand h, og bare se på verdiene i punktene på rutenettet. Verdien av u i punktet x i kaller vi bare U i. U i minus én er da verdien i punktet til venstre for x i, og U i pluss én verdien ett steg til høyre.
+> Punkt én: Vi må være litt diskré! Altså *diskretisere* problemet vårt. Det gjør vi ved å legge et rutenett med avstand h, og bare se på verdiene i punktene på rutenettet. Verdien av u i punktet x i kaller vi bare U i. U i minus én er da verdien i punktet til venstre, og U i pluss én verdien ett steg til høyre.
 
 **[Du: blunker til kamera ved «diskré». Viser avstanden h mellom to fingre.]**
 *På skjermen:* Tittel «Endelige differanser» (oransje). En glatt kurve u(x). Et rutenett med lik avstand «h» legges under (stiplede loddlinjer, pop for hver). Kurven blir til prikker på loddlinjene, og selve kurven tones ned til grått. Tre prikker lyser turkis og får navn: «U_{i−1}», «U_i», «U_{i+1}» over «x_{i−1}», «x_i», «x_{i+1}». Lapp: «U_i = u(x_i)».
@@ -39,7 +41,7 @@ Tre idéer: (1) numerikk: gi avkall på eksakthet, men ha kontroll på feilen, (
 ### 2. Derivert → differanse (1:20–2:50)
 *Kartet:* lyser på «endelige differanser».
 
-> Punkt to: I definisjonen av den deriverte dropper vi rett og slett grensen der h går mot null. I stedet lar vi bare h være liten. Da tilnærmer vi den deriverte med stigningstallet til sekanten gjennom to punkter. Det er ikke helt riktig, men blir h liten nok, blir feilen liten. Bruker vi punktet til høyre, kalles formelen *framoverdifferanse*. Tilsvarende kaller vi det *bakoverdifferanse* om vi bruker sekanten gjennom x i og punktet til venstre. Men en mye bedre tilnærming til den deriverte i x i får vi faktisk ved å bruke sekanten gjennom de to naboene, x i minus én og x i pluss én. Det kaller vi *sentraldifferanse*, og formelen ser sånn ut.
+> Punkt to: I definisjonen av den deriverte dropper vi rett og slett grensen der h går mot null. I stedet lar vi bare h være liten. Da tilnærmer vi den deriverte med stigningstallet til sekanten gjennom to punkter. Det er ikke helt riktig, men blir h liten nok, blir feilen liten. Bruker vi punktet til høyre, kalles formelen *framoverdifferanse*. Tilsvarende kaller vi det *bakoverdifferanse* om vi bruker sekanten gjennom x i og punktet til venstre. Men en enda bedre tilnærming til den deriverte i x i får vi faktisk ved å bruke sekanten gjennom de to naboene, x i minus én og x i pluss én. Det kaller vi *sentraldifferanse*, og formelen ser sånn ut.
 
 **[Du: viser helningen med flat hånd – litt for bratt, litt for slak, og så midt imellom.]**
 *På skjermen:* Definisjonen fra kald start kommer tilbake; «lim_{h→0}» strykes over (rød strek) og blir til «≈». På kurven med prikkene: tangenten i x_i (stiplet, kritt). Så tre sekanter etter tur, hver med sin formel som bygges ved siden av:
@@ -47,7 +49,7 @@ Tre idéer: (1) numerikk: gi avkall på eksakthet, men ha kontroll på feilen, (
 - **bakover** (lilla sekant gjennom U_{i−1} og U_i): «u′(x_i) ≈ (U_i − U_{i−1})/h»
 - **sentral** (grønn sekant gjennom U_{i−1} og U_{i+1}): «u′(x_i) ≈ (U_{i+1} − U_{i−1})/(2h)» – den grønne sekanten flytter seg parallelt inn til x_i og legger seg nesten oppå tangenten. Grønn boks.
 
-> La oss teste. Ta u lik x i andre. Den deriverte i x lik én er nøyaktig to. Med h lik null komma én gir framoverdifferansen to komma én – litt for bratt. Bakoverdifferansen gir én komma ni – litt for slak. Og sentraldifferansen gir nøyaktig to! Feilen til høyre og feilen til venstre veier hverandre opp.
+> La oss teste. Ta u lik x i andre. Den deriverte i x lik én er nøyaktig to. Med h lik null komma én gir framoverdifferansen to komma én – litt for bratt. Bakoverdifferansen gir én komma ni – litt for slak. Og sentraldifferansen gir nøyaktig to! At vi får det eksakt riktige svaret er et spesialtilfelle, men det er generelt sant at feilen til høyre og feilen til venstre har en tendens til å veier hverandre opp.
 > Og det blir bedre jo mindre h er. Tar vi sinus x og gjør h ti ganger mindre, blir feilen i framoverdifferansen ti ganger mindre. Men feilen i sentraldifferansen blir *hundre* ganger mindre!
 
 **[Du: teller på fingrene ved de tre tallene; viser «ti» og så «hundre» med hendene langt fra hverandre.]**
@@ -59,6 +61,7 @@ Tre idéer: (1) numerikk: gi avkall på eksakthet, men ha kontroll på feilen, (
    Lapp: «framover: feil ∝ h · sentral: feil ∝ h²».
 
 > Bruker vi sentraldifferansen to ganger, får vi også den andrederiverte: U i pluss én, minus to U i, pluss U i minus én, delt på h i andre. Den måler hvor mye et punkt avviker fra gjennomsnittet av naboene sine.
+
 > Alright – vi har altså diskretisert, og tilnærmet de deriverte med endelige differanser. Det kan vi bruke til å løse differensialligninger.
 
 **[Du: peker på den grønne boksen; avslutt med et lite nikk.]**
