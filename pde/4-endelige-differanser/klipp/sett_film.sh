@@ -2,7 +2,7 @@
 set -e
 # skjelving i bildet rett etter slaget mot kameraet (0.6 s, dempet)
 TH=$(python3 -c "import json;q=[q for q in json.load(open('kart.json')) if q[4]=='X'][0];print(round(q[0]+1227.9-q[2],2))")
-ffmpeg -v error -y -i kompS.mp4 -filter_complex "[0:v]split[a][b];[b]scale=2016:1134,crop=1920:1080:x='48+34*sin(t*95)*exp(-(t-$TH)*6)':y='27+24*cos(t*81)*exp(-(t-$TH)*6)'[c];[a][c]overlay=enable='between(t,$TH,$TH+0.6)'" -c:v libx264 -crf 14 -preset veryfast -pix_fmt yuv420p kompS.mp4
+ffmpeg -v error -y -i komp.mp4 -filter_complex "[0:v]split[a][b];[b]scale=2016:1134,crop=1920:1080:x='48+34*sin(t*95)*exp(-(t-$TH)*6)':y='27+24*cos(t*81)*exp(-(t-$TH)*6)'[c];[a][c]overlay=enable='between(t,$TH,$TH+0.6)'" -c:v libx264 -crf 14 -preset veryfast -pix_fmt yuv420p kompS.mp4
 V=/home/claude/videoer/pde/4-endelige-differanser; VT=/home/claude/videoer/_verktoy
 KS=$(python3 -c "import json;print([q for q in json.load(open('kart.json')) if q[4]=='K'][-1][1])"); FART=1.07  # speedes opp med samme tonehøyde (atempo)
 UT=${UT:-endelige-differanser_utkast1.mp4}
