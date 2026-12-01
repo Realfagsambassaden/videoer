@@ -13,7 +13,7 @@ Tre idéer: (1) numerikk: gi avkall på eksakthet, men ha kontroll på feilen, (
 ### 0. Kald start (ca. 0:00–0:50)
 *Kartet:* lyser på «numerisk metode → endelige differanser».
 
-> En datamaskin kan i utgangspunktet ikke derivere. Den kan bare legge sammen, trekke fra, gange og dele. Så hvordan i all verden løser den en differensialligning?
+> En datamaskin regner med tall – og med tall kan den egentlig bare legge sammen, trekke fra, gange og dele. Den kan ikke la noe gå mot null. Så hvordan i all verden løser den en differensialligning?
 
 **[Du: kikker mistenksomt på en kalkulator (eller mobilen) i hånda.]**
 *På skjermen:* En kalkulator med knappene + − × ÷ og et grått «d/dx» som blir strøket over (lyd: «dunk»).
