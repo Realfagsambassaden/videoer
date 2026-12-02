@@ -185,6 +185,29 @@
      "midt"
     ]
    ]
+  },
+  {
+   "k": "t",
+   "fra": 95.0,
+   "til": 95.9,
+   "fart": 0.4,
+   "lyd": false,
+   "zoom": "inn",
+   "tekst": [],
+   "stempler": [
+    [
+     95.02,
+     "Hvordan leser DU til eksamen? 🤔",
+     2.25,
+     "forklar"
+    ],
+    [
+     95.25,
+     "Kommenter under 👇",
+     1.625,
+     "forklar2"
+    ]
+   ]
   }
  ],
  "sluttkort": "eksamen",

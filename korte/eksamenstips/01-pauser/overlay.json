@@ -1,6 +1,6 @@
 {
- "lengde": 27.933333333333334,
- "slutt": 26.133333333333333,
+ "lengde": 30.2,
+ "slutt": 28.4,
  "sluttkort": "eksamen",
  "vis_fh": false,
  "tekst": [
@@ -124,6 +124,18 @@
    1.6,
    "PAUSER ER VIKTIG ⏸️",
    "midt"
+  ],
+  [
+   26.183,
+   2.22,
+   "Hvordan leser DU til eksamen? 🤔",
+   "forklar"
+  ],
+  [
+   26.758,
+   1.62,
+   "Kommenter under 👇",
+   "forklar2"
   ]
  ],
  "kutt": [
@@ -132,6 +144,7 @@
   10.4,
   14.267,
   16.3,
-  17.9
+  17.9,
+  26.133
  ]
 }
