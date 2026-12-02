@@ -21,15 +21,15 @@ Tre idéer: (1) oppskriften i fire steg (diskretiser · deriverte → differanse
 ### 1. Randverdiproblem → ligningssystem (0:15–1:50)
 *Kartet:* lyser på «RVP: ligningssystem».
 
-> La oss starte med et RVP av typen Dirichlet: en differensialligning på et intervall, der vi kjenner svaret i endene – på randen. En strømledning henger mellom to stolper. Utslaget u er null ved begge stolpene: u av null lik u av én lik null. Og krumningen, u x x, er tilnærmet konstant – la oss si lik to. *HER* er altså RVP-problemet vi forsøker å løse i dette eksemplet. Den eksakte løsningen av dette problemet kan vises å være u(x)= CHECK. Siden vi skal løse nummerisk, så bruker vi stor U for å skille eksakt løsning fra vår tilnærmede løsning.
+> La oss starte med et randverdiproblem med Dirichlet-betingelser: en differensialligning på et intervall, der vi kjenner svaret i endene – på randen. En strømledning henger mellom to stolper. Utslaget u er null ved begge stolpene: u av null lik u av én lik null. Og krumningen, u x x, er tilnærmet konstant – la oss si lik to. *HER* er altså randverdiproblemet vi skal løse i dette eksemplet. Den eksakte løsningen finner vi ved å integrere to ganger: u av x er lik x ganger x minus én. Siden vi skal løse numerisk, så bruker vi stor U for å skille eksakt løsning fra vår tilnærmede løsning.
 
-> Oppskriften for den nummeriske løsningen har nå fire steg.
+> Oppskriften for den numeriske løsningen har nå fire steg.
 
->Steg én: diskretiser. Vi deler intervallet i fem like deler, så h blir null komma to. Da får vi to randpunkter, der vi vet svaret, og fire indre punkter, der vi ikke vet hva utslaget U_i er.
+> Steg én: diskretiser. Vi deler intervallet i fem like deler, så h blir null komma to. Da får vi to randpunkter, der vi vet svaret, og fire indre punkter, der vi ikke vet hva utslaget U_i er.
 
 > Steg to: I hvert indre punkt bytter vi u x x med differansen for den andrederiverte, altså *denne* formelen. 
 
->Steg tre: Samtidig bytter vi den eksakte u-en med U – den tilnærmede verdien vi skal finne.
+> Steg tre: Samtidig bytter vi den eksakte u-en med U – den tilnærmede verdien vi skal finne.
 
 > Da blir differensialligningen til fire helt vanlige ligninger – én for hvert indre punkt. Se på den første: Der dukker U null opp. Men det er randverdien, og den kjenner vi – null. Slik kommer randbetingelsene inn i regnestykket.
 
@@ -37,9 +37,9 @@ Tre idéer: (1) oppskriften i fire steg (diskretiser · deriverte → differanse
 
 > Steg fire: Løs systemet. Og hvis jeg kjapt tar dette i hodet nå så ser vi at... ja tallene blir *sånn* og  – ledningen henger altså ned. 
 
->I dette tilfelelt vil den nummeriske løsningen faktisk være lik den eksakte løsningen, men det er altså et spesialtilfelle for 2.gradsppolynom. Generelt vil det være en feil der, som vi må ha kontroll på.
+> I dette tilfellet er den numeriske løsningen faktisk lik den eksakte løsningen. Men det er et spesialtilfelle, fordi løsningen er et andregradspolynom. Generelt vil det være en feil der, som vi må ha kontroll på.
 
-**[Du: viser en hengende ledning med hånda (en bue nedover) mellom to «stolper» (de to pekefingrene). Tell på fingrene ved «steg én», «steg to», «steg tre», «steg fire». Ved «nøyaktig»: løftede øyenbryn.]**
+**[Du: viser en hengende ledning med hånda (en bue nedover) mellom to «stolper» (de to pekefingrene). Tell på fingrene ved «steg én», «steg to», «steg tre», «steg fire». Ved «faktisk lik den eksakte»: løftede øyenbryn. Ved «tar dette i hodet»: fingeren mot tinningen, lukk øynene et øyeblikk.]**
 *På skjermen:* (lite tekst, store figurer som krymper når noe nytt kommer)
 1. To stolper med en ledning som henger mellom dem (kritt). «u_xx = 2» stort, og «u(0) = 0», «u(1) = 0» i oransje ved stolpene.
 2. **Fire steg** som en liten sjekkliste øverst til venstre (1 diskretiser · 2 deriverte → differanser · 3 u → U · 4 løs). Det steget vi er på, lyser; de andre er dempet.
