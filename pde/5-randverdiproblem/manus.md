@@ -21,12 +21,23 @@ Tre idéer: (1) oppskriften i fire steg (diskretiser · deriverte → differanse
 ### 1. Randverdiproblem → ligningssystem (0:15–1:50)
 *Kartet:* lyser på «RVP: ligningssystem».
 
-> La oss starte med et randverdiproblem: en differensialligning på et intervall, der vi kjenner svaret i endene – på randen. En strømledning henger mellom to stolper. Utslaget u er null ved begge stolpene: u av null lik u av én lik null. Og krumningen, u x x, er tilnærmet konstant – la oss si lik to.
-> Oppskriften har fire steg. Steg én: diskretiser. Vi deler intervallet i fem like deler, så h blir null komma to. Da får vi to randpunkter, der vi vet svaret, og fire indre punkter, der vi ikke vet det.
-> Steg to: I hvert indre punkt bytter vi u x x med differansen for den andrederiverte: U i pluss én, minus to U i, pluss U i minus én, delt på h i andre. Og steg tre: Samtidig bytter vi den eksakte u-en med U – den tilnærmede verdien vi skal finne.
+> La oss starte med et randverdiproblem: en differensialligning på et intervall, der vi kjenner svaret i endene – på randen. En strømledning henger mellom to stolper. Utslaget u er null ved begge stolpene: u av null lik u av én lik null. Og krumningen, u x x, er tilnærmet konstant – la oss si lik to. *HER* er altså RVP-problemet vi forsøker å løse i dette eksemplet. Den eksakte løsningen av dette problemet kan vises å være u(x)= CHECK. Siden vi skal løse nummerisk, så bruker vi stor U for å skille eksakt løsning fra vår tilnærmede løsning.
+
+> Oppskriften for den nummeriske løsningen har nå fire steg.
+
+>Steg én: diskretiser. Vi deler intervallet i fem like deler, så h blir null komma to. Da får vi to randpunkter, der vi vet svaret, og fire indre punkter, der vi ikke vet hva utslaget U_i er.
+
+> Steg to: I hvert indre punkt bytter vi u x x med differansen for den andrederiverte, altså *denne* formelen. 
+
+>Steg tre: Samtidig bytter vi den eksakte u-en med U – den tilnærmede verdien vi skal finne.
+
 > Da blir differensialligningen til fire helt vanlige ligninger – én for hvert indre punkt. Se på den første: Der dukker U null opp. Men det er randverdien, og den kjenner vi – null. Slik kommer randbetingelsene inn i regnestykket.
-> Hver ligning inneholder bare ett punkt og de to naboene. Skriver vi ligningene som en matrise, blir det derfor bare tall på diagonalen og rett ved siden av: en tridiagonal matrise. A ganger U er lik b.
-> Steg fire: Løs systemet. Vi får minus null komma én seks, minus null komma to fire, minus null komma to fire og minus null komma én seks – ledningen henger ned. Og det er nøyaktig den eksakte løsningen, x ganger x minus én!
+
+> Hver ligning inneholder bare ett punkt og de to naboene. Skriver vi ligningene som en matrise, med en vektor av ukjente, blir det derfor bare tall på diagonalen og rett ved siden av: en tridiagonal matrise. A ganger U er lik b.
+
+> Steg fire: Løs systemet. Og hvis jeg kjapt tar dette i hodet nå så ser vi at... ja tallene blir *sånn* og  – ledningen henger altså ned. 
+
+>I dette tilfelelt vil den nummeriske løsningen faktisk være lik den eksakte løsningen, men det er altså et spesialtilfelle for 2.gradsppolynom. Generelt vil det være en feil der, som vi må ha kontroll på.
 
 **[Du: viser en hengende ledning med hånda (en bue nedover) mellom to «stolper» (de to pekefingrene). Tell på fingrene ved «steg én», «steg to», «steg tre», «steg fire». Ved «nøyaktig»: løftede øyenbryn.]**
 *På skjermen:* (lite tekst, store figurer som krymper når noe nytt kommer)
