@@ -18,19 +18,28 @@ Tre idéer: (1) et randverdiproblem blir et lineært ligningssystem (tridiagonal
 **[Du: peker på den grønne boksen.]**
 *På skjermen:* Tittel «Kunsten å løse PDE-er med endelige differanser» (oransje). Den grønne boksen «u_xx(x_i) ≈ (U_{i+1} − 2U_i + U_{i−1})/h²» med de tre prikkene under.
 
-### 1. Randverdiproblem → ligningssystem (0:15–1:30)
+### 1. Randverdiproblem → ligningssystem (0:15–1:50)
 *Kartet:* lyser på «RVP: ligningssystem».
 
-> La oss se på et randverdiproblem først. En strømledning henger mellom to stolper. Krumningen, u x x, er her tilnærmet konstant – la oss si lik to – og utslaget i endene, altså på randen, er null: u av null lik u av én lik null. Vi deler intervallet i fem, så vi har fire ukjente punkter.
-> I hvert punkt bytter vi u x x med differansen for den andrederiverte: U i pluss én, minus to U i, pluss U i minus én, delt på h i andre.
-> Da får vi fire vanlige ligninger med fire ukjente – og hver ligning inneholder bare ett punkt og naboene dets. Matrisen blir tridiagonal.
-> Løser vi den, får vi minus null komma én seks, minus null komma to fire, minus null komma to fire og minus null komma én seks – ledningen henger ned. Nøyaktig den eksakte løsningen, x ganger x minus én!
+> La oss starte med et randverdiproblem: en differensialligning på et intervall, der vi kjenner svaret i endene – på randen. En strømledning henger mellom to stolper. Utslaget u er null ved begge stolpene: u av null lik u av én lik null. Og krumningen, u x x, er tilnærmet konstant – la oss si lik to.
+> Oppskriften har fire steg. Steg én: diskretiser. Vi deler intervallet i fem like deler, så h blir null komma to. Da får vi to randpunkter, der vi vet svaret, og fire indre punkter, der vi ikke vet det.
+> Steg to: I hvert indre punkt bytter vi u x x med differansen for den andrederiverte: U i pluss én, minus to U i, pluss U i minus én, delt på h i andre. Og steg tre: Samtidig bytter vi den eksakte u-en med U – den tilnærmede verdien vi skal finne.
+> Da blir differensialligningen til fire helt vanlige ligninger – én for hvert indre punkt. Se på den første: Der dukker U null opp. Men det er randverdien, og den kjenner vi – null. Slik kommer randbetingelsene inn i regnestykket.
+> Hver ligning inneholder bare ett punkt og de to naboene. Skriver vi ligningene som en matrise, blir det derfor bare tall på diagonalen og rett ved siden av: en tridiagonal matrise. A ganger U er lik b.
+> Steg fire: Løs systemet. Vi får minus null komma én seks, minus null komma to fire, minus null komma to fire og minus null komma én seks – ledningen henger ned. Og det er nøyaktig den eksakte løsningen, x ganger x minus én!
 > I to dimensjoner er det samme triks, bare med fire naboer: fempunktsformelen. Og blir systemet stort, kan vi løse det iterativt: Hvert punkt oppdaterer seg om og om igjen fra naboene sine, til alt står stille.
 
-**[Du: viser en hengende ledning med hånda (en bue nedover) mellom to «stolper» (de to pekefingrene). Ved «nøyaktig»: løftede øyenbryn. Ved «fire naboer»: fire fingre.]**
-*På skjermen:* To stolper med en ledning som henger mellom dem (kritt). Under: intervallet [0, 1] med to oransje randpunkter «u = 0» og fire turkise ukjente U₁, U₂, U₃, U₄ (h = 0.2). «u_xx = 2» øverst. Differansen fra den grønne boksen settes inn, og fire ligninger bygges én og én (pop), med vannrett brøkstrek: «(0 − 2U₁ + U₂)/h² = 2», «(U₁ − 2U₂ + U₃)/h² = 2», «(U₂ − 2U₃ + U₄)/h² = 2», «(U₃ − 2U₄ + 0)/h² = 2». Matrisen (4 × 4) tegnes med tall bare på de tre diagonalene (−2 på diagonalen, 1 ved siden av), resten tomme ruter: «tridiagonal». Løsningen dukker opp i punktene (−0.16, −0.24, −0.24, −0.16), punktene synker ned, og en stiplet parabel x(x − 1) går gjennom alle fire: «eksakt ✓» (pling). Så en 2D-rute med et pluss-formet stensil (−1, −1, 4, −1, −1): «fempunktsformelen». Til slutt et lite varmekart som «roer seg» iterasjon for iterasjon (tikk-lyder) med teksten «Jacobi / Gauss-Seidel».
+**[Du: viser en hengende ledning med hånda (en bue nedover) mellom to «stolper» (de to pekefingrene). Tell på fingrene ved «steg én», «steg to», «steg tre», «steg fire». Ved «nøyaktig»: løftede øyenbryn. Ved «fire naboer»: fire fingre.]**
+*På skjermen:* (lite tekst, store figurer som krymper når noe nytt kommer)
+1. To stolper med en ledning som henger mellom dem (kritt). «u_xx = 2» stort, og «u(0) = 0», «u(1) = 0» i oransje ved stolpene.
+2. **Fire steg** som en liten sjekkliste øverst til venstre (1 diskretiser · 2 deriverte → differanser · 3 u → U · 4 løs). Det steget vi er på, lyser; de andre er dempet.
+3. **Steg 1:** Under ledningen tegnes intervallet [0, 1] og deles i fem (pop × 4): to oransje randpunkter (x₀, x₅) og fire turkise, tomme punkter x₁–x₄. «h = 0.2» mellom to av dem (med piler).
+4. **Steg 2 og 3:** Den grønne boksen for u_xx flyr inn, og u-ene i den blir til U-er (u blinker og byttes ut). Så bygges fire ligninger én og én (pop), med vannrett brøkstrek: «(U₀ − 2U₁ + U₂)/h² = 2», «(U₁ − 2U₂ + U₃)/h² = 2», «(U₂ − 2U₃ + U₄)/h² = 2», «(U₃ − 2U₄ + U₅)/h² = 2». I den første og den siste lyser U₀ og U₅ oransje, og blir til «0» (randverdien).
+5. Ligningene ganges med h² og stilles opp som A · U = b: matrisen (4 × 4) med −2 på diagonalen og 1 ved siden av, resten tomme ruter; b = (0.08, 0.08, 0.08, 0.08). Lapp: «tridiagonal».
+6. **Steg 4:** Løsningen dukker opp i punktene (−0.16, −0.24, −0.24, −0.16), punktene synker ned, og en stiplet parabel x(x − 1) går gjennom alle fire: «eksakt ✓» (pling).
+7. Så en 2D-rute med et pluss-formet stensil (−1, −1, 4, −1, −1): «fempunktsformelen». Til slutt et lite varmekart som «roer seg» iterasjon for iterasjon (tikk-lyder) med teksten «Jacobi / Gauss-Seidel».
 
-### 2. Marsjere i tid: eksplisitt og implisitt (1:30–3:10)
+### 2. Marsjere i tid: eksplisitt og implisitt (1:50–3:30)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
 > Varmeligningen, u t lik alfa u x x, har også tid. Da gjør vi det samme i rommet, og så tar vi små skritt fram i tid. Spørsmålet er bare: *Hvilke* verdier bruker vi i krumningen – de vi har *nå*, eller de vi skal finne i *neste* steg?
@@ -45,7 +54,7 @@ Tre idéer: (1) et randverdiproblem blir et lineært ligningssystem (tridiagonal
 - **Implisitt:** Én fylt prikk i rad n, og tre tomme punkter i rad n+1 som er bundet sammen med strek – formen snus opp ned. Alle punktene i rad n+1 lenkes sammen i en kjede, og en tridiagonal matrise spretter opp (pop) for hvert tidssteg. Grønn boks: «U_i^{n+1} − r(U_{i+1}^{n+1} − 2U_i^{n+1} + U_{i−1}^{n+1}) = U_i^n». Lapp: «stabil for alle Δt ✓».
 - Til slutt en liten tabell: «eksplisitt: billig per steg · krever små steg» og «implisitt: ligningssystem per steg · tåler store steg».
 
-### 3. Avslutning (3:10–3:25)
+### 3. Avslutning (3:30–3:45)
 *Kartet:* lyser på «endelige differanser (hele grenen)».
 
 > Med endelige differanser blir randverdiproblemer til ligningssystemer, og i tid marsjerer vi – eksplisitt med små steg, eller implisitt med et ligningssystem i hvert steg. Prøv deg på noen oppgaver!
