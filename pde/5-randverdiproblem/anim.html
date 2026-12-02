@@ -8,7 +8,7 @@
 html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0d1110}
 #bg{position:absolute;inset:0;background:url(../../_verktoy/tavle-bakgrunn.webp) center/cover;opacity:.09}
 #logo{position:absolute;right:30px;bottom:26px;height:135px}
-#fh{position:absolute;left:760px;top:930px;height:70px;opacity:0}
+#fh{display:none;position:absolute;left:760px;top:930px;height:70px;opacity:0}
 canvas{position:absolute;left:0;top:0}
 #sone{position:absolute;left:1300px;top:420px;width:620px;height:660px;border:4px dashed #f19c2c;box-sizing:border-box;display:none}
 </style></head><body>
@@ -42,6 +42,8 @@ const PAUSER=[[47.4,48.4],[396.8,397.8],[478.92,479.92],[492.92,493.92],[621.0,6
 function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
 function vis(t0,t1){const a=kl((tv-M(t0)+0.0)/0.35);const b=t1==null?1:kl((M(t1)+UT-tv)/UT);
  if(t1!=null){const p=iPause();if(p&&M(t0)<M(p[0])&&M(t1)<=M(p[1])+0.6)return 0}
+ // alt som er tegnet før en overgang, er borte etter den (lærerens regel 2. desember 2026)
+ {let sist=null;for(const [pa,pb] of PAUSER)if(tv>=M(pa)-0.02&&(sist===null||M(pa)>M(sist)))sist=pa;if(sist!==null&&M(t0)<M(sist)-0.01)return 0}
  return Math.min(a,b);}
 const SVAMP=new Image();SVAMP.src='../../_verktoy/svamp.png';
 const DASH=new Image();DASH.src='../../_verktoy/dashman/dashman-overrasket.png';

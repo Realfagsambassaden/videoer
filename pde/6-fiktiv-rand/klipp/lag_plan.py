@@ -1,0 +1,20 @@
+# Lager plan.json (hvor læreren står) fra kart.json + filer.json i arbeidsmappa: stor under kald start, liten nede til høyre ellers,
+# fryst i 1 s-pausene (p_*-bitene; overgang.py dekker bildet der), skjult i de lange pausene (PAUSE i edl.py), stor i midten under slaget (x_*-biten). Bruk: python3 lag_plan.py <arbeidsmappe>
+import json, sys, os
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'edl.py')).read())   # PAUSE
+W=sys.argv[1]; k=json.load(open(f'{W}/kart.json')); F=json.load(open(f'{W}/filer.json')); OFF=0.18
+assert len(k)==len(F)
+seg=[]; cur=None
+def ny(fra,h,m): return {"fra":fra,"til":None,"opptak":round(fra+OFF,2),"hoyde":h,"midt":m,"speil":True,"foran":[0,0,1920,1080]}
+for q,f in zip(k,F):
+    a,b=q[0],q[1]; n=os.path.basename(f)
+    if q[4]=='K': h,m=1080,1250
+    elif n.startswith('x_') and False: h,m=1080,960   # (ingen slag i film 5: speedet bit i vanlig størrelse)
+    else: h,m=720,1540
+    # 1 s-pausene: læreren står (fryst) – hele bildet krølles sammen av knurv.py. Lange pauser (PAUSE): læreren skjult.
+    P=PAUSE.get(round(float(n[2:9]),2),25) if n.startswith('p_') else 25
+    start=a+P/25 if P>25 else a
+    if cur and (cur['hoyde'],cur['midt'])==(h,m) and abs(cur['til']-start)<1e-6: cur['til']=b; continue
+    cur=ny(round(start,2),h,m); cur['til']=b; seg.append(cur)
+for s in seg: s['til']=round(s['til'],2)
+json.dump(seg,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'plan.json'),'w'),indent=1); print(len(seg),'segmenter')

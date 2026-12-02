@@ -23,7 +23,7 @@ TYP={round(a-1.0,2):t for a,t in OVERGANG.items()}
 KNURV=[t for t,y in TYP.items() if y=='knurv']; SVEIP=[t for t,y in TYP.items() if y=='sveip']; SVAMP=[t for t,y in TYP.items() if y=='svamp']
 VISK=[926.7]       # viskelæret tar alt unntatt sentralformelen
 BOING=[929.0]      # sentralformelen forsvinner
-FALL=[689.6]       # «lim h→0» detter ned og ut
+FALL=[690.6]       # «lim h→0» detter ned og ut
 SLAG=[166.9,607.5,683.9]          # svosj med slag – slaget (0.6 s inn i lyden) treffer når tallet/ordet smeller inn
 POP=[1330.8,1334.0,941.5,929.45,725.5,979.4,61.0,61.9,62.8,63.4,69.6,70.6,103.4,149.4,701.4,962.1,972.3,1205.0,1255.4,1356.5,645.4,656.3,663.2,779.7,788.0,933.8,945.0]
 FLY=[112.8,113.6,114.3,114.9,115.5]   # avanserte operasjoner som flyr ut i rommet: pop + svisj

@@ -1,0 +1,28 @@
+# Klippeliste for «Laplace i 2D» fra «Manus 7.mov» og «Manus 7 slutt.mov» (kildetider i s, 25 fps).
+# Tider ≥ 2000 er i «Manus 7 slutt.mov» (t − 2000). § = nytt steg med overgang. 'K' kald start.
+B=[
+(66.6,79.4,'K','temperaturen midt på en plate – 100 °C på én kant, 0 på de tre andre? Overraskende enkelt'),
+(85.5,108.9,'1','§en ekte PDE: x- og y-retning; Laplace: u_xx + u_yy = 0'),
+(210.1,231.9,'1','§oppskriften som før: rutenett med avstand h, bytt u_xx og u_yy med differanser'),
+(238.6,255.6,'1','legger sammen: fempunktsformelen – fire naboer'),
+(413.3,427.4,'2','§noe vakkert: U_ij = en fjerdedel av summen av naboene'),
+(431.4,446.8,'2','gjennomsnittet av naboene – ingen topper eller bunner inne i plata'),
+(345.8,347.1,'2','vakkert, eller hva?'),
+(497.2,507.5,'2','§i prinsippet: A·U = b'),
+(557.6,578.1,'2','100 × 100 punkter: 10⁴ ukjente, 10⁸ tall, nesten alle null – krøkkete'),
+(654.1,692.9,'2','§i stedet: gjett 0 overalt, oppdater med gjennomsnittet, gjenta til det konvergerer'),
+(703.8,713.5,'3','§hele runden fra gamle data: Jacobi'),
+(757.0,769.4,'3','etter første runde: bare raden ved den varme kanten, 25 °C'),
+(776.2,793.3,'3','de neste radene forblir 0 – ny runde, ny runde'),
+(810.7,815.7,'3','varmen siver bare ett punkt om gangen'),
+(819.3,820.4,'3','det er tregt'),
+(838.0,852.9,'3','§Gauss-Seidel: bruk de nye verdiene med en gang'),
+(873.8,881.6,'3','varmen når helt ned allerede i første runde'),
+(899.9,912.6,'3','dobbelt så raskt: femten mot 28'),
+(918.7,926.3,'3','§midtpunktet: 25 grader'),
+(946.4,952.1,'3','gjennomsnittet av de fire kantene'),
+(2006.2,2031.7,'3','§i 2D: hvert punkt er gjennomsnittet av fire naboer – som en god nordmann – syforeningen'),
+(1004.1,1010.8,'3','la deg ikke distrahere – prøv noen oppgaver'),
+]
+PAUSE={}
+OVERGANG={210.16:'sveip',413.4:'svamp',497.2:'sveip',654.16:'knurv',703.8:'svamp',838.0:'sveip',918.72:'svamp',2006.24:'knurv'}
