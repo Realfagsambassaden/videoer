@@ -1,12 +1,12 @@
 # PDE film 4 (Endelige differanser): kald start (0–KS) → (stille toning) Ben-intro på tavla med ring, uten stjerner (egen lyd) → resten → Ben skrives (outro, uten lyd) (miniatyrbildet er bare på YouTube, ikke i filmen). Kjøres i arbeidsmappa (komp.mp4, opptak_lyd_fx.wav).
 set -e
 # skjelving i bildet rett etter slaget mot kameraet (0.6 s, dempet)
-TH=$(python3 -c "import json;q=[q for q in json.load(open('kart.json')) if q[4]=='X'][0];print(round(q[0]+1227.9-q[2],2))")
+TH=$(python3 -c "import json;q=[q for q in json.load(open('kart.json')) if q[2]<=1227.9<=q[3]][0];print(round(q[0]+(1227.9-q[2])*(q[1]-q[0])/(q[3]-q[2]),2))")
 ffmpeg -v error -y -i komp.mp4 -filter_complex "[0:v]split[a][b];[b]scale=2016:1134,crop=1920:1080:x='48+34*sin(t*95)*exp(-(t-$TH)*6)':y='27+24*cos(t*81)*exp(-(t-$TH)*6)'[c];[a][c]overlay=enable='between(t,$TH,$TH+0.6)'" -c:v libx264 -crf 14 -preset veryfast -pix_fmt yuv420p kompS.mp4
 V=/home/claude/videoer/pde/4-endelige-differanser; VT=/home/claude/videoer/_verktoy
-KS=$(python3 -c "import json;print([q for q in json.load(open('kart.json')) if q[4]=='K'][-1][1])"); FART=1.07  # speedes opp med samme tonehøyde (atempo)
+KS=$(python3 -c "import json;print([q for q in json.load(open('kart.json')) if q[4]=='K'][-1][1])"); FART=1.05  # speedes opp med samme tonehøyde (atempo)
 UT=${UT:-endelige-differanser_utkast1.mp4}
-KS0=$(python3 -c "print($KS-0.25)")  # kald start kuttes 0.25 s før: lyden i opptaket ligger 0.08 s etter, og starten på neste setning skal ikke med
+KS0=$KS  # kald start kuttes IKKE: biten slutter i stillhet ~0.7 s etter siste ord, så overgangen spiser ingen lyd
 ffmpeg -v error -y -t $KS0 -i kompS.mp4 -t $KS0 -i opptak_lyd_fx.wav -map 0:v -map 1:a -vf setpts=PTS/$FART -af atempo=$FART -r 30 -c:v libx264 -crf 17 -preset veryfast -c:a pcm_s16le -ar 48000 -ac 2 s0.mkv
 # hoveddelen starter litt etter KS (inntil 0.55 s, bare stillhet hoppes over), så tavla har tonet over til hoveddelen
 K3=$(python3 -c "

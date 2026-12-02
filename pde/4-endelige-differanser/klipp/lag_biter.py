@@ -27,15 +27,20 @@ if sys.argv[1]=='plan':
         k.write('# Kjøres i _arbeidsfiler/pde4 på Macen: bash kutt.sh <fra> <til>\nS=../../Video4_endeligediff_opptak1.mov\n')
         for i,q in enumerate(biter):
             a,b=q[0],q[1]; n=round((b-a)*25); q.append(n)
-            k.write(f'[ $1 -le {i} ] && [ {i} -le $2 ] && [ ! -f b_{i:02d}.mkv ] && ffmpeg -v error -y -ss {a:.3f} -i $S -frames:v {n} -af atrim=end_sample={n*1920} -c:v libx264 -preset veryfast -crf 14 -pix_fmt yuv420p -c:a pcm_s16le b_{i:02d}.mkv\n')
+            k.write(f'[ $1 -le {i} ] && [ {i} -le $2 ] && [ ! -f c_{a:07.2f}.mkv ] && ffmpeg -v error -y -ss {a:.3f} -i $S -frames:v {n} -af atrim=end_sample={n*1920} -c:v libx264 -preset veryfast -crf 14 -pix_fmt yuv420p -c:a pcm_s16le c_{a:07.2f}.mkv\n')
     json.dump(biter,open('biter_plan.json','w'),indent=0)
     print(len(biter),'biter',round(sum(q[4] for q in biter)/25,1),'s')
 else:
     mappe=os.path.abspath(sys.argv[2]); B2=json.load(open('biter_plan.json')); filer=[]
     for i,q in enumerate(B2):
-        a,b,s,m,n=q; f=f'{mappe}/b_{i:02d}.mkv'; filer.append(f)
-        if m.startswith('§') and (i==0 or B2[i-1][3]!=m):
-            P=15; tmp=f'{os.getcwd()}/p_{i:02d}.mkv'
+        a,b,s,m,n=q; f=f'{mappe}/c_{a:07.2f}.mkv'; filer.append(f)
+        if s=='X' and 'SLAG' in m:   # slaget speedes opp 2.5×, stille lyd (knuselyden legges på i fx.py)
+            k=2.5; m2=round(n/k); tmp=f'{os.getcwd()}/x_{a:07.2f}.mkv'
+            if not os.path.exists(tmp):
+                subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-map','0:v','-map','1:a','-vf',f'setpts=PTS/{k}','-frames:v',str(m2),'-af',f'atrim=end_sample={m2*1920}','-r','25','-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p','-c:a','pcm_s16le',tmp],check=True)
+            filer[-1]=tmp; q[1]=round(a+m2*k/25,2); q[4]=m2; q.append(k)
+        if m.startswith('§') and (i==0 or B2[i-1][3]!=m) and not (i>0 and B2[i-1][2]=='K'):
+            P=25; tmp=f'{os.getcwd()}/p_{a:07.2f}.mkv'   # 1 s pause foran nytt steg: læreren skjules, tavla viser en overgang
             if not os.path.exists(tmp):
                 subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-vf',f'tpad=start={P}:start_mode=clone','-af',f'adelay={P*40}:all=1,atrim=end_sample={(n+P)*1920}','-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p','-c:a','pcm_s16le',tmp],check=True)
             filer[-1]=tmp; q[0]=round(a-P/25,2); q[4]=n+P

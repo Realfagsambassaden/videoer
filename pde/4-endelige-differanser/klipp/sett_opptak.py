@@ -3,7 +3,8 @@ import json, subprocess, numpy as np, soundfile as sf
 B=json.load(open('biter.json')); fil=json.load(open('filer.json'))
 lyd=[]; kart=[]; t=0
 with open('concat.txt','w') as c:
-    for (a,b,s,m,n),f in zip(B,fil):
+    for q,f in zip(B,fil):
+        a,b,s,m,n=q[:5]
         nf=int(subprocess.check_output(['ffprobe','-v','error','-count_frames','-select_streams','v','-show_entries','stream=nb_read_frames','-of','csv=p=0',f]).decode().strip().strip(','))
         subprocess.run(['ffmpeg','-v','error','-y','-i',f,'-vn','-ac','1','-ar','48000','-f','wav','tmp.wav'],check=True)
         x,_=sf.read('tmp.wav',dtype='float32'); x=np.pad(x,(0,max(0,n*1920-len(x))))[:n*1920]
