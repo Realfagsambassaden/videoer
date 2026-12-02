@@ -9,9 +9,9 @@
 ---
 
 ## 01 Kvalitet, ikke timer
-> Én time med effektiv jobbing er mye bedre enn ti timer der du sitter og later som. De ti timene gjør deg bare sliten – og en sliten hjerne lærer ingenting. Så: legg vekk mobilen, jobb skikkelig i en time, og ta pause. Det er kvaliteten som teller, ikke hvor lenge du sitter.
+> Tips nummer 1 til eksamen: Én time med effektiv jobbing er mye bedre enn ti timer der du sitter og later som. Kvalitet fremfor kvantitet, min venn! De ti timene gjør deg bare sliten, og en sliten hjerne lærer ingenting. Akkurat som på trening: en sliten kropp trenger hvile. Don't over-do. Så: legg vekk mobilen, jobb skikkelig i en time, og ta pause. Det er kvaliteten som teller, ikke hvor lenge du sitter.
 
-*På skjermen:* «1 time effektiv ✅» mot «10 timer ineffektiv 😵‍💫», en batteri-indikator som tømmes på de ti timene.
+*På skjermen:* «TIPS #1» i starten; «1 time effektiv ✅» mot «10 timer ineffektiv 😵‍💫» med et batteri som tømmes; 🏋️ ved «trening»; 📵 ved «legg vekk mobilen»; «KVALITET > KVANTITET» til slutt.
 
 ## 02 Enhetssjekken
 > Dette trikset redder poeng på hver eneste fysikkeksamen. Når du har fått et svar: sjekk enheten. Skal du finne en fart og får kilogram ganger meter? Da har du gjort en feil et sted. Enheter lyver aldri. Sjekk dem på hvert svar, så finner du feilen før sensor gjør det.
