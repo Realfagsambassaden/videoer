@@ -56,3 +56,7 @@
 > Svaret ditt er 9.81273645 meter per sekund? Nei. Tallene i oppgaven har to eller tre siffer – da skal svaret også ha det. Rund av i siste linje, ikke underveis.
 
 *På skjermen:* «9.81273645 ❌ → 9.8 m/s ✅»
+
+---
+
+**Idé til neste år:** eksamenstips-julekalender (24 tips, ett per dag i desember 2027). Tas opp da.
