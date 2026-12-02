@@ -142,6 +142,6 @@ Faste ønsker som gjelder alle videoer. Claude fyller på her når læreren sier
 
 - **Ingen nettadresse i TikTok-videoene** (2. desember 2026): ikke «fysikkhjelp.no» nederst (`"vis_fh": false` i `klipp.json`); henvisning til nettstedet heller i profilen/bioen.
 
-- **TikTok-forsidebilder** (2. desember 2026): TikTok viser forsiden beskåret til 3:4 i profilen (1080×1440 midt i 1080×1920, y 240–1680). Hold all tekst og logo innenfor y ≈ 300–1600. Mal: `korte/eksamenstips/01-pauser/forside.html`.
+- **TikTok-forsidebilder** (2. desember 2026): TikTok viser forsiden beskåret til 3:4 i profilen (1080×1440 midt i 1080×1920, y 240–1680). Hold all tekst og logo innenfor y ≈ 300–1600. Mal: `korte/_tiktok/forside.html`, lages med `python3 korte/_tiktok/lag_forside.py korte/<slug>` fra `<slug>/forside.json`.
 
 (Flere faste ønsker for tone, åpning og avslutning noteres her etter hvert.)
