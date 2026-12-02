@@ -1,5 +1,5 @@
 # Lager plan.json (hvor læreren står) fra kart.json + filer.json i arbeidsmappa: stor under kald start, liten nede til høyre ellers,
-# fryst i 1 s-pausene (p_*-bitene; knurv.py krøller bildet sammen der), skjult i de lange pausene (PAUSE i edl.py), stor i midten under slaget (x_*-biten). Bruk: python3 lag_plan.py <arbeidsmappe>
+# fryst i 1 s-pausene (p_*-bitene; overgang.py dekker bildet der), skjult i de lange pausene (PAUSE i edl.py), stor i midten under slaget (x_*-biten). Bruk: python3 lag_plan.py <arbeidsmappe>
 import json, sys, os
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'edl.py')).read())   # PAUSE
 W=sys.argv[1]; k=json.load(open(f'{W}/kart.json')); F=json.load(open(f'{W}/filer.json')); OFF=0.18

@@ -9,6 +9,6 @@ python3 $V/klipp/fx.py kart.json
 (cd /home/claude/videoer && node _verktoy/lag.js pde/4-endelige-differanser render)
 python3 $V/klipp/lag_plan.py .
 python3 $VT/komponer.py --anim $V/4-endelige-differanser.mp4 --opptak opptak_v.mkv --ut komp.mp4 --plan $V/klipp/plan.json
-python3 $V/klipp/knurv.py komp.mp4 kompK.mp4
+python3 $V/klipp/overgang.py komp.mp4 kompK.mp4
 bash $V/klipp/sett_film.sh
 echo ALT_FERDIG
