@@ -20,6 +20,11 @@
 
 *Kilder:* Wu mfl. 2023, *Scand J Med Sci Sports* (studenter sitter 9.8 t/dag); Chang mfl. 2025, *Psychological Bulletin* (meta-review av 30 metaanalyser, 383 studier, 18 347 deltakere: liten til moderat bedring av kognitiv funksjon etter én treningsøkt, størst rett etterpå).
 
+## 01c Bruk KI smart (fredag 4. desember)
+> Eksamenstips nummer 3: Bruk KI når du øver til eksamen – men bruk det smart. Det er viktig å bruke, for det er rett og slett en lærer i lomma. Men husk at du skal nettopp det: lære. Så det er viktig at du ikke bare aksepterer, men FORSTÅR det KI sier. Å bruke det smart er å spørre «hvorfor, hvorfor, hvorfor» helt til KI sin kunnskap er overført til ditt eget hode. DA er du klar for eksamen!
+
+*På skjermen:* «EKSAMENSTIPS #3 🤖»; «Lærer i lomma 📱👨‍🏫»; «Aksepter ❌ → FORSTÅ ✅»; «Hvorfor? Hvorfor? HVORFOR?» som stables opp; pil fra 🤖 til 🧠 («kunnskapen flyttes over»); «KLAR FOR EKSAMEN ✅».
+
 ## 02 Enhetssjekken
 > Dette trikset redder poeng på hver eneste fysikkeksamen. Når du har fått et svar: sjekk enheten. Skal du finne en fart og får kilogram ganger meter? Da har du gjort en feil et sted. Enheter lyver aldri. Sjekk dem på hvert svar, så finner du feilen før sensor gjør det.
 
