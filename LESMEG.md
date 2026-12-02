@@ -127,7 +127,7 @@ Faste ønsker som gjelder alle videoer. Claude fyller på her når læreren sier
 
 - **TikTok:** kort (helst 15–40 s), krok de første 1–2 sekundene (det mest spektakulære eller et spørsmål), ingen «Ken & Ben»-tekst foreløpig. Læreren vil ha en rekke på 15 snutter før han begynner å legge ut, og senere en rekke med eksamenstips.
 
-- **Eksamenstips-slutten** (2. desember 2026): ikke fysikkhjelp-outro, men svart kort med hvit «EKSAMENSHJELP», «med», grønn Ben-logo og «@kosmoben» under, maks 2 s, med et par trommeslag fra intromusikken (`"sluttkort": "eksamen"` i `klipp.json`). Ikke la bilder gå uten lyd: vis heller bildene mens stemmen går (voice-over, `"lyd_fra"`).
+- **Eksamenstips-slutten** (2. desember 2026): ikke fysikkhjelp-outro, men svart kort med hvit «EKSAMENSTIPS», «med», grønn Ben-logo og «@kosmoben» under, maks 2 s, med et par trommeslag fra intromusikken (`"sluttkort": "eksamen"` i `klipp.json`). Ikke la bilder gå uten lyd: vis heller bildene mens stemmen går (voice-over, `"lyd_fra"`).
 - **Leppesynk i opptak fra kameraet hans (ProRes .mov, Eksamenstips):** bildet hang ca. 0.2 s etter lyden etter at lydens startforskyvning (0.08 s) var fjernet; legg lyden 0.2 s senere (`adelay=200`).
 
 (Flere faste ønsker for tone, åpning og avslutning noteres her etter hvert.)

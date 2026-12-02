@@ -13,6 +13,13 @@
 
 *På skjermen:* «TIPS #1» i starten; «1 time effektiv ✅» mot «10 timer ineffektiv 😵‍💫» med et batteri som tømmes; 🏋️ ved «trening»; 📵 ved «legg vekk mobilen»; «KVALITET > KVANTITET» til slutt.
 
+## 01b Beveg deg! (torsdag 3. desember)
+> Studenter sitter i snitt nesten ti timer om dagen. Ti timer! Eksamenstips nummer 2: Beveg deg. Det trenger ikke være trening – en rask gåtur holder. Forskerne har samlet over 380 studier med mer enn 18 000 deltakere, og konklusjonen er klar: Etter bare én økt med fysisk aktivitet blir du bedre til å konsentrere deg, og hukommelsen blir litt bedre. Effekten er størst rett etterpå. Så: Les en time, gå en tur, og les videre. Hjernen din er også en muskel – nesten.
+
+*På skjermen:* «≈ 10 timer sitting/dag 🪑» i starten; «EKSAMENSTIPS #2 🏃»; «383 studier · 18 000+ personer 📊»; «🧠 Bedre konsentrasjon og hukommelse – rett etterpå»; «Les 📖 → gå 🚶 → les 📖».
+
+*Kilder:* Wu mfl. 2023, *Scand J Med Sci Sports* (studenter sitter 9.8 t/dag); Chang mfl. 2025, *Psychological Bulletin* (meta-review av 30 metaanalyser, 383 studier, 18 347 deltakere: liten til moderat bedring av kognitiv funksjon etter én treningsøkt, størst rett etterpå).
+
 ## 02 Enhetssjekken
 > Dette trikset redder poeng på hver eneste fysikkeksamen. Når du har fått et svar: sjekk enheten. Skal du finne en fart og får kilogram ganger meter? Da har du gjort en feil et sted. Enheter lyver aldri. Sjekk dem på hvert svar, så finner du feilen før sensor gjør det.
 
