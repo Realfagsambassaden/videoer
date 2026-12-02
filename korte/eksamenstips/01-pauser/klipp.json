@@ -1,0 +1,181 @@
+{
+ "ut": "eksamenstips01_pauser.mp4",
+ "kilder": {
+  "t": "/mnt/user-data/uploads/Filmprosjekt/Eksamenstips/_arbeid/tips01_staende.mov"
+ },
+ "biter": [
+  {
+   "k": "t",
+   "fra": 12.48,
+   "til": 16.68,
+   "fart": 1.1,
+   "zoom": "punch",
+   "tekst": [
+    [
+     12.55,
+     14.35,
+     "Pause er viktig i eksamen."
+    ],
+    [
+     14.35,
+     16.55,
+     "Det er mitt eksamenstips nummer 1."
+    ]
+   ],
+   "stempler": [
+    [
+     12.5,
+     "EKSAMENSTIPS #1 🧠",
+     3.8,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "t",
+   "fra": 16.68,
+   "til": 28.08,
+   "fart": 1.12,
+   "zoom": "inn",
+   "tekst": [
+    [
+     16.75,
+     18.95,
+     "Altså: kvalitet fremfor kvantitet."
+    ],
+    [
+     18.95,
+     21.15,
+     "Det er mye bedre at du"
+    ],
+    [
+     21.15,
+     24.05,
+     "sitter og jobber effektivt i én time"
+    ],
+    [
+     24.05,
+     26.15,
+     "enn at du sitter og later som"
+    ],
+    [
+     26.15,
+     27.95,
+     "og skroller på telefonen."
+    ]
+   ],
+   "stempler": [
+    [
+     16.85,
+     "KVALITET > KVANTITET",
+     2.0,
+     "topp"
+    ],
+    [
+     21.25,
+     "1 time effektiv ✅",
+     2.6,
+     "topp"
+    ],
+    [
+     24.25,
+     "10 timer «late som» 😴",
+     3.4,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "t",
+   "fra": 29.48,
+   "til": 41.68,
+   "fart": 3.0,
+   "lyd": false,
+   "zoom": "none",
+   "stempler": [
+    [
+     29.55,
+     "Timevis med TikTok … 📱",
+     4.0,
+     "topp"
+    ]
+   ],
+   "tekst": []
+  },
+  {
+   "k": "t",
+   "fra": 41.83,
+   "til": 43.43,
+   "zoom": "punch",
+   "tekst": [
+    [
+     41.95,
+     43.25,
+     "I ti timer."
+    ]
+   ],
+   "stempler": [
+    [
+     42.05,
+     "😵‍💫",
+     1.3,
+     "emojih"
+    ]
+   ]
+  },
+  {
+   "k": "t",
+   "fra": 85.73,
+   "til": 94.78,
+   "fart": 1.1,
+   "zoom": "inn",
+   "tekst": [
+    [
+     85.85,
+     87.35,
+     "Legg vekk den telefonen."
+    ],
+    [
+     87.35,
+     89.05,
+     "Det er mye bedre å jobbe"
+    ],
+    [
+     89.05,
+     90.95,
+     "én time effektivt enn ti timer sløvt."
+    ],
+    [
+     90.95,
+     92.75,
+     "Det er som på trening."
+    ],
+    [
+     92.85,
+     94.65,
+     "Pauser er viktig!"
+    ]
+   ],
+   "stempler": [
+    [
+     85.95,
+     "📵",
+     1.4,
+     "emojih"
+    ],
+    [
+     91.05,
+     "🏋️",
+     1.6,
+     "emojih"
+    ],
+    [
+     92.9,
+     "PAUSER ER VIKTIG ⏸️",
+     1.6,
+     "midt"
+    ]
+   ]
+  }
+ ]
+}
