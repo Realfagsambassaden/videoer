@@ -1,6 +1,8 @@
-# Overgang «papir som krølles sammen»: i starten av hver 1 s-pause foran et nytt steg krølles det siste bildet før pausen
-# (tavle + lærer) sammen til en papirball som kastes ut av bildet; bak den ligger det nye steget.
-# Bruk (i arbeidsmappa): python3 knurv.py komp.mp4 kompK.mp4   (leser kart.json, filer.json og PAUSE i edl.py)
+# Overganger i 1 s-pausene foran hvert nytt steg, lagt oppå den ferdige komposisjonen (dekker både tavla og læreren).
+# Tre typer, som skal varieres (læreren, 2. desember 2026): «knurv» – det siste bildet krølles sammen til en papirball som kastes ut;
+# «sveip» – en lysende grønn stripe sveiper over og tar med seg det gamle bildet; «svamp» – en svamp (_verktoy/svamp.png) vasker tavla.
+# Typen per pause står i OVERGANG i edl.py (nøkkel = kildestart for steget); ellers roteres typene.
+# Bruk (i arbeidsmappa): python3 overgang.py komp.mp4 kompK.mp4   (leser kart.json, filer.json og PAUSE/OVERGANG i edl.py)
 import json, os, sys, subprocess, numpy as np, cv2
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'edl.py')).read())
 INN,UT=sys.argv[1],sys.argv[2]; FPS=30; HW,HH=960,540; NX,NY=26,15; DUR=30
@@ -11,12 +13,13 @@ for q,f in zip(k,F):
     if not n.startswith('p_'): continue
     a=round(float(n[2:9]),2)
     if PAUSE.get(a,25)!=25 or abs(a-1230.72)<0.01: continue    # lang pause (eget opplegg) og glasskår etter slaget
-    T.append(q[0])
+    T.append((q[0],(OVERGANG if 'OVERGANG' in globals() else {}).get(a,['knurv','sveip','svamp'][len(T)%3])))
 cap=cv2.VideoCapture(INN)
 def bilde(i):
     cap.set(cv2.CAP_PROP_POS_FRAMES,i); ok,im=cap.read(); assert ok,i; return im
 ease=lambda x:0.5-0.5*np.cos(np.pi*np.clip(x,0,1))
-def lag(t0,mappe):
+def lag(t0,mappe,typ='knurv'):
+    if typ!='knurv': return vask(t0,mappe,typ)
     os.makedirs(mappe,exist_ok=True); i0=int(round(t0*FPS))
     src=cv2.resize(bilde(i0-1),(HW,HH),interpolation=cv2.INTER_AREA)
     rng=np.random.default_rng(int(t0*100))
@@ -66,10 +69,40 @@ def lag(t0,mappe):
         cv2.imwrite(f'{mappe}/{f:03d}.png',rgba)
     subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i',f'{mappe}/%03d.png','-c:v','qtrle','-pix_fmt','argb',f'{mappe}.mov'],check=True)
     return i0
+SV=cv2.imread('/home/claude/videoer/_verktoy/svamp.png',cv2.IMREAD_UNCHANGED)
+def vask(t0,mappe,typ):
+    os.makedirs(mappe,exist_ok=True); i0=int(round(t0*FPS)); old=bilde(i0-1).astype(np.float32)
+    H,W=1080,1920; yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+    if typ=='svamp':
+        sh=1350; sw=int(SV.shape[1]*sh/SV.shape[0]); sp=cv2.resize(SV,(sw,sh),interpolation=cv2.INTER_AREA)
+    for f in range(DUR):
+        s_=f/FPS; u=ease((s_-0.08)/0.72)
+        ut=np.zeros((H,W,4),np.float32)
+        if typ=='sveip':
+            X=-500+(W+1000)*u; d=xx-(X+0.35*(yy-H/2))          # skrå linje; til venstre for den er det nye bildet
+            a_old=np.clip(d/40,0,1)
+            gl=np.clip(np.exp(-(d/150)**2)*0.9+np.exp(-(d/40)**2),0,1)       # lysende stripe
+            hvit=np.exp(-(d/40)**2)[...,None]
+            farge=np.array([122,255,157],np.float32)*(1-hvit)+np.array([235,255,240],np.float32)*hvit   # BGR grønn → hvit kjerne
+            rgb=np.where(a_old[...,None]>0, old*(1-gl[...,None])+farge*gl[...,None], farge)
+            ut[...,:3]=rgb; ut[...,3]=np.maximum(a_old,gl)*255
+        else:
+            X=-sw+(W+2*sw)*u; vin=-0.12+0.05*np.sin(s_*9)
+            d=xx-(X+sw*0.5+np.tan(vin)*(yy-H/2))
+            a_old=np.clip(d/60,0,1)
+            vat=np.clip(1-(-d)/500,0,1)*(d<0)*0.35                 # vått spor bak svampen
+            ut[...,:3]=old*a_old[...,None]+np.array([60,70,66])*(vat*(1-a_old))[...,None]
+            ut[...,3]=np.maximum(a_old,vat)*255
+            M_=cv2.getRotationMatrix2D((sw/2,sh/2),np.degrees(vin),1.0); M_[0,2]+=X; M_[1,2]+=(H-sh)/2+18*np.sin(s_*7)
+            spr=cv2.warpAffine(sp,M_,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0)).astype(np.float32)
+            al=spr[...,3:]/255; ut[...,:3]=ut[...,:3]*(1-al)+spr[...,:3]*al; ut[...,3:]=np.maximum(ut[...,3:],spr[...,3:])
+        cv2.imwrite(f'{mappe}/{f:03d}.png',ut.clip(0,255).astype(np.uint8))
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i',f'{mappe}/%03d.png','-c:v','qtrle','-pix_fmt','argb',f'{mappe}.mov'],check=True)
+    return i0
 inn=[];filt=[];sist='0:v'
-for n,t0 in enumerate(T):
-    m=f'knurv/k{n:02d}'; i0=lag(t0,m); inn+=['-itsoffset',f'{i0/FPS:.4f}','-i',f'{m}.mov']
+for n,(t0,typ) in enumerate(T):
+    m=f'knurv/k{n:02d}'; i0=lag(t0,m,typ); inn+=['-itsoffset',f'{i0/FPS:.4f}','-i',f'{m}.mov']
     filt.append(f'[{sist}][{n+1}:v]overlay=eof_action=pass[v{n}]'); sist=f'v{n}'
-    print('knurv',n,round(t0,2),flush=True)
+    print(typ,n,round(t0,2),flush=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',INN]+inn+['-filter_complex',';'.join(filt),'-map',f'[{sist}]','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',UT],check=True)
 print('ferdig',UT)

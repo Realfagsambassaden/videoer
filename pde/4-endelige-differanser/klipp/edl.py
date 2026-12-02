@@ -18,8 +18,8 @@ B=[
 (721.7,731.3,'3','sekanten gjennom to nære punkter'),
 (762.5,767.9,'3','ikke helt riktig, men feilen blir liten'),
 (778.2,790.9,'3','§framover- og bakoverdifferanse'),
-(815.4,820.4,'3','§enda bedre: sekanten gjennom naboene'),
-(567.52,569.40,'X','«i punktet x i» fra tidligere (læreren sa bare «x»)'),
+(815.4,820.72,'3','§enda bedre: sekanten gjennom naboene («… deriverte i»)'),
+(567.76,569.40,'X','«punktet x i» fra tidligere (læreren sa bare «x»)'),
 (822.72,831.7,'3','det får vi ved sekanten gjennom naboene'),
 (836.1,841.3,'3','sentraldifferanse – formelen'),
 (929.5,997.2,'3','§test: x² i x = 1, 2.1 / 1.9 / 2.0'),
@@ -36,3 +36,5 @@ B=[
 ]
 # lengre pause (bilder à 0.04 s) foran enkelte steg: 929.52 = sentralformelen holdes alene, så «boing» (læreren skjult)
 PAUSE={929.52:75}
+# overgang i hver 1 s-pause (nøkkel = kildestart for steget): varieres mellom knurv, sveip og svamp (overgang.py)
+OVERGANG={146.0:'knurv',333.92:'sveip',607.52:'svamp',683.68:'knurv',778.2:'svamp',816.16:'sveip',1188.56:'knurv',1329.68:'sveip'}

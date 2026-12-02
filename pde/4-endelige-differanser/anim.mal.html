@@ -36,7 +36,15 @@ const pv=(t0,d)=>kl((tv-M(t0))/d);
 let tv=0; // videotid nå
 // synlighet: inn ved t0, ut ved t1 (kildetider)
 const UT=0.45; // innhold blir stående UT s etter t1 mens det glir/tones ut
-function vis(t0,t1){const a=kl((tv-M(t0)+0.0)/0.35);const b=t1==null?1:kl((M(t1)+UT-tv)/UT);return Math.min(a,b);}
+// 1 s-pausene foran hvert nytt steg (kilde: start, slutt). Der dekker overgang.py hele bildet; det som hører til forrige steg,
+// skal være borte bak overgangen (ellers står f.eks. NUMERIKK igjen når papiret er krøllet vekk).
+const PAUSER=[[145.0,146.0],[332.92,333.92],[606.52,607.52],[682.68,683.68],[777.2,778.2],[815.16,816.16],[1187.56,1188.56],[1328.68,1329.68]];
+function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
+function vis(t0,t1){const a=kl((tv-M(t0)+0.0)/0.35);const b=t1==null?1:kl((M(t1)+UT-tv)/UT);
+ if(t1!=null){const p=iPause();if(p&&M(t0)<M(p[0])&&M(t1)<=M(p[1])+0.6)return 0}
+ return Math.min(a,b);}
+const SVAMP=new Image();SVAMP.src='../../_verktoy/svamp.png';
+const DASH=new Image();DASH.src='../../_verktoy/dashman/dashman-overrasket.png';
 function pop(t0){const x=(tv-M(t0))/0.35;if(x<0)return 0;if(x>1)return 1;return 1+0.25*Math.sin(Math.PI*x)*(1-x)+ (x<0.3? -0.3*(1-x/0.3):0);}
 
 // ---- tekst med enkel matte-markup: a_{xx}, a^{2}
@@ -157,7 +165,7 @@ function bok(x,y,s,a,t){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y)
 // blink-glimt i øyekroken (for «diskré»)
 function blunk(x,y,a){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=GUL;g.lineWidth=6;g.lineCap='round';g.beginPath();g.arc(x,y,40,0.2*Math.PI,0.8*Math.PI);g.stroke();for(let k=0;k<3;k++){const v=-Math.PI/2+(k-1)*0.6;strek(x+Math.cos(v)*55,y-20+Math.sin(v)*55,x+Math.cos(v)*80,y-20+Math.sin(v)*80,GUL,5,1,a)}g.restore()}
 // skive (blink): eksakt = midt i blinken; numerikk = nær, med feilsirkel
-function blink(x,y,r,a){if(a<=0)return;g.save();g.globalAlpha=a;[1,0.68,0.36].forEach((f,i)=>{g.strokeStyle=KRITT;g.lineWidth=5;g.beginPath();g.arc(x,y,r*f,0,7);g.stroke()});g.fillStyle=ROD;g.beginPath();g.arc(x,y,r*0.12,0,7);g.fill();g.restore()}
+function blink(x,y,r,a,aP=a){if(a<=0)return;g.save();g.globalAlpha=a;[1,0.68,0.36].forEach((f,i)=>{g.strokeStyle=KRITT;g.lineWidth=5;g.beginPath();g.arc(x,y,r*f,0,7);g.stroke()});g.restore();if(aP>0){g.save();g.globalAlpha=aP;g.fillStyle=ROD;g.shadowColor=ROD;g.shadowBlur=16;g.beginPath();g.arc(x,y,r*0.12,0,7);g.fill();g.restore()}}
 function pilskudd(x,y,fr,a,col){if(a<=0||fr<=0)return;const L=150;const X=x+L*(1-ease(fr))*0.8,Y=y-L*(1-ease(fr))*0.8;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(X,Y);g.lineTo(X+90,Y-90);g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(X,Y);g.lineTo(X+28,Y-8);g.lineTo(X+8,Y-28);g.closePath();g.fill();g.restore()}
 // kurven som brukes i del 2 og 3
 const KX0=110,KX1=1230,KY=800; const kurve=s=>KY-60-400*Math.sin(Math.PI*(0.05+0.9*s));
@@ -230,9 +238,9 @@ function del1(){ // 89–384: regler (SymPy) → numerikk
    if(r>0){g.save();g.globalAlpha=r;const k=1-0.35*ease(pv(161.4,0.8));g.translate(640,520);g.scale(k,k);
      tx('∂²u/∂t² + u·∇u = e^{−u²}·sin(∂u/∂x) + ∫u³ dx …',0,-40,52,GRA,1,1,'center');tx('?',0,190,230,ROD,vis(149.4,166.6),1,'center');g.restore()}});
  {const nu=vis(166.9,333.9);if(nu>0){const s=pop(166.9);g.save();g.translate(640,540);g.scale(s,s);g.shadowColor=ORANSJE;g.shadowBlur=40;tx('NUMERIKK!',0,0,190,ORANSJE,nu,1,'center');g.restore();stjerner(640,480,560,tv,nu,12)}}
- sek(333.9,352.5,()=>{const b=vis(333.9,352.5);blink(420,560,230,b);tx('eksakt',420,250,64,KRITT,vis(337.4,352.5),pv(337.4,0.6),'center');
+ sek(333.9,352.5,()=>{const b=vis(333.9,352.5);blink(420,560,230,b,vis(337.4,352.5));tx('eksakt',420,250,64,ROD,vis(337.4,352.5),pv(337.4,0.6),'center');
    const sk=vis(339.3,352.5);pilskudd(470,505,pv(339.3,0.35),sk,TURKIS);
-   const fe=vis(342.5,352.5);if(fe>0){g.save();g.globalAlpha=fe;g.setLineDash([12,10]);g.strokeStyle=GUL;g.lineWidth=5;g.beginPath();g.arc(420,560,75,0,7);g.stroke();g.restore();
+   const fe=vis(342.5,352.5),fs=vis(346.6,352.5);if(fe>0){g.save();g.globalAlpha=fs;g.setLineDash([12,10]);g.strokeStyle=GUL;g.lineWidth=5;g.beginPath();g.arc(420,560,75,0,7);g.stroke();g.restore();
      // på én linje: ≈ ● ± feil  (rød prikk = det eksakte svaret, gult = feilen, som den stiplede sirkelen)
      tx('≈',760,600,130,TURKIS,fe,1,'left');prikk(905,560,ROD,fe,22);tx('± feil',950,588,96,GUL,vis(346.9,352.5),pv(346.9,0.6),'left')}});
  sek(352.5,375.9,()=>{const a=vis(352.5,375.9);
@@ -296,12 +304,12 @@ function del3(){ // 683–1208: derivert → differanse
    // formlene øverst, med vannrett brøkstrek; framover og bakover side om side
    const f1=vis(778.4,815.4);if(f1>0){brok([['U_{i+1} − U_{i}',ORANSJE]],[['h',KRITT]],300,200,64,f1,pv(778.4,0.9));tx('framover',300,330,44,ORANSJE,f1,1,'center')}
    const f2=vis(786.1,815.4);if(f2>0){brok([['U_{i} − U_{i−1}',LILLA]],[['h',KRITT]],880,200,64,f2,pv(786.1,0.9));tx('bakover',880,330,44,LILLA,f2,1,'center')}
-   if(visk){g.restore();if(tv<M(927.7)){g.save();g.translate(vx,560);g.rotate(0.08);g.fillStyle='#3a3f3c';g.strokeStyle=KRITT;g.lineWidth=4;rr(-70,-170,140,340,22);g.fill();g.stroke();g.fillStyle='#c9b48a';rr(-70,-170,140,110,22);g.fill();g.restore()}}
+   if(visk){g.restore();if(tv<M(927.7)&&SVAMP.complete){const w=300,h=w*SVAMP.height/SVAMP.width;g.save();g.translate(vx,560+60*Math.sin((tv-M(926.7))*14));g.rotate(0.1*Math.sin((tv-M(926.7))*9));g.drawImage(SVAMP,-w/2,-h/2,w,h);g.restore()}}
    // sentralformelen: står igjen alene, glir inn til midten og blir større, holdes, og forsvinner med en «boing»
    const f3=vis(836.3,929.5);if(f3>0){const hm=ease(pv(927.4,0.8));const d=tv-M(929.0);
      const sq=d>0?1+0.22*Math.sin(d*30)*Math.exp(-d*5):1, kr=d>0?1-ease(kl((d-0.18)/0.3)):1;
-     if(kr>0){g.save();g.translate(650+310*hm,205+315*hm);g.scale((1+0.45*hm)*kr*sq,(1+0.45*hm)*kr/sq);
-       const s=pop(839.7);g.save();g.translate(-10,-5);g.scale(s,s);tx('u_x(x_{i}) ≈',-330,25,76,KRITT,f3,1,'right');brok([['U_{i+1} − U_{i−1}',GRONN]],[['2h',KRITT]],0,0,76,f3,pv(839.7,1.0));g.restore();boks(-500,-115,1000,230,GRONN,vis(840.8,929.5));g.restore()}}
+     if(kr>0){g.save();g.translate(650+370*hm,205+315*hm);g.scale((1+0.45*hm)*kr*sq,(1+0.45*hm)*kr/sq);
+       const s=pop(839.7);g.save();g.translate(-10,-5);g.scale(s,s);tx('u_x(x_{i}) ≈',-330,25,76,KRITT,f3,1,'right');brok([['U_{i+1} − U_{i−1}',GRONN]],[['2h',KRITT]],0,0,76,f3,pv(839.7,1.0));g.restore();boks(-620,-115,1120,230,GRONN,vis(840.8,929.5));g.restore()}}
    g.restore()}
  // C: eksempel u = x²: først hele parabelen (−2 < x < 2), så zoom inn rundt x = 1, og enda mer når sekantene tegnes
  sek(929.5,1073.5,()=>{const a=vis(929.5,1073.5);settVisning();
@@ -313,6 +321,7 @@ function del3(){ // 683–1208: derivert → differanse
    // h = 0.1 vist med piler mellom x = 0.9, 1 og 1.1
    const hv=vis(945.0,1073.5);if(hv>0){[0.9,1,1.1].forEach((x,i)=>{strek(px(x),PY0,px(x),py(x*x),GRA,2,1,hv*0.6);prikk(px(x),py(x*x),i===1?ORANSJE:KRITT,hv,i===1?14:11)});
      pil(px(1)+6,PY0+40,px(1.1)-6,PY0+40,GUL,5,pv(945.0,0.4),hv,14);pil(px(1)-6,PY0+40,px(0.9)+6,PY0+40,GUL,5,pv(945.0,0.4),hv,14);tx('h = 0.1',px(1),PY0+105,52,GUL,hv,1,'center')}
+   {const ul=vis(941.5,1073.5);if(ul>0){const sc=pop(941.5);g.save();g.translate(px(1)-60,py(1)-34);g.scale(sc,sc);tx('u(1)',0,0,56,ORANSJE,ul,1,'center');g.restore();prikk(px(1),py(1),ORANSJE,ul,14)}}
    linje(px(1),py(1),px(1.1),py(1.21),ORANSJE,vis(950.2,1073.5),pv(950.2,0.6),120);
    linje(px(0.9),py(0.81),px(1),py(1),LILLA,vis(968.7,1073.5),pv(968.7,0.6),120);
    linje(px(0.9),py(0.81),px(1.1),py(1.21),GRONN,vis(979.0,1073.5),pv(979.0,0.6),180);
@@ -357,7 +366,7 @@ function del4(){ // 1230–1313: den andrederiverte – tre punkter på en graf,
  linje(P[0][0],P[0][1],P[1][0],P[1][1],LILLA,vis(1233.6,1329.7),pv(1233.6,0.6),150);
  P.forEach(([x,y])=>prikk(x,y,GRONN,a,16));
  ['U_{i−1}','U_{i}','U_{i+1}'].forEach((u,k)=>tx(u,P[k][0],P[k][1]+(k===1?-40:85),64,GRONN,a,1,'center'));
- const f=vis(1255.4,1329.7);if(f>0){const s2=pop(1255.4);g.save();g.translate(640,215);g.scale(s2,s2);tx('u_{xx} ≈',-330,25,80,KRITT,f,1,'right');brok([['U_{i+1} − 2U_{i} + U_{i−1}',GRONN]],[['h²',KRITT]],40,0,76,f,pv(1255.4,1.6));g.restore();boks(150,100,1000,230,GRONN,vis(1261.2,1329.7))}
+ const f=vis(1255.4,1329.7);if(f>0){const s2=pop(1255.4);g.save();g.translate(640,215);g.scale(s2,s2);tx('u_{xx} ≈',-330,25,80,KRITT,f,1,'right');brok([['U_{i+1} − 2U_{i} + U_{i−1}',GRONN]],[['h²',KRITT]],40,0,76,f,pv(1255.4,1.6));g.restore();boks(60,100,1090,230,GRONN,vis(1261.2,1329.7))}
  const av=vis(1306.6,1329.7);if(av>0){g.save();g.globalAlpha=av;g.setLineDash([14,12]);strek(P[0][0],P[0][1],P[2][0],P[2][1],GUL,5,pv(1306.6,0.6),1);g.restore();
    const ym=(P[0][1]+P[2][1])/2;pil(P[1][0],ym,P[1][0],P[1][1]+26,GUL,8,pv(1308.0,0.5),av,22);prikk(P[1][0],ym,GUL,av,10);
    tx('avvik fra snittet',P[1][0],ym+80,60,GUL,vis(1308.6,1329.7),pv(1308.6,0.8),'center')}
@@ -366,9 +375,16 @@ function del4(){ // 1230–1313: den andrederiverte – tre punkter på en graf,
 function del5(){ // oppsummert, med vannrette brøkstreker
  if(tv<M(1328.6))return;
  const a=vis(1329.9,null);
- {const s=pop(1329.9);g.save();g.translate(640,180);g.scale(s,s);tx('ENDELIGE DIFFERANSER',0,0,96,ORANSJE,a,1,'center');g.restore()}
- const f=vis(1331.5,null);if(f>0){tx('u_x ≈',330,420,72,KRITT,f,1,'right');brok([['U_{i+1} − U_{i−1}',GRONN]],[['2h',KRITT]],640,395,68,f,pv(1331.5,1.0));boks(150,300,1000,200,GRONN,f)}
- const f2=vis(1333.0,null);if(f2>0){tx('u_{xx} ≈',330,690,72,KRITT,f2,1,'right');brok([['U_{i+1} − 2U_{i} + U_{i−1}',GRONN]],[['h²',KRITT]],690,665,68,f2,pv(1333.0,1.0));boks(150,560,1000,200,GRONN,f2)}
+ {const RETT=1334.0;const d=tv-M(RETT);const s=pop(1329.9);g.save();g.translate(620,180);g.scale(s,s);
+   if(d<0){tx('ELENDIGE DIFFERANSER',0,0,96,ORANSJE,a,1,'center')}
+   else{const k=d<0.3?1+0.3*Math.sin(Math.PI*d/0.3):1;g.save();g.scale(k,k);tx('ENDELIGE DIFFERANSER',0,0,96,ORANSJE,a,1,'center');g.restore()}
+   g.restore();
+   // Dashman titter fram, overrasket over «ELENDIGE», og forsvinner når det er rettet
+   const dv=Math.min(kl((tv-M(1330.8))/0.3),1-kl((tv-M(RETT)-0.9)/0.35));if(dv>0&&DASH.complete){const h=250,w=h*DASH.width/DASH.height;const up=ease(kl((tv-M(1330.8))/0.35))*(1-ease(kl((tv-M(RETT)-0.9)/0.35)));
+     g.save();g.globalAlpha=dv;g.translate(1225,330-40*(1-up));g.rotate(d<0?0.05*Math.sin((tv-M(1330.8))*12):0);g.drawImage(DASH,-w/2,-h,w,h);g.restore();
+     if(d<0)tx('?!',1270,95,70,GUL,dv,1,'center')}}
+ const f=vis(1331.5,null);if(f>0){tx('u_x ≈',330,420,72,KRITT,f,1,'right');brok([['U_{i+1} − U_{i−1}',GRONN]],[['2h',KRITT]],640,395,68,f,pv(1331.5,1.0));boks(60,300,1090,200,GRONN,f)}
+ const f2=vis(1333.0,null);if(f2>0){tx('u_{xx} ≈',330,690,72,KRITT,f2,1,'right');brok([['U_{i+1} − 2U_{i} + U_{i−1}',GRONN]],[['h²',KRITT]],690,665,68,f2,pv(1333.0,1.0));boks(60,560,1090,200,GRONN,f2)}
  if(vis(1356.5,null)>0){stempel('→ LØS PDE-ER NUMERISK',640,900,GUL,1356.5,null,48)}
  document.getElementById('fh').style.opacity=vis(1358.0,null);
 }
