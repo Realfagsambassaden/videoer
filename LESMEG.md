@@ -51,6 +51,12 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 - **Brøker skrives alltid med vannrett brøkstrek** (teller over nevner), aldri med skråstrek «/» på tavla (2. desember 2026).
 - **Tekst og formler skal aldri skrives oppå hverandre.** Krymp eller flytt det gamle først (2. desember 2026).
 - **Notasjon i numerikk:** liten u_i = eksakt verdi u(x_i); stor U_i = numerisk tilnærming. Bruk små u-er til vi snakker om tilnærmingen (2. desember 2026).
+- **Deriverte skrives u_x, u_xx** (indeks), ikke u′ og u″, siden den notasjonen er etablert i PDE-filmene (2. desember 2026).
+- **Overgang foran nytt steg: hele bildet (tavle + lærer) krølles sammen som et papirark og kastes ut** (`pde/4-endelige-differanser/klipp/knurv.py`, lyd `_verktoy/lyd/knurv.wav`). Filmrulla var dårlig – brukes bare til nød (2. desember 2026).
+- **En viktig formel skal få stå alene et par sekunder:** resten viskes ut (viskelær), formelen glir inn til midten og blir større, og forsvinner til slutt med en morsom lyd (boing + pop) (2. desember 2026).
+- **Illustrer det som sies, også med bevegelse:** «h blir liten» → punktet glir inn mot x_i; «dropper grensen» → «lim» detter ned og ut (2. desember 2026).
+- **Grafer: vis hele funksjonen først** (f.eks. x² på −2 < x < 2), zoom så inn på utsnittet, og zoom mer når sekanter tegnes, så det synes hvilke punkter de går gjennom (punktene tegnes på nytt i sekantens farge) (2. desember 2026).
+- **Gag-tempo:** det siste på tavla før slaget kan blåses opp og «treffe» skjermen samtidig med KNOCK OUT (2. desember 2026).
 - **Illustrer det som sies, når det sies:** eksempler skrives som «eksempel: x²» med graf i koordinatsystem; skritt som h = 0.1 vises med piler/zoom; sekanter tegnes som rette linjer som fortsetter ut over punktene, gjerne med grafen; resultater sammenlignes synlig med det eksakte svaret (2. desember 2026).
 - **Gags må ha tempo:** fysiske gags (slag mot kamera) speedes opp så de føles raske, og får en tydelig tekst/effekt (f.eks. «KNOCK OUT!»). Klipp aldri bort en reaksjon halvveis – ta den med helt eller fjern den helt (2. desember 2026).
 - **Speeding: 7 % (1.07) i alle PDE-filmene, også film 4** (Ben prøvde 5 % i film 4, men 7 % var bedre, 2. desember 2026).

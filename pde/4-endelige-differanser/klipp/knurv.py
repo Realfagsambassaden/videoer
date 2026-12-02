@@ -1,0 +1,75 @@
+# Overgang «papir som krølles sammen»: i starten av hver 1 s-pause foran et nytt steg krølles det siste bildet før pausen
+# (tavle + lærer) sammen til en papirball som kastes ut av bildet; bak den ligger det nye steget.
+# Bruk (i arbeidsmappa): python3 knurv.py komp.mp4 kompK.mp4   (leser kart.json, filer.json og PAUSE i edl.py)
+import json, os, sys, subprocess, numpy as np, cv2
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'edl.py')).read())
+INN,UT=sys.argv[1],sys.argv[2]; FPS=30; HW,HH=960,540; NX,NY=26,15; DUR=30
+k=json.load(open('kart.json')); F=json.load(open('filer.json'))
+T=[]
+for q,f in zip(k,F):
+    n=os.path.basename(f)
+    if not n.startswith('p_'): continue
+    a=round(float(n[2:9]),2)
+    if PAUSE.get(a,25)!=25 or abs(a-1230.72)<0.01: continue    # lang pause (eget opplegg) og glasskår etter slaget
+    T.append(q[0])
+cap=cv2.VideoCapture(INN)
+def bilde(i):
+    cap.set(cv2.CAP_PROP_POS_FRAMES,i); ok,im=cap.read(); assert ok,i; return im
+ease=lambda x:0.5-0.5*np.cos(np.pi*np.clip(x,0,1))
+def lag(t0,mappe):
+    os.makedirs(mappe,exist_ok=True); i0=int(round(t0*FPS))
+    src=cv2.resize(bilde(i0-1),(HW,HH),interpolation=cv2.INTER_AREA)
+    rng=np.random.default_rng(int(t0*100))
+    gx,gy=np.meshgrid(np.linspace(0,HW,NX+1),np.linspace(0,HH,NY+1)); V0=np.stack([gx,gy],-1)
+    nx=(gx-HW/2)/(HW/2); ny=(gy-HH/2)/(HH/2); d=np.clip(np.hypot(nx,ny)/1.42,0,1)
+    C=np.array([HW*0.47,HH*0.5]); Rb=70
+    def glatt(nx_,ny_,lo=-1,hi=1):   # glatt støy (som et ark som bøyes), ikke tilfeldig per hjørne
+        z=rng.uniform(lo,hi,(ny_,nx_)).astype(np.float32); return cv2.resize(z,(NX+1,NY+1),interpolation=cv2.INTER_CUBIC)
+    D0=V0-C; L0=np.hypot(D0[...,0],D0[...,1])+1e-3
+    forsink=0.30*(1-d)+0.10*glatt(5,4,0,1)                       # kantene krølles først
+    radius=Rb*(0.55+0.45*np.clip(glatt(6,4,0,1),0,1))
+    vri=glatt(4,3)*0.9
+    bolge=np.stack([glatt(11,7),glatt(11,7)],-1)*48
+    tris=[]
+    for j in range(NY):
+        for i in range(NX):
+            tris+= [((j,i),(j,i+1),(j+1,i)),((j+1,i+1),(j+1,i),(j,i+1))]
+    lys=rng.uniform(-1,1,len(tris))
+    for f in range(DUR):
+        s=f/FPS; u=ease(s/0.68)
+        p=ease(np.clip((u-forsink)/(1-forsink),0,1))
+        sk=(1-p)+p*np.minimum(1,radius/L0)
+        an=vri*p; ca,sa=np.cos(an),np.sin(an)
+        D=np.stack([ca*D0[...,0]-sa*D0[...,1],sa*D0[...,0]+ca*D0[...,1]],-1)*sk[...,None]
+        V=C+D+bolge*(np.sin(np.pi*p)+0.35*p)[...,None]*(0.35+0.65*sk[...,None])
+        # kastet: ballen roterer og flyr opp og ut til venstre
+        w=ease(np.clip((s-0.68)/0.32,0,1))
+        if w>0:
+            ang=-3.5*w; c,sn=np.cos(ang),np.sin(ang); D=V-C; D=np.stack([c*D[...,0]-sn*D[...,1],sn*D[...,0]+c*D[...,1]],-1)*(1-0.3*w)
+            V=C+D+np.array([-760*w,-330*w+90*w*w])
+        P=float(p.mean())
+        ut=np.zeros((HH,HW,4),np.float32); P=float(p.mean())
+        for idx in range(len(tris)):
+            a,b,c3=tris[idx]; s3=np.float32([V0[a],V0[b],V0[c3]]); d3=np.float32([V[a],V[b],V[c3]])
+            x,y,ww,hh=cv2.boundingRect(d3)
+            if ww<=0 or hh<=0 or x>=HW or y>=HH or x+ww<=0 or y+hh<=0: continue
+            Mx=cv2.getAffineTransform(s3,d3-np.float32([x,y]))
+            patch=cv2.warpAffine(src,Mx,(ww,hh),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+            ar=(d3[1][0]-d3[0][0])*(d3[2][1]-d3[0][1])-(d3[2][0]-d3[0][0])*(d3[1][1]-d3[0][1]); bak=ar<0
+            g=(0.55 if bak else 1+0.35*lys[idx]*min(1,P*1.6)); patch=np.clip(patch*g*(1-0.12*P)+(26 if bak else 10)*P,0,255)
+            m=np.zeros((hh,ww),np.float32); cv2.fillConvexPoly(m,np.int32(np.round(d3-[x,y])),1.0,lineType=cv2.LINE_AA)
+            X0,Y0=max(0,x),max(0,y); X1,Y1=min(HW,x+ww),min(HH,y+hh)
+            mm=m[Y0-y:Y1-y,X0-x:X1-x,None]; pp=patch[Y0-y:Y1-y,X0-x:X1-x]
+            ut[Y0:Y1,X0:X1,:3]=ut[Y0:Y1,X0:X1,:3]*(1-mm)+pp*mm; ut[Y0:Y1,X0:X1,3:]=np.maximum(ut[Y0:Y1,X0:X1,3:],mm)
+        stor=cv2.resize(ut,(1920,1080),interpolation=cv2.INTER_LINEAR)
+        rgba=np.dstack([stor[...,:3],stor[...,3:]*255]).clip(0,255).astype(np.uint8)
+        cv2.imwrite(f'{mappe}/{f:03d}.png',rgba)
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i',f'{mappe}/%03d.png','-c:v','qtrle','-pix_fmt','argb',f'{mappe}.mov'],check=True)
+    return i0
+inn=[];filt=[];sist='0:v'
+for n,t0 in enumerate(T):
+    m=f'knurv/k{n:02d}'; i0=lag(t0,m); inn+=['-itsoffset',f'{i0/FPS:.4f}','-i',f'{m}.mov']
+    filt.append(f'[{sist}][{n+1}:v]overlay=eof_action=pass[v{n}]'); sist=f'v{n}'
+    print('knurv',n,round(t0,2),flush=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',INN]+inn+['-filter_complex',';'.join(filt),'-map',f'[{sist}]','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',UT],check=True)
+print('ferdig',UT)

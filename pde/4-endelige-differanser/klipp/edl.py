@@ -18,7 +18,9 @@ B=[
 (721.7,731.3,'3','sekanten gjennom to nære punkter'),
 (762.5,767.9,'3','ikke helt riktig, men feilen blir liten'),
 (778.2,790.9,'3','§framover- og bakoverdifferanse'),
-(815.4,831.7,'3','§enda bedre: sekanten gjennom naboene'),
+(815.4,820.4,'3','§enda bedre: sekanten gjennom naboene'),
+(567.52,569.40,'X','«i punktet x i» fra tidligere (læreren sa bare «x»)'),
+(822.72,831.7,'3','det får vi ved sekanten gjennom naboene'),
 (836.1,841.3,'3','sentraldifferanse – formelen'),
 (929.5,997.2,'3','§test: x² i x = 1, 2.1 / 1.9 / 2.0'),
 (997.2,999.36,'X','reaksjonen med armene (hele)'),
@@ -28,7 +30,9 @@ B=[
 (1226.8,1228.6,'X','SLAG mot kameraet (speedes opp)'),
 (1230.7,1239.0,'3','§den andrederiverte: stigning høyre − venstre, delt på h'),
 (1255.2,1261.4,'3','formelen'),
-(1306.4,1312.8,'3','avvik fra gjennomsnittet av naboene'),
+(1305.12,1312.8,'3','denne andrederiverte, denne formelen: avvik fra gjennomsnittet av naboene'),
 (1329.7,1336.3,'3','§oppsummert: diskretisert og tilnærmet'),
 (1355.0,1360.5,'X','… og løse differensialligninger numerisk (+0.5 s)'),
 ]
+# lengre pause (bilder à 0.04 s) foran enkelte steg: 929.52 = sentralformelen holdes alene, så «boing» (læreren skjult)
+PAUSE={929.52:75}

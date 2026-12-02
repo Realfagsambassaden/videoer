@@ -1,7 +1,7 @@
 # Kutter bort enkeltord inne i en bit (etter «lag_biter.py pad»): KUTT = [(kildestart, kildeslutt)] på 25 fps-rutenettet.
 # «store» i «det kaller vi da bare store U i» (u_i er den eksakte verdien – læreren ville stryke «store»).
 import json, subprocess, os
-KUTT=[(646.76,647.24)]
+KUTT=[(646.76,647.28)]   # 647.28: hele halen av «store» skal bort (lydrest i utkast 3)
 B=json.load(open('biter.json')); F=json.load(open('filer.json')); B2=[]; F2=[]
 for q,f in zip(B,F):
     a,b=q[0],q[1]; hit=[k for k in KUTT if a<k[0]<k[1]<b]
