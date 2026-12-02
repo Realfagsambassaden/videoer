@@ -44,6 +44,8 @@ for i, b in enumerate(C['biter']):
     if b.get('lyd', True):
         af = (f"atempo={s}," if s != 1 else '') + "highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aresample=48000"
         inn = ['-ss', str(a), '-t', str(e - a), '-i', src]; amap = ['-map', '0:a']
+        if 'lyd_fra' in b:   # voice-over: lyd fra et annet sted i kilden
+            inn += ['-ss', str(b['lyd_fra']), '-t', str(e - a), '-i', src]; amap = ['-map', '1:a']
     else:
         af = "anull"; inn = ['-ss', str(a), '-t', str(e - a), '-i', src, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']; amap = ['-map', '1:a']
     af += f",apad,atrim=end={d}"
@@ -54,7 +56,7 @@ for i, b in enumerate(C['biter']):
     for t0, tt, v, stil in b.get('stempler', []): stempler.append([round(f(t0), 3), round(min(v, ut + d - f(t0)), 2), tt, stil])
     kutt.append(round(ut, 3)); ut += d
 L = ut + C.get('slutt', 2.8)
-D = {'lengde': L, 'slutt': ut, 'tekst': tekst, 'stempler': stempler, 'kutt': kutt}
+D = {'lengde': L, 'slutt': ut, 'sluttkort': C.get('sluttkort', 'fysikkhjelp'), 'tekst': tekst, 'stempler': stempler, 'kutt': kutt}
 json.dump(D, open('overlay.json', 'w'), ensure_ascii=False, indent=1)
 open('tmp/liste.txt', 'w').write(''.join(f"file 'bit{i:02d}.mkv'\n" for i in range(len(C['biter']))))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'tmp/liste.txt', '-c', 'copy', 'tmp/grunn.mkv'], check=True)
@@ -82,7 +84,9 @@ for t0, v, tx, stil in stempler:
     if 'FAIL' in tx: legg(trombone(), t0, 1.0)
     elif any(w in tx for w in ('BOING', 'KRÆSJ', 'SPLÆSJ', 'BOM')): legg(boing, t0, .4)
     elif stil not in ('forklar', 'forklar2') or True: legg(pop, t0, .3)
-legg(svisj, ut - 0.1, .4); m = les('outro_musikk.wav'); legg(m[:int(2.9 * sr)], ut, 1.6)
+legg(svisj, ut - 0.1, .4)
+mf, m0, mg = C.get('slutt_musikk', ['outro_musikk.wav', 0.0, 1.6]); m = les(mf)[int(m0 * sr):]
+m = m[:int((L - ut) * sr)]; m = m * np.minimum(1, (len(m) - np.arange(len(m))) / (0.25 * sr)); legg(m, ut, mg)
 sf.write('tmp/lyd.wav', np.clip(lyd[:int(L * sr)], -1, 1), sr)
 UT = C.get('ut', os.path.basename(os.path.abspath('.')) + '_tiktok.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'tmp/grunn.mkv', '-i', 'tmp/overlay.mov', '-i', 'tmp/lyd.wav', '-filter_complex',

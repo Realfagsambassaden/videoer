@@ -1,6 +1,7 @@
 {
- "lengde": 30.7,
- "slutt": 27.9,
+ "lengde": 27.933333333333334,
+ "slutt": 26.133333333333333,
+ "sluttkort": "eksamen",
  "tekst": [
   [
    0.064,
@@ -24,47 +25,47 @@
   ],
   [
    7.824,
-   10.414,
+   10.4,
    "sitter og jobber effektivt i én time"
   ],
   [
-   10.414,
-   12.289,
+   10.45,
+   12.5,
    "enn at du sitter og later som"
   ],
   [
-   12.289,
-   13.896,
-   "og skroller på telefonen."
+   12.5,
+   14.2,
+   "og skroller på telefonen din."
   ],
   [
-   18.187,
-   19.487,
+   16.42,
+   17.72,
    "I ti timer."
   ],
   [
-   19.776,
-   21.139,
+   18.009,
+   19.373,
    "Legg vekk den telefonen."
   ],
   [
-   21.139,
-   22.685,
+   19.373,
+   20.918,
    "Det er mye bedre å jobbe"
   ],
   [
-   22.685,
-   24.412,
+   20.918,
+   22.645,
    "én time effektivt enn ti timer sløvt."
   ],
   [
-   24.412,
-   26.048,
+   22.645,
+   24.282,
    "Det er som på trening."
   ],
   [
-   26.139,
-   27.776,
+   24.373,
+   26.009,
    "Pauser er viktig!"
   ]
  ],
@@ -83,42 +84,42 @@
   ],
   [
    7.914,
-   2.6,
+   2.49,
    "1 time effektiv ✅",
    "topp"
   ],
   [
-   10.592,
-   3.4,
-   "10 timer «late som» 😴",
+   10.5,
+   3.7,
+   "10 timer «late som» 😴📱",
    "topp"
   ],
   [
-   14.023,
-   4.0,
-   "Timevis med TikTok … 📱",
-   "topp"
+   14.317,
+   1.9,
+   "😂",
+   "emojih"
   ],
   [
-   18.287,
+   16.52,
    1.3,
    "😵‍💫",
    "emojih"
   ],
   [
-   19.867,
+   18.1,
    1.4,
    "📵",
    "emojih"
   ],
   [
-   24.503,
+   22.736,
    1.6,
    "🏋️",
    "emojih"
   ],
   [
-   26.185,
+   24.418,
    1.6,
    "PAUSER ER VIKTIG ⏸️",
    "midt"
@@ -127,8 +128,9 @@
  "kutt": [
   0.0,
   3.833,
-  14.0,
-  18.067,
-  19.667
+  10.4,
+  14.267,
+  16.3,
+  17.9
  ]
 }

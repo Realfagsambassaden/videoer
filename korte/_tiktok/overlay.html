@@ -25,6 +25,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transpa
 <div id="fh">fysikkhjelp.no</div>
 <div id="sub"></div>
 <div id="lag"></div>
+<div id="slutt2" style="position:absolute;inset:0;background:#000;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font:900 108px Mont;color:#fff;letter-spacing:0">EKSAMENSHJELP</div><div style="font:400 64px Hand;color:#fff;margin:24px 0 8px">med</div><img src="../../_verktoy/ben/ben-neon-skarp.svg" style="height:330px"><div style="font:400 60px Hand;color:#ecefe6;margin-top:40px">@kosmoben</div></div>
 <div id="slutt"><img src="../../_verktoy/ben/ben-neon-skarp.svg"><div class="o">Mer fysikk på</div><div class="u">fysikkhjelp.no</div></div>
 <script>
 let D = null; const klemt = x => Math.max(0, Math.min(1, x));
@@ -50,8 +51,8 @@ window.render = t => {
   // hvitt blink ved kutt (bare de første)
   let fl = 0; for (const k of D.kutt.slice(1)) { const x = t - k; if (x >= 0 && x < 0.15) fl = 0.55 * (1 - x / 0.15); }
   document.getElementById('flash').style.opacity = fl;
-  const sl = klemt((t - D.slutt) / 0.35); document.getElementById('slutt').style.opacity = sl;
-  document.getElementById('slutt').style.transform = `scale(${1.15 - 0.15 * sl})`;
+  const sl = klemt((t - D.slutt) / 0.35); const SK = document.getElementById(D.sluttkort === 'eksamen' ? 'slutt2' : 'slutt'); SK.style.opacity = sl;
+  SK.style.transform = `scale(${1.15 - 0.15 * sl})`;
   document.getElementById('logo').style.opacity = 1 - sl; document.getElementById('fh').style.opacity = 0.85 * (1 - sl);
 };
 </script></body></html>
