@@ -30,7 +30,8 @@ FLY=[112.8,113.6,114.3,114.9,115.5]   # avanserte operasjoner som flyr ut i romm
 SMOKK=[]
 PLING=[986.0,989.0,1084.5]
 KNUS=[1227.9]
-spor=[(t,kv,0.6,0) for t in KNURV]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(1331.0,kn2,0.35,0)]+[(t,sv,0.4,0) for t in VISK]+[(t,bo,0.45,0) for t in BOING]+[(t,fa,0.3,0) for t in FALL]+[(t,sl,0.5,0.6) for t in SLAG]+[(t,po,0.25,0) for t in POP+FLY]+[(t+0.7,sv,0.3,0) for t in FLY]+[(t,sm,0.45,0) for t in SMOKK]+[(t,pl,0.4,0) for t in PLING]+[(t,kn,0.85,0.0) for t in KNUS]
+KV=[last(f'knurv_ekte_{i}.wav') for i in (1,2,3)]   # lærerens eget opptak av et ark som krølles (2. desember 2026)
+spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(1331.0,kn2,0.35,0)]+[(t,sv,0.4,0) for t in VISK]+[(t,bo,0.45,0) for t in BOING]+[(t,fa,0.3,0) for t in FALL]+[(t,sl,0.5,0.6) for t in SLAG]+[(t,po,0.25,0) for t in POP+FLY]+[(t+0.7,sv,0.3,0) for t in FLY]+[(t,sm,0.45,0) for t in SMOKK]+[(t,pl,0.4,0) for t in PLING]+[(t,kn,0.85,0.0) for t in KNUS]
 for t,y,v,fo in spor:
     i=max(0,int((M(t)-fo)*sr)); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v
 sf.write('opptak_lyd_fx.wav',x,sr,subtype='PCM_24'); print('ok')
