@@ -21,8 +21,9 @@ Tre idéer: (1) et randverdiproblem blir et lineært ligningssystem (tridiagonal
 ### 1. Randverdiproblem → ligningssystem (0:15–1:30)
 *Kartet:* lyser på «RVP: ligningssystem».
 
-> La oss se på et randverdiproblem først. En strømledning henger mellom to stolper. Krumningen, u x x, er her tilnærmet konstant – la oss si lik to – og utslaget i endene, altså på randen, er null: u av null lik u av én lik null. Vi deler intervallet i fire, så vi har tre ukjente punkter.
-> I hvert punkt bytter vi u x x med differansen. Da får vi tre vanlige ligninger med tre ukjente – og hver ligning inneholder bare et punkt og naboene dets. Matrisen blir tridiagonal.
+> La oss se på et randverdiproblem først. En strømledning henger mellom to stolper. Krumningen, u x x, er her tilnærmet konstant – la oss si lik to – og utslaget i endene, altså på randen, er null: u av null lik u av én lik null. Vi deler intervallet i fem, så vi har fire ukjente punkter.
+> I hvert punkt bytter vi u x x med differansen. Og differansen kan vha fremoverdifferanse skrives SÅNN
+Da får vi fire vanlige ligninger med fire ukjente – og hver ligning inneholder bare ett punkt og naboene dets. Matrisen blir tridiagonal.
 > Løser vi den, får vi minus null komma én åtte sju fem, minus null komma to fem, og minus null komma én åtte sju fem – ledningen henger ned. Nøyaktig den eksakte løsningen, x ganger x minus én!
 > I to dimensjoner er det samme triks, bare med fire naboer: fempunktsformelen. Og blir systemet stort, kan vi løse det iterativt: Hvert punkt oppdaterer seg om og om igjen fra naboene sine, til alt står stille.
 
