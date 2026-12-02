@@ -1,6 +1,6 @@
 # Manus: Endelig volum – bevaring i hver celle
 
-**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 3.5 min**
+**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 4.5–5 min ferdig film (ca. 450 ord tale – bør kortes)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.2, §3.4–3.5)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 **Grunnlag:** foilene F23–F24.

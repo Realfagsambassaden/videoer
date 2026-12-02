@@ -8,11 +8,15 @@ Sju korte filmer til PDE-delen (kompendiet IMAx3012, kapittel 3), med **læreren
 | `2-tre-typer` | 3.1 Klassifisering | alt ligger i A, rotasjon → tre typer, informasjon i 2/1/0 retninger · kriteriet a² − 4b fra determinanten · kjeglesnittene |
 | `3-rand-og-initialbetingelser` | 3.1 Betingelser | uendelig mange løsninger · hvilke og hvor mange (orden teller), velstilt · Dirichlet, Neumann, Robin |
 | `4-endelige-differanser` | 3.3 Endelige differanser | numerikk og feil · diskretisering · derivert → differanse (sentraldifferansen er best) |
-| `5-pde-med-endelige-differanser` | 3.3 Kunsten å løse PDE-er med endelige differanser | randverdiproblem → ligningssystem · marsjere i tid: eksplisitt · implisitt |
-| `6-endelig-volum` | 3.2, 3.4, 3.5 Bevaringslover og EVM i 1D | bevaringsloven · bevaring i hver celle · randen og kilder |
-| `7-endelig-volum-2d-og-tid` | 3.6, 3.7 (og 3.8) EVM i 2D og i tid | fire naboer · eksplisitt tidsskjema · tidssteget ved randen |
+| `5-randverdiproblem` | 3.3.2 RVP med Dirichlet | fire steg (diskretiser · deriverte → differanser · u → U · løs) · randverdiene i første og siste ligning · tridiagonal matrise |
+| `6-fiktiv-rand` | 3.3.4 Neumann: fiktiv rand | én ukjent til · naiv framoverdifferanse ødelegger nøyaktigheten · fiktivt punkt → sentraldifferanse, fortsatt tridiagonal |
+| `7-laplace-i-2d` | 3.3.5 (og 3.3.3) RVP i 2D | fempunktsformelen · hvert punkt er gjennomsnittet av naboene · Jacobi og Gauss-Seidel |
+| `8-varmeligningen-i-tid` | 3.3.6 Varmeligningen | semi-diskretisering: rom først, så tid · eksplisitt = vektet gjennomsnitt → r ≤ ½ (¼ i 2D) · implisitt |
+| `9-leapfrog` | 3.3.7 Leapfrog for bølgeligningen | sentraldifferanse i rom og tid (to tidsnivåer) · oppstart med Taylorpolynom · r ≤ 1 |
+| `10-endelig-volum` | 3.2, 3.4, 3.5 Bevaringslover og EVM i 1D | bevaringsloven · bevaring i hver celle · randen og kilder |
+| `11-endelig-volum-2d-og-tid` | 3.6, 3.7 (og 3.8) EVM i 2D og i tid | fire naboer · eksplisitt tidsskjema · tidssteget ved randen |
 
-**Lengde:** alt under 5 minutter er greit (bestemt 12. november 2026).
+**Lengde:** alt under 5 minutter er greit (bestemt 12. november 2026). **Anslag:** ferdig film ≈ 0.6 s per ord i sitatblokkene (målt på film 1, 3 og 4: 0.57–0.63 s/ord, med speeding, pauser, overganger, intro og outro). Manuset skal derfor ha høyst ca. 450 ord tale; 300 ord gir ca. 3–3.5 min. (Tidligere anslag i manusene var for lave: «ca. 3 min» ble 5–6 min.) Endelige differanser ble delt i fem filmer (5–9) 2. desember 2026.
 
 **Målet er alltid HVORFOR:** kort, men hver regel og hvert kriterium får en forklaring på hvorfor (vektet gjennomsnitt → r ≤ ½, halv avstand → dobbel ledningsevne, rotasjon → tre typer …).
 

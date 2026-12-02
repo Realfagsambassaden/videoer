@@ -6,7 +6,7 @@
 
 **Grafisk språk:** se `pde/LESMEG.md` (kartet, faste farger, formler som bygges). Gangen er alltid fra det generelle til det konkrete.
 
-Tre idéer: (1) numerikk: gi avkall på eksakthet, men ha kontroll på feilen, (2) diskretisering: et rutenett med avstand h, verdiene U_i, (3) den deriverte blir en differanse – og sentraldifferansen er best, fordi feilene på hver side veier hverandre opp. Bruken (randverdiproblem, marsjere i tid) er i neste film i rekka, `pde/5-pde-med-endelige-differanser`.
+Tre idéer: (1) numerikk: gi avkall på eksakthet, men ha kontroll på feilen, (2) diskretisering: et rutenett med avstand h, verdiene U_i, (3) den deriverte blir en differanse – og sentraldifferansen er best, fordi feilene på hver side veier hverandre opp. Bruken (randverdiproblem, marsjere i tid) er i neste film i rekka, `pde/5-randverdiproblem`.
 
 ---
 
