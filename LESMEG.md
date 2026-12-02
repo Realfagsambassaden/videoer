@@ -53,7 +53,7 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 - **Notasjon i numerikk:** liten u_i = eksakt verdi u(x_i); stor U_i = numerisk tilnærming. Bruk små u-er til vi snakker om tilnærmingen (2. desember 2026).
 - **Illustrer det som sies, når det sies:** eksempler skrives som «eksempel: x²» med graf i koordinatsystem; skritt som h = 0.1 vises med piler/zoom; sekanter tegnes som rette linjer som fortsetter ut over punktene, gjerne med grafen; resultater sammenlignes synlig med det eksakte svaret (2. desember 2026).
 - **Gags må ha tempo:** fysiske gags (slag mot kamera) speedes opp så de føles raske, og får en tydelig tekst/effekt (f.eks. «KNOCK OUT!»). Klipp aldri bort en reaksjon halvveis – ta den med helt eller fjern den helt (2. desember 2026).
-- **Speeding PDE film 4: 1.05** (5 %) (2. desember 2026).
+- **Speeding: 7 % (1.07) i alle PDE-filmene, også film 4** (Ben prøvde 5 % i film 4, men 7 % var bedre, 2. desember 2026).
 - **Blink det læreren peker på i talen** («den ukjente u», «kravet vårt», «lik en konstant»): glød/pop i det ordet sies, gjerne med en morsom lyd (smokk for hver substitusjon, knirk når koordinatsystemet roteres).
 - **Kutt bort forklaringer seerne kan stoppe og se selv** (f.eks. hvorfor a/2 – «det kommer to ganger»).
 - **Fortegn i samme farge som typen de hører til** (samme fortegn = elliptisk gul, motsatte = hyperbolsk lilla, én null = parabolsk rød), også rutene rundt.
