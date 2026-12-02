@@ -330,8 +330,8 @@ function del4(){ // 1230–1313: den andrederiverte – tre punkter på en graf,
  g.save();g.globalAlpha=a*0.9;g.strokeStyle=TURKIS;g.lineWidth=5;g.shadowColor=TURKIS;g.shadowBlur=10;g.beginPath();for(let x=110;x<=1180;x+=10){const y=gx(x);x===110?g.moveTo(x,y):g.lineTo(x,y)}g.stroke();g.restore();
  linje(P[1][0],P[1][1],P[2][0],P[2][1],ORANSJE,vis(1231.2,1329.7),pv(1231.2,0.6),150);
  linje(P[0][0],P[0][1],P[1][0],P[1][1],LILLA,vis(1233.6,1329.7),pv(1233.6,0.6),150);
- P.forEach(([x,y])=>prikk(x,y,ORANSJE,a,16));
- ['U_{i−1}','U_{i}','U_{i+1}'].forEach((u,k)=>tx(u,P[k][0],P[k][1]+(k===1?-40:85),60,ORANSJE,a,1,'center'));
+ P.forEach(([x,y])=>prikk(x,y,GRONN,a,16));
+ ['U_{i−1}','U_{i}','U_{i+1}'].forEach((u,k)=>tx(u,P[k][0],P[k][1]+(k===1?-40:85),64,GRONN,a,1,'center'));
  const f=vis(1255.4,1329.7);if(f>0){const s2=pop(1255.4);g.save();g.translate(640,215);g.scale(s2,s2);tx('u″ ≈',-330,25,80,KRITT,f,1,'right');brok([['U_{i+1} − 2U_{i} + U_{i−1}',GRONN]],[['h²',KRITT]],40,0,76,f,pv(1255.4,1.6));g.restore();boks(150,100,1000,230,GRONN,vis(1261.2,1329.7))}
  const av=vis(1306.6,1329.7);if(av>0){g.save();g.globalAlpha=av;g.setLineDash([14,12]);strek(P[0][0],P[0][1],P[2][0],P[2][1],GUL,5,pv(1306.6,0.6),1);g.restore();
    const ym=(P[0][1]+P[2][1])/2;pil(P[1][0],ym,P[1][0],P[1][1]+26,GUL,8,pv(1308.0,0.5),av,22);prikk(P[1][0],ym,GUL,av,10);
