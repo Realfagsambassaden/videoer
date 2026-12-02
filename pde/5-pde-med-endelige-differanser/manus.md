@@ -22,13 +22,13 @@ Tre idéer: (1) et randverdiproblem blir et lineært ligningssystem (tridiagonal
 *Kartet:* lyser på «RVP: ligningssystem».
 
 > La oss se på et randverdiproblem først. En strømledning henger mellom to stolper. Krumningen, u x x, er her tilnærmet konstant – la oss si lik to – og utslaget i endene, altså på randen, er null: u av null lik u av én lik null. Vi deler intervallet i fem, så vi har fire ukjente punkter.
-> I hvert punkt bytter vi u x x med differansen. Og differansen kan vha fremoverdifferanse skrives SÅNN
-Da får vi fire vanlige ligninger med fire ukjente – og hver ligning inneholder bare ett punkt og naboene dets. Matrisen blir tridiagonal.
-> Løser vi den, får vi minus null komma én åtte sju fem, minus null komma to fem, og minus null komma én åtte sju fem – ledningen henger ned. Nøyaktig den eksakte løsningen, x ganger x minus én!
+> I hvert punkt bytter vi u x x med differansen for den andrederiverte: U i pluss én, minus to U i, pluss U i minus én, delt på h i andre.
+> Da får vi fire vanlige ligninger med fire ukjente – og hver ligning inneholder bare ett punkt og naboene dets. Matrisen blir tridiagonal.
+> Løser vi den, får vi minus null komma én seks, minus null komma to fire, minus null komma to fire og minus null komma én seks – ledningen henger ned. Nøyaktig den eksakte løsningen, x ganger x minus én!
 > I to dimensjoner er det samme triks, bare med fire naboer: fempunktsformelen. Og blir systemet stort, kan vi løse det iterativt: Hvert punkt oppdaterer seg om og om igjen fra naboene sine, til alt står stille.
 
 **[Du: viser en hengende ledning med hånda (en bue nedover) mellom to «stolper» (de to pekefingrene). Ved «nøyaktig»: løftede øyenbryn. Ved «fire naboer»: fire fingre.]**
-*På skjermen:* To stolper med en ledning som henger mellom dem (kritt). Under: intervallet [0, 1] med to oransje randpunkter «u = 0» og tre turkise ukjente U₁, U₂, U₃ (h = 0.25). «u_xx = 2» øverst. Tre ligninger bygges én og én (pop): «(0 − 2U₁ + U₂)/h² = 2», «(U₁ − 2U₂ + U₃)/h² = 2», «(U₂ − 2U₃ + 0)/h² = 2». Matrisen tegnes med tall bare på de tre diagonalene (−2 på diagonalen, 1 ved siden av), resten tomme ruter: «tridiagonal». Løsningen dukker opp i punktene (−0.1875, −0.25, −0.1875), punktene synker ned, og en stiplet parabel x(x − 1) går gjennom alle tre: «eksakt ✓» (pling). Så en 2D-rute med et pluss-formet stensil (−1, −1, 4, −1, −1): «fempunktsformelen». Til slutt et lite varmekart som «roer seg» iterasjon for iterasjon (tikk-lyder) med teksten «Jacobi / Gauss-Seidel».
+*På skjermen:* To stolper med en ledning som henger mellom dem (kritt). Under: intervallet [0, 1] med to oransje randpunkter «u = 0» og fire turkise ukjente U₁, U₂, U₃, U₄ (h = 0.2). «u_xx = 2» øverst. Differansen fra den grønne boksen settes inn, og fire ligninger bygges én og én (pop), med vannrett brøkstrek: «(0 − 2U₁ + U₂)/h² = 2», «(U₁ − 2U₂ + U₃)/h² = 2», «(U₂ − 2U₃ + U₄)/h² = 2», «(U₃ − 2U₄ + 0)/h² = 2». Matrisen (4 × 4) tegnes med tall bare på de tre diagonalene (−2 på diagonalen, 1 ved siden av), resten tomme ruter: «tridiagonal». Løsningen dukker opp i punktene (−0.16, −0.24, −0.24, −0.16), punktene synker ned, og en stiplet parabel x(x − 1) går gjennom alle fire: «eksakt ✓» (pling). Så en 2D-rute med et pluss-formet stensil (−1, −1, 4, −1, −1): «fempunktsformelen». Til slutt et lite varmekart som «roer seg» iterasjon for iterasjon (tikk-lyder) med teksten «Jacobi / Gauss-Seidel».
 
 ### 2. Marsjere i tid: eksplisitt og implisitt (1:30–3:10)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
@@ -55,4 +55,4 @@ Da får vi fire vanlige ligninger med fire ukjente – og hver ligning inneholde
 
 ---
 
-**Tall (regnet i Python):** u_xx = 2, u(0) = u(1) = 0, h = 0.25: U = −0.1875, −0.25, −0.1875 = x(x − 1) i nodene (sentraldifferansen er eksakt for andregradspolynomer). (En hengende ledning med lite nedheng har u_xx = w/T tilnærmet konstant, så formen er en parabel.) Varmeligningen med α = 1, h = 0.1, U = 100 i nodene 3–7 og 0 ellers, 40 steg: Δt = 0.004 (r = 0.4) gir maks 18.3; Δt = 0.006 (r = 0.6) gir svingende verdier opp mot 1.8 · 10⁶.
+**Tall (regnet i Python):** u_xx = 2, u(0) = u(1) = 0, fem intervaller, h = 0.2 (h² = 0.04, høyresiden ganget med h²: 0.08): U = −0.16, −0.24, −0.24, −0.16 = x(x − 1) i nodene x = 0.2, 0.4, 0.6, 0.8 (sentraldifferansen er eksakt for andregradspolynomer). (En hengende ledning med lite nedheng har u_xx = w/T tilnærmet konstant, så formen er en parabel.) Varmeligningen med α = 1, h = 0.1, U = 100 i nodene 3–7 og 0 ellers, 40 steg: Δt = 0.004 (r = 0.4) gir maks 18.3; Δt = 0.006 (r = 0.6) gir svingende verdier opp mot 1.8 · 10⁶.
