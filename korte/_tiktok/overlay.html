@@ -62,6 +62,6 @@ window.render = t => {
   document.getElementById('flash').style.opacity = fl;
   const sl = klemt((t - D.slutt) / 0.35); const SK = document.getElementById(D.sluttkort === 'eksamen' ? 'slutt2' : 'slutt'); SK.style.opacity = sl;
   SK.style.transform = `scale(${1.15 - 0.15 * sl})`;
-  document.getElementById('logo').style.opacity = 1 - sl; document.getElementById('fh').style.opacity = 0.85 * (1 - sl);
+  document.getElementById('logo').style.opacity = 1 - sl; document.getElementById('fh').style.opacity = D.vis_fh === false ? 0 : 0.85 * (1 - sl);
 };
 </script></body></html>

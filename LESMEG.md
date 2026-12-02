@@ -138,4 +138,6 @@ Faste ønsker som gjelder alle videoer. Claude fyller på her når læreren sier
 - **Eksamenstips-slutten** (2. desember 2026): ikke fysikkhjelp-outro, men svart kort med hvit «EKSAMENSTIPS», «med», grønn Ben-logo og «@kosmoben» under, maks 2 s, med et par trommeslag fra intromusikken (`"sluttkort": "eksamen"` i `klipp.json`). Ikke la bilder gå uten lyd: vis heller bildene mens stemmen går (voice-over, `"lyd_fra"`).
 - **Leppesynk i opptak fra kameraet hans (ProRes .mov, Eksamenstips):** bildet hang ca. 0.2 s etter lyden etter at lydens startforskyvning (0.08 s) var fjernet; legg lyden 0.2 s senere (`adelay=200`).
 
+- **Ingen nettadresse i TikTok-videoene** (2. desember 2026): ikke «fysikkhjelp.no» nederst (`"vis_fh": false` i `klipp.json`); henvisning til nettstedet heller i profilen/bioen.
+
 (Flere faste ønsker for tone, åpning og avslutning noteres her etter hvert.)
