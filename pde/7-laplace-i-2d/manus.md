@@ -37,15 +37,19 @@ Tre idéer: (1) i 2D er det samme oppskrift – nå er det en ekte PDE, og hvert
 *Kartet:* lyser på «RVP: ligningssystem».
 
 > I prinsippet kan vi stille opp alt som A ganger U lik b, akkurat som i én dimensjon. Men med hundre ganger hundre punkter blir det ti tusen ukjente – og en matrise med hundre millioner tall, nesten alle null.
-> I stedet bruker vi gjennomsnittet direkte. Vi gjetter, for eksempel null overalt. Så setter vi hvert punkt lik gjennomsnittet av naboene – og gjentar. Varmen siver inn fra den varme kanten, steg for steg, til ingenting endrer seg lenger. Det heter Jacobi-iterasjon.
-> Bruker vi de nye verdiene med en gang de er regnet ut, går det omtrent dobbelt så fort. Det heter Gauss-Seidel. Her: tjueåtte runder mot femten.
+> I stedet bruker vi gjennomsnittet direkte. Vi gjetter, for eksempel null grader overalt. Så går vi gjennom alle punktene og setter hvert punkt lik gjennomsnittet av de fire naboene. Det er én runde. Og så gjentar vi.
+> I Jacobi-iterasjon regner vi ut hele den nye runden bare fra den *gamle* runden. Etter første runde har derfor bare punktene ved den varme kanten fått varme: hundre delt på fire, tjuefem grader. Resten er fortsatt null. Varmen siver bare ett punkt innover per runde.
+> I Gauss-Seidel bruker vi de nye verdiene med en gang de er regnet ut. Da får nabopunktet nyte godt av varmen allerede i samme runde – og varmen når helt ned til bunnen på første runde. Det går omtrent dobbelt så fort: tjueåtte runder mot femten.
 > Og midtpunktet? Tjuefem grader. Det er rett og slett gjennomsnittet av de fire kantene!
 
 **[Du: ved «hundre millioner»: grip deg til hodet. Ved «og gjentar»: tegn sirkler med pekefingeren. Ved «dobbelt så fort»: to fingre. Ved «tjuefem grader»: pek på midten av tavla.]**
 *På skjermen:*
 1. En kjempestor matrise ruller inn og fyller hele tavla (lyd: «ruuumble»), nesten bare grå nuller, med en tynn stripe tall på diagonalene. «10⁴ ukjente · 10⁸ tall» i gult. Den krølles sammen og kastes (krølle-lyd).
-2. Rutenettet igjen, alle indre punkter 0. Runde for runde (tikk-lyd) fylles punktene med tall og farge fra øverst: etter runde 1: 25, 25, 25 i øverste rad; runde 2: 31, 38, 31 og 6, 6, 6 … Telleren «runde» teller opp.
-3. Jacobi og Gauss-Seidel side om side, hver med sin teller: «Jacobi: 28 runder» og «Gauss-Seidel: 15 runder» (toleranse 10⁻³).
+2. **Én runde:** Rutenettet igjen (3 × 3 indre punkter, alle «0», blå). En lysende «markør» går gjennom punktene rad for rad. I punktet den står på, lyser de fire naboene opp, fire små piler går inn mot punktet, og tallet regnes ut som (V + Ø + S + N)/4 (vannrett brøkstrek) før det smetter inn i punktet (tikk).
+3. **Jacobi og Gauss-Seidel side om side** (to små rutenett, «gammel» runde i grått og «ny» runde i farge):
+   - **Jacobi:** pilene henter *bare* fra det grå (gamle) nettet. Etter runde 1: øverste rad 25, 25, 25 – resten 0. Etter runde 2: 31, 38, 31 / 6, 6, 6 / 0, 0, 0. Varmen kryper én rad ned per runde.
+   - **Gauss-Seidel:** pilene henter fra det nye nettet så snart et punkt er oppdatert (det punktet lyser grønt). Etter runde 1: 25, 31, 33 / 6, 9, 11 / 2, 3, 3 – varmen er helt nede allerede.
+   - Tellere under hvert nett: «Jacobi: 28 runder» og «Gauss-Seidel: 15 runder» (toleranse 10⁻³); Gauss-Seidel blir ferdig først (pling).
 4. Sluttbildet (fargekart): øverst 43, 53, 43 · midten 19, 25, 19 · nederst 7, 10, 7 (°C). Midtpunktet blinker grønt: «25 °C = (100 + 0 + 0 + 0)/4» (vannrett brøkstrek).
 
 ### 3. Avslutning (2:40–2:55)
@@ -58,4 +62,4 @@ Tre idéer: (1) i 2D er det samme oppskrift – nå er det en ekte PDE, og hvert
 
 ---
 
-**Tall (regnet i Python):** Laplace på enhetskvadratet, 3 × 3 indre punkter (h = 0.25), øvre kant 100 °C, de andre 0 °C. Løsning: øverst 42.86, 52.68, 42.86 · midten 18.75, 25.00, 18.75 · nederst 7.14, 9.82, 7.14. Midtpunktet = 25 eksakt (superposisjon: med 100 °C på alle fire kanter blir alt 100, og symmetrien gir en firedel). Jacobi fra null: runde 1 øverste rad 25, 25, 25; runde 2: 31.2, 37.5, 31.2 / 6.2, 6.2, 6.2. Iterasjoner til endringen < 10⁻³: Jacobi 28, Gauss-Seidel 15 (kompendiets 1D-eksempel: 398 mot 201). 100 × 100 punkter: 10⁴ ukjente, matrise med 10⁸ elementer, høyst 5 · 10⁴ forskjellige fra null.
+**Tall (regnet i Python):** Laplace på enhetskvadratet, 3 × 3 indre punkter (h = 0.25), øvre kant 100 °C, de andre 0 °C. Løsning: øverst 42.86, 52.68, 42.86 · midten 18.75, 25.00, 18.75 · nederst 7.14, 9.82, 7.14. Midtpunktet = 25 eksakt (superposisjon: med 100 °C på alle fire kanter blir alt 100, og symmetrien gir en firedel). Jacobi fra null: runde 1 øverste rad 25, 25, 25; runde 2: 31.2, 37.5, 31.2 / 6.2, 6.2, 6.2. Gauss-Seidel (rad for rad, venstre → høyre), runde 1: 25.0, 31.2, 32.8 / 6.2, 9.4, 10.5 / 1.6, 2.7, 3.3. Iterasjoner til endringen < 10⁻³: Jacobi 28, Gauss-Seidel 15 (kompendiets 1D-eksempel: 398 mot 201). 100 × 100 punkter: 10⁴ ukjente, matrise med 10⁸ elementer, høyst 5 · 10⁴ forskjellige fra null.
