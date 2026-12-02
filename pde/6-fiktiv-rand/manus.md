@@ -13,7 +13,7 @@ Tre idéer: (1) med en Neumann-betingelse er randverdien ukjent, så vi får én
 ### 0. Kald start (ca. 6 s)
 *Kartet:* lyser på «RVP: ligningssystem».
 
-> Hva gjør du når du ikke vet verdien på randen – bare hvor bratt det er der? Du later som om verden fortsetter litt til!
+> I et dirichlet-RVP så kjenner man den ukjente på randen, og kan bruke randverdiene til å bestemme funksjonen på resten av domenet. Men hva gjør man når man bare kjenner den deriverte på randen? Det skal vi se på nå. 
 
 **[Du: hånda som en flat kant; ved «fortsetter litt til»: skyv hånda forbi kanten, ut i lufta, med et lurt smil.]**
 *På skjermen:* Den hengende ledningen. Venstre stolpe forsvinner (puff), og en stiplet, grå forlengelse av ledningen dukker opp utenfor bildet til venstre, med et lite «?».
