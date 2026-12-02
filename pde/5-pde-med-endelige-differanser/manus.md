@@ -16,7 +16,7 @@ Tre idéer: (1) et randverdiproblem blir et lineært ligningssystem (tridiagonal
 > Med endelige differanser kan vi bytte ut deriverte med differanser mellom naboverdier. Nå skal vi bruke det til å løse differensialligninger. Men da trenger vi i tillegg betingelser.
 
 **[Du: peker på den grønne boksen.]**
-*På skjermen:* Tittel «Kunsten å løse PDE-er med endelige differanser» (oransje). Den grønne boksen «u″(x_i) ≈ (U_{i+1} − 2U_i + U_{i−1})/h²» med de tre prikkene under.
+*På skjermen:* Tittel «Kunsten å løse PDE-er med endelige differanser» (oransje). Den grønne boksen «u_xx(x_i) ≈ (U_{i+1} − 2U_i + U_{i−1})/h²» med de tre prikkene under.
 
 ### 1. Randverdiproblem → ligningssystem (0:15–1:30)
 *Kartet:* lyser på «RVP: ligningssystem».
@@ -54,4 +54,4 @@ Tre idéer: (1) et randverdiproblem blir et lineært ligningssystem (tridiagonal
 
 ---
 
-**Tall (regnet i Python):** u″ = 2, u(0) = u(1) = 0, h = 0.25: U = −0.1875, −0.25, −0.1875 = x(x − 1) i nodene (sentraldifferansen er eksakt for andregradspolynomer). (En hengende ledning med lite nedheng har u″ = w/T tilnærmet konstant, så formen er en parabel.) Varmeligningen med α = 1, h = 0.1, U = 100 i nodene 3–7 og 0 ellers, 40 steg: Δt = 0.004 (r = 0.4) gir maks 18.3; Δt = 0.006 (r = 0.6) gir svingende verdier opp mot 1.8 · 10⁶.
+**Tall (regnet i Python):** u_xx = 2, u(0) = u(1) = 0, h = 0.25: U = −0.1875, −0.25, −0.1875 = x(x − 1) i nodene (sentraldifferansen er eksakt for andregradspolynomer). (En hengende ledning med lite nedheng har u_xx = w/T tilnærmet konstant, så formen er en parabel.) Varmeligningen med α = 1, h = 0.1, U = 100 i nodene 3–7 og 0 ellers, 40 steg: Δt = 0.004 (r = 0.4) gir maks 18.3; Δt = 0.006 (r = 0.6) gir svingende verdier opp mot 1.8 · 10⁶.
