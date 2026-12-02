@@ -73,8 +73,16 @@ SV=cv2.imread('/home/claude/videoer/_verktoy/svamp.png',cv2.IMREAD_UNCHANGED)
 def vask(t0,mappe,typ):
     os.makedirs(mappe,exist_ok=True); i0=int(round(t0*FPS)); old=bilde(i0-1).astype(np.float32)
     H,W=1080,1920; yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
-    if typ=='svamp':
-        sh=1350; sw=int(SV.shape[1]*sh/SV.shape[0]); sp=cv2.resize(SV,(sw,sh),interpolation=cv2.INTER_AREA)
+    if typ=='svamp':   # liten svamp som vasker i tre striper (fram, tilbake, fram)
+        sh=430; sw=int(SV.shape[1]*sh/SV.shape[0]); sp=cv2.resize(SV,(sw,sh),interpolation=cv2.INTER_AREA)
+        sti=[(-250,190),(2170,190),(2170,540),(-250,540),(-250,890),(2170,890)]
+        L=[np.hypot(sti[i+1][0]-sti[i][0],sti[i+1][1]-sti[i][1]) for i in range(len(sti)-1)]; LT=sum(L)
+        def punkt(fr):
+            r=fr*LT
+            for i,l in enumerate(L):
+                if r<=l: q=r/l; return (sti[i][0]+(sti[i+1][0]-sti[i][0])*q, sti[i][1]+(sti[i+1][1]-sti[i][1])*q), i
+                r-=l
+            return sti[-1], len(L)-1
     for f in range(DUR):
         s_=f/FPS; u=ease((s_-0.08)/0.72)
         ut=np.zeros((H,W,4),np.float32)
@@ -87,13 +95,21 @@ def vask(t0,mappe,typ):
             rgb=np.where(a_old[...,None]>0, old*(1-gl[...,None])+farge*gl[...,None], farge)
             ut[...,:3]=rgb; ut[...,3]=np.maximum(a_old,gl)*255
         else:
-            X=-sw+(W+2*sw)*u; vin=-0.12+0.05*np.sin(s_*9)
-            d=xx-(X+sw*0.5+np.tan(vin)*(yy-H/2))
-            a_old=np.clip(d/60,0,1)
-            vat=np.clip(1-(-d)/500,0,1)*(d<0)*0.35                 # vått spor bak svampen
-            ut[...,:3]=old*a_old[...,None]+np.array([60,70,66])*(vat*(1-a_old))[...,None]
+            u2=ease((s_-0.05)/0.85); (px_,py_),seg=punkt(u2)
+            m=np.zeros((H,W),np.uint8)
+            r=u2*LT; prev=sti[0]
+            for i,l in enumerate(L):                       # alt svampen har vasket så langt
+                q=min(1,r/l) if l>0 else 1; nx_=prev[0]+(sti[i+1][0]-prev[0])*q; ny_=prev[1]+(sti[i+1][1]-prev[1])*q
+                cv2.line(m,(int(prev[0]),int(prev[1])),(int(nx_),int(ny_)),255,int(sh*0.9))
+                r-=l; prev=sti[i+1]
+                if r<=0: break
+            vasket=cv2.GaussianBlur(m,(0,0),18).astype(np.float32)/255
+            a_old=1-vasket
+            vat=vasket*np.clip(1-(s_-0.05)*1.2,0,1)*0.25            # vått spor som tørker
+            ut[...,:3]=old*a_old[...,None]+np.array([70,80,76])*(1-a_old)[...,None]
             ut[...,3]=np.maximum(a_old,vat)*255
-            M_=cv2.getRotationMatrix2D((sw/2,sh/2),np.degrees(vin),1.0); M_[0,2]+=X; M_[1,2]+=(H-sh)/2+18*np.sin(s_*7)
+            vin=np.degrees(0.15*np.sin(s_*16))
+            M_=cv2.getRotationMatrix2D((sw/2,sh/2),vin,1.0); M_[0,2]+=px_-sw/2; M_[1,2]+=py_-sh/2
             spr=cv2.warpAffine(sp,M_,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0)).astype(np.float32)
             al=spr[...,3:]/255; ut[...,:3]=ut[...,:3]*(1-al)+spr[...,:3]*al; ut[...,3:]=np.maximum(ut[...,3:],spr[...,3:])
         cv2.imwrite(f'{mappe}/{f:03d}.png',ut.clip(0,255).astype(np.uint8))
