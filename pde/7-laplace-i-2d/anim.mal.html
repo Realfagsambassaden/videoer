@@ -284,15 +284,19 @@ function kaldstart(){ // tv 0–12.8: «Hva er temperaturen midt på en plate �
  const k=a*kl((tv-6.4)/0.4);tx('0 °C',x0+S/2,y0+S+58,46,BLA,k,1,'center');tx('0 °C',x0-24,y0+S/2+14,46,BLA,k,1,'right');tx('0 °C',x0+S+24,y0+S/2+14,46,BLA,k,1,'left');
  const q=a*kl((tv-1.2)/0.4);if(q>0){const s=1+0.18*Math.max(0,Math.sin(Math.PI*kl((tv-10.3)/0.6)));g.save();g.translate(x0+S/2,y0+S/2);g.scale(s,s);g.shadowColor=GUL;g.shadowBlur=30*(s-1)*5;tx('?',0,50,170,GUL,q,1,'center');g.restore()}}
 
+function grunn7(){ // plata, rutenettet og punktene blir stående gjennom overgangene i del 1–2 (ikke vasket ut og tegnet på nytt)
+ if(tv<M(85.6)-0.1||tv>M(496.2)+UT)return;
+ plate7(PX,PY,PS,vis(85.8,496.2,true));gitter(PX,PY,PS,vis(210.3,496.2,true),pv(212.0,2.6));
+ punkter(PX,PY,PS,vis(215.6,496.2,true),null,(vis(246.4,250.2)>0||tv>M(413.0))?{4:GUL}:{});
+}
+
 function del1(){ // 85.6–255.6: ekte PDE, Laplace, rutenett, fempunktsformelen
  if(tv>M(412.4)+UT)return;
- plate7(PX,PY,PS,vis(85.8,496.2,true));gitter(PX,PY,PS,vis(210.3,496.2,true),pv(212.0,2.6));
  {const a=vis(85.8,209.16);
   const ak=vis(91.0,209.16);if(ak>0){pil(PX,PY+PS+100,PX+260,PY+PS+100,ORANSJE,4,pv(91.0,0.6),ak,14);tx('x',PX+280,PY+PS+112,44,ORANSJE,ak);pil(PX-90,PY+PS,PX-90,PY+PS-260,ORANSJE,4,pv(92.6,0.6),vis(92.6,209.16),14);tx('y',PX-104,PY+PS-280,44,ORANSJE,vis(92.6,209.16))}
   const kk=vis(96.5,209.16);if(kk>0){klokke2(1040,420,62,TURKIS,kk,tv*0.6);kryss(1040-15,420,vis(100.6,209.16)*1);tx('ingen tid',1040,530,40,GRA,kk,pv(97.5,0.7),'center')}
   const f=vis(105.4,209.16);if(f>0){const s=pop(105.4);g.save();g.translate(1040,240);g.scale(s,s);tx('u_{xx} + u_{yy} = 0',0,0,70,ORANSJE,f,1,'center');g.restore()}}
  {const a=vis(210.3,412.4);
-  punkter(PX,PY,PS,vis(215.6,496.2,true),null,(vis(246.4,250.2)>0||tv>M(413.0))?{4:GUL}:{});
   const h=vis(219.6,412.4);if(h>0){const y=PY+PS+92;pil(PX+PS/4,y,PX+PS/2,y,GUL,4,1,h,12);pil(PX+PS/2,y,PX+PS/4,y,GUL,4,1,h,12);tx('h',PX+PS*3/8,y-14,46,GUL,h,1,'center')}
   // u_xx-boks vannrett og u_yy-boks loddrett rundt midtpunktet
   const m=ease(pv(239.2,0.8)),bx=vis(224.0,412.4),by=vis(225.6,412.4),X=GX(PX,PS,1),Y=GY(PY,PS,1),r=PS*0.11;
@@ -407,6 +411,6 @@ function del7(){ // 2005–1011: oppsummering – punktene prater med naboene (�
 }
 
 window.render=function(n,t){tv=t;g.clearRect(0,0,1920,1080);document.getElementById('fh').style.opacity=0;
- kaldstart();del1();del2();del3();del4();del5();del6();del7();
+ kaldstart();grunn7();del1();del2();del3();del4();del5();del6();del7();
  kart('numerikk',tv>M(85.6)?1:0)};
 </script></body></html>
