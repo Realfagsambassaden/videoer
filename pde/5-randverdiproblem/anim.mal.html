@@ -41,6 +41,7 @@ const UT=0.45; // innhold blir stående UT s etter t1 mens det glir/tones ut
 const PAUSER=[[47.4,48.4],[396.8,397.8],[478.92,479.92],[492.92,493.92],[621.0,622.0],[702.36,703.36],[765.0,766.0],[831.32,832.32],[939.2,940.2]];
 function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
 function fersk(t0){let r=t0;for(const [pa,pb] of PAUSER)if(tv>=M(pa)-0.02&&M(pa)>M(r)-0.01)r=pb;return r}  // grunnfigur som tegnes på nytt etter hver overgang
+function FR(t,off=0){const r=fersk(t);return r===t?t:r+off}  // ny start etter siste overgang
 function vis(t0,t1){const a=kl((tv-M(t0)+0.0)/0.35);const b=t1==null?1:kl((M(t1)+UT-tv)/UT);
  if(t1!=null){const p=iPause();if(p&&M(t0)<M(p[0])&&M(t1)<=M(p[1])+0.6)return 0}
  // alt som er tegnet før en overgang, er borte etter den (lærerens regel 2. desember 2026)
@@ -280,34 +281,34 @@ function del1(){ // 18–386: hva et randverdiproblem er, og oppskriften
  {const a=vis(281.4,316.0);if(a>0){tx('u',90,770,110,ORANSJE,vis(287.0,316.0));tx('eksakt',60,830,44,ORANSJE,vis(287.0,316.0),pv(287.0,0.6));
    tx('U',90,950,110,TURKIS,vis(290.8,316.0));tx('numerisk',50,1010,44,TURKIS,vis(290.8,316.0),pv(290.8,0.6))}}
  // oppskriften i fire steg (stort i midten først)
- {const a=vis(316.3,397.0);if(a>0){const s=pop(316.3);g.save();g.translate(0,0);sjekkliste(a,0,0,600,52);g.restore();tx('fire steg',640,400,90,GUL,a,pv(316.3,0.7),'center')}}
+ {const a=vis(316.3,397.0);if(a>0){const s=pop(316.3);g.save();g.translate(0,0);sjekkliste(a,0,0,900,52);g.restore();tx('fire steg',640,790,90,GUL,a,pv(316.3,0.7),'center')}}
 }
 
 function del2(){ // 397–748: de fire stegene
  if(tv<M(397.0)-0.1||tv>M(940.0))return;
  const st=tv<M(479.9)?1:tv<M(493.9)?2:tv<M(765.5)?3:4;const ferdig=tv>M(781.0)?4:st-1;
- sjekkliste(1,st,ferdig);
+ sjekkliste(vis(FR(397.9,0.15),939.0),st,ferdig);
  // ledningen og punktene
- const a=vis(397.9,939.0);stolper(a*0.9,tv>M(771.9)?1:0.0001);
+ const a=vis(FR(397.9),939.0);stolper(a*0.9,tv>M(771.9)?1:0.0001);
  // steg 1: diskretiser – fem deler
- for(let k=1;k<=4;k++){const v=vis(404.5+k*0.35,939.0);if(v>0){const s=pop(404.5+k*0.35);strek(XS(k/5),Yt-12,XS(k/5),Yt+12,KRITT,4,1,v);}}
+ for(let k=1;k<=4;k++){const T0=FR(404.5+k*0.35,0.2+k*0.15),v=vis(T0,939.0);if(v>0){const s=pop(T0);strek(XS(k/5),Yt-12,XS(k/5),Yt+12,KRITT,4,1,v);}}
  // punktene: tomme turkise (ukjente) på rett linje; i steg 4 synker de til løsningen
  const sk=ease(pv(772.6,1.6));
- for(let k=1;k<=4;k++){const v=vis(407.2+k*0.25,939.0);if(v<=0)continue;const s=pop(407.2+k*0.25);const x=XS(k/5),y=Yt+(YS(UV[k-1])-Yt)*sk;
+ for(let k=1;k<=4;k++){const T1=FR(407.2+k*0.25,0.4+k*0.12),v=vis(T1,939.0);if(v<=0)continue;const s=pop(T1);const x=XS(k/5),y=Yt+(YS(UV[k-1])-Yt)*sk;
    if(sk<0.02){g.save();g.globalAlpha=v;g.strokeStyle=TURKIS;g.lineWidth=5;g.shadowColor=TURKIS;g.shadowBlur=12;g.beginPath();g.arc(x,y,15*s,0,7);g.stroke();g.restore();tx('?',x,y-30,40,TURKIS,v*vis(409.0,515.0),1,'center')}
    else prikk(x,y,sk>0.98?GRONN:TURKIS,v,15);
-   tx(`U_${k}`,x,y+(sk>0.5?60:55),40,TURKIS,v*vis(520.4,939.0),1,'center');
+   tx(`U_${k}`,x,y+(sk>0.5?60:55),40,TURKIS,v*vis(FR(520.4,0.8),939.0),1,'center');
    if(sk>0.5)tx(UV[k-1].toFixed(2).replace('-','−'),x,y-30,40,GRONN,v*kl((sk-0.5)*2),1,'center')}
- [0,1].forEach(x=>{const v=vis(411.4,939.0);if(v>0){prikk(XS(x),Yt,ORANSJE,v,17*pop(411.4));tx(x?'U_5 = 0':'U_0 = 0',XS(x),Yt+70,40,ORANSJE,v*vis(413.4,939.0),1,'center')}});
+ [0,1].forEach(x=>{const T2=FR(411.4,0.3),v=vis(T2,939.0);if(v>0){prikk(XS(x),Yt,ORANSJE,v,17*pop(T2));tx(x?'U_5 = 0':'U_0 = 0',XS(x),Yt+70,40,ORANSJE,v*vis(FR(413.4,0.6),939.0),1,'center')}});
  // h = 0.2
  {const v=vis(419.0,479.0);if(v>0){const xa=XS(0.4),xb=XS(0.6);pil(xa+8,Yt+120,xb-8,Yt+120,GUL,5,pv(419.0,0.4),v,14);pil(xb-8,Yt+120,xa+8,Yt+120,GUL,5,pv(419.0,0.4),v,14);tx('h = 0.2',(xa+xb)/2,Yt+180,52,GUL,v,1,'center');lapp('konstant steglengde',760,Yt+250,GUL,429.2,479.0,40)}}
  // steg 2: bytt u_xx med differansen (små u-er først, i oransje)
- {const v=vis(481.6,622.0);if(v>0){const s=pop(481.6);const byt=ease(pv(520.4,0.8));g.save();g.translate(640,720);g.scale(s,s);
+ {const T3=FR(481.6,0.5),v=vis(T3,622.0);if(v>0){const s=pop(T3);const byt=ease(pv(520.4,0.8));g.save();g.translate(640,720);g.scale(s,s);
    const uu=n=>byt<0.5?[`u_{${n}}`,ORANSJE]:[`U_{${n}}`,TURKIS];
    tx('u_{xx}(x_i) ≈',-330,25,72,KRITT,v,1,'right');
-   const T=[uu('i+1'),[' − 2',KRITT],uu('i'),[' + ',KRITT],uu('i−1')];brok(T,[['h²',KRITT]],40,0,72,v,pv(487.3,1.2));
+   const T=[uu('i+1'),[' − 2',KRITT],uu('i'),[' + ',KRITT],uu('i−1')];brok(T,[['h²',KRITT]],40,0,72,v,T3===481.6?pv(487.3,1.2):1);
    if(byt>0&&byt<1){g.save();g.globalAlpha=v*Math.sin(Math.PI*byt);g.shadowColor=GUL;g.shadowBlur=30;rr(-200,-80,480,100,14);g.strokeStyle=GUL;g.lineWidth=4;g.stroke();g.restore()}
-   g.restore();boks(60,600,1120,230,GRONN,v*vis(491.0,622.0))}}
+   g.restore();boks(60,600,1120,230,GRONN,v*vis(FR(491.0,0.7),622.0))}}
  // fire vanlige ligninger
  {const v=vis(628.4,703.0);if(v>0){const R=[['U_0','U_1','U_2'],['U_1','U_2','U_3'],['U_2','U_3','U_4'],['U_3','U_4','U_5']];
    R.forEach((r,i)=>{const t0=628.4+i*0.55;const vi=vis(t0,703.0);if(vi<=0)return;const s=pop(t0);const y=560+i*120;const x=160+(i%2)*560;
