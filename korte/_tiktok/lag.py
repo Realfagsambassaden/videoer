@@ -61,8 +61,8 @@ for i, b in enumerate(C['biter']):
         ps = vs if vo else 1.0
         inn += ['-ss', str(pf), '-t', str(d * ps + 0.5), '-i', C['kilder'][pk]]; pi = len([x for x in inn if x == '-i']) - 1
         pc = C.get('pip_crop', '640:620:320:100')
-        fc = fc[:-3] + '[v0];' + (f"[{pi}:v]setpts=(PTS-STARTPTS)/{ps},fps={FPS},crop={pc},chromakey=0x2c8f06:0.13:0.07,despill=green," +
-              (f"scale=460:446,format=yuva420p,split[pp][pq];[pq]alphaextract[pa];movie={os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pip_maske.png')},format=gray,loop=-1:1,setpts=N/{FPS}/TB[pm];[pa][pm]blend=all_mode=multiply:shortest=1[pn];[pp][pn]alphamerge[p];[v0][p]overlay=-20:470:eof_action=pass,format=yuv420p[v]"
+        fc = fc[:-3] + '[v0];' + (f"[{pi}:v]setpts=(PTS-STARTPTS)/{ps},fps={FPS},crop={pc},chromakey=0x2c8f06:0.13:0.03,despill=green," +
+              (f"scale=460:446,format=yuva420p[p];[v0][p]overlay=-20:470:eof_action=pass,format=yuv420p[v]"
                 if b.get('pip_pos') == 'oppe' else f"scale=560:-2,format=yuva420p[p];[v0][p]overlay=W-w+40:H-h:eof_action=pass,format=yuv420p[v]"))
     af += f",apad,atrim=end={d}"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inn, '-filter_complex', fc, '-map', '[v]', *amap, '-frames:v', str(n), '-af', af, '-ac', '2', '-ar', '48000',
