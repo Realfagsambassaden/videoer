@@ -47,6 +47,18 @@ Eksempler: `arbeid-og-energi/potensiell-energi/`, `hva-er-fysikk/overslag/`. Tem
 9. **Lagre:** commit og push (`manus.md`, `anim.html`, `tider.json`, elementer, `thumbnail.json`, `thumbnail.jpg`) til `main`. Det er greit her, ingenting i repoet vises på nettsiden.
 10. **Når videoen er på YouTube:** sjekk at lenken virker, og registrer den i `ferdige.yml` for **hver side** den skal vises på (se under). Commit og push. Nattjobben legger den ut neste natt.
 
+## Før hver levering (obligatorisk – læreren har måttet gjenta de samme kommentarene)
+
+Lever aldri et utkast før alt dette er sjekket. Skriv i svaret til læreren hva som er sjekket.
+
+1. **Alle tidligere tilbakemeldinger på filmen:** Gå gjennom `tilbakemeldinger.md` (lærerens notater, nyeste øverst) og hvert punkt læreren har gitt i chatten. Kryss av punkt for punkt at det er rettet *i den nye filen*, og ikke bare i koden.
+2. **«Lærerens stil» i `LESMEG.md`:** Gå gjennom hele lista mot filmen. De fleste feilene læreren har funnet, står allerede der.
+3. **Overganger:** Ta stillbilder fra den *ferdige* filen 0.5, 1.5 og 4 s etter hver overgang, også etter introen og det fryste bildet. Se etter at ingenting fra før overgangen står igjen, og kjør `node _verktoy/sjekk_overganger.js <film>`.
+4. **Kald start:** Den skal si hva filmen handler om, ingen setning skal høres både før og etter introen, og tavla skal være tom når hoveddelen begynner.
+5. **Kutt:** Bruk tale-til-tekst over hver skjøt i den ferdige lyden: ingen halve ord, ingen doble fraser, minst 0.5 s etter siste ord, og ingen rare lyder eller bevegelser uten tale.
+6. **Tavla:** Ta stillbilder av de travleste øyeblikkene. Sjekk at ingen tekst ligger oppå annen tekst, at rammene sitter, at ingenting ligger bak læreren, at det står lenge nok, og at det er faglig riktig.
+7. **Tid:** Hver ting skal komme når ordet sies eller litt etter, aldri før.
+
 ## Registrere en ferdig video (`ferdige.yml`)
 
 Nøkkelen er **side-id-en fra plassholderen** på siden i lærebokrepoet, ikke videomappa. Plassholderen ser slik ut: `<!-- video: kommer (videoer/fysikk-forkurs/11-02-potensiell-energi) -->` → nøkkelen er `fysikk-forkurs/11-02-potensiell-energi`. Én video kan registreres på flere sider:

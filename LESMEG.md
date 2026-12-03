@@ -32,6 +32,22 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 4. Lagre, skriv en melding i Source Control, **Commit** og **Sync Changes**.
 
 ## Lærerens stil
+- **Kald start og intro (3. desember 2026, gjentatt fra film 3):**
+  - Den kalde starten skal si eller vise hva filmen handler om (tittel/tema + en krok). En morsom bit uten tema er ikke nok.
+  - Det som var på tavla i den kalde starten, skal være **borte** når hoveddelen begynner etter introen. Det gjelder også det fryste bildet før hoveddelen. Kaldstart-tavla skal være tonet helt ut før KS.
+  - Ingen setning skal høres både før og etter introen («Svaret ligger i …» to ganger i film 3).
+  - Bare én intro. Det skal ikke dukke opp en ekstra intro midt i filmen.
+- **Ingenting fra før en overgang vises etter den** gjelder *alle* overganger: kald start → intro → hoveddel, alle steg i hoveddelen og overgangen til outro.
+- **Rare bevegelser og lyder uten tale tas bort** (film 3 og film 4): munnbevegelser, halve lyder, «hmm», at læreren ser ned eller tuller. Fjern også gjentatte ord og fraser («for eksempel» to ganger). Sjekk alle skjøter med tale-til-tekst for doble fraser.
+- **La det siste ordet få puste:** minst 0.5 s etter siste ord før et kutt, en overgang eller et klapp. Det gjelder særlig på slutten av scener og av filmen.
+- **Ting skal stå lenge nok til at seeren rekker å lese dem**, minst ca. 2 s, før de endres eller forsvinner. Det gjelder også kart og klokke (film 1 og 3).
+- **Rammer og bokser skal ligge symmetrisk rundt det de rammer inn.** De skal aldri krasje med teksten, og formelen skal være helt inne i ramma. Sjekk det på stillbilder.
+- **Flerlinjede utregninger: likhetstegnene skal stå rett under hverandre.** Det som står likt på to linjer, skal stå på samme sted (film 2, 1:40).
+- **Det som står på tavla, skal være faglig riktig og stemme med det som sies** (samme fortegn kan være begge negative; «= 0» bare når det er riktig; en tegning av Neumann skal ikke være Robin). Sjekk hver påstand og hvert tall før levering.
+- **Animasjoner av fysikk skal være realistiske:** ingen skarpe knekker på en svingende streng, og en tidsutvikling som ligner virkeligheten.
+- **Når en ligning nevnes ved navn** («varmeligningen»), skriv både navnet og hele ligningen. Gi navn mening: «Dirichlet: kjenner u på randen», ikke «u = verdi på randen».
+- **Ikke pynt som ikke betyr noe** (en rød ring rundt en prikk, «tada»). Alt på tavla skal bære noe av poenget.
+- **Ingen frosne bilder av læreren med rart uttrykk eller blikk** (film 2 og 3). Se på alle stillbilder og frosne bilder før levering.
 - **Ikke fysikkhjelp.no-logo i videoene** (2. desember 2026). `#fh` er skjult i alle tavlene.
 - **Effekter etter ordet, ikke før** (2. desember 2026): det som illustrerer et ord (f.eks. at «lim» faller når læreren sier «dropper»), skal komme litt *etter* at ordet er sagt – heller et sekund for sent enn for tidlig.
 - **Ikke klipp midt i en setning** (læreren, 13. november 2026): overganger (kald start → intro, del → del) og innstramming av pauser legges bare der en setning er ferdig sagt. Sjekk med tale til tekst at siste ord er med før du kutter.
