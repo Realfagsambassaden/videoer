@@ -40,11 +40,12 @@ const UT=0.45; // innhold blir stående UT s etter t1 mens det glir/tones ut
 // skal være borte bak overgangen (ellers står f.eks. NUMERIKK igjen når papiret er krøllet vekk).
 const PAUSER=[[115.0,116.0],[319.0,320.0],[413.0,414.0],[559.16,560.16],[687.56,688.56],[758.6,759.6],[854.8,855.8]];
 function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
-function fersk(t0){let r=t0;for(const [pa,pb] of PAUSER)if(tv>=M(pa)-0.02&&M(pa)>M(r)-0.01)r=pb;return r}  // grunnfigur som tegnes på nytt etter hver overgang
-function vis(t0,t1){const a=kl((tv-M(t0)+0.0)/0.35);const b=t1==null?1:kl((M(t1)+UT-tv)/UT);
- if(t1!=null){const p=iPause();if(p&&M(t0)<M(p[0])&&M(t1)<=M(p[1])+0.6)return 0}
+function fersk(t0){FASTE.add(t0);return t0}  // grunnfigur som blir stående gjennom overgangene (tegnes ikke på nytt)
+const FASTE=new Set();  // grunnfigurer som blir stående gjennom overganger (ikke vaskes ut og tegnes på nytt – læreren 3. desember 2026)
+function vis(t0,t1,fast=false){if(fast)FASTE.add(t0);const a=kl((tv-M(t0)+0.0)/0.35);const b=t1==null?1:kl((M(t1)+UT-tv)/UT);
+ if(t1!=null&&!FASTE.has(t0)){const p=iPause();if(p&&M(t0)<M(p[0])&&M(t1)<=M(p[1])+0.6)return 0}
  // alt som er tegnet før en overgang, er borte etter den (lærerens regel 2. desember 2026)
- {let sist=null;for(const [pa,pb] of PAUSER)if(tv>=M(pa)-0.02&&(sist===null||M(pa)>M(sist)))sist=pa;if(sist!==null&&M(t0)<M(sist)-0.01)return 0}
+ if(!FASTE.has(t0)){let sist=null;for(const [pa,pb] of PAUSER)if(tv>=M(pa)-0.02&&(sist===null||M(pa)>M(sist)))sist=pa;if(sist!==null&&M(t0)<M(sist)-0.01)return 0}
  return Math.min(a,b);}
 const SVAMP=new Image();SVAMP.src='../../_verktoy/svamp.png';
 const DASH=new Image();DASH.src='../../_verktoy/dashman/dashman-overrasket.png';
@@ -246,7 +247,7 @@ function matrise6(x,y,sz,a,tri=0,rad1=0){if(a<=0)return;const R=[];for(let i=0;i
 
 function kaldstart(){ // tv 0–9.96: «Hva skal vi gjøre når vi bare kjenner den deriverte på randen? … Da later vi som at løsningen fortsetter litt forbi randen» – tittel og bilde sier hva filmen handler om
  if(tv>9.7)return;const a=Math.min(kl(tv/0.3),kl((9.6-tv)/0.4));  // helt borte før hoveddelen (KS = 9.96)
- {const k=kl((tv-0.2)/0.3),s=1+0.25*Math.sin(Math.PI*k);g.save();g.translate(450,140);g.scale(s,s);tx('Fiktiv rand',0,0,100,ORANSJE,a*k,1,'center');g.restore()}
+ {const k=kl((tv-0.2)/0.3),s=1+0.25*Math.sin(Math.PI*k);g.save();g.translate(450,200);g.scale(s,s);tx('Fiktiv rand',0,0,100,ORANSJE,a*k,1,'center');g.restore()}
  const xs=x=>380+400*x,ys=u=>330-300*u;   // ring i x = 0 (u = −1), stolpe i x = 1 (u = 0)
  const w=a*kl((tv-0.5)/0.4);
  if(w>0){strek(xs(0)-50,ys(-1)+24,xs(0)+70,ys(-1)+24,GRA,6,1,w);strek(xs(1),ys(0),xs(1),ys(-1)+110,KRITT,8,1,w);strek(xs(1)-28,ys(0),xs(1)+28,ys(0),KRITT,8,1,w);
@@ -259,13 +260,13 @@ function kaldstart(){ // tv 0–9.96: «Hva skal vi gjøre når vi bare kjenner 
   g.lineWidth=4;g.beginPath();g.arc(xs(-0.35),ys(0.1225-1),17,0,7);g.globalAlpha=f*kl((tv-7.6)/0.3);g.setLineDash([6,5]);g.fillStyle='#0d1110';g.fill();g.stroke();g.restore();tx('fiktiv',xs(-0.35)-20,ys(0.1225-1)+60,42,GRA,f*kl((tv-7.9)/0.3),1,'center')}}
 
 function del1(){ // 36–385: Dirichlet → Neumann, én ukjent til, naiv framoverdifferanse
- if(tv>M(413.0)+UT)return;
+ if(tv>M(414.6)+UT)return;
  // Dirichlet: kjent på randen, finner de indre
  {const a=vis(36.4,115.0);if(a>0){tx('Dirichlet',640,170,80,ORANSJE,a,pv(36.4,0.6),'center');strek(X0,500,X1,500,KRITT,6,pv(36.4,0.8),a);
    [0,1].forEach(x=>{prikk(XS(x),500,ORANSJE,vis(37.5,115.0),17*pop(37.5));tx('kjent',XS(x),570,46,ORANSJE,vis(38.5,115.0),1,'center')});
    [1,2,3].forEach(k=>{const v=vis(42.6+k*0.3,115.0);if(v>0){g.save();g.globalAlpha=v;g.strokeStyle=TURKIS;g.lineWidth=5;g.beginPath();g.arc(XS(k/4),500,15*pop(42.6+k*0.3),0,7);g.stroke();g.restore();tx('?',XS(k/4),465,40,TURKIS,v,1,'center')}})}}
  // ledningen: festet til høyre, ring som glir til venstre
- {const a=vis(fersk(116.2),413.0);if(a>0){const gli=(tv>M(134.0)&&tv<M(141.0))?40*Math.sin((tv-M(134.0))*4)*(1-ease(pv(140.0,1.0))):0;
+ {const a=vis(fersk(116.2),414.6);if(a>0){const gli=(tv>M(134.0)&&tv<M(141.0))?40*Math.sin((tv-M(134.0))*4)*(1-ease(pv(140.0,1.0))):0;
    oppheng(a,gli);kurveF(x=>x*x-1,0,1,GRA,5,a*(tv<M(320.0)?1:0.35),pv(116.2,1.2));
    const r=vis(fersk(122.9)===122.9?122.9:fersk(122.9)+0.4,413.0);if(r>0)tx('u(1) = 0',X1,Yt-80,52,ORANSJE,r,pv(fersk(122.9)===122.9?122.9:fersk(122.9)+0.4,0.6),'center');
    const n=vis(fersk(129.5)===129.5?129.5:fersk(129.5)+0.4,413.0);if(n>0){pil(X0-90,YS(-1)+0,X0+90,YS(-1),ORANSJE,5,pv(fersk(129.5)===129.5?129.5:fersk(129.5)+0.4,0.5),n,16);}
@@ -273,22 +274,22 @@ function del1(){ // 36–385: Dirichlet → Neumann, én ukjent til, naiv framov
    const tg=vis(142.0,320.0);if(tg>0){g.save();g.globalAlpha=tg;g.setLineDash([12,10]);strek(X0-160,YS(-1),X0+260,YS(-1),GUL,4,pv(142.0,0.6),1);g.restore();tx('vannrett ut fra ringen',X0+300,YS(-1)+70,44,GUL,tg,pv(142.5,0.8))}
    const nm=vis(157.6,413.0);if(nm>0){const s=pop(157.6);g.save();g.translate(700,170);g.scale(s,s);tx('Neumann-betingelse',0,0,72,ORANSJE,nm,1,'center');g.restore()}}}
  // én ukjent til
- {const a=vis(320.3,413.0);if(a>0){
-   for(let k=0;k<4;k++){const v=vis(321.0+k*0.3,413.0);if(v<=0)continue;const X=XS(k/4),Y=Yt;g.save();g.globalAlpha=v;g.strokeStyle=TURKIS;g.lineWidth=5;g.shadowColor=TURKIS;g.shadowBlur=12;g.beginPath();g.arc(X,Y,15*pop(321.0+k*0.3),0,7);g.stroke();g.restore();tx(`U_${k}`,X,Y+60,42,TURKIS,v,1,'center')}
-   prikk(XS(1),Yt,ORANSJE,vis(321.0,413.0),16);
+ {const a=vis(fersk(320.3),414.6);if(a>0){
+   for(let k=0;k<4;k++){const v=vis(fersk(321.0+k*0.3),414.6);if(v<=0)continue;const X=XS(k/4),Y=Yt;g.save();g.globalAlpha=v;g.strokeStyle=TURKIS;g.lineWidth=5;g.shadowColor=TURKIS;g.shadowBlur=12;g.beginPath();g.arc(X,Y,15*pop(321.0+k*0.3),0,7);g.stroke();g.restore();tx(`U_${k}`,X,Y+60,42,TURKIS,v,1,'center')}
+   prikk(XS(1),Yt,ORANSJE,vis(fersk(321.0),414.6),16);
    const u0=vis(322.5,413.0);if(u0>0){g.save();g.globalAlpha=u0;g.strokeStyle=GUL;g.lineWidth=4;g.shadowColor=GUL;g.shadowBlur=20;g.beginPath();g.arc(XS(0),Yt,34,0,7);g.stroke();g.restore();tx('U_0 = ?',XS(0),Yt+120,52,GUL,u0,1,'center')}
-   const lg=vis(334.8,413.0);if(lg>0){const s=pop(334.8);g.save();g.translate(700,780);g.scale(s,s);tx('+1 ligning',0,0,80,GUL,lg,1,'center');g.restore()}
+   const lg=vis(334.8,413.0);if(lg>0){const s=pop(334.8);g.save();g.translate(700,805);g.scale(s,s);tx('+1 ligning',0,0,80,GUL,lg,1,'center');g.restore()}
    const fr=vis(341.4,366.5);if(fr>0)pil(X0,Yt-60,X0,Yt-36,ORANSJE,5,pv(341.4,0.4),fr,14);
    // naiv framoverdifferanse
    const fd=vis(366.9,413.0);if(fd>0){g.save();g.translate(640,900);brok([['U_1 − U_0',TURKIS]],[['h',KRITT]],0,0,64,fd,pv(366.9,1.0));tx('= 0',120,22,64,KRITT,fd,pv(368.4,0.4));g.restore();tx('framoverdifferanse',640,1020,44,GRA,fd,pv(367.6,0.8),'center');
-     const ua=vis(374.4,413.0);if(ua>0){const s=pop(374.4);g.save();g.translate(1000,880);g.rotate(-0.1);g.scale(s,s);tx('unøyaktig!',0,0,60,ROD,ua,1,'center');g.restore()}}
+     const ua=vis(374.4,413.0);if(ua>0){const s=pop(374.4);g.save();g.translate(330,880);g.rotate(-0.1);g.scale(s,s);tx('unøyaktig!',0,0,60,ROD,ua,1,'center');g.restore()}}
    const sp=vis(377.6,413.0);if(sp>0){polylinje(EKS,GRONN,5,sp*0.8,[10,8]);polylinje(NAIV,ROD,6,sp,null);NAIV.forEach((u,i)=>prikk(XS(i/4),YS(u),ROD,sp,10));
-     tx('feilen sprer seg',XS(0.5),YS(-0.2)-20,44,ROD,vis(380.0,413.0),pv(380.0,0.8),'center')}}}
+     tx('feilen sprer seg',XS(0.5),690,44,ROD,vis(380.0,413.0),pv(380.0,0.8),'center')}}}
 }
 
 function del2(){ // 414–718: fiktivt punkt, speilbilde, ny ligning, matrisen
- if(tv<M(413.0)-0.1||tv>M(758.6)+UT)return;
- const a=vis(fersk(414.2),758.6);oppheng(a,0);
+ if(tv<M(413.0)-0.1||tv>M(760.2)+UT)return;
+ const a=vis(fersk(414.2),760.2);oppheng(a,0);
  // tomme punkter (ukjente) på rett linje
  for(let k=0;k<4;k++){g.save();g.globalAlpha=a;g.strokeStyle=TURKIS;g.lineWidth=5;g.beginPath();g.arc(XS(k/4),Yt,15,0,7);g.stroke();g.restore();tx(`U_${k}`,XS(k/4),Yt+60,42,TURKIS,a,1,'center')}
  prikk(XS(1),Yt,ORANSJE,a,16);
@@ -302,7 +303,7 @@ function del2(){ // 414–718: fiktivt punkt, speilbilde, ny ligning, matrisen
    const rb=vis(485.4,559.0);if(rb>0){tx('u_x(0) = 0',380,640,60,ORANSJE,rb,pv(485.4,0.6))}
    const cd=vis(491.0,559.0);if(cd>0){g.save();g.translate(640,800);brok([['U_1 − U_{−1}',TURKIS]],[['2h',KRITT]],0,0,64,cd,pv(491.0,1.0));tx('= 0',150,22,64,KRITT,cd,pv(492.5,0.4));g.restore()}
    const lik=vis(520.8,559.0);if(lik>0){const s=pop(520.8);g.save();g.translate(640,960);g.scale(s,s);tx('U_{−1} = U_1',0,0,72,GRONN,lik,1,'center');g.restore();boks(420,895,440,95,GRONN,lik)}
-   const sp=vis(538.4,559.0);if(sp>0){g.save();g.globalAlpha=sp;g.setLineDash([6,8]);strek(XS(0),Yt-60,XS(0),Yt+140,GUL,3,pv(538.4,0.5),1);g.restore();tx('speil',XS(0),Yt-80,40,GUL,sp,1,'center');
+   const sp=vis(538.4,559.0);if(sp>0){g.save();g.globalAlpha=sp;g.setLineDash([6,8]);strek(XS(0),Yt-60,XS(0),Yt+18,GUL,3,pv(538.4,0.5),1);g.restore();tx('speil',XS(0),Yt-80,40,GUL,sp,1,'center');
      const b=0.5+0.5*Math.sin((tv-M(538.4))*8);[[-0.25,GRA],[0.25,TURKIS]].forEach(([x,c])=>{g.save();g.globalAlpha=sp*b;g.strokeStyle=GUL;g.lineWidth=4;g.beginPath();g.arc(XS(x),Yt,30,0,7);g.stroke();g.restore()})}}}
  // sett inn i u_xx i randpunktet
  {const v=vis(560.4,687.5);if(v>0){const byt=ease(pv(572.2,0.6));g.save();g.translate(560,800);
@@ -319,9 +320,9 @@ function del2(){ // 414–718: fiktivt punkt, speilbilde, ny ligning, matrisen
 function del3(){ // 759–885: resultat og oppsummering
  if(tv<M(758.6)-0.1)return;
  {const a=vis(759.8,854.8);if(a>0){oppheng(a,0);const sk=ease(pv(760.4,1.6));
-   for(let k=0;k<4;k++){const X=XS(k/4),Y=Yt+(YS(EKS[k])-Yt)*sk;prikk(X,Y,sk>0.98?GRONN:TURKIS,a,15);tx(EKS[k].toFixed(k?4:0).replace(/0+$/,'').replace(/\.$/,'').replace('-','−'),X+(k?0:-70),Y-30,40,GRONN,a*kl((sk-0.5)*2),1,'center')}
+   for(let k=0;k<4;k++){const X=XS(k/4),Y=Yt+(YS(EKS[k])-Yt)*sk;prikk(X,Y,sk>0.98?GRONN:TURKIS,a,15);tx(EKS[k].toFixed(k?4:0).replace(/0+$/,'').replace(/\.$/,'').replace('-','−'),X+(k===0?-60:k===3?-95:0),Y+(k===0?12:k===3?-12:-30),40,GRONN,a*kl((sk-0.5)*2),1,'center')}
    prikk(XS(1),Yt,ORANSJE,a,16);
-   const ek=vis(764.2,854.8);if(ek>0){kurveF(x=>x*x-1,0,1,ORANSJE,5,ek,pv(764.2,1.2),[14,12]);tx('u = x² − 1',XS(0.55),YS(-0.6)+40,52,ORANSJE,ek,pv(768.5,0.8),'center')}
+   const ek=vis(764.2,854.8);if(ek>0){kurveF(x=>x*x-1,0,1,ORANSJE,5,ek,pv(764.2,1.2),[14,12]);tx('u = x² − 1',XS(0.35),YS(-1)+85,52,ORANSJE,ek,pv(768.5,0.8),'center')}
    if(vis(771.6,854.8)>0)stempel('EKSAKT ✓',900,820,GRONN,771.6,854.8,56);
    const sp=vis(776.0,854.8);if(sp>0)tx('x² → helt eksakt',150,800,56,GRONN,sp,pv(776.0,0.8));
    const av=vis(787.1,854.8);if(av>0)tx('generelt: ± feil',150,900,56,GUL,av,pv(787.1,0.8))}}

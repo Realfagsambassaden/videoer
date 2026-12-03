@@ -10,7 +10,7 @@ def M(T):   # kildetid → tid i opptaket; kald start (K) hoppes over, og X (spe
             if s=='K' or (p==0)==(s=='X'): continue
             if c<=T<=d: return a+(T-c)*(b-a)/(d-c)
     return min(a for a,b,c,d,s in k if c>T and s!='K')
-subprocess.run(['ffmpeg','-v','error','-y','-i','opptak_lyd.wav','-af','highpass=f=75,afftdn=nr=10:nf=-40:tn=1,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=180:makeup=2.5,deesser=i=0.35','-ar','48000','-ac','1','-c:a','pcm_s24le','stemme.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','opptak_lyd.wav','-af','highpass=f=80,afftdn=nr=24:nf=-38:tn=1,agate=threshold=0.012:ratio=3:range=0.08:attack=5:release=250,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=180:makeup=2.5,deesser=i=0.35','-ar','48000','-ac','1','-c:a','pcm_s24le','stemme.wav'],check=True)
 x,sr=sf.read('stemme.wav',dtype='float32')
 def last(f):
     y,r=sf.read(VT+f,dtype='float32')
@@ -26,7 +26,7 @@ KNURV=[t for t,y in TYP.items() if y=='knurv']; SVEIP=[t for t,y in TYP.items() 
 POP=[212.5,213.4,214.3,215.6,239.2,501.2,568.8,662.4,707.0,710.9,903.0,924.9,2006.6]
 PLING=[909.2,926.0]
 KV=[last(f'knurv_ekte_{i}.wav') for i in (1,2,3)]   # lærerens eget opptak av et ark som krølles (2. desember 2026)
-spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(t,po,0.25,0) for t in POP]+[(t,pl,0.4,0) for t in PLING]+[(819.4,kn2,0.35,0),(566.6,sw,0.5,0)]
+spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(t,po,0.25,0) for t in POP]+[(t,pl,0.4,0) for t in PLING]+[(566.6,sw,0.5,0)]
 for t,y,v,fo in spor:
     i=max(0,int((M(t)-fo)*sr)); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v
 sf.write('opptak_lyd_fx.wav',x,sr,subtype='PCM_24'); print('ok')

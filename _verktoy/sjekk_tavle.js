@@ -27,7 +27,7 @@ const {chromium} = require('playwright'); const fs = require('fs'); const path =
     window.tx = function (s, x, y, sz, col, alpha = 1, skriv = 1, align = 'left') {
       const r = otx(s, x, y, sz, col, alpha, skriv, align);
       const a = alpha * g.globalAlpha * Math.min(1, skriv * 3);
-      if (a >= 0.35 && String(s).trim()) {
+      if (a >= 0.35 && String(s).trim() && !window.FLYGER) {   // FLYGER = tekst som bevisst flyr over tavla (f.eks. tall som raser inn i en matrise)
         const w = maal(s, sz); let x0 = x; if (align === 'center') x0 -= w / 2; if (align === 'right') x0 -= w;
         const m = g.getTransform();
         const P = [[x0, y - sz * 0.75], [x0 + w, y - sz * 0.75], [x0, y + sz * 0.22], [x0 + w, y + sz * 0.22]].map(([u, v]) => [m.a * u + m.c * v + m.e, m.b * u + m.d * v + m.f]);

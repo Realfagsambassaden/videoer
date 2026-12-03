@@ -1,6 +1,7 @@
 # Overganger i 1 s-pausene foran hvert nytt steg, lagt oppå den ferdige komposisjonen (dekker både tavla og læreren).
 # Tre typer, som skal varieres (læreren, 2. desember 2026): «knurv» – det siste bildet krølles sammen til en papirball som kastes ut;
 # «sveip» – en lysende grønn stripe sveiper over og tar med seg det gamle bildet; «svamp» – en svamp (_verktoy/svamp.png) vasker tavla.
+# «stegN» – et stort tall N zoomer ut over figuren, som blir stående (3. desember 2026).
 # Typen per pause står i OVERGANG i edl.py (nøkkel = kildestart for steget); ellers roteres typene.
 # Bruk (i arbeidsmappa): python3 overgang.py komp.mp4 kompK.mp4   (leser kart.json, filer.json og PAUSE/OVERGANG i edl.py)
 import json, os, sys, subprocess, numpy as np, cv2
@@ -18,7 +19,25 @@ cap=cv2.VideoCapture(INN)
 def bilde(i):
     cap.set(cv2.CAP_PROP_POS_FRAMES,i); ok,im=cap.read(); assert ok,i; return im
 ease=lambda x:0.5-0.5*np.cos(np.pi*np.clip(x,0,1))
+def stegtall(t0,mappe,tall):
+    # stort stegtall som fyller tavla og zoomer ut (trommeslag i fx.py). Figuren under blir stående – ingenting vaskes ut.
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    os.makedirs(mappe,exist_ok=True); i0=int(round(t0*FPS)); H,W=1080,1920
+    f=ImageFont.truetype('/home/claude/videoer/_verktoy/Montserrat-Black.ttf',900)
+    base=Image.new('RGBA',(900,1100),(0,0,0,0)); ImageDraw.Draw(base).text((450,560),tall,font=f,fill=(238,228,98,255),anchor='mm')
+    glod=base.filter(ImageFilter.GaussianBlur(40))
+    for fr in range(DUR):
+        s_=fr/FPS; u=min(1,s_/0.75); sk=2.2-1.75*(1-(1-u)**3)          # fra stor (fyller bildet) til liten
+        a=min(1,s_/0.06)*(1 if s_<0.55 else max(0,1-(s_-0.55)/0.4))
+        ut=Image.new('RGBA',(W,H),(0,0,0,0)); w,h=int(900*sk*0.75),int(1100*sk*0.75)
+        for lag_,al in ((glod,0.9),(base,1.0)):
+            im=lag_.resize((max(1,w),max(1,h)),Image.LANCZOS); A=np.array(im).astype(np.float32); A[...,3]*=a*al
+            ut.alpha_composite(Image.fromarray(A.clip(0,255).astype(np.uint8)),((W-w)//2,(H-h)//2-40))
+        arr=np.array(ut); arr=arr[...,[2,1,0,3]]; cv2.imwrite(f'{mappe}/{fr:03d}.png',arr)
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i',f'{mappe}/%03d.png','-c:v','qtrle','-pix_fmt','argb',f'{mappe}.mov'],check=True)
+    return i0
 def lag(t0,mappe,typ='knurv'):
+    if typ.startswith('steg'): return stegtall(t0,mappe,typ[4:])
     if typ!='knurv': return vask(t0,mappe,typ)
     os.makedirs(mappe,exist_ok=True); i0=int(round(t0*FPS))
     src=cv2.resize(bilde(i0-1),(HW,HH),interpolation=cv2.INTER_AREA)

@@ -10,7 +10,7 @@ for q,f in zip(k,F):
     a,b=q[0],q[1]; n=os.path.basename(f)
     if q[4]=='K': h,m=1080,1250
     elif n.startswith('x_') and False: h,m=1080,960   # (ingen slag i film 5: speedet bit i vanlig størrelse)
-    else: h,m=720,1540
+    else: h,m=740,1450   # lenger inn, så begge armene synes (læreren 3. desember 2026)
     # 1 s-pausene: læreren står (fryst) – hele bildet krølles sammen av knurv.py. Lange pauser (PAUSE): læreren skjult.
     P=PAUSE.get(round(float(n[2:9]),2),25) if n.startswith('p_') else 25
     start=a+P/25 if P>25 else a

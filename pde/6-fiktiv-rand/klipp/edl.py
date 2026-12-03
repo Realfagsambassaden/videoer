@@ -25,4 +25,4 @@ B=[
 (855.8,885.3,'3','§Neumann: lukk øynene, fiktiv rand, sentraldifferanse, fjern punktet – hokus pokus'),
 ]
 PAUSE={}
-OVERGANG={116.0:'sveip',320.0:'knurv',414.0:'svamp',560.16:'sveip',688.56:'knurv',759.6:'svamp',855.8:'sveip'}
+OVERGANG={116.0:'knurv',320.0:'sveip',414.0:'sveip',560.16:'sveip',688.56:'sveip',759.6:'sveip',855.8:'svamp'}  # sveip der ledningen blir stående (ingen vasking og nytegning – læreren 3. desember 2026)

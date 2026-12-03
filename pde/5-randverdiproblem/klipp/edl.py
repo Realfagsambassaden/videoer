@@ -16,18 +16,18 @@ B=[
 (479.9,492.2,'2','§steg 2: bytt u_xx med differansen'),
 (493.9,495.6,'2','§steg 3'),
 (515.5,529.5,'2','bytt lille u med store U'),
-(622.0,634.2,'2','§lo and behold – fire helt vanlige ligninger, én per indre punkt'),
+(622.0,634.2,'2','lo and behold – fire helt vanlige ligninger, én per indre punkt'),
 (634.5,638.7,'2','U₀ dukker opp i den første'),
 (643.0,651.8,'2','randverdien er kjent'),
-(703.3,722.1,'2','§hver ligning har ett punkt og to naboer – A·U = b'),
+(703.3,722.1,'2','hver ligning har ett punkt og to naboer – A·U = b'),
 (727.4,729.4,'2','matrisen A'),
 (729.9,748.6,'2','tridiagonal – løser vi i hodet'),
-(748.6,766.0,'X','tenker i hodet FART=4'),
+(748.6,766.0,'X','tenker i hodet FART=8'),
 (766.0,781.3,'3','§steg 4: ledningen henger ned'),
-(832.3,838.7,'3','§henter inn den eksakte løsningen'),
+(832.3,838.7,'3','henter inn den eksakte løsningen'),
 (852.2,858.9,'3','overensstemmelsen er perfekt'),
 (859.5,867.9,'3','spesialtilfelle – andregradspolynom; generelt et avvik'),
 (940.2,950.6,'3','§fire steg → ligningssystem, løst på et blunk'),
 ]
 PAUSE={}
-OVERGANG={48.4:'sveip',397.8:'knurv',479.92:'svamp',493.92:'sveip',622.0:'knurv',703.36:'svamp',766.0:'sveip',832.32:'knurv',940.2:'svamp'}
+OVERGANG={397.8:'steg1',479.92:'steg2',493.92:'steg3',766.0:'steg4',940.2:'svamp'}  # stegtall der figuren er den samme (læreren 3. desember 2026), svamp bare før oppsummeringen

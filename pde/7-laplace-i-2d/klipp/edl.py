@@ -25,4 +25,4 @@ B=[
 (1004.1,1010.8,'3','la deg ikke distrahere – prøv noen oppgaver'),
 ]
 PAUSE={}
-OVERGANG={210.16:'sveip',413.4:'svamp',497.2:'sveip',654.16:'knurv',703.8:'svamp',838.0:'sveip',918.72:'svamp',2006.24:'knurv'}
+OVERGANG={210.16:'sveip',413.4:'sveip',497.2:'knurv',654.16:'svamp',703.8:'knurv',838.0:'sveip',918.72:'svamp',2006.24:'knurv'}  # sveip der plata blir stående
