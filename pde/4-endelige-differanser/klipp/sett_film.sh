@@ -17,7 +17,7 @@ print(round(max($KS,t-0.08 if t<$KS+0.55 else t),2))")
 ffmpeg -v error -y -ss $K3 -i kompS.mp4 -ss $K3 -i opptak_lyd_fx.wav -map 0:v -map 1:a -vf setpts=PTS/$FART -af atempo=$FART -r 30 -c:v libx264 -crf 17 -preset veryfast -c:a pcm_s16le -ar 48000 -ac 2 s3b.mkv
 # fryst bilde (0.6 s, stille) tatt etter at tavla har tonet over til hoveddelen – ikke slutten av kaldstarten
 ffmpeg -v error -y -ss $K3 -i kompS.mp4 -frames:v 1 s2.png && ffmpeg -v error -y -loop 1 -framerate 30 -i s2.png -f lavfi -i anullsrc=r=48000:cl=stereo -t 0.6 -map 0:v -map 1:a -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -c:a pcm_s16le -ar 48000 -ac 2 s2.mkv
-ffmpeg -v error -y -i s2.mkv -i s3b.mkv -filter_complex '[0:v]format=yuv420p[a];[1:v]format=yuv420p[b];[a][0:a][b][1:a]concat=n=2:v=1:a=1[v][o]' -map '[v]' -map '[o]' -r 30 -c:v libx264 -crf 17 -preset veryfast -c:a pcm_s16le -ar 48000 -ac 2 s3.mkv  # 0.6 s stille før hoveddelen: overgangen fra introen skal ikke ta med starten av neste setning
+ffmpeg -v error -y -i s2.mkv -i s3b.mkv -filter_complex '[0:v]format=yuv420p[a];[1:v]format=yuv420p[b];[a][0:a][b][1:a]concat=n=2:v=1:a=1[v0][o0];[v0]tpad=stop_mode=clone:stop_duration=0.8[v];[o0]apad=pad_dur=0.8[o]' -map '[v]' -map '[o]' -r 30 -c:v libx264 -crf 17 -preset veryfast -c:a pcm_s16le -ar 48000 -ac 2 s3.mkv  # 0.6 s stille før hoveddelen: overgangen fra introen skal ikke ta med starten av neste setning
 cp $VT/ben/intro-ben-tavle.mkv s1.mkv; cp $VT/ben/outro-ben-tavle.mkv s4.mkv
 d() { ffprobe -v error -show_entries format=duration -of csv=p=0 $1; }
 d0=$(d s0.mkv); d1=$(d s1.mkv); d3=$(d s3.mkv)
