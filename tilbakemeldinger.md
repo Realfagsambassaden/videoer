@@ -1,5 +1,7 @@
 # Lærerens tilbakemeldinger (kopiert fra hans notater 3. desember 2026 – nyeste utkast øverst per film)
 
+Hvert `###` skiller ulike versjoner (utkast) av samme video. Det som går igjen fra versjon til versjon, er det viktigste å lære av.
+
 
 Video 4:
 Utkast 6:
