@@ -5,6 +5,7 @@ klipp.json: {"kilder": {navn: sti}, "biter": [...], "slutt": 2.8, "ut": "filnavn
 bit: {"k": kilde, "fra": s, "til": s, "fart": 1, "zoom": "none|punch|inn|ut|puls", "lyd": true,
       "utsnitt": null (stående kilde) | "boks" (liggende bilde på uskarp bakgrunn) | x (0–1, midten av stående utsnitt av liggende kilde),
       "skala": 1 (ekstra innzoom av utsnittet), "y": 0.5 (vertikal midte ved skala>1),
+      "vo": [kilde, fra, til] (voice-over; tekst/stempler da i taletid), "vofart",
       "tekst": [[t0, t1, "tekst"]] (kildetid), "stempler": [[t, "tekst", varighet_ut, stil]] (t i kildetid, varighet i sekunder i ferdig video)}
 Stiler: topp, midt, emoji, forklar, forklar2. Stempler med FAIL gir trombone, BOING/KRÆSJ/SPLÆSJ gir boing, ellers pop."""
 import json, subprocess, sys, os, numpy as np, soundfile as sf
@@ -22,6 +23,9 @@ def zoom(z, n):
 ut = 0.0; tekst = []; stempler = []; kutt = []
 for i, b in enumerate(C['biter']):
     src = C['kilder'][b['k']]; a, e, s = b['fra'], b['til'], b.get('fart', 1.0)
+    vo = b.get('vo')   # voice-over fra annen kilde: [kilde, fra, til]; bildet strekkes/krympes til talens lengde
+    if vo:
+        vs = b.get('vofart', C.get('vofart', 1.0)); s = (e - a) / ((vo[2] - vo[1]) / vs)
     n = int(round((e - a) / s * FPS)); d = n / FPS; W, H = dims(src)
     us = b.get('utsnitt'); sk = b.get('skala', 1.0)
     pre = f"setpts=(PTS-STARTPTS)/{s},fps={FPS},"
@@ -41,7 +45,10 @@ for i, b in enumerate(C['biter']):
         cw2, ch2 = int(cw / sk) // 2 * 2, int(ch / sk) // 2 * 2
         x0 = int(min(max(cx * W - cw2 / 2, 0), W - cw2)); y0 = int(min(max(b.get('y', 0.5) * H - ch2 / 2, 0), H - ch2))
         fc = f"[0:v]{pre}crop={cw2}:{ch2}:{x0}:{y0},scale=1080:1920,{zp},format=yuv420p[v]"
-    if b.get('lyd', True):
+    if vo:
+        af = (f"atempo={vs}," if vs != 1 else '') + "highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aresample=48000"
+        inn = ['-ss', str(a), '-t', str(e - a), '-i', src, '-ss', str(vo[1]), '-t', str(vo[2] - vo[1]), '-i', C['kilder'][vo[0]]]; amap = ['-map', '1:a']
+    elif b.get('lyd', True):
         af = (f"atempo={s}," if s != 1 else '') + "highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aresample=48000"
         inn = ['-ss', str(a), '-t', str(e - a), '-i', src]; amap = ['-map', '0:a']
         if 'lyd_fra' in b:   # voice-over: lyd fra et annet sted i kilden
@@ -51,7 +58,7 @@ for i, b in enumerate(C['biter']):
     af += f",apad,atrim=end={d}"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inn, '-filter_complex', fc, '-map', '[v]', *amap, '-frames:v', str(n), '-af', af, '-ac', '2', '-ar', '48000',
                     '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-c:a', 'pcm_s16le', f'tmp/bit{i:02d}.mkv'], check=True)
-    f = lambda T: ut + (T - a) / s
+    f = (lambda T: ut + (T - vo[1]) / vs) if vo else (lambda T: ut + (T - a) / s)   # tekst/stempler i taletid for voice-over
     for t0, t1, tt in b.get('tekst', []): tekst.append([round(f(t0), 3), round(min(f(t1), ut + d), 3), tt])
     for t0, tt, v, stil in b.get('stempler', []): stempler.append([round(f(t0), 3), round(min(v, ut + d - f(t0)), 2), tt, stil])
     kutt.append(round(ut, 3)); ut += d
