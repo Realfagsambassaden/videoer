@@ -98,5 +98,5 @@ sf.write('tmp/lyd.wav', np.clip(lyd[:int(L * sr)], -1, 1), sr)
 UT = C.get('ut', os.path.basename(os.path.abspath('.')) + '_tiktok.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'tmp/grunn.mkv', '-i', 'tmp/overlay.mov', '-i', 'tmp/lyd.wav', '-filter_complex',
                 "[0:v]tpad=stop_mode=clone:stop_duration=5[b];[b][1:v]overlay=shortest=1,format=yuv420p[v]", '-map', '[v]', '-map', '2:a',
-                '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'tmp/' + UT], check=True)
+                '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-maxrate', '8M', '-bufsize', '16M', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-movflags', '+faststart', 'tmp/' + UT], check=True)
 print('ferdig', UT, round(L, 2), 's')
