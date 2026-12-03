@@ -17,6 +17,7 @@ ffmpeg -v error -y -ss $K3 -i kompS.mp4 -ss $K3 -i opptak_lyd_fx.wav -map 0:v -m
 ffmpeg -v error -y -ss $K3 -i kompS.mp4 -frames:v 1 s2.png && ffmpeg -v error -y -loop 1 -framerate 30 -i s2.png -f lavfi -i anullsrc=r=48000:cl=stereo -t 0.6 -map 0:v -map 1:a -c:v libx264 -crf 17 -preset veryfast -pix_fmt yuv420p -c:a pcm_s16le -ar 48000 -ac 2 s2.mkv
 ffmpeg -v error -y -i s2.mkv -i s3b.mkv -filter_complex '[0:v]format=yuv420p[a];[1:v]format=yuv420p[b];[a][0:a][b][1:a]concat=n=2:v=1:a=1[v0][o0];[v0]tpad=stop_mode=clone:stop_duration=0.8[v];[o0]apad=pad_dur=0.8[o]' -map '[v]' -map '[o]' -r 30 -c:v libx264 -crf 17 -preset veryfast -c:a pcm_s16le -ar 48000 -ac 2 s3.mkv  # 0.6 s stille før hoveddelen: overgangen fra introen skal ikke ta med starten av neste setning
 cp $VT/ben/intro-ben-tavle.mkv s1.mkv; cp $VT/ben/outro-ben-tavle.mkv s4.mkv
+G=$(ffmpeg -nostdin -i s3.mkv -af ebur128 -f null - 2>&1 | grep -E "^ +I:" | tail -1 | awk '{print -14-$2}')   # fast forsterkning til −14 LUFS (lærerens krav: ingen bakgrunnsstøy)
 d() { ffprobe -v error -show_entries format=duration -of csv=p=0 $1; }
 d0=$(d s0.mkv); d1=$(d s1.mkv); d3=$(d s3.mkv)
 o0=$(python3 -c "print($d0-0.4)"); o2=$(python3 -c "print($d0-0.4+$d1-0.4)"); o3=$(python3 -c "print($d0-0.4+$d1-0.4+$d3-0.5)")
@@ -24,6 +25,6 @@ mi=$(python3 -c "print(int(($o0-0.3)*1000))")
 ffmpeg -v error -y -i s0.mkv -i s1.mkv -i s3.mkv -i s4.mkv -filter_complex "\
 [0:v][1:v]xfade=transition=fade:duration=0.4:offset=$o0[v1];[v1][2:v]xfade=transition=slideleft:duration=0.4:offset=$o2[v3];[v3][3:v]xfade=transition=fadeblack:duration=0.5:offset=$o3[v];\
 [0:a][1:a]acrossfade=d=0.4[a1];[a1][2:a]acrossfade=d=0.4:c1=nofade[a3];[a3][3:a]acrossfade=d=0.5[a4];\
-[a4]loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
+[a4]volume=${G}dB,alimiter=limit=0.85:level=false[a]" \
  -map "[v]" -map "[a]" -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart $UT
 d $UT

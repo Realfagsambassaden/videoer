@@ -222,7 +222,28 @@ Generelt: Bruk illustrasjoner og formler i stedet for mye tekst. Husk å bruke t
 5:35: Veldig fint, men nå er vel tegningen strengt tatt en Robinson? For det er T på venstreenden og  \nabla T på høyreenden i illustrasjonen. Men mulig jeg misforstår. Hvis jeg har rett: Bare endre til to isolerte ender i tegningen, eller kom på noe annet lurt
 6:17: bare klipp vekk etter kaffekoppen
 
+######################################################
+######################################################
 
+Video 5: Randverdiproblem
 
+### Utkast 3 (3. desember 2026)
+- [x] Prikkelyd/dunkelyd gjennom hele videoen (bakgrunnsstøy). Rettet i utkast 4: sterkere støyfjerning og støyport, fast forsterkning i stedet for loudnorm.
+- [x] «Randverdiproblem» klemt opp mot kartet. Generelt: luft mellom ting.
+- [x] Generelt: læreren for langt til høyre, så den ene armen ikke synes.
+- [x] 0:49: illustrer at utslaget er 0 (vannrett stiplet linje).
+- [x] 0:50: konstant krumning → et punkt med tangent som glir langs ledningen, u_xx = 2 står fast.
+- [x] 1:30: «4», ikke «fire», og ring rundt stegtallene.
+- [x] 1:41: tekst oppå tekst.
+- [x] 2:03: ikke vask ut og tegn det samme på nytt → stort stegtall med trommeslag.
+- [x] 2:43: piler, ikke streker. 2:39: plasser ligningene så pilene forstyrrer minst mulig.
+- [x] 2:45/2:52: ringen rundt U₀/U₅.
+- [x] 3:00: midtpunktet grønt.
+- [x] 3:17: «tridiagonal» klemt.
+- [x] 3:13: tenkingen for lang, boblen ikke over innhold, knakelyd, tallene raser inn i matrisa, «U =» med pling, matrisa står som løsning.
+- [x] 3:52 og 4:23: knirkelyden tatt bort.
+- [x] 3:57: den eksakte løsningen flyr inn med en gang, med komisk lyd, ikke oppå annet innhold.
+- [x] 3:58: «perfekt».
 
-
+### Utkast 2
+- [x] Åpningen henger igjen etter introen. Introen sier ingenting om hva filmen handler om.
