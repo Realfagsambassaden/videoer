@@ -32,6 +32,17 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 4. Lagre, skriv en melding i Source Control, **Commit** og **Sync Changes**.
 
 ## Lærerens stil
+- **Luft mellom ting (film 5, 3. desember 2026):** Ingenting skal klemmes opp mot kartet øverst eller mot annet innhold. Titler og sjekklister skal ha minst 40 px luft under kartet (y ≥ 150 for en tittel). Det skal se rolig ut, ikke krampaktig.
+- **Læreren lenger inn i bildet,** så begge armene synes når han gestikulerer (hoveddel: `midt` ≈ 1450, ikke 1540). Flytt heller tavleinnholdet til venstre enn å dekke det.
+- **Tall skrives med siffer:** «4 steg», ikke «fire steg». Stegene i en liste nummereres med sifre i ring.
+- **Overgang mellom steg der figuren er den samme:** ikke vask ut og tegn det samme på nytt. Bruk heller et stort stegtall («1», «2» …) som fyller tavla og zoomer ut, med et tungt trommeslag. Figuren blir stående. Vask/krøll bare når det kommer noe helt nytt.
+- **Forbindelser tegnes som piler, ikke streker,** og ligningene plasseres så pilene krysser minst mulig annet innhold.
+- **Ring rundt noe skal sitte rundt akkurat det** (f.eks. U₀ i ligningen). Sjekk det på stillbilder. Marker «ett punkt med sine to naboer» med det midterste punktet i grønt.
+- **Illustrer det som faktisk sies, riktig:** «utslaget er 0 ved stolpene» → vannrett stiplet linje på u = 0. «Konstant krumning» → et punkt med tangent som glir langs ledningen, mens u_xx = 2 står fast. Tenk gjennom hva illustrasjonen viser før den lages.
+- **Lange «tenkepauser» skal være korte og morsomme:** tenkeboblen skal ikke ligge over annet innhold. Tallene raser over skjermen og inn i matrisa, løsningen «U =» kommer med pling, og så går det rett videre.
+- **Ting læreren «vinker inn» kommer med en gang,** flyr inn med en komisk lyd og legges der det er ledig plass.
+- **Lyd:** Bakgrunnsstøy skal ikke høres. Bruk sterkere støyfjerning og en støyport i pausene (`fx.py`). Knirkelyden er dårlig og skal ikke brukes.
+- **Automatisk tavlesjekk før levering:** Kjør `node _verktoy/sjekk_tavle.js pde/<film>`. Den finner tekst oppå tekst, streker gjennom tekst, tekst klemt mot kartet og tekst bak læreren, og den skal være grønn før noe leveres.
 - **Kald start og intro (3. desember 2026, gjentatt fra film 3):**
   - Den kalde starten skal si eller vise hva filmen handler om (tittel/tema + en krok). En morsom bit uten tema er ikke nok.
   - Det som var på tavla i den kalde starten, skal være **borte** når hoveddelen begynner etter introen. Det gjelder også det fryste bildet før hoveddelen. Kaldstart-tavla skal være tonet helt ut før KS.

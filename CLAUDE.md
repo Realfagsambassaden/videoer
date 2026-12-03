@@ -56,7 +56,7 @@ Lever aldri et utkast før alt dette er sjekket. Skriv i svaret til læreren hva
 3. **Overganger:** Ta stillbilder fra den *ferdige* filen 0.5, 1.5 og 4 s etter hver overgang, også etter introen og det fryste bildet. Se etter at ingenting fra før overgangen står igjen, og kjør `node _verktoy/sjekk_overganger.js <film>`.
 4. **Kald start:** Den skal si hva filmen handler om, ingen setning skal høres både før og etter introen, og tavla skal være tom når hoveddelen begynner.
 5. **Kutt:** Bruk tale-til-tekst over hver skjøt i den ferdige lyden: ingen halve ord, ingen doble fraser, minst 0.5 s etter siste ord, og ingen rare lyder eller bevegelser uten tale.
-6. **Tavla:** Ta stillbilder av de travleste øyeblikkene. Sjekk at ingen tekst ligger oppå annen tekst, at rammene sitter, at ingenting ligger bak læreren, at det står lenge nok, og at det er faglig riktig.
+6. **Tavla:** Kjør `node _verktoy/sjekk_tavle.js <film>`. Den skal ikke finne noe: ingen tekst oppå tekst, ingen streker gjennom tekst, ingenting klemt mot kartet og ingenting bak læreren. Ta i tillegg stillbilder av de travleste øyeblikkene og av hvert tidspunkt læreren har kommentert. Sjekk at ingen tekst ligger oppå annen tekst, at rammene sitter, at ingenting ligger bak læreren, at det står lenge nok, og at det er faglig riktig.
 7. **Tid:** Hver ting skal komme når ordet sies eller litt etter, aldri før.
 
 ## Registrere en ferdig video (`ferdige.yml`)
