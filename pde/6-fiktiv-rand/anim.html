@@ -296,7 +296,7 @@ function del2(){ // 414–718: fiktivt punkt, speilbilde, ny ligning, matrisen
  tx('trikset',640,170,80,GUL,vis(414.2,456.5),pv(414.2,0.6),'center');
  // ledningen fortsetter forbi randen, til et fiktivt punkt U_−1
  const F6=fersk(416.0),fv=vis(F6,575.0);if(fv>0){g.save();g.globalAlpha=fv;g.setLineDash([12,10]);strek(XS(0),Yt,XS(-0.25),Yt,KRITT,5,pv(F6,1.0),1);g.restore()}
- const F7=fersk(423.0),fp=vis(F7,574.4);if(fp>0){const s=pop(F7)*(tv>M(572.2)?1-ease(pv(572.2,0.5)):1);if(s>0){g.save();g.globalAlpha=fp;g.setLineDash([6,6]);g.strokeStyle=GRA;g.lineWidth=5;g.beginPath();g.arc(XS(-0.25),Yt,16*s,0,7);g.stroke();g.restore();tx('U_{−1}',XS(-0.25),Yt+60,42,GRA,fp*s,1,'center');tx('(fiktiv)',XS(-0.25),Yt-40,36,GRA,vis(F7===423.0?440.4:F7,574.4)*s,1,'center')}}
+ const F7=fersk(423.0),fp=vis(F7,574.4);if(fp>0){const s=pop(F7)*(tv>M(572.2)?1-ease(pv(572.2,0.5)):1);if(s>0){g.save();g.globalAlpha=fp;g.setLineDash([6,6]);g.strokeStyle=GRA;g.lineWidth=5;g.beginPath();g.arc(XS(-0.25),Yt,16*s,0,7);g.stroke();g.restore();tx('U_{−1}',XS(-0.25),Yt+60,42,GRA,fp*s,1,'center');tx('(fiktiv)',XS(-0.25),Yt-40,36,GRA,vis(440.4,574.4,true)*s,1,'center')}}
  const ns=vis(445.0,456.5);if(ns>0){pil(XS(0)-14,Yt-30,XS(-0.25)+14,Yt-30,GUL,4,pv(445.0,0.4),ns,12);pil(XS(0)+14,Yt-30,XS(0.25)-14,Yt-30,GUL,4,pv(445.0,0.4),ns,12)}
  // sentraldifferanse i randpunktet
  {const v=vis(457.2,559.0);if(v>0){tx('sentraldifferanse i U_0',640,170,64,GRONN,v,pv(457.2,0.8),'center');
