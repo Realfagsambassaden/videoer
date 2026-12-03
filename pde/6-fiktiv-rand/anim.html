@@ -244,15 +244,19 @@ function matrise6(x,y,sz,a,tri=0,rad1=0){if(a<=0)return;const R=[];for(let i=0;i
  matrise(R,x,y,sz,KRITT,a,90);tx('·',x+390,y+sz*1.9,sz,KRITT,a);matrise([['U_0'],['U_1'],['U_2'],['U_3']].map(r=>[[r[0],TURKIS,1]]),x+430,y,sz,KRITT,a,150);
  tx('=',x+640,y+sz*1.9,sz,KRITT,a);matrise([['0.125'],['0.125'],['0.125'],['0.125']],x+700,y,sz,KRITT,a,150)}
 
-function kaldstart(){ // tv 0–9.96: «hva gjør vi når vi bare kjenner den deriverte på randen? … fortsetter litt forbi randen»
+function kaldstart(){ // tv 0–9.96: «Hva skal vi gjøre når vi bare kjenner den deriverte på randen? … Da later vi som at løsningen fortsetter litt forbi randen» – tittel og bilde sier hva filmen handler om
  if(tv>9.7)return;const a=Math.min(kl(tv/0.3),kl((9.6-tv)/0.4));  // helt borte før hoveddelen (KS = 9.96)
- const xs=x=>250+450*x,ys=u=>380-260*u;
- g.save();g.globalAlpha=a;strek(xs(1),340,xs(1),640,KRITT,9,1,1);strek(70,380,430,380,GRA,5,1,1);g.strokeStyle=ORANSJE;g.lineWidth=6;g.beginPath();g.arc(xs(0),380,16,0,7);g.stroke();
- g.strokeStyle=GRA;g.lineWidth=5;g.beginPath();for(let k=0;k<=40;k++){const x=k/40;const y=ys(x*x-1)-260*1;k?g.lineTo(xs(x),ys(x*x-1)-(380-ys(-1))+0):g.moveTo(xs(x),ys(x*x-1)-(380-ys(-1)))}g.restore();
- // pil u_x = 0 og spørsmålstegn
- const q=kl((tv-0.5)/0.3)*a;if(q>0){pil(xs(0)-80,380,xs(0)+80,380,ORANSJE,5,1,q,16);tx('u_x = 0',xs(0),300,56,ORANSJE,q,1,'center');tx('?',xs(0)-150,330,90,GUL,kl((tv-1.6)/0.3)*a,1,'center')}
- // stiplet forlengelse forbi randen
- const f=kl((tv-5.2)/1.2)*a;if(f>0){g.save();g.globalAlpha=f;g.setLineDash([12,10]);g.strokeStyle=KRITT;g.lineWidth=5;g.beginPath();for(let k=0;k<=20*kl((tv-5.2)/1.2);k++){const x=-k/20*0.35;const X=xs(x),Y=ys(x*x-1)-(380-ys(-1));k?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();g.restore();prikk(xs(-0.3),ys(0.09-1)-(380-ys(-1)),GRA,kl((tv-6.4)/0.3)*a,13)}}
+ {const k=kl((tv-0.2)/0.3),s=1+0.25*Math.sin(Math.PI*k);g.save();g.translate(450,140);g.scale(s,s);tx('Fiktiv rand',0,0,100,ORANSJE,a*k,1,'center');g.restore()}
+ const xs=x=>380+400*x,ys=u=>330-300*u;   // ring i x = 0 (u = −1), stolpe i x = 1 (u = 0)
+ const w=a*kl((tv-0.5)/0.4);
+ if(w>0){strek(xs(0)-50,ys(-1)+24,xs(0)+70,ys(-1)+24,GRA,6,1,w);strek(xs(1),ys(0),xs(1),ys(-1)+110,KRITT,8,1,w);strek(xs(1)-28,ys(0),xs(1)+28,ys(0),KRITT,8,1,w);
+  g.save();g.globalAlpha=w;g.strokeStyle=KRITT;g.lineWidth=5;g.beginPath();const fr=kl((tv-0.6)/1.0);for(let k=0;k<=Math.round(40*fr);k++){const x=k/40;k?g.lineTo(xs(x),ys(x*x-1)):g.moveTo(xs(x),ys(x*x-1))}g.stroke();
+  g.strokeStyle=ORANSJE;g.lineWidth=7;g.beginPath();g.arc(xs(0),ys(-1),20,0,7);g.stroke();g.restore();prikk(xs(1),ys(0),ORANSJE,w,13)}
+ // vi kjenner bare den deriverte på randen: u_x(0) = 0 (vannrett)
+ const q=a*kl((tv-2.2)/0.3);if(q>0){pil(xs(0)-70,ys(-1)-70,xs(0)+90,ys(-1)-70,ORANSJE,5,kl((tv-2.2)/0.5),q,16);tx('u_x(0) = 0',xs(0),ys(-1)-110,56,ORANSJE,q,1,'center');tx('u(0) = ?',xs(0),ys(-1)+90,50,TURKIS,a*kl((tv-3.4)/0.3),1,'center')}
+ // … later som om løsningen fortsetter forbi randen: stiplet forlengelse og et fiktivt punkt
+ const f=a*kl((tv-6.6)/0.3);if(f>0){const fr=kl((tv-6.6)/1.0);g.save();g.globalAlpha=f;g.setLineDash([12,10]);g.strokeStyle=GRA;g.lineWidth=5;g.beginPath();for(let k=0;k<=Math.round(20*fr);k++){const x=-k/20*0.45;k?g.lineTo(xs(x),ys(x*x-1)):g.moveTo(xs(x),ys(x*x-1))}g.stroke();
+  g.lineWidth=4;g.beginPath();g.arc(xs(-0.35),ys(0.1225-1),17,0,7);g.globalAlpha=f*kl((tv-7.6)/0.3);g.setLineDash([6,5]);g.fillStyle='#0d1110';g.fill();g.stroke();g.restore();tx('fiktiv',xs(-0.35)-20,ys(0.1225-1)+60,42,GRA,f*kl((tv-7.9)/0.3),1,'center')}}
 
 function del1(){ // 36–385: Dirichlet → Neumann, én ukjent til, naiv framoverdifferanse
  if(tv>M(413.0)+UT)return;
