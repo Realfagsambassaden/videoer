@@ -38,7 +38,7 @@ let tv=0; // videotid nå
 const UT=0.45; // innhold blir stående UT s etter t1 mens det glir/tones ut
 // 1 s-pausene foran hvert nytt steg (kilde: start, slutt). Der dekker overgang.py hele bildet; det som hører til forrige steg,
 // skal være borte bak overgangen (ellers står f.eks. NUMERIKK igjen når papiret er krøllet vekk).
-const PAUSER=[[47.4,48.4],[396.8,397.8],[478.92,479.92],[492.92,493.92],[621.0,622.0],[702.36,703.36],[765.0,766.0],[831.32,832.32],[939.2,940.2]];
+const PAUSER=[[396.8,397.8],[478.92,479.92],[492.92,493.92],[621.0,622.0],[702.36,703.36],[765.0,766.0],[831.32,832.32],[939.2,940.2]];
 function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
 function fersk(t0){let r=t0;for(const [pa,pb] of PAUSER)if(tv>=M(pa)-0.02&&M(pa)>M(r)-0.01)r=pb;return r}  // grunnfigur som tegnes på nytt etter hver overgang
 function FR(t,off=0){const r=fersk(t);return r===t?t:r+off}  // ny start etter siste overgang
@@ -245,18 +245,23 @@ function axb(x,y,sz,a,tri=0,Ucol=TURKIS,Utekst=null){if(a<=0)return;const R=[];f
  matrise([[Utekst?Utekst[0]:'U_1'],[Utekst?Utekst[1]:'U_2'],[Utekst?Utekst[2]:'U_3'],[Utekst?Utekst[3]:'U_4']].map(r=>[[r[0],Ucol,1]]),x+430,y,sz,KRITT,a,150);
  tx('=',x+640,y+sz*1.9,sz,KRITT,a);matrise([['0.08'],['0.08'],['0.08'],['0.08']],x+700,y,sz,KRITT,a,120)}
 
-function kaldstart(){ // kilde 743.9–748.6 (tv 0–4.68): læreren stor til høyre – «tar det i hodet»
- if(tv>4.9)return;const a=Math.min(kl(tv/0.3),kl((4.9-tv)/0.3));
- axb(80,420,58,a,kl((tv-0.6)/0.8));tankesky(520,200,1.0,kl((tv-2.2)/0.3)*a);tannhjul(500,190,40,tv*3,GUL,kl((tv-2.4)/0.3)*a);tannhjul(575,165,26,-tv*4.5,GUL,kl((tv-2.4)/0.3)*a);
- tx('?',650,230,90,GUL,kl((tv-3.4)/0.3)*a)}
+function kaldstart(){ // kilde 18.2–30.2 (tv 0–11.6): «Med endelige differanser kan vi bytte ut deriverte med differanser mellom nabopunkt. Og det kan vi nå bruke til å løse differensialligningen.» – sier hva filmen handler om
+ if(tv>11.4)return;const a=Math.min(kl(tv/0.3),kl((11.3-tv)/0.4));  // helt borte før hoveddelen (KS = 11.6)
+ {const s=pop(0.2);g.save();g.translate(450,150);g.scale(s,s);tx('Randverdiproblem',0,0,92,ORANSJE,a*kl((tv-0.2)/0.3),1,'center');g.restore()}
+ // deriverte → differanser mellom nabopunkter
+ const d=a*kl((tv-1.4)/0.4)*kl((8.6-tv)/0.5);
+ if(d>0){tx('u_{xx} ≈',250,345,60,KRITT,d,1,'right');brok([['U_{i+1} − 2U_{i} + U_{i−1}',GRONN]],[['h²',KRITT]],560,320,58,d,kl((tv-1.6)/1.2));
+  [0,1,2].forEach(k=>prikk(440+120*k,440-(k===1?30:0),k===1?GRONN:KRITT,d*kl((tv-4.2-0.25*k)/0.3),13))}
+ // … og løse en differensialligning: ledningen mellom to stolper, hvordan henger den?
+ const w=a*kl((tv-8.2)/0.4);
+ if(w>0){const x0=130,x1=770,y=330;strek(x0,y-30,x0,y+260,KRITT,6,1,w);strek(x1,y-30,x1,y+260,KRITT,6,1,w);strek(x0-30,y-30,x0+30,y-30,KRITT,6,1,w);strek(x1-30,y-30,x1+30,y-30,KRITT,6,1,w);
+  g.save();g.globalAlpha=w;g.strokeStyle=KRITT;g.lineWidth=4;g.beginPath();for(let k=0;k<=40;k++){const t=k/40,X=x0+(x1-x0)*t,Y=y+150*4*t*(1-t)*kl((tv-8.4)/0.8);k?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();g.restore();
+  tx('u(0) = 0',x0,y-60,42,ORANSJE,w*kl((tv-9.0)/0.3),1,'center');tx('u(1) = 0',x1,y-60,42,ORANSJE,w*kl((tv-9.0)/0.3),1,'center');
+  tx('u_{xx} = 2',450,y+330,56,KRITT,w*kl((tv-9.4)/0.3),1,'center');
+  const q=w*kl((tv-9.8)/0.3);if(q>0){const sc=1+0.2*Math.max(0,Math.sin(Math.PI*kl((tv-9.8)/0.6)));g.save();g.translate(450,y+130);g.scale(sc,sc);tx('?',0,30,110,GUL,q,1,'center');g.restore()}}}
 
 function del1(){ // 18–386: hva et randverdiproblem er, og oppskriften
  if(tv>M(397.0)+UT)return;
- // start: tittel + boksen for u_xx
- {const a=vis(18.3,47.4);if(a>0){const s=pop(18.3);g.save();g.translate(640,200);g.scale(s,s);tx('Randverdiproblem',0,0,110,ORANSJE,a,1,'center');g.restore();
-   const b=vis(20.5,47.4);if(b>0){const s2=pop(20.5);g.save();g.translate(640,520);g.scale(s2,s2);tx('u_{xx}(x_i) ≈',-300,25,76,KRITT,b,1,'right');brok([['U_{i+1} − 2U_{i} + U_{i−1}',GRONN]],[['h²',KRITT]],40,0,76,b,pv(20.5,1.2));g.restore();boks(60,400,1120,230,GRONN,b);
-     [0,1,2].forEach(k=>prikk(500+140*k,760-(k===1?40:0),k===1?GRONN:KRITT,b*vis(22.0,47.4),14))}
-   tx('→ løse differensialligninger',640,900,60,GUL,vis(26.8,47.4),pv(26.8,0.8),'center')}}
  // randverdiproblem med Dirichlet-betingelser: et intervall med kjent verdi i endene
  {const a=vis(48.6,367.0);if(a>0){tx('randverdiproblem',90,170,72,ORANSJE,a,pv(48.6,0.8));tx('Dirichlet-betingelser',700,170,56,ORANSJE,vis(52.5,367.0),pv(52.5,0.8));
    const L=vis(63.6,367.0);strek(X0,700,X1,700,KRITT,6,pv(63.6,0.8),L);[0,1].forEach(x=>{const r=vis(66.7,367.0);if(r>0){const s=pop(66.7+x*0.5)*(1+0.25*Math.sin(Math.max(0,tv-M(76.7))*8)*kl(1-(tv-M(76.7))/1.5)*(tv>M(76.7)?1:0));prikk(XS(x),700,ORANSJE,r,16*s);tx(x?'x = 1':'x = 0',XS(x),760,44,ORANSJE,r,1,'center')}});

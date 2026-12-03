@@ -2,8 +2,7 @@
 # § = nytt steg i manus: 1 s pause med overgang (overgang.py). Type: 'K' kald start, '1'–'3' delene, 'X' nøyaktige grenser.
 # X med «FART=k» i teksten speedes opp k ganger med stille lyd.
 B=[
-(743.9,748.6,'K','… som vi selvfølgelig lett tar i hodet – gi meg et lite sekund nå'),
-(18.2,30.2,'1','med endelige differanser … løse differensialligninger'),
+(18.2,30.2,'K','med endelige differanser … løse differensialligninger (kald start: sier hva filmen handler om)'),
 (48.3,80.3,'1','§randverdiproblem med Dirichlet-betingelser: intervall, kjenner funksjonen på randen'),
 (368.5,386.0,'1','strømledning mellom to stolper, avstand 1, u(0) = u(1) = 0'),
 (206.4,219.0,'1','krumningen er konstant: u_xx = 2'),
