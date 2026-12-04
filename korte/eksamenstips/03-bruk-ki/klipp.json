@@ -1,7 +1,7 @@
 {
- "ut": "eksamenstips03_bruk-ki.mp4",
+ "ut": "eksamenstips03_bruk-ki_skjerm.mp4",
  "kilder": {
-  "komp": "/home/claude/videoer/korte/eksamenstips/03-bruk-ki/komp.mov"
+  "komp": "/home/claude/videoer/korte/eksamenstips/03-bruk-ki/komp_skjerm.mov"
  },
  "sluttkort": "eksamen",
  "slutt": 1.8,
@@ -132,7 +132,7 @@
    "stempler": [
     [
      0.05,
-     "EKSAMENSTIPS #3 🤖",
+     "EKSAMENSTIPS #3",
      2.6,
      "topp"
     ],
