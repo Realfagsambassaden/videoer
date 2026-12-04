@@ -21,7 +21,7 @@ Tre idéer: (1) med en Neumann-betingelse er randverdien ukjent, så vi får én
 ### 1. Neumann: én ukjent til (0:00–0:55)
 *Kartet:* lyser på «RVP: ligningssystem».
 
-> Ta en slak ledning med jevnt fordelt last, så den andrederiverte er konstant: u x x lik to. Høyre ende er festet: u av én er null. Men i venstre ende glir ledningen fritt i en ring opp og ned langs en loddrett stang. Da vet vi ikke høyden der – bare at ledningen er vannrett: u x av null er null. Det kalles en Neumann-betingelse.
+> Ta en slak ledning med jevnt fordelt last, så den andrederiverte er konstant: u x x lik to. Høyre ende er festet: u av én er null. Men i venstre ende er ledningen festet i en lett ring som glir uten friksjon opp og ned langs en loddrett stang. Da vet vi ikke høyden der – bare at ledningen er vannrett: u x av null er null. Det kalles en Neumann-betingelse.
 
 > Nå er både randpunktet U null og de indre punktene ukjente. Vi har altså én ukjent mer enn før – og trenger én ligning til, i selve randpunktet. Den må komme fra randbetingelsen.
 
@@ -62,6 +62,6 @@ Tre idéer: (1) med en Neumann-betingelse er randverdien ukjent, så vi får én
 
 ---
 
-**Fysikken:** En friksjonsfri ring kan bare dytte vinkelrett på stanga. På en *loddrett* stang er kraften vannrett, så ledningen må gå vannrett ut fra ringen: u_x(0) = 0. (På en vannrett stang ville ledningen gått loddrett ut – feil i første versjon av manus.)
+**Fysikken:** En friksjonsfri ring kan bare dytte vinkelrett på stanga. På en *loddrett* stang er kraften vannrett, så ledningen må gå vannrett ut fra ringen: u_x(0) = 0. (På en vannrett stang ville ledningen gått loddrett ut – feil i første versjon av manus.) Ringen er lett (uten masse), så tyngden på ledningen drar den ned til ledningen ligger vannrett der; høyden u(0) er ukjent (blir −1 med u = x² − 1).
 
 **Tall (regnet i Python):** u_xx = 2, u_x(0) = 0, u(1) = 0 har eksakt løsning u = x² − 1. Fire intervaller, h = 0.25, ukjente U₀–U₃. Fiktiv rand (U₋₁ = U₁): randligningen 2U₁ − 2U₀ = 2h² = 0.125 gir U = −1, −0.9375, −0.75, −0.4375 = eksakt. Naiv framoverdifferanse (U₁ = U₀): U = −0.75, −0.75, −0.625, −0.375 – 0.25 feil i venstre ende, og feil i alle punktene. I kompendiet er den målte konvergensordenen ≈ 2 for fiktiv rand og ≈ 1 for framoverdifferansen.
