@@ -58,6 +58,7 @@ Lever aldri et utkast før alt dette er sjekket. Skriv i svaret til læreren hva
 5. **Kutt:** Bruk tale-til-tekst over hver skjøt i den ferdige lyden: ingen halve ord, ingen doble fraser, minst 0.5 s etter siste ord, og ingen rare lyder eller bevegelser uten tale.
 6. **Tavla:** Kjør `node _verktoy/sjekk_tavle.js <film>`. Den skal ikke finne noe: ingen tekst oppå tekst, ingen streker gjennom tekst, ingenting klemt mot kartet og ingenting bak læreren. Ta i tillegg stillbilder av de travleste øyeblikkene og av hvert tidspunkt læreren har kommentert. Sjekk at ingen tekst ligger oppå annen tekst, at rammene sitter, at ingenting ligger bak læreren, at det står lenge nok, og at det er faglig riktig.
 7. **Tid:** Hver ting skal komme når ordet sies eller litt etter, aldri før.
+8. **Faglig kontroll (læreren 4. desember 2026: «DU har ansvar for å sjekke at ting henger sammen faglig»):** Les transkripsjonen av den ferdige lyden og hver tekst på tavla som fagperson. Stemmer hver påstand (begreper, fysikk, fortegn, tall regnet i Python)? Det samme gjelder manus *før* læreren spiller inn. En feil i manus havner i opptaket og kan bare rettes med nytt opptak.
 
 ## Registrere en ferdig video (`ferdige.yml`)
 

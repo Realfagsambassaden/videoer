@@ -21,15 +21,15 @@ Tre idéer: (1) med en Neumann-betingelse er randverdien ukjent, så vi får én
 ### 1. Neumann: én ukjent til (0:00–0:55)
 *Kartet:* lyser på «RVP: ligningssystem».
 
-> Ta en slak ledning med jevnt fordelt last, så den andrederiverte er konstant: u x x lik to. Høyre ende er festet: u av én er null. Men i venstre ende glir ledningen fritt i en ring på en vannrett stang. Da vet vi ikke høyden der – bare at ledningen er vannrett: u x av null er null. Det kalles en Neumann-betingelse.
+> Ta en slak ledning med jevnt fordelt last, så den andrederiverte er konstant: u x x lik to. Høyre ende er festet: u av én er null. Men i venstre ende glir ledningen fritt i en ring opp og ned langs en loddrett stang. Da vet vi ikke høyden der – bare at ledningen er vannrett: u x av null er null. Det kalles en Neumann-betingelse.
 
 > Nå er både randpunktet U null og de indre punktene ukjente. Vi har altså én ukjent mer enn før – og trenger én ligning til, i selve randpunktet. Den må komme fra randbetingelsen.
 
 > Det enkleste er å bruke framoverdifferansen for u x: U én minus U null, delt på h, lik null. Men den er unøyaktig – og hvis løsningen vår blir dårlig på randen så blir hele løsningen gjerne dårlig.
 
-**[Du: venstre hånd som en ring som glir fram og tilbake på en stang. Ved «unøyaktig»: rynk på nesa.]**
+**[Du: venstre hånd som en ring som glir opp og ned langs en loddrett stang. Ved «unøyaktig»: rynk på nesa.]**
 *På skjermen:*
-1. Ledningen mellom en stolpe til høyre (oransje «u(1) = 0») og en ring på en vannrett stang til venstre (oransje «u_x(0) = 0», en liten vannrett pil ved ringen).
+1. Ledningen mellom en stolpe til høyre (oransje «u(1) = 0») og en ring på en loddrett stang til venstre (oransje «u_x(0) = 0», en liten vannrett pil ved ringen).
 2. Intervallet deles i fire (h = 0.25). Nå er også randpunktet x₀ turkis og tomt: «U₀ = ?».
 3. Framoverdifferansen bygges: «(U₁ − U₀)/h = 0». Løsningen tegnes (rød stiplet) oppå den eksakte parabelen (grønn): venstre ende står 0.25 for høyt. Lapp i gult: «feilen sprer seg».
 
@@ -61,5 +61,7 @@ Tre idéer: (1) med en Neumann-betingelse er randverdien ukjent, så vi får én
 *På skjermen:* Det grå fiktive punktet, en speilingspil og den grønne parabelen. Fysikkhjelp-logoen.
 
 ---
+
+**Fysikken:** En friksjonsfri ring kan bare dytte vinkelrett på stanga. På en *loddrett* stang er kraften vannrett, så ledningen må gå vannrett ut fra ringen: u_x(0) = 0. (På en vannrett stang ville ledningen gått loddrett ut – feil i første versjon av manus.)
 
 **Tall (regnet i Python):** u_xx = 2, u_x(0) = 0, u(1) = 0 har eksakt løsning u = x² − 1. Fire intervaller, h = 0.25, ukjente U₀–U₃. Fiktiv rand (U₋₁ = U₁): randligningen 2U₁ − 2U₀ = 2h² = 0.125 gir U = −1, −0.9375, −0.75, −0.4375 = eksakt. Naiv framoverdifferanse (U₁ = U₀): U = −0.75, −0.75, −0.625, −0.375 – 0.25 feil i venstre ende, og feil i alle punktene. I kompendiet er den målte konvergensordenen ≈ 2 for fiktiv rand og ≈ 1 for framoverdifferansen.

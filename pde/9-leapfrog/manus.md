@@ -23,7 +23,7 @@ Tre idéer: (1) sentraldifferansen for den andrederiverte i både rom og tid –
 ### 1. Sentraldifferanse i tid også (0:00–1:10)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> Bølgeligningen er u t t lik c i andre ganger u x x. Den har den andrederiverte i tid, ikke den førstederiverte – så Eulers metode passer ikke.
+> Bølgeligningen er u t t lik c i andre ganger u x x. Den har den andrederiverte i tid, ikke den førstederiverte – så Eulers metode passer ikke direkte.
 > Men vi har jo en god formel for andrederiverte! Vi bruker den samme sentraldifferansen to ganger: én gang i rommet og én gang i tiden.
 > Løser vi for den nye verdien, får vi: to ganger verdien nå, minus verdien forrige gang, pluss r i andre ganger differansen i rommet. Her er r lik c delta t delt på delta x.
 > Legg merke til at vi trenger *to* tidligere tidsnivåer: nå og forrige gang. Den nye verdien hopper over den gamle, som når barn leker bukken. Derfor heter metoden leapfrog.
