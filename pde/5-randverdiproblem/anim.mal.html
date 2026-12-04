@@ -328,7 +328,12 @@ function del2(){ // 397–748: de fire stegene
      if(glo){const wt=T.reduce((q,d)=>q+maal(d[0],SZ),0),x0=cx-wt/2;const ix=i===0?0:4;let xa=x0;for(let k=0;k<ix;k++)xa+=maal(T[k][0],SZ);const w=maal(T[ix][0],SZ);
        g.save();g.globalAlpha=vi;g.strokeStyle=ORANSJE;g.lineWidth=4;g.shadowColor=ORANSJE;g.shadowBlur=20;g.beginPath();g.ellipse(xa+w/2,y-SZ*0.32-SZ*0.28,w/2+16,SZ*0.8,0,0,7);g.stroke();g.restore()}
      // pil til punktet ligningen hører til
-     const lv=vis(631.4+i*0.25,703.0);if(lv>0){const [sx,sy]=i===0?[cx-120,y-62]:[cx+285,y-14];pil(sx,sy,XS((i+1)/5),Yt+88,GRA,3,pv(631.4+i*0.25,0.5),lv,14)}})}}
+     const lv=vis(631.4+i*0.25,703.0);if(lv>0){const fr=pv(631.4+i*0.25,0.5);
+       // ligning 1: rett pil fra venstre; ligning 2–4: krumme piler som bøyer ut til høyre rundt ligningene over (inni hverandre, krysser ikke)
+       if(i===0)pil(cx-120,y-62,XS(0.2),Yt+88,GRA,3,fr,lv,14);
+       // pila starter rett etter «= 2» i sin egen ligning (vannrett ut), og bøyer opp rundt ligningene over
+       else{const sx=cx+232,sy=y+2,ex=XS((i+1)/5)+(i===1?18:0),ey=Yt+92;
+         cpil(sx,sy,sx+[0,130,230,330][i],sy,ex+[0,170,180,200][i],ey+140,ex,ey,GRA,fr,lv,3)}}})}}
  // matriseform A·U = b, tridiagonal. Matrisa blir stående som løsning til den eksakte løsningen hentes inn.
  {const v=vis(713.0,832.3);if(v>0){const tri=ease(pv(730.2,0.8));const ferdig=tv>M(765.5);
    axb(150,620,52,v,tri,ferdig?GRONN:TURKIS,ferdig?UV.map(u=>u.toFixed(2).replace('-','−')):null);tx('A',330,960,60,KRITT,vis(727.6,832.3));tx(ferdig?'U =':'U',ferdig?700:715,960,60,ferdig?GRONN:TURKIS,vis(719.5,832.3));tx('b',890,960,60,KRITT,vis(713.0,832.3));
@@ -341,8 +346,12 @@ function del2(){ // 397–748: de fire stegene
      for(let k=0;k<4;k++)for(let j=0;j<3;j++){const q=(u*3+j/3+k*0.13)%1;const X=1215+(665-1215)*q,Y=235+(620+k*65-16-235)*q;
        const sif=(((Math.sin(Math.floor(tv*20)+k*7+j*3)*0.5)).toFixed(2)).replace('-','−');window.FLYGER=1;tx(sif,X,Y,40,GUL,v*Math.sin(Math.PI*q),1,'center');window.FLYGER=0}}}}
  // eksakt løsning: flyr inn med en gang læreren vinker den inn (fløyte i fx.py), stiplet gjennom punktene
- {const v=vis(832.7,939.0);if(v>0){g.save();g.globalAlpha=v;g.setLineDash([14,12]);g.strokeStyle=ORANSJE;g.lineWidth=5;g.beginPath();const fr=pv(832.9,0.7);for(let k=0;k<=60*fr;k++){const x=k/60;k?g.lineTo(XS(x),YS(x*(x-1))):g.moveTo(XS(x),YS(x*(x-1)))}g.stroke();g.restore();
-   const fl=ease(pv(832.7,0.4));tx('u = x(x − 1)',1500+(650-1500)*fl,650,58,ORANSJE,v,1,'center');
+ {const v=vis(837.1,939.0);if(v>0){
+   // plottes når læreren sier «plottet den eksakte løsningen» (852.8), med lysende tupp mens den tegnes
+   const fr=pv(852.8,1.6);if(fr>0){g.save();g.globalAlpha=v;g.setLineDash([14,12]);g.strokeStyle=ORANSJE;g.lineWidth=5;g.beginPath();let ex=0,ey=0;for(let k=0;k<=60*fr;k++){const x=k/60;ex=XS(x);ey=YS(x*(x-1));k?g.lineTo(ex,ey):g.moveTo(ex,ey)}g.stroke();g.restore();
+     const gl=fr<1?1:Math.max(0,1-(tv-M(852.8)-1.6)/0.6);if(gl>0){g.save();g.globalAlpha=v*gl;g.fillStyle='#fff3c4';g.shadowColor=ORANSJE;g.shadowBlur=40;g.beginPath();g.arc(ex,ey,13,0,7);g.fill();g.shadowBlur=20;g.fill();g.restore()}}
+   // flyr inn fra venstre når læreren «henter inn den eksakte løsningen» (fløyte i fx.py)
+   const fl=ease(pv(837.1,0.45));tx('u = x(x − 1)',-300+(650+300)*fl,650,58,ORANSJE,v,1,'center');
    if(vis(858.3,939.0)>0)stempel('PERFEKT ✓',1000,630,GRONN,858.3,939.0,56)}}
  // spesialtilfelle: andregradspolynom; generelt et avvik
  {const v=vis(860.3,939.0);if(v>0){tx('x² → helt eksakt',150,760,56,GRONN,v,pv(860.3,0.8));
@@ -353,7 +362,7 @@ function del2(){ // 397–748: de fire stegene
 function del3(){ // 939–951: oppsummering
  if(tv<M(939.0))return;const a=vis(940.3,null);
  const sc=pop(940.3);g.save();g.translate(640,300);g.scale(sc,sc);tx('4 steg',0,0,96,GUL,a,1,'center');g.restore();
- const st=['diskretiser','u_{xx} → differanse','u → U','løs'];st.forEach((s,i)=>{const t0=941.2+i*0.5;const v=vis(t0,null);if(v<=0)return;const y=420+i*90;g.save();g.globalAlpha=v;g.strokeStyle=GUL;g.lineWidth=4;g.beginPath();g.arc(265,y-20,28,0,7);g.stroke();g.restore();tx(String(i+1),265,y,48,GUL,v,1,'center');tx(s,320,y,60,KRITT,v);hake(940,y-20,v*vis(t0+0.3,null))});
+ const st=['diskretiser','u_{xx} → differanse','u → U','løs'];st.forEach((s,i)=>{const t0=941.2+i*0.5;const v=vis(t0,null);if(v<=0)return;const y=420+i*90;g.save();g.globalAlpha=v;g.strokeStyle=GUL;g.lineWidth=4;g.beginPath();g.arc(265,y-20,28,0,7);g.stroke();g.restore();tx(String(i+1),265,y,48,GUL,v,1,'center');if(s==='u → U'){let xx=320;[['u',ORANSJE],[' → ',KRITT],['U',TURKIS]].forEach(([d,c])=>{tx(d,xx,y,60,c,v);xx+=maal(d,60)})}else tx(s,320,y,60,KRITT,v);hake(940,y-20,v*vis(t0+0.3,null))});
  const ls=vis(944.6,null);if(ls>0){tx('→ ligningssystem',640,860,64,GRONN,ls,pv(944.6,0.8),'center')}
  const bl=vis(949.4,null);if(bl>0){blunk(1150,250,bl)}
  document.getElementById('fh').style.opacity=vis(949.8,null);

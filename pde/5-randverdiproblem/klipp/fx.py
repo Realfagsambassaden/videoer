@@ -26,7 +26,7 @@ STEG=[t for t,y in TYP.items() if y.startswith('steg')]; KNURV=[t for t,y in TYP
 POP=[18.3,20.5,66.7,67.2,215.2,226.3,276.5,287.0,290.8,316.3,405.85,406.2,406.55,406.9,407.45,407.7,407.95,408.2,411.4,628.4,628.95,629.5,630.05,643.6,648.0,730.4,941.2,941.7,942.2,942.7]
 PLING=[765.6,858.4]
 KV=[last(f'knurv_ekte_{i}.wav') for i in (1,2,3)]   # lærerens eget opptak av et ark som krølles (2. desember 2026)
-spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(t,po,0.25,0) for t in POP]+[(t,pl,0.4,0) for t in PLING]+[(t+0.02,tr,0.9,0) for t in STEG]+[(748.7,knk,0.6,0),(832.7,fl,0.45,0)]
+spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(t,po,0.25,0) for t in POP]+[(t,pl,0.4,0) for t in PLING]+[(t+0.02,tr,0.9,0) for t in STEG]+[(748.7,knk,0.6,0),(837.1,fl,0.45,0)]
 for t,y,v,fo in spor:
     i=max(0,int((M(t)-fo)*sr)); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v
 sf.write('opptak_lyd_fx.wav',x,sr,subtype='PCM_24'); print('ok')

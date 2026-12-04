@@ -3,6 +3,15 @@
 Hvert `###` skiller ulike versjoner (utkast) av samme video. Det som går igjen fra versjon til versjon, er det viktigste å lære av.
 
 
+Video 5 (Randverdiproblem):
+Utkast 4 (4. desember 2026):
+- [x] Krumningen er ikke konstant, men jeg sier det. Svikt i faglig kontroll. (manus rettet; venter på nytt opptak av setningen)
+- [x] 2:43: Pila fra ligning 2 starter ikke på den ligningen den skal. (pilene starter nå rett etter «= 2» i sin egen ligning og bøyer rundt ligningene over)
+- [x] 3:51: Det er NÅ den eksakte løsningen skal komme inn (fra venstre).
+- [x] 3:53: Det er nå den skal plottes, lysende i starten, så vi ser at den plottes.
+- [x] 4:13: u → U: bruk fargekoden oransje og turkis som før.
+###
+
 Video 4:
 Utkast 6:
 Jeg synes ikke du hører etter på hva jeg sier nå! Skjerp deg!
