@@ -19,8 +19,8 @@ canvas{position:absolute;left:0;top:0}
 <div id="sone"></div>
 <div style="position:absolute;left:-999px;font-family:AD">Aa λξη</div><div style="position:absolute;left:-999px;font:900 20px Mont">Aa</div>
 <script>
-const KART=[[0, 12.8, 66.6, 79.4, "K"], [12.8, 36.08, 85.6, 108.88, "1"], [36.08, 58.76, 209.16, 231.84, "1"], [58.76, 70.36, 238.64, 250.24, "1"], [70.36, 73.0, 252.92, 255.56, "1"], [73.0, 79.24, 412.88, 419.12, "2"], [79.24, 80.28, 419.64, 420.68, "2"], [80.28, 86.56, 421.12, 427.4, "2"], [86.56, 92.0, 431.4, 436.84, "2"], [92.0, 101.44, 437.36, 446.8, "2"], [101.44, 102.72, 345.84, 347.12, "2"], [102.72, 113.96, 496.2, 507.44, "2"], [113.96, 127.52, 557.6, 571.16, "2"], [127.52, 130.8, 571.84, 575.12, "2"], [130.8, 133.16, 575.72, 578.08, "2"], [133.16, 135.52, 653.16, 655.52, "2"], [135.52, 145.68, 655.92, 666.08, "2"], [145.68, 156.44, 666.56, 677.32, "2"], [156.44, 161.72, 677.88, 683.16, "2"], [161.72, 166.4, 688.2, 692.88, "2"], [166.4, 177.12, 702.8, 713.52, "3"], [177.12, 189.32, 757.0, 769.2, "3"], [189.32, 206.36, 776.24, 793.28, "3"], [206.36, 211.32, 810.72, 815.68, "3"], [211.32, 212.4, 819.32, 820.4, "3"], [212.4, 222.32, 837.0, 846.92, "3"], [222.32, 226.72, 848.4, 852.8, "3"], [226.72, 234.44, 873.8, 881.52, "3"], [234.44, 241.08, 899.92, 906.56, "3"], [241.08, 246.24, 907.44, 912.6, "3"], [246.24, 254.76, 917.72, 926.24, "3"], [254.76, 260.36, 946.48, 952.08, "3"], [260.36, 280.12, 2005.24, 2025.0, "3"], [280.12, 280.28, 1004.4, 1004.56, "3"], [280.28, 281.48, 1006.28, 1007.48, "3"]], TEMPO=1;
-const LENGDE=281.48;
+const KART=[[0, 12.8, 66.6, 79.4, "K"], [12.8, 36.08, 85.6, 108.88, "1"], [36.08, 58.76, 209.16, 231.84, "1"], [58.76, 70.36, 238.64, 250.24, "1"], [70.36, 73.0, 252.92, 255.56, "1"], [73.0, 79.24, 412.88, 419.12, "2"], [79.24, 80.28, 419.64, 420.68, "2"], [80.28, 86.56, 421.12, 427.4, "2"], [86.56, 92.0, 431.4, 436.84, "2"], [92.0, 101.44, 437.36, 446.8, "2"], [101.44, 102.72, 345.84, 347.12, "2"], [102.72, 113.96, 496.2, 507.44, "2"], [113.96, 127.52, 557.6, 571.16, "2"], [127.52, 130.8, 571.84, 575.12, "2"], [130.8, 133.16, 575.72, 578.08, "2"], [133.16, 135.52, 653.16, 655.52, "2"], [135.52, 145.68, 655.92, 666.08, "2"], [145.68, 156.44, 666.56, 677.32, "2"], [156.44, 161.72, 677.88, 683.16, "2"], [161.72, 166.4, 688.2, 692.88, "2"], [166.4, 177.12, 702.8, 713.52, "3"], [177.12, 189.32, 757.0, 769.2, "3"], [189.32, 206.36, 776.24, 793.28, "3"], [206.36, 211.32, 810.72, 815.68, "3"], [211.32, 212.4, 819.32, 820.4, "3"], [212.4, 222.32, 837.0, 846.92, "3"], [222.32, 226.72, 848.4, 852.8, "3"], [226.72, 234.44, 873.8, 881.52, "3"], [234.44, 239.64, 3453.12, 3458.32, "3"], [239.64, 244.76, 907.48, 912.6, "3"], [244.76, 253.28, 917.72, 926.24, "3"], [253.28, 258.88, 946.48, 952.08, "3"], [258.88, 268.52, 2005.24, 2014.88, "3"], [268.52, 295.72, 3556.88, 3584.08, "3"], [295.72, 305.56, 2015.08, 2024.92, "3"], [305.56, 305.72, 1004.4, 1004.56, "3"], [305.72, 306.92, 1006.28, 1007.48, "3"]], TEMPO=1;
+const LENGDE=306.92;
 // kildetid → videotid
 function M(T){for(const pass of [0,1])for(const [a,b,c,d,s] of KART){if(s==='K'||(pass===0)===(s==='X'))continue;if(T>=c&&T<=d)return (a+(T-c)*(b-a)/(d-c))/TEMPO}
  let best=null;for(const [a,b,c,d,s] of KART){if(s==='B')continue;if(c>T&&(!best||c<best[2]))best=[a,b,c]}return best?best[0]/TEMPO:LENGDE;}
@@ -380,10 +380,10 @@ function del2(){ // 412.4–653: gjennomsnittet, ingen topper; A·U = b og den e
    const l=vis(560.6,566.3);if(l>0){pil(x0,y0+S+40,x0+S,y0+S+40,GUL,3,pv(560.6,0.5),l,12);pil(x0+S,y0+S+40,x0,y0+S+40,GUL,3,pv(560.6,0.5),l,12);tx('100',x0+S/2,y0+S+90,46,GUL,l,1,'center');
      pil(x0-40,y0,x0-40,y0+S,GUL,3,pv(561.2,0.5),vis(561.2,566.3),12);pil(x0-40,y0+S,x0-40,y0,GUL,3,pv(561.2,0.5),vis(561.2,566.3),12);tx('100',x0-56,y0+S/2+16,46,GUL,vis(561.2,566.3),1,'right')}}
   // U-søylen: punktene fra plata flyr inn og stables
-  const uv=vis(564.4,653.16);if(uv>0){const fyll=ease(pv(564.4,1.6));
+  const uv=vis(564.4,653.16);if(uv>0){const fyll=ease(pv(564.4,1.0));
    g.save();g.globalAlpha=uv;g.strokeStyle=KRITT;g.lineWidth=5;g.beginPath();g.moveTo(UX+10,UY-10);g.lineTo(UX-6,UY-10);g.lineTo(UX-6,UY+UH+10);g.lineTo(UX+10,UY+UH+10);g.moveTo(UX+UW-10,UY-10);g.lineTo(UX+UW+6,UY-10);g.lineTo(UX+UW+6,UY+UH+10);g.lineTo(UX+UW-10,UY+UH+10);g.stroke();
    g.fillStyle=TURKIS;const NN=60;for(let k=0;k<NN*fyll;k++){g.fillRect(UX+10,UY+k*UH/NN+2,UW-20,UH/NN-4)}g.restore();
-   if(fyll<1){window.FLYGER=1;for(let k=0;k<24;k++){const q=kl((tv-M(564.4)-k*0.05)/0.7);if(q<=0||q>=1)continue;const sx=x0+S*((k*7)%10+0.5)/10,sy=y0+S*((k*3)%10+0.5)/10,ex=UX+UW/2,ey=UY+UH*(k/24);const e=ease(q);prikk(sx+(ex-sx)*e,sy+(ey-sy)*e-120*Math.sin(Math.PI*e),TURKIS,uv,7)}window.FLYGER=0}
+   if(fyll<1){window.FLYGER=1;for(let k=0;k<24;k++){const q=kl((tv-M(564.4)-k*0.025)/0.45);if(q<=0||q>=1)continue;const sx=x0+S*((k*7)%10+0.5)/10,sy=y0+S*((k*3)%10+0.5)/10,ex=UX+UW/2,ey=UY+UH*(k/24);const e=ease(q);prikk(sx+(ex-sx)*e,sy+(ey-sy)*e-120*Math.sin(Math.PI*e),TURKIS,uv,7)}window.FLYGER=0}
    tx('U',UX+UW/2,UY-36,60,TURKIS,uv,1,'center');
    const ul=vis(565.0,566.3);if(ul>0){tx('100 · 100',UX-40,UY+UH/2-20,52,GUL,ul,pv(565.0,0.5),'right');tx('= 10⁴ ukjente',UX-40,UY+UH/2+50,52,GUL,ul,pv(565.4,0.6),'right')}
    const un=vis(567.0,653.16);if(un>0)tx('10⁴',UX+UW/2,UY+UH+70,44,GUL,un,1,'center')}
@@ -446,7 +446,7 @@ function del5(){ // 837–917: Gauss-Seidel – nye verdier med en gang
  tx('Jacobi',A+S/2,Y0+S+60,44,GRA,j,1,'center');tx('Gauss-Seidel',B+S/2,Y0+S+60,44,GRONN,a,1,'center');
  tx('runde 1',640,265,48,GUL,vis(843.0,917.72),1,'center');
  const ned=vis(877.6,917.72);if(ned>0)pil(B+S+70,Y0+30,B+S+70,Y0+S-20,GRONN,6,pv(877.6,1.0),ned,18);
- if(vis(903.0,917.72)>0)stempel('≈ 2× raskere',640,975,GRONN,903.0,917.72,52);lapp('for problemer som dette',470,1055,GRA,903.6,917.72,36);
+ if(vis(3456.3,917.72)>0)stempel('≈ 2× raskere',640,975,GRONN,3456.3,917.72,52);lapp('for problemer som dette',470,1055,GRA,3453.5,917.72,36);
  const c1=vis(910.2,917.72),c2=vis(909.2,917.72);tx('28 runder',A+S/2,Y0+S+140,58,GRA,c1,pv(910.2,0.5),'center');tx('15 runder',B+S/2,Y0+S+140,58,GRONN,c2,pv(909.2,0.5),'center');hake(B+S/2+170,Y0+S+118,vis(909.8,917.72));
 }
 
@@ -471,7 +471,11 @@ function del7(){ // 2005–1011: oppsummering – punktene prater med naboene (�
  const N=[[X-D,Y],[X+D,Y],[X,Y-D],[X,Y+D]];
  for(const [nx,ny] of N){strek(X,Y,nx,ny,GRONN,4,pv(2007.4,0.6),a*0.7);prikk(nx,ny,TURKIS,a,22)}prikk(X,Y,GRONN,a,28);
  const f=vis(2008.6,null);if(f>0){tx('U =',700,Y+18,60,KRITT,f,pv(2008.6,0.4),'right');brok([['V + Ø + S + N',KRITT]],[['4',KRITT]],915,Y,54,f,pv(2009.0,0.9))}
- lapp('gjennomsnittet av fire naboer',110,880,GUL,2009.8,null,46);lapp('5-punktsformelen',890-maal('5-punktsformelen',44)/2,450,GRONN,2008.8,null,44);
+ lapp('gjennomsnittet av fire naboer',110,880,GUL,2009.8,null,46);// det rene gjennomsnittet gjelder bare Laplace – metoden virker også ellers (nytt opptak 4. desember 2026)
+ lapp('bare for Laplace!',700,880,ORANSJE,3562.0,null,46);
+ lapp('kildeledd / andre koeffisienter → litt annet uttrykk',110,960,GRA,3565.0,null,38);
+ lapp('Jacobi og Gauss–Seidel: samme metode',110,1035,GRONN,3572.0,null,40);
+ lapp('5-punktsformelen',890-maal('5-punktsformelen',44)/2,450,GRONN,2008.8,null,44);
  // pratingen: hvert punkt har sin egen boblepass (over/ved siden av punktet), og punktene snakker etter tur
  const P=[[X+60,Y-40],[N[0][0],N[0][1]-40],[N[1][0],N[1][1]-40],[N[2][0]+80,N[2][1]-10],[N[3][0]+80,N[3][1]-10]];
  if(tv>M(2015.4)){const ord=['hei!','25?','…','ja!','bla','bla bla','hmm','enig','bla'];const s=tv-M(2015.4);const fart=tv>M(2022.0)?0.35:0.7;const n=Math.floor(s/fart);

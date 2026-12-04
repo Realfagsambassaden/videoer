@@ -23,10 +23,10 @@ kv,fa,bo,sw,kn2=last('knurv.wav'),last('fall.wav'),last('boing.wav'),last('svisj
 exec(open(__file__.rsplit('/',1)[0]+'/edl.py').read())
 TYP={round(a-1.0,2):t for a,t in OVERGANG.items()}
 KNURV=[t for t,y in TYP.items() if y=='knurv']; SVEIP=[t for t,y in TYP.items() if y=='sveip']; SVAMP=[t for t,y in TYP.items() if y=='svamp']
-POP=[212.5,213.4,214.3,215.6,239.2,501.2,568.8,662.4,707.0,710.9,903.0,924.9,2006.6]
+POP=[212.5,213.4,214.3,215.6,239.2,501.2,569.6,662.4,707.0,710.9,3456.3,924.9,2006.6,3562.0]
 PLING=[909.2,926.0]
 KV=[last(f'knurv_ekte_{i}.wav') for i in (1,2,3)]   # lærerens eget opptak av et ark som krølles (2. desember 2026)
-spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(t,po,0.25,0) for t in POP]+[(t,pl,0.4,0) for t in PLING]+[(566.6,sw,0.5,0)]
+spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(t,po,0.25,0) for t in POP]+[(t,pl,0.4,0) for t in PLING]+[(566.9,sw,0.5,0)]
 for t,y,v,fo in spor:
     i=max(0,int((M(t)-fo)*sr)); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v
 sf.write('opptak_lyd_fx.wav',x,sr,subtype='PCM_24'); print('ok')

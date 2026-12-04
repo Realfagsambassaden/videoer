@@ -446,7 +446,7 @@ function del5(){ // 837–917: Gauss-Seidel – nye verdier med en gang
  tx('Jacobi',A+S/2,Y0+S+60,44,GRA,j,1,'center');tx('Gauss-Seidel',B+S/2,Y0+S+60,44,GRONN,a,1,'center');
  tx('runde 1',640,265,48,GUL,vis(843.0,917.72),1,'center');
  const ned=vis(877.6,917.72);if(ned>0)pil(B+S+70,Y0+30,B+S+70,Y0+S-20,GRONN,6,pv(877.6,1.0),ned,18);
- if(vis(903.0,917.72)>0)stempel('≈ 2× raskere',640,975,GRONN,903.0,917.72,52);lapp('for problemer som dette',470,1055,GRA,903.6,917.72,36);
+ if(vis(3456.3,917.72)>0)stempel('≈ 2× raskere',640,975,GRONN,3456.3,917.72,52);lapp('for problemer som dette',470,1055,GRA,3453.5,917.72,36);
  const c1=vis(910.2,917.72),c2=vis(909.2,917.72);tx('28 runder',A+S/2,Y0+S+140,58,GRA,c1,pv(910.2,0.5),'center');tx('15 runder',B+S/2,Y0+S+140,58,GRONN,c2,pv(909.2,0.5),'center');hake(B+S/2+170,Y0+S+118,vis(909.8,917.72));
 }
 
@@ -471,7 +471,11 @@ function del7(){ // 2005–1011: oppsummering – punktene prater med naboene (�
  const N=[[X-D,Y],[X+D,Y],[X,Y-D],[X,Y+D]];
  for(const [nx,ny] of N){strek(X,Y,nx,ny,GRONN,4,pv(2007.4,0.6),a*0.7);prikk(nx,ny,TURKIS,a,22)}prikk(X,Y,GRONN,a,28);
  const f=vis(2008.6,null);if(f>0){tx('U =',700,Y+18,60,KRITT,f,pv(2008.6,0.4),'right');brok([['V + Ø + S + N',KRITT]],[['4',KRITT]],915,Y,54,f,pv(2009.0,0.9))}
- lapp('gjennomsnittet av fire naboer',110,880,GUL,2009.8,null,46);lapp('5-punktsformelen',890-maal('5-punktsformelen',44)/2,450,GRONN,2008.8,null,44);
+ lapp('gjennomsnittet av fire naboer',110,880,GUL,2009.8,null,46);// det rene gjennomsnittet gjelder bare Laplace – metoden virker også ellers (nytt opptak 4. desember 2026)
+ lapp('bare for Laplace!',700,880,ORANSJE,3562.0,null,46);
+ lapp('kildeledd / andre koeffisienter → litt annet uttrykk',110,960,GRA,3565.0,null,38);
+ lapp('Jacobi og Gauss–Seidel: samme metode',110,1035,GRONN,3572.0,null,40);
+ lapp('5-punktsformelen',890-maal('5-punktsformelen',44)/2,450,GRONN,2008.8,null,44);
  // pratingen: hvert punkt har sin egen boblepass (over/ved siden av punktet), og punktene snakker etter tur
  const P=[[X+60,Y-40],[N[0][0],N[0][1]-40],[N[1][0],N[1][1]-40],[N[2][0]+80,N[2][1]-10],[N[3][0]+80,N[3][1]-10]];
  if(tv>M(2015.4)){const ord=['hei!','25?','…','ja!','bla','bla bla','hmm','enig','bla'];const s=tv-M(2015.4);const fart=tv>M(2022.0)?0.35:0.7;const n=Math.floor(s/fart);

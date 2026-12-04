@@ -269,14 +269,14 @@ function del1(){ // 18–386: hva et randverdiproblem er, og oppskriften
    const L=vis(63.6,367.0);strek(X0,700,X1,700,KRITT,6,pv(63.6,0.8),L);[0,1].forEach(x=>{const r=vis(66.7,367.0);if(r>0){const s=pop(66.7+x*0.5)*(1+0.25*Math.sin(Math.max(0,tv-M(76.7))*8)*kl(1-(tv-M(76.7))/1.5)*(tv>M(76.7)?1:0));prikk(XS(x),700,ORANSJE,r,16*s);tx(x?'x = 1':'x = 0',XS(x),760,44,ORANSJE,r,1,'center')}});
    lapp('kjenner funksjonen på randen',380,620,ORANSJE,67.5,367.0,44)}}
  // strømledningen
- {const a=vis(368.8,397.0);if(a>0){const kom=ease(pv(206.6,0.8));
+ {const a=vis(368.8,397.0);if(a>0){const kom=ease(pv(3029.4,0.8));
    stolper(a,1,pv(368.8,1.2));
    const e=vis(373.4,397.0);if(e>0){pil(X0+20,610,X1-20,610,KRITT,4,pv(373.4,0.5),e,16);pil(X1-20,610,X0+20,610,KRITT,4,pv(373.4,0.5),e,16);tx('1',650,665,56,KRITT,e,1,'center')}
    const z=vis(383.8,397.0);if(z>0){g.save();g.globalAlpha=z;g.setLineDash([16,12]);g.strokeStyle=GUL;g.lineWidth=4;g.beginPath();g.moveTo(X0,Yt);g.lineTo(X0+(X1-X0)*pv(383.8,0.8),Yt);g.stroke();g.restore();tx('u = 0',XS(0.5),Yt-22,44,GUL,z,pv(384.2,0.5),'center')}
    const r=vis(379.6,397.0);if(r>0){tx('u(0) = 0',X0,Yt-80,52,ORANSJE,r,pv(379.6,0.6),'center');tx('u(1) = 0',X1,Yt-80,52,ORANSJE,vis(381.5,397.0),pv(381.5,0.6),'center')}}}
  // krumningen er konstant: u_xx = 2 – og hele randverdiproblemet i en grønn boks (stort, nederst)
- {const a=vis(207.0,316.0);if(a>0){const ky=vis(209.0,316.0);
-   if(ky>0){const x=0.5+0.38*Math.sin((tv-M(209.0))*0.9),X=XS(x),Y=YS(x*(x-1));const dx=X1-X0,dy=-600*(2*x-1),L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+ {const a=vis(3029.6,316.0);if(a>0){const ky=vis(3032.0,316.0);
+   if(ky>0){const x=0.5+0.38*Math.sin((tv-M(3032.0))*0.9),X=XS(x),Y=YS(x*(x-1));const dx=X1-X0,dy=-600*(2*x-1),L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
      strek(X-120*ux,Y-120*uy,X+120*ux,Y+120*uy,GUL,4,1,ky);prikk(X,Y,GUL,ky,13);tx('u_{xx} = 2',X,Y+70,44,GUL,ky,1,'center')}
    const u2=vis(215.2,316.0);if(u2>0){const s=pop(215.2);g.save();g.translate(650,815);g.scale(s,s);tx('u_{xx} = 2',0,0,110,KRITT,u2,1,'center');g.restore()}
    const rv=vis(226.3,316.0);if(rv>0){boks(300,700,700,320,GRONN,rv);tx('u(0) = 0,  u(1) = 0',650,960,56,ORANSJE,rv,pv(226.3,0.8),'center')}}}
