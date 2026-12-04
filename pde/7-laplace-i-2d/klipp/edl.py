@@ -5,7 +5,7 @@ B=[
 (85.5,108.9,'1','§en ekte PDE: x- og y-retning; Laplace: u_xx + u_yy = 0'),
 (210.1,231.9,'1','§oppskriften som før: rutenett med avstand h, bytt u_xx og u_yy med differanser'),
 (238.6,255.6,'1','legger sammen: fempunktsformelen – fire naboer'),
-(413.3,427.4,'2','§noe vakkert: U_ij = en fjerdedel av summen av naboene'),
+(413.3,427.4,'2','§da sier fempunktsformelen noe vakkert: U_ij = en fjerdedel av summen av naboene («Ja,» kuttes bort i lag_biter via START)'),
 (431.4,446.8,'2','gjennomsnittet av naboene – ingen topper eller bunner inne i plata'),
 (345.8,347.1,'2','vakkert, eller hva?'),
 (497.2,507.5,'2','§i prinsippet: A·U = b'),
@@ -21,8 +21,10 @@ B=[
 (899.9,912.6,'3','dobbelt så raskt: femten mot 28'),
 (918.7,926.3,'3','§midtpunktet: 25 grader'),
 (946.4,952.1,'3','gjennomsnittet av de fire kantene'),
-(2006.2,2031.7,'3','§i 2D: hvert punkt er gjennomsnittet av fire naboer – som en god nordmann – syforeningen'),
-(1004.1,1010.8,'3','la deg ikke distrahere – prøv noen oppgaver'),
+(2006.2,2025.0,'3','§i 2D: hvert punkt er gjennomsnittet av fire naboer – som en god nordmann – syforeningen – jeg blir litt forarget'),
+(1004.3,1004.48,'3','«Men» (læreren 4. desember 2026: kutt rett til «men prøv dem på noen oppgaver»)'),
+(1006.12,1007.4,'3','prøv dem på noen oppgaver'),
 ]
 PAUSE={}
-OVERGANG={210.16:'sveip',413.4:'sveip',497.2:'knurv',654.16:'svamp',703.8:'knurv',838.0:'sveip',918.72:'svamp',2006.24:'knurv'}  # sveip der plata blir stående
+START={413.3:413.78}   # tvungen start (kutter et ord i begynnelsen)
+OVERGANG={210.16:'sveip',413.76:'sveip',497.2:'knurv',654.16:'svamp',703.8:'knurv',838.0:'sveip',918.72:'svamp',2006.24:'knurv'}  # sveip der plata blir stående

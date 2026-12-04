@@ -38,7 +38,7 @@ let tv=0; // videotid nå
 const UT=0.45; // innhold blir stående UT s etter t1 mens det glir/tones ut
 // 1 s-pausene foran hvert nytt steg (kilde: start, slutt). Der dekker overgang.py hele bildet; det som hører til forrige steg,
 // skal være borte bak overgangen (ellers står f.eks. NUMERIKK igjen når papiret er krøllet vekk).
-const PAUSER=[[209.16,210.16],[412.4,413.4],[496.2,497.2],[653.16,654.16],[702.8,703.8],[837.0,838.0],[917.72,918.72],[2005.24,2006.24]];
+const PAUSER=[[209.16,210.16],[412.76,413.76],[496.2,497.2],[653.16,654.16],[702.8,703.8],[837.0,838.0],[917.72,918.72],[2005.24,2006.24]];
 function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
 function fersk(t0){FASTE.add(t0);return t0}  // grunnfigur som blir stående gjennom overgangene (tegnes ikke på nytt)
 const FASTE=new Set();  // grunnfigurer som blir stående gjennom overganger (ikke vaskes ut og tegnes på nytt – læreren 3. desember 2026)
@@ -259,6 +259,7 @@ function naboPiler(x0,y0,S,i,j,col,fr,a){if(a<=0||fr<=0)return;const X=GX(x0,S,j
  for(const [nx,ny] of naboPos(x0,y0,S,i,j)){const dx=X-nx,dy=Y-ny,L=Math.hypot(dx,dy);pil(nx+dx/L*r*0.9,ny+dy/L*r*0.9,X-dx/L*r*1.25,Y-dy/L*r*1.25,col,5,fr,a,14)}}
 function naboPrikker(x0,y0,S,i,j,col,a,rr=11){for(const [nx,ny] of naboPos(x0,y0,S,i,j))prikk(nx,ny,col,a,rr)}
 // stor, nesten tom matrise (10⁴ × 10⁴, vist som 30 × 30)
+function storMatrise2(x,y,W,H,a,inn,lys=0){if(a<=0)return;g.save();g.translate((ease(inn)-1)*900,0);g.globalAlpha=1;storMatrise(x,y,W,H,a,1,lys);g.restore()}
 function storMatrise(x,y,W,H,a,inn,lys=0){if(a<=0)return;const N=30,cw=W/N,ch=H/N;g.save();g.globalAlpha=a;g.translate((1-ease(inn))*1500,0);
  g.fillStyle='#0d1110';g.fillRect(x-30,y-20,W+60,H+40);g.strokeStyle=KRITT;g.lineWidth=5;
  g.beginPath();g.moveTo(x+12,y-10);g.lineTo(x-8,y-10);g.lineTo(x-8,y+H+10);g.lineTo(x+12,y+H+10);g.moveTo(x+W-12,y-10);g.lineTo(x+W+8,y-10);g.lineTo(x+W+8,y+H+10);g.lineTo(x+W-12,y+H+10);g.stroke();
@@ -297,35 +298,101 @@ function del1(){ // 85.6–255.6: ekte PDE, Laplace, rutenett, fempunktsformelen
   const kk=vis(96.5,209.16);if(kk>0){klokke2(1040,420,62,TURKIS,kk,tv*0.6);kryss(1040-15,420,vis(100.6,209.16)*1);tx('ingen tid',1040,530,40,GRA,kk,pv(97.5,0.7),'center')}
   const f=vis(105.4,209.16);if(f>0){const s=pop(105.4);g.save();g.translate(1040,240);g.scale(s,s);tx('u_{xx} + u_{yy} = 0',0,0,70,ORANSJE,f,1,'center');g.restore()}}
  {const a=vis(210.3,412.4);
-  const h=vis(219.6,412.4);if(h>0){const y=PY+PS+92;pil(PX+PS/4,y,PX+PS/2,y,GUL,4,1,h,12);pil(PX+PS/2,y,PX+PS/4,y,GUL,4,1,h,12);tx('h',PX+PS*3/8,y-14,46,GUL,h,1,'center')}
+  // h vises over plata (under plata står utledningen)
+  const h=vis(219.6,412.4);if(h>0){const x=PX-40;pil(x,PY+PS/4,x,PY+PS/2,GUL,4,1,h,12);pil(x,PY+PS/2,x,PY+PS/4,GUL,4,1,h,12);tx('h',x-16,PY+PS*3/8+14,46,GUL,h,1,'right')}
   // u_xx-boks vannrett og u_yy-boks loddrett rundt midtpunktet
   const m=ease(pv(239.2,0.8)),bx=vis(224.0,412.4),by=vis(225.6,412.4),X=GX(PX,PS,1),Y=GY(PY,PS,1),r=PS*0.11;
-  if(bx>0&&m<1){boks(GX(PX,PS,0)-r,Y-r,GX(PX,PS,2)-GX(PX,PS,0)+2*r,2*r,GRONN,bx*(1-m));tx('u_{xx}',GX(PX,PS,2)+r+14,Y+16,48,GRONN,bx*(1-m))}
-  if(by>0&&m<1){boks(X-r,GY(PY,PS,0)-r,2*r,GY(PY,PS,2)-GY(PY,PS,0)+2*r,GRONN,by*(1-m));tx('u_{yy}',X,GY(PY,PS,0)-r-16,48,GRONN,by*(1-m),1,'center')}
+  if(bx>0&&m<1){boks(GX(PX,PS,0)-r,Y-r,GX(PX,PS,2)-GX(PX,PS,0)+2*r,2*r,TURKIS,bx*(1-m))}
+  if(by>0&&m<1){boks(X-r,GY(PY,PS,0)-r,2*r,GY(PY,PS,2)-GY(PY,PS,0)+2*r,LILLA,by*(1-m))}
+  // navn på stensilen: midtpunktet U (gult), naboene V, Ø (vannrett, turkis) og N, S (loddrett, lilla)
+  const nv=vis(227.8,412.4);if(nv>0){const P=naboPos(PX,PY,PS,1,1);
+   [['N',LILLA,44,-40],['S',LILLA,44,66],['V',TURKIS,-44,-40],['Ø',TURKIS,44,-40]].forEach(([l,c,dx,dy],k)=>tx(l,P[k][0]+dx,P[k][1]+dy,44,c,nv,1,k===2?'right':'left'));
+   tx('U',X+44,Y-40,44,GUL,nv)}
   // fempunkts-stensilet
   if(m>0){const s=vis(239.2,412.4)*m;naboPrikker(PX,PY,PS,1,1,GRONN,s,13);prikk(X,Y,GRONN,s,17);
    for(const [nx,ny] of naboPos(PX,PY,PS,1,1))strek(X,Y,nx,ny,GRONN,4,1,s*0.7);
-   const w=vis(240.9,412.4);if(w>0){tx('−4',X+30,Y-26,40,GUL,w);for(const [nx,ny] of naboPos(PX,PY,PS,1,1))tx('1',nx+22,ny-18,38,GUL,w)}
    const fu=vis(246.4,250.2);if(fu>0)naboPrikker(PX,PY,PS,1,1,GUL,fu*(0.5+0.5*Math.sin(tv*9)),20);
    const fe=vis(253.2,412.4)*kl(1-(tv-M(253.2))/2.0);if(fe>0){naboPrikker(PX,PY,PS,1,1,GUL,fe*(0.5+0.5*Math.sin(tv*9)),20);prikk(X,Y,GUL,fe*(0.5+0.5*Math.sin(tv*9)),24)}}
-  lapp('fempunktsformelen',820,420,GRONN,243.2,412.4,52);
-  const fo=vis(244.0,412.4);if(fo>0)tx('U_{i−1,j} + U_{i+1,j} + U_{i,j−1} + U_{i,j+1} − 4U_{i,j} = 0',640,PY+PS+190-30,46,KRITT,fo,pv(244.0,1.4),'center')}
+  // UTLEDNINGEN (læreren 4. desember 2026: vis hvordan Laplace gir fempunktsformelen)
+  // 1) Laplace-ligningen og de to differansene øverst til høyre
+  const SZ=48,yL=215;
+  const lap=vis(228.0,412.4);if(lap>0){const ut=1-ease(pv(239.0,0.6));if(ut>0){let x=1280-maal('u_{xx} + u_{yy} = 0',56)/2;[['u_{xx}',TURKIS],[' + ',KRITT],['u_{yy}',LILLA],[' = 0',KRITT]].forEach(([d,c])=>{tx(d,x,yL,56,c,lap*ut);x+=maal(d,56)})}}
+  const DX=[['V',TURKIS],[' − 2',KRITT],['U',GUL],[' + ',KRITT],['Ø',TURKIS]],DY=[['S',LILLA],[' − 2',KRITT],['U',GUL],[' + ',KRITT],['N',LILLA]];
+  const fly=ease(pv(239.0,0.8));   // differansene står under plata og glir sammen til én brøk når læreren «legger dette sammen»
+  const d1=vis(228.4,412.4),d2=vis(230.0,412.4),yF=1000;
+  const wL=DX.reduce((q,d)=>q+maal(d[0],SZ),0),wR=DY.reduce((q,d)=>q+maal(d[0],SZ),0),wP=maal(' + ',SZ),wT=wL+wP+wR;
+  const xL=640-wT/2+wL/2,xR=640+wT/2-wR/2,xL0=380,xR0=930;
+  if(fly<1){const la=1-kl(fly*3);
+    if(d1>0){tx('u_{xx} ≈',xL0-wL/2-30,yF+16,SZ,TURKIS,d1*la,pv(228.4,0.4),'right');brok(DX,[['h²',KRITT]],xL0+(xL-xL0)*fly,yF,SZ,d1,pv(228.6,0.8))}
+    if(d2>0){tx('u_{yy} ≈',xR0-wR/2-30,yF+16,SZ,LILLA,d2*la,pv(230.0,0.4),'right');brok(DY,[['h²',KRITT]],xR0+(xR-xR0)*fly,yF,SZ,d2,pv(230.2,0.8))}
+    if(fly>0){tx(' + ',xL+wL/2,yF-SZ*0.32,SZ,KRITT,fly);tx('= 0',640+wT/2+36,yF+16,SZ,KRITT,kl((fly-0.8)*5))}}
+  // 2) lagt sammen: (V + Ø + S + N − 4U)/h² = 0; −2U − 2U slås sammen, så ganges h² bort
+  if(fly>=1){const sl=ease(pv(240.6,0.6)),hb=ease(pv(242.6,0.6));
+   const T=sl<1?[['V',TURKIS],[' − 2',KRITT],['U',GUL],[' + ',KRITT],['Ø',TURKIS],[' + ',KRITT],['S',LILLA],[' − 2',KRITT],['U',GUL],[' + ',KRITT],['N',LILLA]]
+               :[['V',TURKIS],[' + ',KRITT],['Ø',TURKIS],[' + ',KRITT],['S',LILLA],[' + ',KRITT],['N',LILLA],[' − 4',GUL],['U',GUL]];
+   const v=vis(239.0,412.4);
+   if(sl>0&&sl<1){g.save();g.globalAlpha=v*Math.sin(Math.PI*sl)*0.35;g.fillStyle=GUL;g.shadowColor=GUL;g.shadowBlur=30;g.beginPath();g.ellipse(640,yF-30,300,40,0,0,7);g.fill();g.restore()}
+   const ho=1-kl(hb*2),hn=kl(hb*2-1);   // først tones brøken ut, så kommer formelen uten h²
+   if(ho>0){const w=T.reduce((q,d)=>q+maal(d[0],SZ),0)+24;brok(T,[['h²',KRITT]],640,yF,SZ,v*ho,1);tx('= 0',640+w/2+24,yF+16,SZ,KRITT,v*ho)}
+   if(hb>0){const T2=[['V',TURKIS],[' + ',KRITT],['Ø',TURKIS],[' + ',KRITT],['S',LILLA],[' + ',KRITT],['N',LILLA],[' − 4',GUL],['U',GUL],[' = 0',KRITT]];const w=T2.reduce((q,d)=>q+maal(d[0],56),0);
+     let x=640-w/2;T2.forEach(([d,c])=>{tx(d,x,yF-16,56,c,v*hn);x+=maal(d,56)});
+     if(hb<1){const pf=hb;window.FLYGER=1;tx('h²',640+w/2+40+80*pf,yF+40-60*pf,48,KRITT,v*(1-pf));window.FLYGER=0}
+     boks(640-w/2-30,yF-80,w+60,100,GRONN,v*vis(243.6,412.4));tx('fempunktsformelen',640,yF-112,46,GRONN,vis(243.4,412.4),pv(243.4,0.8),'center')}}}
 }
 
 function del2(){ // 412.4–653: gjennomsnittet, ingen topper; A·U = b og den enorme matrisen
  if(tv<M(412.4)-0.1||tv>M(653.16)+UT)return;
- {const a=vis(413.5,496.2);
+ {const a=vis(413.9,496.2);
   const X=GX(PX,PS,1),Y=GY(PY,PS,1);naboPrikker(PX,PY,PS,1,1,GRONN,vis(422.0,496.2),13);naboPiler(PX,PY,PS,1,1,GRONN,pv(425.2,0.8),vis(425.2,496.2));
-  const t=vis(413.8,496.2);if(t>0){tx('noe vakkert',1040,230,70,GUL,t,pv(413.8,0.8),'center');stjerner(1040,210,190,tv,vis(345.9,496.2),8)}
-  const f=vis(422.0,496.2);if(f>0){tx('U_{i,j} =',300,PY+PS+175,50,KRITT,f,pv(422.0,0.5),'right');brok(SUMN,[['4',KRITT]],640,PY+PS+160,46,f,pv(422.6,1.0))}
+  // navnene på stensilen står fortsatt
+  const P=naboPos(PX,PY,PS,1,1);[['N',LILLA,44,-40],['S',LILLA,44,66],['V',TURKIS,-44,-40],['Ø',TURKIS,44,-40]].forEach(([l,c,dx,dy],k)=>tx(l,P[k][0]+dx,P[k][1]+dy,44,c,a,1,k===2?'right':'left'));tx('U',X+44,Y-40,44,GUL,a);
+  const t=vis(414.0,496.2);if(t>0){tx('noe vakkert',1040,230,70,GUL,t,pv(414.0,0.8),'center');stjerner(1040,210,190,tv,vis(345.9,496.2),8)}
+  // STOKKER OM fempunktsformelen (læreren 4. desember 2026: vis grafisk at gjennomsnittet følger av fempunktsformelen)
+  // V + Ø + S + N − 4U = 0  →  V + Ø + S + N = 4U  →  U = (V + Ø + S + N)/4
+  const SZ=56,yF=1000,S4=[['V',TURKIS],[' + ',KRITT],['Ø',TURKIS],[' + ',KRITT],['S',LILLA],[' + ',KRITT],['N',LILLA]];const wS=S4.reduce((q,d)=>q+maal(d[0],SZ),0);
+  const f0=vis(414.3,496.2);
+  if(f0>0){const s1=ease(pv(420.0,0.8)),s2=ease(pv(422.1,1.0)),sa=ease(kl(s2*2)),sb=ease(kl(s2*2-1));
+   if(s2<=0){ // trinn 0 og 1: −4U flyr over likhetstegnet og blir +4U (0 forsvinner)
+     const x0=640-(wS+maal(' = 4U',SZ))/2;let x=x0;S4.forEach(([d,c])=>{tx(d,x,yF,SZ,c,f0*pop(414.3));x+=maal(d,SZ)});
+     const xm=x,xe=x+maal(' − 4U',SZ);
+     if(s1<=0){tx(' − 4',xm,yF,SZ,GUL,f0);tx('U',xm+maal(' − 4',SZ),yF,SZ,GUL,f0);tx(' = 0',xe,yF,SZ,KRITT,f0)}
+     else{tx(' = ',xe+(xm-xe)*s1,yF,SZ,KRITT,f0);tx('0',xe+maal(' = ',SZ),yF,SZ,KRITT,f0*(1-kl(s1*2.5)));
+       // «−4U» hopper (i en bue) over likhetstegnet og blir «4U» på høyre side
+       const x4f=xm+maal(' = ',SZ),yb=yF-90*Math.sin(Math.PI*s1);window.FLYGER=s1<1?1:0;
+       const Xh=xm+(x4f-maal(' − ',SZ)-xm)*s1;if(s1<0.5)tx(' − 4U',Xh,yb,SZ,GUL,f0);else tx('4U',Xh+maal(' − ',SZ),yb,SZ,GUL,f0);window.FLYGER=0}}
+   else{ // trinn 2: 4 går ned under summen, U flytter til venstre: U = (V + Ø + S + N)/4
+     const v=f0;const xU0=640-(wS+maal(' = 4U',SZ))/2+wS+maal(' = 4',SZ),xU1=640-wS/2-maal('U = ',SZ)-30;
+     window.FLYGER=s2<1?1:0;
+     tx('U',xU0+(xU1-xU0)*sa,yF-110*Math.sin(Math.PI*sa),SZ,GUL,v);tx(' = ',xU1+maal('U',SZ),yF,SZ,KRITT,v*sa);   // først flyr U over til venstre (i en bue over summen)
+     const xs0=640-(wS+maal(' = 4U',SZ))/2,xs1=640-wS/2+maal('U = ',SZ)/2-15;let x=xs0+(xs1-xs0)*sb;const ys=yF-40*sb;   // så løftes summen til teller og 4 går ned i nevneren
+     S4.forEach(([d,c])=>{tx(d,x,ys,SZ,c,v);x+=maal(d,SZ)});
+     const cxN=xs1+wS/2;strek(cxN-wS/2-12,yF-16,cxN+wS/2+12,yF-16,KRITT,4,sb,v);
+     const x4a=640-(wS+maal(' = 4U',SZ))/2+wS+maal(' = ',SZ);tx('4',x4a+(cxN-maal('4',SZ)/2-x4a)*sb,yF+40*sb,SZ,GUL,v*(sa<1?1-sa*0.6:1));
+     window.FLYGER=0;
+     if(s2>=1)boks(xU1-30,yF-110,(cxN+wS/2+40)-(xU1-30),175,GRONN,vis(423.0,496.2))}}
   lapp('gjennomsnittet',830,380,GUL,431.6,496.2,56);lapp('av naboene',860,445,GUL,433.0,496.2,48);
   const b=vis(438.2,496.2);if(b>0){bakke(1040,640,300,120,KRITT,b);kryss(1025,560,vis(440.0,496.2));tx('ingen topper inni',1040,710,40,GRA,b,pv(438.6,0.8),'center')}
   const r=vis(444.2,496.2);if(r>0){tx('– bare på randen',1040,770,44,ORANSJE,r,pv(444.2,0.8),'center')}}
- {const a=vis(501.2,566.8);if(a>0){const s=pop(501.2);g.save();g.translate(640,330);g.scale(s,s);tx('A · U = b',0,0,120,KRITT,a,1,'center');g.restore()}
-  const p=vis(558.0,566.8);if(p>0){const x0=180,y0=470,S=420;plate7(x0,y0,S,p,false);g.save();g.globalAlpha=p*0.5;g.strokeStyle=GRA;g.lineWidth=1;const n=Math.floor(2+48*ease(pv(558.6,2.0)));g.beginPath();for(let k=1;k<n;k++){g.moveTo(x0+S*k/n,y0);g.lineTo(x0+S*k/n,y0+S);g.moveTo(x0,y0+S*k/n);g.lineTo(x0+S,y0+S*k/n)}g.stroke();g.restore();
-   tx('100 × 100',x0+S+60,y0+S/2,60,GUL,vis(560.6,566.8),pv(560.6,0.7));tx('= 10 000 ukjente',x0+S+60,y0+S/2+80,56,GUL,vis(564.6,566.8),pv(564.6,0.9))}
-  const m=vis(566.6,653.16);if(m>0){const sk=tv>M(575.9)?Math.sin(tv*40)*6*kl((M(578.0)-tv)/1.5):0;g.save();g.translate(sk,0);storMatrise(110,150,1150,880,m,pv(566.6,1.0),vis(572.6,575.2)*(0.5+0.5*Math.sin(tv*8)));g.restore();
-   stempel('10⁴ ukjente · 10⁸ tall',640,560,GUL,568.8,653.16,60)}}
+ {const a=vis(501.2,566.3);if(a>0){const s=pop(501.2);g.save();g.translate(640,330);g.scale(s,s);tx('A · U = b',0,0,120,KRITT,a,1,'center');g.restore()}
+  // 100 × 100 punkter → U blir en søyle med 100·100 = 10⁴ ukjente → A blir 10⁴ × 10⁴ = 10⁸ tall (læreren 4. desember 2026: vis hvorfor)
+  const x0=180,y0=470,S=420,UX=1080,UY=290,UH=560,UW=44;
+  const p=vis(558.0,566.3);if(p>0){plate7(x0,y0,S,p,false);g.save();g.globalAlpha=p*0.5;g.strokeStyle=GRA;g.lineWidth=1;const n=Math.floor(2+48*ease(pv(558.6,2.0)));g.beginPath();for(let k=1;k<n;k++){g.moveTo(x0+S*k/n,y0);g.lineTo(x0+S*k/n,y0+S);g.moveTo(x0,y0+S*k/n);g.lineTo(x0+S,y0+S*k/n)}g.stroke();g.restore();
+   const l=vis(560.6,566.3);if(l>0){pil(x0,y0+S+40,x0+S,y0+S+40,GUL,3,pv(560.6,0.5),l,12);pil(x0+S,y0+S+40,x0,y0+S+40,GUL,3,pv(560.6,0.5),l,12);tx('100',x0+S/2,y0+S+90,46,GUL,l,1,'center');
+     pil(x0-40,y0,x0-40,y0+S,GUL,3,pv(561.2,0.5),vis(561.2,566.3),12);pil(x0-40,y0+S,x0-40,y0,GUL,3,pv(561.2,0.5),vis(561.2,566.3),12);tx('100',x0-56,y0+S/2+16,46,GUL,vis(561.2,566.3),1,'right')}}
+  // U-søylen: punktene fra plata flyr inn og stables
+  const uv=vis(564.4,653.16);if(uv>0){const fyll=ease(pv(564.4,1.6));
+   g.save();g.globalAlpha=uv;g.strokeStyle=KRITT;g.lineWidth=5;g.beginPath();g.moveTo(UX+10,UY-10);g.lineTo(UX-6,UY-10);g.lineTo(UX-6,UY+UH+10);g.lineTo(UX+10,UY+UH+10);g.moveTo(UX+UW-10,UY-10);g.lineTo(UX+UW+6,UY-10);g.lineTo(UX+UW+6,UY+UH+10);g.lineTo(UX+UW-10,UY+UH+10);g.stroke();
+   g.fillStyle=TURKIS;const NN=60;for(let k=0;k<NN*fyll;k++){g.fillRect(UX+10,UY+k*UH/NN+2,UW-20,UH/NN-4)}g.restore();
+   if(fyll<1){window.FLYGER=1;for(let k=0;k<24;k++){const q=kl((tv-M(564.4)-k*0.05)/0.7);if(q<=0||q>=1)continue;const sx=x0+S*((k*7)%10+0.5)/10,sy=y0+S*((k*3)%10+0.5)/10,ex=UX+UW/2,ey=UY+UH*(k/24);const e=ease(q);prikk(sx+(ex-sx)*e,sy+(ey-sy)*e-120*Math.sin(Math.PI*e),TURKIS,uv,7)}window.FLYGER=0}
+   tx('U',UX+UW/2,UY-36,60,TURKIS,uv,1,'center');
+   const ul=vis(565.0,566.3);if(ul>0){tx('100 · 100',UX-40,UY+UH/2-20,52,GUL,ul,pv(565.0,0.5),'right');tx('= 10⁴ ukjente',UX-40,UY+UH/2+50,52,GUL,ul,pv(565.4,0.6),'right')}
+   const un=vis(567.0,653.16);if(un>0)tx('10⁴',UX+UW/2,UY+UH+70,44,GUL,un,1,'center')}
+  // A: like høy som U er lang, og like bred → 10⁴ × 10⁴
+  const m=vis(566.9,653.16);if(m>0){const sk=tv>M(575.9)?Math.sin(tv*40)*6*kl((M(578.0)-tv)/1.5):0;g.save();g.translate(sk,0);storMatrise2(300,UY,UH,UH,m,pv(566.9,0.7),vis(572.6,575.2)*(0.5+0.5*Math.sin(tv*8)));g.restore();
+   tx('A',580,UY-36,60,KRITT,m,1,'center');prikk(UX-110,UY+UH/2,KRITT,m,6);
+   const dm=vis(567.6,653.16);if(dm>0){pil(300,UY+UH+40,300+UH,UY+UH+40,GUL,3,pv(567.6,0.5),dm,12);pil(300+UH,UY+UH+40,300,UY+UH+40,GUL,3,pv(567.6,0.5),dm,12);tx('10⁴',580,UY+UH+90,44,GUL,dm,1,'center');
+     pil(260,UY,260,UY+UH,GUL,3,pv(568.0,0.5),vis(568.0,653.16),12);pil(260,UY+UH,260,UY,GUL,3,pv(568.0,0.5),vis(568.0,653.16),12);tx('10⁴',244,UY+UH/2+16,44,GUL,vis(568.0,653.16),1,'right')}
+   if(vis(569.6,653.16)>0)stempel('10⁴ · 10⁴ = 10⁸ tall',580,1010,GUL,569.6,653.16,52)}}
 }
 
 function del3(){ // 653–703: iterasjon – gjett, gjennomsnitt, gjenta
@@ -379,7 +446,7 @@ function del5(){ // 837–917: Gauss-Seidel – nye verdier med en gang
  tx('Jacobi',A+S/2,Y0+S+60,44,GRA,j,1,'center');tx('Gauss-Seidel',B+S/2,Y0+S+60,44,GRONN,a,1,'center');
  tx('runde 1',640,265,48,GUL,vis(843.0,917.72),1,'center');
  const ned=vis(877.6,917.72);if(ned>0)pil(B+S+70,Y0+30,B+S+70,Y0+S-20,GRONN,6,pv(877.6,1.0),ned,18);
- if(vis(903.0,917.72)>0)stempel('2× raskere',640,985,GRONN,903.0,917.72,52);
+ if(vis(903.0,917.72)>0)stempel('≈ 2× raskere',640,975,GRONN,903.0,917.72,52);lapp('for problemer som dette',470,1055,GRA,903.6,917.72,36);
  const c1=vis(910.2,917.72),c2=vis(909.2,917.72);tx('28 runder',A+S/2,Y0+S+140,58,GRA,c1,pv(910.2,0.5),'center');tx('15 runder',B+S/2,Y0+S+140,58,GRONN,c2,pv(909.2,0.5),'center');hake(B+S/2+170,Y0+S+118,vis(909.8,917.72));
 }
 
@@ -392,6 +459,9 @@ function del6(){ // 917–952: midtpunktet = 25 °C
  const b=vis(924.9,2005.24);if(b>0){stempel('25 °C',980,500,GRONN,924.9,2005.24,72)}
  const f=vis(946.6,2005.24);if(f>0){tx('25 =',300,y0+S+168,56,GRONN,f,pv(946.6,0.4),'right');brok([['100',VARM],[' + 0 + 0 + 0',BLA]],[['4',KRITT]],520,y0+S+152,52,f,pv(947.0,0.9))}
  lapp('snittet av',820,650,GUL,949.0,2005.24,44);lapp('de fire kantene',820,710,GUL,949.4,2005.24,44);
+ // de fire kantene lyser opp når læreren sier «de fire kantene» (læreren 4. desember 2026)
+ {const k0=M(949.0);if(tv>k0&&tv<k0+3.2){const E=[[x0,y0,x0+S,y0,VARM],[x0+S,y0,x0+S,y0+S,BLA],[x0+S,y0+S,x0,y0+S,BLA],[x0,y0+S,x0,y0,BLA]];
+   E.forEach(([xa,ya,xb,yb,c],i)=>{const u=tv-k0-i*0.15;if(u<0)return;const l=kl(u/0.25)*kl((3.0-u)/0.6);g.save();g.globalAlpha=l*a;g.strokeStyle=c;g.lineWidth=12;g.lineCap='round';g.shadowColor=c;g.shadowBlur=40;g.beginPath();g.moveTo(xa,ya);g.lineTo(xb,yb);g.stroke();g.restore()})}}
 }
 
 function del7(){ // 2005–1011: oppsummering – punktene prater med naboene (én boble per punkt, aldri oppå hverandre)
@@ -400,14 +470,14 @@ function del7(){ // 2005–1011: oppsummering – punktene prater med naboene (�
  tx('i 2D',640,230,80,GUL,vis(2006.6,null),pv(2006.6,0.6),'center');
  const N=[[X-D,Y],[X+D,Y],[X,Y-D],[X,Y+D]];
  for(const [nx,ny] of N){strek(X,Y,nx,ny,GRONN,4,pv(2007.4,0.6),a*0.7);prikk(nx,ny,TURKIS,a,22)}prikk(X,Y,GRONN,a,28);
- const f=vis(2008.6,null);if(f>0){tx('U =',700,Y+18,60,KRITT,f,pv(2008.6,0.4),'right');brok([['V + Ø + S + N',KRITT]],[['4',KRITT]],890,Y,54,f,pv(2009.0,0.9))}
- lapp('gjennomsnittet av fire naboer',110,880,GUL,2009.8,null,46);
+ const f=vis(2008.6,null);if(f>0){tx('U =',700,Y+18,60,KRITT,f,pv(2008.6,0.4),'right');brok([['V + Ø + S + N',KRITT]],[['4',KRITT]],915,Y,54,f,pv(2009.0,0.9))}
+ lapp('gjennomsnittet av fire naboer',110,880,GUL,2009.8,null,46);lapp('5-punktsformelen',890-maal('5-punktsformelen',44)/2,450,GRONN,2008.8,null,44);
  // pratingen: hvert punkt har sin egen boblepass (over/ved siden av punktet), og punktene snakker etter tur
  const P=[[X+60,Y-40],[N[0][0],N[0][1]-40],[N[1][0],N[1][1]-40],[N[2][0]+80,N[2][1]-10],[N[3][0]+80,N[3][1]-10]];
  if(tv>M(2015.4)){const ord=['hei!','25?','…','ja!','bla','bla bla','hmm','enig','bla'];const s=tv-M(2015.4);const fart=tv>M(2022.0)?0.35:0.7;const n=Math.floor(s/fart);
    for(let k=Math.max(0,n-4);k<=n;k++){const age=s-k*fart;const p=k%5;if(age<0||age>fart*1.6)continue;if(k<n&&(n-k)%5===0)continue;
      boble(P[p][0],P[p][1],ord[k%ord.length],p?TURKIS:GRONN,kl(age/0.15)*kl((fart*1.6-age)/0.25)*a,Math.min(1,0.6+age*3))}}
- document.getElementById('fh').style.opacity=vis(1005.5,null);
+
 }
 
 window.render=function(n,t){tv=t;g.clearRect(0,0,1920,1080);document.getElementById('fh').style.opacity=0;

@@ -55,6 +55,7 @@ def main():
                 if ramme is None: break
                 if p.get('speil'): ramme = ramme[:, ::-1]
                 rgb, al = nokkel(ramme)
+                if p.get('inn'): al = al * min(1.0, (G - p['fra']) / p['inn'])   # læreren tones inn etter en overgang
                 h, midt = p['hoyde'], p['midt']
                 for kg, km, kh in p.get('flytt', []):  # glid til ny plassering over 1 s fra kg: [G, midt, hoyde]
                     if G >= kg:

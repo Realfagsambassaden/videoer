@@ -12,6 +12,7 @@ if sys.argv[1]=='plan':
         i0,i1=int(a*50),int(b*50); on=db[i0:i1]>-45; idx=np.where(on)[0]
         ts=a+idx[0]*0.02; on55=np.where(db[i0:i1]>-55)[0]; te=a+on55[-1]*0.02
         start=max(a,ts-0.2); slutt=b if s=='K' else min(b,te+0.3)
+        if 'START' in globals() and a in START: start=START[a]
         run=0; kutt=[]
         for k,v in enumerate(on):
             if not v: run+=1

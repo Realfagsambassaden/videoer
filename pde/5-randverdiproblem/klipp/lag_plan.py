@@ -13,8 +13,10 @@ for q,f in zip(k,F):
     else: h,m=740,1450   # lenger inn, så begge armene synes (læreren 3. desember 2026)
     # 1 s-pausene: læreren står (fryst) – hele bildet krølles sammen av knurv.py. Lange pauser (PAUSE): læreren skjult.
     P=PAUSE.get(round(float(n[2:9]),2),25) if n.startswith('p_') else 25
-    start=a+P/25 if P>25 else a
+    # læreren krølles/sveipes vekk med det gamle bildet og tones inn når det nye steget starter (læreren 4. desember 2026: aldri fryst i bakgrunnen)
+    start=a+P/25 if n.startswith('p_') else a
     if cur and (cur['hoyde'],cur['midt'])==(h,m) and abs(cur['til']-start)<1e-6: cur['til']=b; continue
     cur=ny(round(start,2),h,m); cur['til']=b; seg.append(cur)
+    if n.startswith('p_'): cur['inn']=0.35
 for s in seg: s['til']=round(s['til'],2)
 json.dump(seg,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'plan.json'),'w'),indent=1); print(len(seg),'segmenter')

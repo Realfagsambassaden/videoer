@@ -3,6 +3,23 @@
 Hvert `###` skiller ulike versjoner (utkast) av samme video. Det som går igjen fra versjon til versjon, er det viktigste å lære av.
 
 
+Video 7 (Laplace i 2D):
+Utkast 2 (4. desember 2026):
+Generelt for knørv og svamp: Kanskje bedre at jeg fortsetter å bevege meg mens du svamper/knørver? Eller at jeg knørves vekk og så fade from black etterpå. (valgt: læreren går med det gamle bildet og tones inn når han begynner å snakke – i alle filmene)
+GENERELT: Sjekk at jeg ikke presenterer noe som generelt som egentlig er spesielt for Laplace eller annet. Da bør det utvides med ekstra setninger.
+- [x] 0:41: Du skifter bilde av meg og så lager du overgang. Veldig rart.
+- [x] 1:08: Hvor kom dette fra? Vis hvordan Laplace fører til fempunktsformelen.
+- [x] 1:17: «Ja, da sier …» – rart å starte med ja. («Ja,» kuttet)
+- [x] 1:28: Vis grafisk at gjennomsnittet følger av fempunktsformelen (stokk om). Hele poenget er forståelse.
+- [x] 2:01: Vis hvorfor matrisen har 10 000² tall: U blir 100·100 lang, og derfor blir A (100·100)².
+- [x] 2:14: Klønete at jeg står fryst i bakgrunnen. Fade ut og inn, eller beveg meg uten lyd.
+- [ ] 3:51: «Gauss–Seidel er dobbelt så rask» – generelt eller spesialtilfelle? (spesialtilfelle: ny setning skal spilles inn; tavla sier «≈ 2× raskere – for problemer som dette»)
+- [x] 4:07: De fire kantene bør lyse opp når jeg sier «de fire kantene».
+- [x] 4:09: Jeg har øynene igjen når du knørver.
+- [ ] 4:16: Skriv «5-punktsformelen» over. Sjekk om «gjennomsnitt» gjelder for både Gauss–Seidel og Jacobi, og bare for Laplace. (gjelder bare Laplace: ny setning skal spilles inn)
+- [x] 4:27: Kutt etter «blir litt forarget», rett til «men prøv dem på noen oppgaver», og så slutt.
+###
+
 Video 6 (Fiktiv rand):
 Utkast 2 (4. desember 2026):
 Generelt: Når utregninger gjøres, vis dem ved å poppe ligninger inn i hverandre, med fargekoder osv.
