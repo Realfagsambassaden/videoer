@@ -13,10 +13,10 @@ GENERELT: Sjekk at jeg ikke presenterer noe som generelt som egentlig er spesiel
 - [x] 1:28: Vis grafisk at gjennomsnittet følger av fempunktsformelen (stokk om). Hele poenget er forståelse.
 - [x] 2:01: Vis hvorfor matrisen har 10 000² tall: U blir 100·100 lang, og derfor blir A (100·100)².
 - [x] 2:14: Klønete at jeg står fryst i bakgrunnen. Fade ut og inn, eller beveg meg uten lyd.
-- [ ] 3:51: «Gauss–Seidel er dobbelt så rask» – generelt eller spesialtilfelle? (spesialtilfelle: ny setning skal spilles inn; tavla sier «≈ 2× raskere – for problemer som dette»)
+- [x] 3:51: «Gauss–Seidel er dobbelt så rask» – generelt eller spesialtilfelle? (spesialtilfelle: ny setning «for denne type problem» spilt inn og skjøtet inn i utkast 4; tavla sier «≈ 2× raskere – for problemer som dette»)
 - [x] 4:07: De fire kantene bør lyse opp når jeg sier «de fire kantene».
 - [x] 4:09: Jeg har øynene igjen når du knørver.
-- [ ] 4:16: Skriv «5-punktsformelen» over. Sjekk om «gjennomsnitt» gjelder for både Gauss–Seidel og Jacobi, og bare for Laplace. (gjelder bare Laplace: ny setning skal spilles inn)
+- [x] 4:16: Skriv «5-punktsformelen» over. Sjekk om «gjennomsnitt» gjelder for både Gauss–Seidel og Jacobi, og bare for Laplace. (gjelder bare Laplace: ny setning spilt inn og skjøtet inn i utkast 4)
 - [x] 4:27: Kutt etter «blir litt forarget», rett til «men prøv dem på noen oppgaver», og så slutt.
 ###
 
@@ -25,7 +25,7 @@ Utkast 2 (4. desember 2026):
 Generelt: Når utregninger gjøres, vis dem ved å poppe ligninger inn i hverandre, med fargekoder osv.
 - [x] 0:25: Knurv mens jeg blunker (greit, men rart). Overgangen er der fordi det jeg sier før, ikke henger sammen med det som kommer etter. Hvorfor sa jeg Dirichlet-setningen? Det kan ikke bare hoppe uten en overgangssetning («som vi skal se …», «men nå …»). (lagt inn «Hva skjer hvis vi ikke vet verdien på randa?» fra opptaket som bindeledd)
 - [x] 1:53: Jeg sier «fiktivt randpunkt» to ganger. (den første er kuttet)
-- [ ] 2:28: Speilbilde i dette tilfellet, men ikke generelt. (ny setning skal spilles inn: U₋₁ = U₁ − 2h·u_x(0))
+- [x] 2:28: Speilbilde i dette tilfellet, men ikke generelt. (utkast 4: «… speilbilde» som spesialtilfelle i tale; den generelle formelen U₋₁ = U₁ − 2h·u_x(0) står i grått på tavla, fordi alle tagningene av den sa «pluss 2h», som er feil fortegn)
 - [x] 2:29: Vis utregningen (ligninger som popper inn i hverandre). (U₁ flyr inn i plassen til U₋₁, ny ligning popper inn under)
 - [x] 2:36: Tar du ikke skjermbilder??? u_xx havner delvis utenfor rammen.
 - [x] 2:52: Grønt rektangel er umotivert. La det heller blinke én gang rundt 3:01 når jeg sier «fortsatt er tridiagonal».

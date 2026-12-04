@@ -51,7 +51,8 @@ const {chromium} = require('playwright'); const fs = require('fs'); const path =
         for (let j = i + 1; j < bokser.length; j++) {
           const B = bokser[j], aB = (B.x1 - B.x0) * (B.y1 - B.y0);
           if (A.s === B.s && Math.abs(A.x0 - B.x0) < 3 && Math.abs(A.y0 - B.y0) < 3) continue;   // samme tekst tegnet to ganger (glød)
-          if (over(A, B) > 0.12 * Math.min(aA, aB)) ut.push([t, 'tekst oppå tekst', A.s + '  ×  ' + B.s]);
+          const ow = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0), oh = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0);
+          if (over(A, B) > 0.12 * Math.min(aA, aB) || (ow > 12 && oh > 0.5 * Math.min(A.y1 - A.y0, B.y1 - B.y0))) ut.push([t, 'tekst oppå tekst', A.s + '  ×  ' + B.s]);
         }
       }
     }
