@@ -21,7 +21,7 @@ Tre idéer: (1) med en Neumann-betingelse er randverdien ukjent, så vi får én
 ### 1. Neumann: én ukjent til (0:00–0:55)
 *Kartet:* lyser på «RVP: ligningssystem».
 
-> Ta en ledning med konstant krumning, u x x lik to. Høyre ende er festet: u av én er null. Men i venstre ende glir ledningen fritt i en ring på en vannrett stang. Da vet vi ikke høyden der – bare at ledningen er vannrett: u x av null er null. Det kalles en Neumann-betingelse.
+> Ta en slak ledning med jevnt fordelt last, så den andrederiverte er konstant: u x x lik to. Høyre ende er festet: u av én er null. Men i venstre ende glir ledningen fritt i en ring på en vannrett stang. Da vet vi ikke høyden der – bare at ledningen er vannrett: u x av null er null. Det kalles en Neumann-betingelse.
 
 > Nå er både randpunktet U null og de indre punktene ukjente. Vi har altså én ukjent mer enn før – og trenger én ligning til, i selve randpunktet. Den må komme fra randbetingelsen.
 

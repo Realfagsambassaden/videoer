@@ -38,6 +38,7 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 - **Overgang mellom steg der figuren er den samme:** ikke vask ut og tegn det samme på nytt. Bruk heller et stort stegtall («1», «2» …) som fyller tavla og zoomer ut, med et tungt trommeslag. Figuren blir stående. Vask/krøll bare når det kommer noe helt nytt.
 - **Forbindelser tegnes som piler, ikke streker,** og ligningene plasseres så pilene krysser minst mulig annet innhold.
 - **Ring rundt noe skal sitte rundt akkurat det** (f.eks. U₀ i ligningen). Sjekk det på stillbilder. Marker «ett punkt med sine to naboer» med det midterste punktet i grønt.
+- **Faglig presisjon i manus (4. desember 2026):** u_xx er den andrederiverte, ikke krumningen. Krumningen er u_xx/(1 + u_x²)^(3/2) og er bare omtrent lik u_xx når kurven er slak. Skriv aldri «konstant krumning» om en parabel. Sjekk hver fysisk og matematisk påstand i manus før læreren spiller inn – feil i manus havner i opptaket og kan ikke rettes på tavla.
 - **Illustrer det som faktisk sies, riktig:** «utslaget er 0 ved stolpene» → vannrett stiplet linje på u = 0. «Konstant krumning» → et punkt med tangent som glir langs ledningen, mens u_xx = 2 står fast. Tenk gjennom hva illustrasjonen viser før den lages.
 - **Lange «tenkepauser» skal være korte og morsomme:** tenkeboblen skal ikke ligge over annet innhold. Tallene raser over skjermen og inn i matrisa, løsningen «U =» kommer med pling, og så går det rett videre.
 - **Ting læreren «vinker inn» kommer med en gang,** flyr inn med en komisk lyd og legges der det er ledig plass.

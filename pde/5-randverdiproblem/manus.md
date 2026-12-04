@@ -21,7 +21,7 @@ Tre idéer: (1) oppskriften i fire steg (diskretiser · deriverte → differanse
 ### 1. Randverdiproblem → ligningssystem (0:15–1:50)
 *Kartet:* lyser på «RVP: ligningssystem».
 
-> La oss starte med et randverdiproblem med Dirichlet-betingelser: en differensialligning på et intervall, der vi kjenner svaret i endene – på randen. En strømledning henger mellom to stolper. Utslaget u er null ved begge stolpene: u av null lik u av én lik null. Og krumningen, u x x, er tilnærmet konstant – la oss si lik to. *HER* er altså randverdiproblemet vi skal løse i dette eksemplet. Den eksakte løsningen finner vi ved å integrere to ganger: u av x er lik x ganger x minus én. Siden vi skal løse numerisk, så bruker vi stor U for å skille eksakt løsning fra vår tilnærmede løsning.
+> La oss starte med et randverdiproblem med Dirichlet-betingelser: en differensialligning på et intervall, der vi kjenner svaret i endene – på randen. En strømledning henger mellom to stolper. Utslaget u er null ved begge stolpene: u av null lik u av én lik null. Er ledningen slak og lasten jevnt fordelt, er den andrederiverte, u x x, konstant – la oss si lik to. *HER* er altså randverdiproblemet vi skal løse i dette eksemplet. Den eksakte løsningen finner vi ved å integrere to ganger: u av x er lik x ganger x minus én. Siden vi skal løse numerisk, så bruker vi stor U for å skille eksakt løsning fra vår tilnærmede løsning.
 
 > Oppskriften for den numeriske løsningen har nå fire steg.
 
