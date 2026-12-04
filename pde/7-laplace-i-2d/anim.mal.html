@@ -38,7 +38,7 @@ let tv=0; // videotid nå
 const UT=0.45; // innhold blir stående UT s etter t1 mens det glir/tones ut
 // 1 s-pausene foran hvert nytt steg (kilde: start, slutt). Der dekker overgang.py hele bildet; det som hører til forrige steg,
 // skal være borte bak overgangen (ellers står f.eks. NUMERIKK igjen når papiret er krøllet vekk).
-const PAUSER=[[209.16,210.16],[412.76,413.76],[496.2,497.2],[653.16,654.16],[702.8,703.8],[837.0,838.0],[917.72,918.72],[2005.24,2006.24]];
+const PAUSER=[[209.16,210.16],[412.88,413.88],[496.2,497.2],[653.16,654.16],[702.8,703.8],[837.0,838.0],[917.72,918.72],[2005.24,2006.24]];
 function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
 function fersk(t0){FASTE.add(t0);return t0}  // grunnfigur som blir stående gjennom overgangene (tegnes ikke på nytt)
 const FASTE=new Set();  // grunnfigurer som blir stående gjennom overganger (ikke vaskes ut og tegnes på nytt – læreren 3. desember 2026)

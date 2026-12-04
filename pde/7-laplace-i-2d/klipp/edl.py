@@ -22,9 +22,9 @@ B=[
 (918.7,926.3,'3','§midtpunktet: 25 grader'),
 (946.4,952.1,'3','gjennomsnittet av de fire kantene'),
 (2006.2,2025.0,'3','§i 2D: hvert punkt er gjennomsnittet av fire naboer – som en god nordmann – syforeningen – jeg blir litt forarget'),
-(1004.3,1004.48,'3','«Men» (læreren 4. desember 2026: kutt rett til «men prøv dem på noen oppgaver»)'),
-(1006.12,1007.4,'3','prøv dem på noen oppgaver'),
+(1004.4,1004.56,'3','«Men» (læreren 4. desember 2026: kutt rett til «men prøv dem på noen oppgaver»)'),
+(1006.28,1007.48,'3','prøv dem på noen oppgaver'),
 ]
 PAUSE={}
-START={413.3:413.78}   # tvungen start (kutter et ord i begynnelsen)
-OVERGANG={210.16:'sveip',413.76:'sveip',497.2:'knurv',654.16:'svamp',703.8:'knurv',838.0:'sveip',918.72:'svamp',2006.24:'knurv'}  # sveip der plata blir stående
+START={413.3:413.88}   # NB: lyden i bitene fra Macen ligger 0.085 s tidligere enn i lyd16k – kuttider = lyd16k-tid + 0.085   # tvungen start (kutter et ord i begynnelsen)
+OVERGANG={210.16:'sveip',413.88:'sveip',497.2:'knurv',654.16:'svamp',703.8:'knurv',838.0:'sveip',918.72:'svamp',2006.24:'knurv'}  # sveip der plata blir stående
