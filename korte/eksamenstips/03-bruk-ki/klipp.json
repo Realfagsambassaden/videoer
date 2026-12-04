@@ -1,0 +1,208 @@
+{
+ "ut": "eksamenstips03_bruk-ki.mp4",
+ "kilder": {
+  "komp": "/home/claude/videoer/korte/eksamenstips/03-bruk-ki/komp.mov"
+ },
+ "sluttkort": "eksamen",
+ "slutt": 1.8,
+ "slutt_musikk": [
+  "intro_musikk.wav",
+  1.5,
+  1.0
+ ],
+ "vis_fh": false,
+ "biter": [
+  {
+   "k": "komp",
+   "fra": 0,
+   "til": 34.6,
+   "lyd": true,
+   "tekst": [
+    [
+     0.05,
+     1.63,
+     "KI i eksamensperioden?"
+    ],
+    [
+     2.47,
+     3.53,
+     "Ja, sier jeg."
+    ],
+    [
+     4.19,
+     5.24,
+     "Det er jo rett og slett"
+    ],
+    [
+     5.24,
+     6.21,
+     "en lærer i lomma."
+    ],
+    [
+     6.56,
+     7.93,
+     "Og hva er vel bedre enn det?"
+    ],
+    [
+     8.15,
+     9.47,
+     "Men som enhver lærer,"
+    ],
+    [
+     9.72,
+     10.94,
+     "så er det viktig å ikke"
+    ],
+    [
+     10.94,
+     12.05,
+     "bare akseptere"
+    ],
+    [
+     12.05,
+     13.06,
+     "det læreren sier,"
+    ],
+    [
+     13.19,
+     13.79,
+     "men å spørre: hvorfor,"
+    ],
+    [
+     13.82,
+     14.34,
+     "hvorfor,"
+    ],
+    [
+     14.42,
+     15.25,
+     "HVORFOR"
+    ],
+    [
+     15.29,
+     15.84,
+     "er det sånn?"
+    ],
+    [
+     16.27,
+     17.32,
+     "Da lærer du"
+    ],
+    [
+     17.32,
+     18.57,
+     "å bli klar til eksamen."
+    ],
+    [
+     19.19,
+     20.84,
+     "Men hvis du bare aksepterer"
+    ],
+    [
+     20.84,
+     22.14,
+     "det KI sier uten å stille spørsmål,"
+    ],
+    [
+     22.32,
+     24.27,
+     "da lærer du egentlig ingenting,"
+    ],
+    [
+     24.27,
+     25.98,
+     "og er ikke forberedt til eksamen."
+    ],
+    [
+     26.31,
+     27.37,
+     "Så KI, ja,"
+    ],
+    [
+     27.73,
+     28.85,
+     "men det er ditt ansvar"
+    ],
+    [
+     28.85,
+     30.33,
+     "å bruke det fornuftig."
+    ]
+   ],
+   "stempler": [
+    [
+     0.05,
+     "EKSAMENSTIPS #3 🤖",
+     2.6,
+     "topp"
+    ],
+    [
+     5.43,
+     "Lærer i lomma 📱",
+     2.2,
+     "topp"
+    ],
+    [
+     11.03,
+     "Bare akseptere? ❌",
+     1.9,
+     "forklaro"
+    ],
+    [
+     13.44,
+     "HVORFOR?",
+     0.55,
+     "topp"
+    ],
+    [
+     13.9,
+     "HVORFOR??",
+     0.55,
+     "topp"
+    ],
+    [
+     14.45,
+     "HVORFOR???",
+     1.3,
+     "topp"
+    ],
+    [
+     16.31,
+     "FORSTÅ ✅",
+     2.3,
+     "topp"
+    ],
+    [
+     23.06,
+     "Lærer ingenting 🤷",
+     1.9,
+     "topp"
+    ],
+    [
+     27.97,
+     "DITT ansvar 👆",
+     2.4,
+     "topp"
+    ],
+    [
+     30.75,
+     "❤️",
+     1.1,
+     "emoji"
+    ],
+    [
+     32.0,
+     "Spør du KI om HVORFOR? 🤔",
+     2.6,
+     "forklar"
+    ],
+    [
+     32.3,
+     "JA eller NEI? 👇",
+     2.3,
+     "forklar2"
+    ]
+   ]
+  }
+ ]
+}
