@@ -3,6 +3,17 @@
 Hvert `###` skiller ulike versjoner (utkast) av samme video. Det som går igjen fra versjon til versjon, er det viktigste å lære av.
 
 
+Video 6 (Fiktiv rand):
+Utkast 2 (4. desember 2026):
+Generelt: Når utregninger gjøres, vis dem ved å poppe ligninger inn i hverandre, med fargekoder osv.
+- [x] 0:25: Knurv mens jeg blunker (greit, men rart). Overgangen er der fordi det jeg sier før, ikke henger sammen med det som kommer etter. Hvorfor sa jeg Dirichlet-setningen? Det kan ikke bare hoppe uten en overgangssetning («som vi skal se …», «men nå …»). (lagt inn «Hva skjer hvis vi ikke vet verdien på randa?» fra opptaket som bindeledd)
+- [x] 1:53: Jeg sier «fiktivt randpunkt» to ganger. (den første er kuttet)
+- [ ] 2:28: Speilbilde i dette tilfellet, men ikke generelt. (ny setning skal spilles inn: U₋₁ = U₁ − 2h·u_x(0))
+- [x] 2:29: Vis utregningen (ligninger som popper inn i hverandre). (U₁ flyr inn i plassen til U₋₁, ny ligning popper inn under)
+- [x] 2:36: Tar du ikke skjermbilder??? u_xx havner delvis utenfor rammen.
+- [x] 2:52: Grønt rektangel er umotivert. La det heller blinke én gang rundt 3:01 når jeg sier «fortsatt er tridiagonal».
+###
+
 Video 5 (Randverdiproblem):
 Utkast 4 (4. desember 2026):
 - [x] Krumningen er ikke konstant, men jeg sier det. Svikt i faglig kontroll. (manus rettet; venter på nytt opptak av setningen)
