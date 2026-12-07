@@ -83,14 +83,14 @@
   {
    "k": "v",
    "fra": 10.75,
-   "til": 13.15,
+   "til": 12.66,
    "skala": 1.65,
    "y": 0.38,
    "svisj": false,
    "tekst": [
     [
      10.8,
-     13.1,
+     12.6,
      "Og det er noe av det lureste du kan gjøre."
     ]
    ]
@@ -140,14 +140,14 @@
   },
   {
    "k": "v",
-   "fra": 20.42,
+   "fra": 20.6,
    "til": 23.45,
    "skala": 1.3,
    "y": 0.42,
    "svisj": false,
    "tekst": [
     [
-     20.5,
+     20.62,
      21.8,
      "Det kalles for …"
     ],
