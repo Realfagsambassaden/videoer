@@ -272,8 +272,8 @@ function del1(){ // 36–385: Dirichlet → Neumann, én ukjent til, naiv framov
  {const a=vis(fersk(3112.0),414.6);if(a>0){const gli=(tv>M(3183.0)&&tv<M(3187.0))?40*Math.sin((tv-M(3183.0))*4)*(1-ease(pv(3186.0,1.0))):0;
    oppheng(a,gli,YS(-1),[YS(-1)-120,YS(-1)+140]);kurveF(x=>x*x-1-(gli/300)*(1-x),0,1,GRA,5,a*(tv<M(320.0)?1:0.35),pv(3112.0,1.2));
    // «… festet i høyre endepunkt»: festet lyser opp når det sies (læreren 7. desember 2026: «Der vet jeg» – hvor?)
-   {const f=vis(3116.7,124.6);if(f>0){const pu=0.5+0.5*Math.sin((tv-M(3116.7))*7);g.save();g.globalAlpha=f;g.strokeStyle=GUL;g.lineWidth=5;g.shadowColor=GUL;g.shadowBlur=20+20*pu;g.beginPath();g.arc(X1,Yt,26*pop(3116.7),0,7);g.stroke();g.restore();
-     tx('festet',X1+40,Yt+22,44,GUL,f,pv(3116.9,0.5))}}
+   {const f=vis(3115.9,124.6);if(f>0){const pu=0.5+0.5*Math.sin((tv-M(3115.9))*7);g.save();g.globalAlpha=f;g.strokeStyle=GUL;g.lineWidth=5;g.shadowColor=GUL;g.shadowBlur=20+20*pu;g.beginPath();g.arc(X1,Yt,26*pop(3115.9),0,7);g.stroke();g.restore();
+     tx('festet',X1+40,Yt+22,44,GUL,f,pv(3116.0,0.5))}}
    const r=vis(fersk(122.9)===122.9?122.9:fersk(122.9)+0.4,413.0);if(r>0)tx('u(1) = 0',X1,Yt-80,52,ORANSJE,r,pv(fersk(122.9)===122.9?122.9:fersk(122.9)+0.4,0.6),'center');
    const n=vis(fersk(3178.0)===3178.0?3178.0:fersk(3178.0)+0.4,413.0);if(n>0){pil(X0+34,YS(-1)-36,X0+200,YS(-1)-36,ORANSJE,5,pv(fersk(3178.0)===3178.0?3178.0:fersk(3178.0)+0.4,0.5),n,16);}
    const ux=vis(fersk(3177.0)===3177.0?3177.0:fersk(3177.0)+0.4,413.0);if(ux>0)tx('u_x(0) = 0',X0,Yt-80,52,ORANSJE,ux,pv(fersk(3177.0)===3177.0?3177.0:fersk(3177.0)+0.4,0.6),'center');
