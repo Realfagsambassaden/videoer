@@ -237,7 +237,8 @@ function sjekkliste(a,aktiv,ferdig,y=170,sz=40){if(a<=0)return;const st=['diskre
 function tankesky(x,y,s,a){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=KRITT;g.lineWidth=4;g.translate(x,y);g.scale(s,s);
  [[0,0,90],[80,-30,70],[150,10,75],[70,50,70],[-70,30,65]].forEach(([cx,cy,r])=>{g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()});
  g.fillStyle='#0d1110';[[0,0,86],[80,-30,66],[150,10,71],[70,50,66],[-70,30,61]].forEach(([cx,cy,r])=>{g.beginPath();g.arc(cx,cy,r,0,7);g.fill()});
- [[-120,140,18],[-150,190,11]].forEach(([cx,cy,r])=>{g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()});g.restore()}
+ [[150,140,20],[200,215,13],[245,280,8]].forEach(   // småboblene peker ned mot læreren – det er han som tenker (læreren 7. desember 2026)
+ ([cx,cy,r])=>{g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()});g.restore()}
 function tannhjul(x,y,r,v,col,a){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.rotate(v);g.strokeStyle=col;g.lineWidth=5;g.beginPath();
  for(let k=0;k<16;k++){const w=k*Math.PI/8,R=k%2?r:r*1.25;g.lineTo(Math.cos(w)*R,Math.sin(w)*R);g.lineTo(Math.cos(w+Math.PI/8)*R,Math.sin(w+Math.PI/8)*R)}g.closePath();g.stroke();g.beginPath();g.arc(0,0,r*0.35,0,7);g.stroke();g.restore()}
 // tridiagonal 4×4-matrise med U-vektor og b
