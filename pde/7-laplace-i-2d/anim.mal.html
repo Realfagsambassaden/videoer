@@ -278,7 +278,7 @@ const PX=200,PY=250,PS=540;   // plata i del 1–4
 const SUMN=[['U_{i−1,j} + U_{i+1,j} + U_{i,j−1} + U_{i,j+1}',KRITT]];
 
 function kaldstart(){ // tv 0–12.8: «Hva er temperaturen midt på en plate … overraskende enkelt»
- if(tv>12.5)return;const a=Math.min(kl(tv/0.3),kl((12.4-tv)/0.4));  // helt borte før hoveddelen (KS = 12.8)
+ const KSv=KART.filter(q=>q[4]==='K').reduce((m,q)=>Math.max(m,q[1]),0)/TEMPO;if(tv>=KSv)return;const a=kl(tv/0.3);  // står helt til kaldstarten slutter og tones ut av overgangen til introen – ingen tom tavle før introen (læreren 7. desember 2026)
  {const k=kl((tv-0.2)/0.3),s=1+0.25*Math.sin(Math.PI*k);g.save();g.translate(450,200);g.scale(s,s);tx('Laplace i 2D',0,0,96,ORANSJE,a*k,1,'center');g.restore()}  // tittelen sier hva filmen handler om
  const x0=200,y0=320,S=480;plate7(x0,y0,S,a,false);
  tx('100 °C',x0+S/2,y0-24,52,VARM,a*kl((tv-4.6)/0.4),1,'center');

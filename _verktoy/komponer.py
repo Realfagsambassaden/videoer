@@ -51,7 +51,7 @@ def main():
         bilde = np.frombuffer(b, np.uint8).reshape(H, W, 3).copy(); G = n / fps
         for p in plan:
             if p['fra'] <= G < p['til']:
-                ramme = les_opp(round((p['opptak'] + G - p['fra']) * fps))
+                ramme = les_opp(min(round((p['opptak'] + G - p['fra']) * fps), int(p['maks'] * fps) - 1) if p.get('maks') else round((p['opptak'] + G - p['fra']) * fps))   # maks: aldri bilder fra neste bit (læreren 7. desember 2026)
                 if ramme is None: break
                 if p.get('speil'): ramme = ramme[:, ::-1]
                 rgb, al = nokkel(ramme)

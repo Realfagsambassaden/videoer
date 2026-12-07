@@ -3,6 +3,17 @@
 Hvert `###` skiller ulike versjoner (utkast) av samme video. Det som går igjen fra versjon til versjon, er det viktigste å lære av.
 
 
+Video 6 (Fiktiv rand):
+Utkast 4 (7. desember 2026):
+- [x] 0:06: «Jo» er kuttet ut. (med igjen)
+- [x] 0:34: Svamp ut i stedet. Bildet av meg som skal vises ETTER overgangen vises FØR overgangen – ikke gjør det, fade meg til svart om det trengs. Gjelder generelt. (årsak: bildet av læreren er forskjøvet 0.18 s for leppesynk, så de siste 0.18 s før hver overgang viste neste bit. Nå holdes siste rute av egen bit – `maks` i plan.json, komponer.py – i alle filmene; svamp her)
+- [x] 0:38: «Der vet jeg at …» – hvor? Du har klippet bort der jeg sier at jeg snakker om høyre ende. («… festet i høyre endepunkt» var med, men ingenting på tavla viste det; nå lyser festet opp med «festet» når det sies)
+- [x] 1:54: «et fiktivt randpunkt …» starter midt i en setning. (nå «Vi legger et fiktivt randpunkt – U minus 1. Det finnes ikke.»)
+- [x] 2:15–2:34: Gjentar meg selv og det flyter ikke. Trenger ikke ramse opp det som står på tavla – logikken er det viktige. Les manus med tanke på logikken. Alltid. (nå: randbetingelsen + sentraldifferansen → «dette resultatet» → «så det medfører at U−1 blir et speilbilde av U1»; opplesningen av formelen og gjentakelsen er kuttet)
+- [x] 3:40: Igjen bildet av meg fra ETTER overgangen FØR overgangen. (samme rettelse som 0:34)
+- [x] Oppramsingen på slutten: en lyd for hvert nytt punkt, og illustrer hvert punkt med noe fra tavla (randpunktet, formelen …). Flytt meg eller gjør teksten mindre om nødvendig. (pop + lite bilde per punkt, mindre tekst)
+###
+
 Video 5 (Randverdiproblem):
 Utkast 6 (7. desember 2026 – læreren skrev «utkast 5»):
 - [x] 0:11: Det er med et bilde før introen av det som kommer etter introen. Kutt vekk akkurat det. Det høres ut som jeg sier «differensiallikning» i stedet for «differensiallikninger» – er det flertall, må hele ordet med. (tavla i kaldstarten står nå til overgangen; «-er» ble spist av støyporten, som nå er mildere)

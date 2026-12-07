@@ -23,7 +23,7 @@ kv,fa,bo,sw,kn2=last('knurv.wav'),last('fall.wav'),last('boing.wav'),last('svisj
 exec(open(__file__.rsplit('/',1)[0]+'/edl.py').read())
 TYP={round(a-1.0,2):t for a,t in OVERGANG.items()}
 KNURV=[t for t,y in TYP.items() if y=='knurv']; SVEIP=[t for t,y in TYP.items() if y=='sveip']; SVAMP=[t for t,y in TYP.items() if y=='svamp']
-POP=[445.0,572.2,701.9,702.0,715.0]
+POP=[445.0,572.2,701.9,702.0,715.0,862.7,869.4,874.2]   # + én pop per punkt i oppsummeringen (læreren 7. desember 2026)
 PLING=[594.3,771.6,878.2]
 KV=[last(f'knurv_ekte_{i}.wav') for i in (1,2,3)]   # lærerens eget opptak av et ark som krølles (2. desember 2026)
 spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(t,po,0.25,0) for t in POP]+[(t,pl,0.4,0) for t in PLING]

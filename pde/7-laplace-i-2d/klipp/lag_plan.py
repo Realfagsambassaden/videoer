@@ -15,8 +15,12 @@ for q,f in zip(k,F):
     P=PAUSE.get(round(float(n[2:9]),2),25) if n.startswith('p_') else 25
     # læreren krølles/sveipes vekk med det gamle bildet og tones inn når det nye steget starter (læreren 4. desember 2026: aldri fryst i bakgrunnen)
     start=a+P/25 if n.startswith('p_') else a
+    # bildet er forskjøvet OFF s (leppesynk): uten dette viser de siste OFF s før en overgang (eller før introen) læreren fra NESTE bit.
+    # Bildet holdes derfor på bitens siste rute de siste OFF s (læreren 7. desember 2026), så det gamle bildet er det som krølles/sveipes vekk.
+    if cur and (n.startswith('p_') or (q[4]!='K' and cur.get('k'))): cur['maks']=round(cur['til'],2); cur=None
     if cur and (cur['hoyde'],cur['midt'])==(h,m) and abs(cur['til']-start)<1e-6: cur['til']=b; continue
     cur=ny(round(start,2),h,m); cur['til']=b; seg.append(cur)
+    if q[4]=='K': cur['k']=1
     if n.startswith('p_'): cur['inn']=0.35
-for s in seg: s['til']=round(s['til'],2)
+for s in seg: s['til']=round(s['til'],2); s.pop('k',None)
 json.dump(seg,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'plan.json'),'w'),indent=1); print(len(seg),'segmenter')
