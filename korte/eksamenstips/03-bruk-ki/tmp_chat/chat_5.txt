@@ -1,0 +1,5 @@
+file '/home/claude/videoer/korte/eksamenstips/03-bruk-ki/tmp/chat_s4.png'
+duration 0.2833
+file '/home/claude/videoer/korte/eksamenstips/03-bruk-ki/tmp/chat_s5.png'
+duration 0.2833
+file '/home/claude/videoer/korte/eksamenstips/03-bruk-ki/tmp/chat_s5.png'

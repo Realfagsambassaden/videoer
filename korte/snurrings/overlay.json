@@ -1,72 +1,68 @@
 {
- "lengde": 23.066666666666666,
- "slutt": 20.266666666666666,
+ "lengde": 20.133333333333336,
+ "slutt": 17.333333333333336,
+ "sluttkort": "ben",
+ "vis_fh": false,
  "tekst": [
   [
-   8.083,
-   9.733,
+   7.683,
+   9.333,
    "Hva i alle dager skjedde der?"
   ],
   [
-   11.667,
-   13.467,
-   "Hvorfor ble det sånn?"
-  ],
-  [
-   13.667,
-   15.267,
+   9.417,
+   11.017,
    "Mystisk."
   ]
  ],
  "stempler": [
   [
    0.05,
-   3.35,
-   "Hvorfor SVINGER ballen?! 😳",
+   2.9,
+   "Hvor havner ballen? 🤔",
    "forklar"
   ],
   [
-   3.42,
+   3.02,
    0.6,
    "⏪ Spol tilbake",
    "topp"
   ],
   [
-   4.05,
+   3.65,
    3.9,
    "Se på banen! 🌀",
    "topp"
   ],
   [
-   9.792,
-   1.57,
-   "Karusellen snurrer 🌀",
-   "topp"
+   11.191,
+   1.7,
+   "Strek fra FØR til ETTER karusellen …",
+   "forklaro"
   ],
   [
-   15.438,
+   12.918,
    1.6,
-   "Ikke så mystisk 😎",
+   "… den går RETT! 📏🤯",
+   "forklaro2"
+  ],
+  [
+   14.736,
+   1.4,
+   "FYSIKK eller MAGI? 🤔",
    "topp"
   ],
   [
-   15.51,
-   4.76,
-   "På karusellen: friksjon drar ballen sidelengs ↪️",
+   15.373,
+   1.05,
+   "Skriv i kommentarene 👇",
    "forklar"
-  ],
-  [
-   17.938,
-   2.33,
-   "På bakken: ingen sidekraft, den ruller rett ⬇️",
-   "forklar2"
   ]
  ],
  "kutt": [
   0.0,
-  8.033,
-  9.767,
-  11.367,
-  15.367
+  7.633,
+  9.367,
+  11.1
  ]
 }

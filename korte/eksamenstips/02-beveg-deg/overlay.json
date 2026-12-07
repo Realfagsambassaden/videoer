@@ -1,0 +1,194 @@
+{
+ "lengde": 33.03333333333333,
+ "slutt": 31.233333333333334,
+ "sluttkort": "eksamen",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.089,
+   1.268,
+   "Én økt med trening"
+  ],
+  [
+   1.268,
+   2.455,
+   "er nok til å bedre"
+  ],
+  [
+   2.455,
+   3.437,
+   "både hukommelse"
+  ],
+  [
+   3.437,
+   4.554,
+   "og konsentrasjon."
+  ],
+  [
+   4.945,
+   6.329,
+   "Eksamenstips nummer 2."
+  ],
+  [
+   6.736,
+   7.433,
+   "Beveg deg også"
+  ],
+  [
+   7.433,
+   8.388,
+   "i eksamensperioden!"
+  ],
+  [
+   8.935,
+   10.81,
+   "Forskere har samlet data"
+  ],
+  [
+   10.81,
+   12.373,
+   "fra over 380 studier"
+  ],
+  [
+   12.373,
+   13.935,
+   "og 18 000 deltakere."
+  ],
+  [
+   14.156,
+   15.861,
+   "Studenter leser i snitt"
+  ],
+  [
+   15.861,
+   17.192,
+   "ti timer om dagen."
+  ],
+  [
+   17.467,
+   18.905,
+   "Da er det lett å bli"
+  ],
+  [
+   18.905,
+   20.414,
+   "demotivert og sliten."
+  ],
+  [
+   20.801,
+   22.408,
+   "Ta deg en tur på trening!"
+  ],
+  [
+   22.856,
+   24.008,
+   "Kom tilbake og få"
+  ],
+  [
+   24.008,
+   25.16,
+   "bedre hukommelse."
+  ],
+  [
+   25.16,
+   26.517,
+   "Da lærer du fortere!"
+  ],
+  [
+   27.112,
+   27.933,
+   "En time lesing,"
+  ],
+  [
+   27.933,
+   28.808,
+   "en time trening."
+  ]
+ ],
+ "stempler": [
+  [
+   0.045,
+   2.2,
+   "VISSTE DU AT…? 🤯",
+   "topp"
+  ],
+  [
+   4.856,
+   1.71,
+   "EKSAMENSTIPS #2 🧠",
+   "topp"
+  ],
+  [
+   6.781,
+   1.75,
+   "BEVEG DEG 🏃",
+   "midt"
+  ],
+  [
+   9.917,
+   2.0,
+   "380 studier 📚",
+   "forklar"
+  ],
+  [
+   11.882,
+   2.19,
+   "18 000 deltakere 👥",
+   "forklar2"
+  ],
+  [
+   15.495,
+   1.8,
+   "10 TIMER ⏰",
+   "midt"
+  ],
+  [
+   19.521,
+   1.15,
+   "😴",
+   "emojih"
+  ],
+  [
+   21.515,
+   1.25,
+   "🙌",
+   "emojih"
+  ],
+  [
+   25.088,
+   1.6,
+   "🧠✨",
+   "emojih"
+  ],
+  [
+   27.112,
+   1.89,
+   "LES + TREN",
+   "midt"
+  ],
+  [
+   29.044,
+   2.19,
+   "Trening 🏃 eller sofa 🛋️ i lesepausen?",
+   "forklaro"
+  ],
+  [
+   29.556,
+   1.68,
+   "Svar under 👇",
+   "forklaro2"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  4.767,
+  6.567,
+  8.533,
+  14.067,
+  17.333,
+  20.667,
+  22.767,
+  26.933,
+  29.0
+ ]
+}

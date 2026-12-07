@@ -72,7 +72,7 @@ for i, b in enumerate(C['biter']):
     for t0, tt, v, stil in b.get('stempler', []): stempler.append([round(f(t0), 3), round(min(v, ut + d - f(t0)), 2), tt, stil])
     kutt.append(round(ut, 3)); ut += d
 L = ut + C.get('slutt', 2.8)
-D = {'lengde': L, 'slutt': ut, 'sluttkort': C.get('sluttkort', 'fysikkhjelp'), 'vis_fh': C.get('vis_fh', True), 'tekst': tekst, 'stempler': stempler, 'kutt': kutt}
+D = {'lengde': L, 'slutt': ut, 'sluttkort': C.get('sluttkort', 'ben'), 'vis_fh': C.get('vis_fh', False), 'tekst': tekst, 'stempler': stempler, 'kutt': kutt}
 json.dump(D, open('overlay.json', 'w'), ensure_ascii=False, indent=1)
 open('tmp/liste.txt', 'w').write(''.join(f"file 'bit{i:02d}.mkv'\n" for i in range(len(C['biter']))))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'tmp/liste.txt', '-c', 'copy', 'tmp/grunn.mkv'], check=True)

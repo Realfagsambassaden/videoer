@@ -1,11 +1,11 @@
 # TikTok-rekka (15 snutter, november 2026)
 
-Ferdige filer: `Filmprosjekt/ArtiFyssik/TikTok/` på Macen (filnavnet starter med nummeret under). Alle er stående 1080×1920, med DrNormann-logo, teksting ord for ord og sluttkort «Mer fysikk på fysikkhjelp.no». Oppsett per snutt: `korte/<mappe>/klipp.json`, laget med `korte/_tiktok/lag.py`.
+Ferdige filer: `Filmprosjekt/ArtiFyssik/TikTok/` på Macen (filnavnet starter med nummeret under). Alle er stående 1080×1920, med Ben-logo i hjørnet, teksting ord for ord og sluttkort «Mer fysikk med Ben @kosmoben» (laget på nytt 7. desember 2026 uten fysikkhjelp.no). Snurrings (02) er klippet om 7. desember: første 0.4 s og karusell-oppsnurringen kuttet, poenget er at ballen går i rett linje fra før til etter karusellen, og den slutter med «FYSIKK eller MAGI?». Oppsett per snutt: `korte/<mappe>/klipp.json`, laget med `korte/_tiktok/lag.py`.
 
 | Nr | Mappe | Lengde | Krok (første sekunder) | Forslag til tekst på TikTok | Emneknagger |
 |---|---|---|---|---|---|
 | 01 | `gjennom-jorda` | 39 s | «Hoppe GJENNOM jorda?» | Hvor lang tid tar det å falle gjennom jorda til Kina? 🌍⬇️ | #fysikk #realfag #lærpåtiktok #jorda |
-| 02 | `snurrings` | 21 s | «Hva i alle dager skjedde der?» | Ball + karusell = ??? Corioliseffekten på lekeplassen 🎠⚽ | #fysikk #coriolis #eksperiment |
+| 02 | `snurrings` | 17 s | «Hvor havner ballen? 🤔» | Ballen svinger på karusellen – men tegn en strek fra før til etter: den går RETT 📏 Fysikk eller magi? 👇 | #fysikk #coriolis #eksperiment |
 | 03 | `kopp-opp-ned` | 57 s | «KÅFFER DET?!» | Kan luft holde opp cola? 🥤 | #fysikk #eksperiment #lufttrykk |
 | 04 | `male-g` | 59 s | «Er g virkelig 9.81?» | Vi målte tyngdeakselerasjonen med en huske … og ringte vaktmesteren 📞 | #fysikk #pendel #newton |
 | 05 | `friksjon` | 32 s | «Kenny har en plan 💡» | Hvor skal Kenny skli neste gang? Kommenter! 👇 | #fysikk #friksjon #ideer |

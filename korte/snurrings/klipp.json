@@ -8,15 +8,15 @@
  "biter": [
   {
    "k": "s",
-   "fra": 0.0,
+   "fra": 0.4,
    "til": 8.03,
    "lyd": false,
    "zoom": "none",
    "stempler": [
     [
-     0.05,
-     "Hvorfor SVINGER ballen?! 😳",
-     3.35,
+     0.45,
+     "Hvor havner ballen? 🤔",
+     2.9,
      "forklar"
     ],
     [
@@ -48,32 +48,11 @@
    "stempler": []
   },
   {
-   "k": "r",
-   "fra": 24.0,
-   "til": 27.2,
-   "fart": 2.0,
-   "lyd": false,
-   "zoom": "inn",
-   "stempler": [
-    [
-     24.05,
-     "Karusellen snurrer 🌀",
-     1.6,
-     "topp"
-    ]
-   ]
-  },
-  {
    "k": "f",
-   "fra": 13.0,
+   "fra": 15.25,
    "til": 17.0,
    "zoom": "punch",
    "tekst": [
-    [
-     13.3,
-     15.1,
-     "Hvorfor ble det sånn?"
-    ],
     [
      15.3,
      16.9,
@@ -86,27 +65,33 @@
    "k": "s",
    "fra": 4.6,
    "til": 8.03,
-   "fart": 0.7,
+   "fart": 0.55,
    "lyd": false,
    "zoom": "none",
    "stempler": [
     [
      4.65,
-     "Ikke så mystisk 😎",
+     "Strek fra FØR til ETTER karusellen …",
+     1.7,
+     "forklaro"
+    ],
+    [
+     5.6,
+     "… den går RETT! 📏🤯",
      1.6,
+     "forklaro2"
+    ],
+    [
+     6.6,
+     "FYSIKK eller MAGI? 🤔",
+     1.4,
      "topp"
     ],
     [
-     4.7,
-     "På karusellen: friksjon drar ballen sidelengs ↪️",
-     4.9,
+     6.95,
+     "Skriv i kommentarene 👇",
+     1.05,
      "forklar"
-    ],
-    [
-     6.4,
-     "På bakken: ingen sidekraft, den ruller rett ⬇️",
-     2.5,
-     "forklar2"
     ]
    ]
   }

@@ -1,6 +1,8 @@
 {
  "lengde": 27.0,
  "slutt": 24.2,
+ "sluttkort": "ben",
+ "vis_fh": false,
  "tekst": [
   [
    0.15,

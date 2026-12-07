@@ -1,0 +1,149 @@
+{
+ "lengde": 30.9,
+ "slutt": 29.099999999999998,
+ "sluttkort": "eksamen",
+ "vis_fh": false,
+ "tekst": [
+  [
+   2.017,
+   4.317,
+   "Det er eksamen, sant?"
+  ],
+  [
+   4.433,
+   5.163,
+   "HÆ?! NÅ?!"
+  ],
+  [
+   5.217,
+   5.817,
+   "Flaks!"
+  ],
+  [
+   5.817,
+   8.367,
+   "Jeg har akkurat sovet rett etter jeg har lest."
+  ],
+  [
+   8.483,
+   10.283,
+   "Og det er noe av det lureste du kan gjøre."
+  ],
+  [
+   10.383,
+   12.083,
+   "Søvn er viktig for læring,"
+  ],
+  [
+   12.183,
+   13.783,
+   "for søvn gjør at ting går"
+  ],
+  [
+   13.783,
+   15.483,
+   "fra korttidsminnet til langtidsminnet."
+  ],
+  [
+   15.553,
+   16.733,
+   "Det kalles for …"
+  ],
+  [
+   17.633,
+   18.367,
+   "Hva kalles det for nå?"
+  ],
+  [
+   19.593,
+   20.993,
+   "Så derfor er det ekstra lurt"
+  ],
+  [
+   20.993,
+   22.793,
+   "å sove rett etter du har lært deg noe."
+  ],
+  [
+   23.133,
+   24.783,
+   "Søvn i eksamensperioden"
+  ],
+  [
+   25.233,
+   26.433,
+   "er det viktigste du kan gjøre."
+  ]
+ ],
+ "stempler": [
+  [
+   0.069,
+   1.9,
+   "EKSAMENSTIPS #4",
+   "topp"
+  ],
+  [
+   13.783,
+   1.75,
+   "korttid → langtid 🧠",
+   "forklaro"
+  ],
+  [
+   17.733,
+   0.63,
+   "🤔",
+   "emojih"
+  ],
+  [
+   18.417,
+   1.1,
+   "KONSOLIDERING!",
+   "topp"
+  ],
+  [
+   18.467,
+   1.0,
+   "💡",
+   "emojih"
+  ],
+  [
+   25.283,
+   1.2,
+   "SOV! 😴",
+   "topp"
+  ],
+  [
+   26.566,
+   2.5,
+   "Har du tatt en nattøkt før eksamen? 🌙",
+   "forklar"
+  ],
+  [
+   26.759,
+   1.8,
+   "JA eller NEI? 👇",
+   "forklar2"
+  ],
+  [
+   28.566,
+   0.53,
+   "💤",
+   "emoji"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  1.967,
+  4.433,
+  5.167,
+  8.433,
+  10.333,
+  12.133,
+  15.533,
+  18.367,
+  19.533,
+  22.933,
+  24.833,
+  26.533
+ ]
+}
