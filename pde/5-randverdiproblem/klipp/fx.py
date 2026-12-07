@@ -10,7 +10,7 @@ def M(T):   # kildetid → tid i opptaket; kald start (K) hoppes over, og X (spe
             if s=='K' or (p==0)==(s=='X'): continue
             if c<=T<=d: return a+(T-c)*(b-a)/(d-c)
     return min(a for a,b,c,d,s in k if c>T and s!='K')
-subprocess.run(['ffmpeg','-v','error','-y','-i','opptak_lyd.wav','-af','highpass=f=100:poles=2,afftdn=nr=30:nf=-40:tn=1,agate=threshold=0.015:ratio=4:range=0.03:attack=5:release=200,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=180:makeup=2.5,deesser=i=0.35','-ar','48000','-ac','1','-c:a','pcm_s24le','stemme.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','opptak_lyd.wav','-af','highpass=f=100:poles=2,afftdn=nr=30:nf=-40:tn=1,agate=threshold=0.004:ratio=4:range=0.06:attack=2:release=300,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=180:makeup=2.5,deesser=i=0.35','-ar','48000','-ac','1','-c:a','pcm_s24le','stemme.wav'],check=True)
 x,sr=sf.read('stemme.wav',dtype='float32')
 def last(f):
     y,r=sf.read(VT+f,dtype='float32')

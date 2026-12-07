@@ -19,8 +19,8 @@ canvas{position:absolute;left:0;top:0}
 <div id="sone"></div>
 <div style="position:absolute;left:-999px;font-family:AD">Aa λξη</div><div style="position:absolute;left:-999px;font:900 20px Mont">Aa</div>
 <script>
-const KART=[[0, 7.76, 18.2, 25.96, "K"], [7.76, 11.6, 26.36, 30.2, "K"], [11.6, 18.72, 48.4, 55.52, "1"], [18.72, 25.76, 63.36, 70.4, "1"], [25.76, 29.72, 76.36, 80.32, "1"], [29.72, 47.24, 368.48, 386.0, "1"], [47.24, 52.16, 3029.28, 3034.2, "1"], [52.16, 56.16, 215.0, 219.0, "1"], [56.16, 60.96, 225.92, 230.72, "1"], [60.96, 71.56, 269.88, 280.48, "1"], [71.56, 85.76, 280.8, 295.0, "1"], [85.76, 93.36, 315.8, 323.4, "1"], [93.36, 113.56, 396.8, 417.0, "2"], [113.56, 117.6, 417.12, 421.16, "2"], [117.6, 120.4, 428.8, 431.6, "2"], [120.4, 133.68, 478.92, 492.2, "2"], [133.68, 136.36, 492.92, 495.6, "2"], [136.36, 150.36, 515.52, 529.52, "2"], [150.36, 162.56, 622.0, 634.2, "2"], [162.56, 166.8, 634.48, 638.72, "2"], [166.8, 175.6, 643.0, 651.8, "2"], [175.6, 194.32, 703.36, 722.08, "2"], [194.32, 196.32, 727.4, 729.4, "2"], [196.32, 215.0, 729.92, 748.6, "2"], [215.0, 217.16, 748.6, 765.88, "X"], [217.16, 233.44, 765.0, 781.28, "3"], [233.44, 239.84, 832.32, 838.72, "3"], [239.84, 246.52, 852.2, 858.88, "3"], [246.52, 254.84, 859.52, 867.84, "3"], [254.84, 266.24, 939.2, 950.6, "3"]], TEMPO=1;
-const LENGDE=266.24;
+const KART=[[0, 7.76, 18.2, 25.96, "K"], [7.76, 11.6, 26.36, 30.2, "K"], [11.6, 18.72, 48.4, 55.52, "1"], [18.72, 25.76, 63.36, 70.4, "1"], [25.76, 29.72, 76.36, 80.32, "1"], [29.72, 47.24, 368.48, 386.0, "1"], [47.24, 52.16, 3029.28, 3034.2, "1"], [52.16, 56.16, 215.0, 219.0, "1"], [56.16, 60.96, 225.92, 230.72, "1"], [60.96, 71.56, 269.88, 280.48, "1"], [71.56, 85.76, 280.8, 295.0, "1"], [85.76, 93.36, 315.8, 323.4, "1"], [93.36, 113.56, 396.8, 417.0, "2"], [113.56, 117.6, 417.12, 421.16, "2"], [117.6, 120.4, 428.8, 431.6, "2"], [120.4, 133.68, 478.92, 492.2, "2"], [133.68, 136.36, 492.92, 495.6, "2"], [136.36, 145.08, 515.52, 524.24, "2"], [145.08, 148.4, 526.2, 529.52, "2"], [148.4, 160.6, 622.0, 634.2, "2"], [160.6, 164.84, 634.48, 638.72, "2"], [164.84, 173.64, 643.0, 651.8, "2"], [173.64, 192.36, 703.36, 722.08, "2"], [192.36, 194.76, 727.4, 729.8, "2"], [194.76, 213.44, 729.92, 748.6, "2"], [213.44, 215.6, 748.6, 765.88, "X"], [215.6, 231.88, 765.0, 781.28, "3"], [231.88, 238.28, 832.32, 838.72, "3"], [238.28, 244.96, 852.2, 858.88, "3"], [244.96, 253.28, 859.52, 867.84, "3"], [253.28, 264.68, 939.2, 950.6, "3"]], TEMPO=1;
+const LENGDE=264.68;
 // kildetid → videotid
 function M(T){for(const pass of [0,1])for(const [a,b,c,d,s] of KART){if(s==='K'||(pass===0)===(s==='X'))continue;if(T>=c&&T<=d)return (a+(T-c)*(b-a)/(d-c))/TEMPO}
  let best=null;for(const [a,b,c,d,s] of KART){if(s==='B')continue;if(c>T&&(!best||c<best[2]))best=[a,b,c]}return best?best[0]/TEMPO:LENGDE;}
@@ -248,7 +248,7 @@ function axb(x,y,sz,a,tri=0,Ucol=TURKIS,Utekst=null){if(a<=0)return;const R=[];f
  tx('=',x+640,y+sz*1.9,sz,KRITT,a);matrise([['0.08'],['0.08'],['0.08'],['0.08']],x+700,y,sz,KRITT,a,120)}
 
 function kaldstart(){ // kilde 18.2–30.2 (tv 0–11.6): «Med endelige differanser kan vi bytte ut deriverte med differanser mellom nabopunkt. Og det kan vi nå bruke til å løse differensialligningen.» – sier hva filmen handler om
- if(tv>11.4)return;const a=Math.min(kl(tv/0.3),kl((11.3-tv)/0.4));  // helt borte før hoveddelen (KS = 11.6)
+ if(tv>=11.6)return;const a=kl(tv/0.3);  // står helt til kaldstarten slutter (KS = 11.6) og tones ut av overgangen til introen – ingen tom tavle før introen (læreren 7. desember 2026)
  {const s=pop(0.2);g.save();g.translate(450,200);g.scale(s,s);tx('Randverdiproblem',0,0,92,ORANSJE,a*kl((tv-0.2)/0.3),1,'center');g.restore()}
  // deriverte → differanser mellom nabopunkter
  const d=a*kl((tv-1.4)/0.4)*kl((8.3-tv)/0.4);
@@ -319,8 +319,8 @@ function del2(){ // 397–748: de fire stegene
    if(byt>0&&byt<1){g.save();g.globalAlpha=v*Math.sin(Math.PI*byt);g.shadowColor=GUL;g.shadowBlur=30;rr(-200,-80,480,100,14);g.strokeStyle=GUL;g.lineWidth=4;g.stroke();g.restore()}
    g.restore();boks(60,600,1120,230,GRONN,v*vis(FR(491.0,0.7),622.0))}}
  // fire vanlige ligninger: én kolonne til venstre, en pil fra hver ligning til punktet den hører til (pilene krysser ikke annet innhold)
- {const v=vis(628.4,703.0);if(v>0){const R=[['U_0','U_1','U_2'],['U_1','U_2','U_3'],['U_2','U_3','U_4'],['U_3','U_4','U_5']];const SZ=42,cx=420;
-   R.forEach((r,i)=>{const t0=628.4+i*0.55;const vi=vis(t0,703.0);if(vi<=0)return;const s=pop(t0);const y=545+i*125;
+ {const v=tv<M(712.8)?vis(628.4,null):0;if(v>0){const R=[['U_0','U_1','U_2'],['U_1','U_2','U_3'],['U_2','U_3','U_4'],['U_3','U_4','U_5']];const SZ=42,cx=420;
+   R.forEach((r,i)=>{const t0=628.4+i*0.55;const vi=vis(t0,null);if(vi<=0)return;const s=pop(t0);const y=545+i*125;
      const kjent=(i===0&&tv>M(643.6))||(i===3&&tv>M(648.0));const glo=(i===0&&tv>M(634.8)&&tv<M(645.5))||(i===3&&tv>M(646.5)&&tv<M(649.5));
      const T=[[r[0]==='U_0'&&kjent?'0':r[0],r[0]==='U_0'?ORANSJE:TURKIS],[' − 2',KRITT],[r[1],TURKIS],[' + ',KRITT],[r[2]==='U_5'&&kjent?'0':r[2],r[2]==='U_5'?ORANSJE:TURKIS]];
      g.save();g.translate(cx,y);g.scale(s,s);brok(T,[['h²',KRITT]],0,0,SZ,vi,1);tx('= 2',150,14,SZ,KRITT,vi);g.restore();
@@ -330,13 +330,48 @@ function del2(){ // 397–748: de fire stegene
      // pil til punktet ligningen hører til
      const lv=vis(631.4+i*0.25,703.0);if(lv>0){const fr=pv(631.4+i*0.25,0.5);
        // ligning 1: rett pil fra venstre; ligning 2–4: krumme piler som bøyer ut til høyre rundt ligningene over (inni hverandre, krysser ikke)
-       if(i===0)pil(cx-120,y-62,XS(0.2),Yt+88,GRA,3,fr,lv,14);
+       if(i===0)pil(cx,y-60,XS(0.2)+10,Yt+88,GRA,3,fr,lv,14);
        // pila starter rett etter «= 2» i sin egen ligning (vannrett ut), og bøyer opp rundt ligningene over
        else{const sx=cx+232,sy=y+2,ex=XS((i+1)/5)+(i===1?18:0),ey=Yt+92;
          cpil(sx,sy,sx+[0,130,230,330][i],sy,ex+[0,170,180,200][i],ey+140,ex,ey,GRA,fr,lv,3)}}})}}
+ // omforming: de fire ligningene masseres til matriseform (læreren 7. desember 2026). 1) h² ganges over: 2·h² = 0.08, 2) leddene ordnes i kolonner (U₀ = U₅ = 0 forsvinner), 3) U-ene flyr ut i en vektor, koeffisientene blir A, høyresidene blir b
+ {const tS=M(712.8),tE=M(717.9);if(tv>=tS&&tv<tE+0.36){const fa=1-kl((tv-tE)/0.35);
+   const p1=ease(kl((tv-M(712.8))/0.8)),p1b=kl((tv-M(713.7))/0.35),p2=ease(kl((tv-M(714.2))/1.2)),p3=ease(kl((tv-M(716.4))/1.3));
+   const L=(a,b,u)=>a+(b-a)*u, cx=420, SZ0=42, sz2=46, sz=L(L(SZ0,sz2,p2),52,p3);
+   const gx=j=>L(175+130*j,175+90*j,p3);   // U-plassen i kolonne j (fase 2) – trekker seg sammen i fase 3
+   const cell=j=>210+90*j, yB=i=>627.8+65*i;
+   // klammer for A, U og b kommer i fase 3
+   const tom=(n,m)=>Array.from({length:n},()=>Array(m).fill(null));
+   const pk=kl((p3-0.6)/0.4);matrise(tom(4,4),150,620,52,KRITT,fa*pk,90);matrise(tom(4,1),580,620,52,KRITT,fa*pk,150);matrise(tom(4,1),850,620,52,KRITT,fa*pk,120);tx('·',540,718.8,52,KRITT,fa*pk);
+   const flyr=(p1>0&&p1<1)||(p2>0&&p2<1)||(p3>0&&p3<1);window.FLYGER=flyr;
+   for(let i=0;i<4;i++){const y0=545+125*i,yA=y0+14,yr=L(L(y0-SZ0*0.32,yA,ease(kl((p1-0.3)/0.7))),yB(i),p2);
+     const T=[[i===0?'0':'U_'+i,i===0?ORANSJE:TURKIS],[' − 2',KRITT],['U_'+(i+1),TURKIS],[' + ',KRITT],[i===3?'0':'U_'+(i+2),i===3?ORANSJE:TURKIS]];
+     const wt=T.reduce((q,d)=>q+maal(d[0],SZ0),0);let xx=cx-wt/2;const X=T.map(d=>{const r=xx;xx+=maal(d[0],SZ0);return r});
+     // brøkstrek og h² (fase 1)
+     strek(cx-wt/2-12,y0,cx+wt/2+12,y0,KRITT,3,1,fa*(1-kl(p1/0.3)));
+     const xe=570, x2=xe+maal('= 2',SZ0), hx=L(cx-maal('h²',SZ0)/2,x2+maal('·',SZ0),ease(kl(p1/0.6))), hy=L(y0+SZ0*0.98,yA,ease(kl((p1-0.55)/0.45)));
+     if(p1b<1){tx('2',xe+maal('= ',SZ0),yA,SZ0,KRITT,fa*(1-p1b));tx('·',x2,yA,SZ0,KRITT,fa*p1*(1-p1b));tx('h²',hx,hy,SZ0,KRITT,fa*(1-p1b))}
+     const p08=kl((tv-M(713.95))/0.25);   // «0.08» kommer først når «2·h²» er borte (ikke tekst oppå tekst)
+     // høyresiden «= 0.08»: står bak ligningen, så til kolonnene, så til b (og ett felles likhetstegn)
+     {const s08=pop(713.95);const ex=L(L(xe,175+130*4-20,p2),790,p3),ey=L(yr,718.8,p3),bx=L(L(xe+maal('= ',sz),175+130*4+30,p2),925-maal('0.08',sz)/2,p3);
+      tx('=',p1b>0?ex:xe,p1b>0?L(yr,ey,p3):yA,sz,KRITT,fa*(i===1?1:1-kl(p3/0.35)));if(p08>0){g.save();g.translate(bx,yr);g.scale(s08,s08);tx('0.08',0,0,sz,KRITT,fa*p08);g.restore()}}
+     // leddene: posisjon i ligningen (fase 1) → kolonne (fase 2) → A-celle / U-vektor (fase 3)
+     const ledd=[];   // [token-indeks, kolonne j, rolle]
+     if(i>0)ledd.push([0,i-1,'U']);ledd.push([1,i,'k']);ledd.push([2,i,'U']);if(i<3){ledd.push([3,i+1,'k']);ledd.push([4,i+1,'U'])}
+     // nullene (kjente randverdier) og plusset foran den siste nullen forsvinner
+     if(i===0)tx(T[0][0],X[0],yr,SZ0,ORANSJE,fa*(1-p2));
+     if(i===3){tx(T[3][0],X[3],yr,SZ0,KRITT,fa*(1-p2));tx(T[4][0],X[4],yr,SZ0,ORANSJE,fa*(1-p2))}
+     for(const [k,j,r] of ledd){const s0=T[k][0];
+       if(r==='U'){const x1=gx(j)+maal(s0,sz2)/2, x3=670;const xc=L(L(X[k]+maal(s0,SZ0)/2,x1,p2),x3,p3), yc=L(yr,yB(j),p3);
+         tx(s0,xc,yc,sz,TURKIS,fa*(j===i||p3===0?1:1-p3),1,'center')}
+       else{const ny=j===i?'−2':'1';const xo=L(L(X[k],gx(j)-maal(s0,sz2)-2,p2),cell(j)-maal(s0,sz)/2,p3);
+         tx(s0,xo,yr,sz,KRITT,fa*(1-kl((p3-0.55)/0.15)));tx(ny,xo+maal(s0,sz)/2,yr,sz,KRITT,fa*kl((p3-0.75)/0.25),1,'center')}}   // gammel tekst borte før ny kommer
+     if(i>0)tx('1',cell(i-1),yr,sz,KRITT,fa*kl((p3-0.7)/0.3),1,'center');   // leddet foran diagonalen har koeffisient 1
+     // tomme plasser i A fylles med prikker
+     for(let j=0;j<4;j++)if(Math.abs(i-j)>1)tx('·',cell(j),yr,52,GRA,fa*kl((p3-0.7)/0.3)*0.5,1,'center')}window.FLYGER=false}}
  // matriseform A·U = b, tridiagonal. Matrisa blir stående som løsning til den eksakte løsningen hentes inn.
- {const v=vis(713.0,832.3);if(v>0){const tri=ease(pv(730.2,0.8));const ferdig=tv>M(765.5);
-   axb(150,620,52,v,tri,ferdig?GRONN:TURKIS,ferdig?UV.map(u=>u.toFixed(2).replace('-','−')):null);tx('A',330,960,60,KRITT,vis(727.6,832.3));tx(ferdig?'U =':'U',ferdig?700:715,960,60,ferdig?GRONN:TURKIS,vis(719.5,832.3));tx('b',890,960,60,KRITT,vis(713.0,832.3));
+ {const v=tv>=M(717.9)?vis(717.9,832.3):0;if(v>0){const tri=ease(pv(730.2,0.8));const ferdig=tv>M(765.5);
+   axb(150,620,52,v,tri,ferdig?GRONN:TURKIS,ferdig?UV.map(u=>u.toFixed(2).replace('-','−')):null);tx('A',330,960,60,KRITT,vis(727.6,832.3));tx(ferdig?'U =':'U',ferdig?700:715,960,60,ferdig?GRONN:TURKIS,vis(719.5,832.3));tx('b',890,960,60,KRITT,vis(717.2,832.3));
    lapp('tridiagonal',240,515,GRONN,730.4,765.6,48)}
  // to naboer: markér tre og tre i ligningene (703–712)
   const nb=vis(704.0,712.6);if(nb>0){g.save();g.globalAlpha=nb;g.strokeStyle=GUL;g.lineWidth=4;for(let k=1;k<=4;k++){const x=XS(k/5);if(Math.floor((tv-M(704.0))/0.7)%4===k-1){g.beginPath();g.ellipse(x,Yt,200,40,0,0,7);g.stroke();prikk(x,Yt,GRONN,1,16)}}g.restore()}}

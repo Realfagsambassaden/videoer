@@ -3,6 +3,16 @@
 Hvert `###` skiller ulike versjoner (utkast) av samme video. Det som går igjen fra versjon til versjon, er det viktigste å lære av.
 
 
+Video 5 (Randverdiproblem):
+Utkast 6 (7. desember 2026 – læreren skrev «utkast 5»):
+- [x] 0:11: Det er med et bilde før introen av det som kommer etter introen. Kutt vekk akkurat det. Det høres ut som jeg sier «differensiallikning» i stedet for «differensiallikninger» – er det flertall, må hele ordet med. (tavla i kaldstarten står nå til overgangen; «-er» ble spist av støyporten, som nå er mildere)
+- [x] 2:24: Et sekund unødvendig stillhet. (2.4 s stillhet kuttet til 0.6 s)
+- [x] 2:35: Pila fra første ligning er dårlig. Tegn den mer rett opp, fra midten av ligningen og litt skrått mot venstre.
+- [x] 3:03: «Skrive opp dette som et matriseproblem» – skrive opp hva? Ligningene er tatt vekk, så det er ikke lett å se at det er de som skrives om. La ligningene stå og masser dem over til matriseform. (h² ganges over → 0.08, leddene ordnes i kolonner, U-ene flyr ut i en vektor, koeffisientene blir A)
+- [x] 3:10: Du kutter meg før jeg sier «A». («matrisen A» hel)
+- [x] 3:49: «Her» i «her nå» kuttes litt i starten. (støyporten spiste den svake h-en)
+###
+
 Video 7 (Laplace i 2D):
 Utkast 2 (4. desember 2026):
 Generelt for knørv og svamp: Kanskje bedre at jeg fortsetter å bevege meg mens du svamper/knørver? Eller at jeg knørves vekk og så fade from black etterpå. (valgt: læreren går med det gamle bildet og tones inn når han begynner å snakke – i alle filmene)

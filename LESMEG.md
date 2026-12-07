@@ -55,8 +55,9 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 - **Illustrer det som faktisk sies, riktig:** «utslaget er 0 ved stolpene» → vannrett stiplet linje på u = 0. «Konstant krumning» → et punkt med tangent som glir langs ledningen, mens u_xx = 2 står fast. Tenk gjennom hva illustrasjonen viser før den lages.
 - **Lange «tenkepauser» skal være korte og morsomme:** tenkeboblen skal ikke ligge over annet innhold. Tallene raser over skjermen og inn i matrisa, løsningen «U =» kommer med pling, og så går det rett videre.
 - **Ting læreren «vinker inn» kommer med en gang,** flyr inn med en komisk lyd og legges der det er ledig plass.
-- **Lyd:** Bakgrunnsstøy skal ikke høres. Bruk sterkere støyfjerning og en støyport i pausene (`fx.py`). Knirkelyden er dårlig og skal ikke brukes.
+- **Lyd:** Bakgrunnsstøy skal ikke høres. Bruk sterkere støyfjerning og en støyport i pausene (`fx.py`). Knirkelyden er dårlig og skal ikke brukes. **Porten må ikke spise svake lyder i talen** (h-en i «her», -er i «differensialligninger»): terskel ca. −48 dB (`agate=threshold=0.004:range=0.06:attack=2:release=300`), og sjekk ordstarter og -endelser med tale-til-tekst (læreren 7. desember 2026).
 - **Automatisk tavlesjekk før levering:** Kjør `node _verktoy/sjekk_tavle.js pde/<film>`. Den finner tekst oppå tekst, streker gjennom tekst, tekst klemt mot kartet og tekst bak læreren, og den skal være grønn før noe leveres.
+- **Ingen tom tavle før introen:** tavla i kaldstarten står helt til overgangen til introen – ellers ser seeren et glimt av det som kommer etter introen (læreren 7. desember 2026).
 - **Kald start og intro (3. desember 2026, gjentatt fra film 3):**
   - Den kalde starten skal si eller vise hva filmen handler om (tittel/tema + en krok). En morsom bit uten tema er ikke nok.
   - Det som var på tavla i den kalde starten, skal være **borte** når hoveddelen begynner etter introen. Det gjelder også det fryste bildet før hoveddelen. Kaldstart-tavla skal være tonet helt ut før KS.
@@ -113,6 +114,8 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 - **Speeding:** PDE-filmene speedes opp ca. 7 % med samme tonehøyde (atempo). Da er overganger og **kunstpauser** enda viktigere: la det være en pause på ca. 0.8 s (etter speeding) ved hvert nytt steg i manus, med svisj og bevegelse på tavla i pausen.
 - **Lærerens vitser og morsomme bemerkninger tas med** (f.eks. «dritlett»), gjerne med en latterlyd.
 - **Flytt eller krymp læreren mens tavla fylles,** så han aldri står bak tekst, ruter eller formler. Gjerne at han glir litt til side når det kommer nye ting.
+- **Ligningene blir stående til de skrives om:** sier læreren «skriver opp dette som et matriseproblem», skal ligningene stå på tavla og masseres over til matriseform der seeren ser dem (ganges med h², ordnes i kolonner, U-ene flyr ut i en vektor) – ikke forsvinne og erstattes av en ny matrise (læreren 7. desember 2026).
+- **En pil starter fra midten av sin egen ligning** og går så rett som mulig til målet (læreren 7. desember 2026).
 - **Animer omskrivinger:** når en formel skrives om (f.eks. til matriseform), vis det trinn for trinn – «brett ut» og «pakk inn igjen», la ledd fly dit de hører hjemme, og stryk ledd som kansellerer mot hverandre.
 - **Tydelig skrift:** ingen svake grå merkelapper; minst ca. 36 px, ligninger større.
 - **Ting som er sagt med rekvisitter skal med** – f.eks. når læreren «spiller» på slinkyen som gitarstreng, ta med biten.
