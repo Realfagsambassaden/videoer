@@ -25,6 +25,26 @@
 
 *På skjermen:* «EKSAMENSTIPS #3 🤖»; «Lærer i lomma 📱👨‍🏫»; «Aksepter ❌ → FORSTÅ ✅»; «Hvorfor? Hvorfor? HVORFOR?» som stables opp; pil fra 🤖 til 🧠 («kunnskapen flyttes over»); «KLAR FOR EKSAMEN ✅».
 
+## 01d Sov! (søvn)
+> Visste du at hjernen lagrer det du har lest mens du sover? Eksamenstips nummer 4: Sov! Når du sover, flytter hjernen det du har lært i dag over til langtidsminnet. Studenter som tar en nattøkt før eksamen, lærer og husker *mye* dårligere enn de som sover – titalls prosent. Og søvnen du hopper over, får du ikke tilbake neste natt. Så: les om dagen, sov om natta. Dropp nattøkta!
+
+*På skjermen:* «VISSTE DU AT…? 😴»; «EKSAMENSTIPS #4»; 📖 → 🧠💤 → 🗄️ («dagens stoff → langtidsminnet»); «Nattøkt ❌ = titalls % dårligere læring»; «Les ☀️ · Sov 🌙». Spørsmål til slutt: «Har du tatt en nattøkt før eksamen? JA/NEI 👇».
+
+*Opptak (forslag):* krok med deg (eller Kenny) som sovner over boka med hodet i bordet – gjerne fra Kenny-klippet IMG_6402 – og som våkner opp uthvilt og glad.
+
+*Kilder:* Gais, Lucas og Born 2006, *Learning & Memory* (søvn etter innlæring bedrer gloseminnet hos elever); Harvard Medical School, Division of Sleep Medicine (søvnen rett etter læring er viktigst; tapt søvn tas ikke igjen senere); Walker 2017 (nattøkter gir «noen titalls prosent» dårligere læring i kontrollerte forsøk). Si «titalls prosent», ikke et eksakt tall – studiene varierer.
+
+## 01e Energidrikk
+> Hvor mye koffein er det egentlig i en energidrikk? En stor boks har 160 milligram – like mye som to kopper kaffe. Eksamenstips nummer 5: Pass på energidrikken! Koffein har en halveringstid på rundt fem timer. Drikker du en stor boks klokka fire, har du fortsatt halve dosen i kroppen klokka ni – og en fjerdedel klokka to i natt. Da sover du dårligere, og husker dårligere neste dag. Så: Koffein om morgenen er greit. Etter lunsj? Drikk vann.
+
+*På skjermen:* «HVOR MYE KOFFEIN? ⚡»; «0.5 l = 160 mg = ☕☕»; «EKSAMENSTIPS #5»; halveringskurve som tegnes: 16:00 160 mg → 21:00 80 mg → 02:00 40 mg; «😴❌ → 🧠❌»; «☕ morgen ✅ · ⚡ ettermiddag ❌ · 💧». Spørsmål til slutt: «Hvor mange bokser drikker du i eksamensperioden? 0 · 1 · 2+ 👇».
+
+*Opptak (forslag):* deg med en stor boks energidrikk (krok: du «chugger» boksen, og så telles koffeinen opp), og gjerne en klokke du peker på (16 → 21 → 02). Hold boksen så merket ikke synes, eller bruk en nøytral boks.
+
+*Faglig sjekk (regnet i Python):* 32 mg/100 ml (FHI, median for energidrikk) · 500 ml = 160 mg. Halveringstid ca. 5 timer (FHI; varierer fra person til person): 160 → 80 mg etter 5 t → 40 mg etter 10 t. EFSA: inntil 200 mg på én gang og 400 mg per døgn er trygt for friske voksne; allerede 100 mg nær leggetid kan påvirke søvnen. Tre store bokser = 480 mg, altså over 400 mg.
+
+*Kilder:* FHI, «Koffein og koffeinholdige drikker»; EFSA 2015, «EFSA explains risk assessment: Caffeine».
+
 ## 02 Enhetssjekken
 > Dette trikset redder poeng på hver eneste fysikkeksamen. Når du har fått et svar: sjekk enheten. Skal du finne en fart og får kilogram ganger meter? Da har du gjort en feil et sted. Enheter lyver aldri. Sjekk dem på hvert svar, så finner du feilen før sensor gjør det.
 
