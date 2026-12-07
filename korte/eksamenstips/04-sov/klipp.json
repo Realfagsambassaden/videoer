@@ -1,0 +1,281 @@
+{
+ "ut": "eksamenstips04_sov.mp4",
+ "kilder": {
+  "v": "/mnt/user-data/uploads/IMG_2106.MOV"
+ },
+ "sluttkort": "eksamen",
+ "slutt": 1.8,
+ "slutt_musikk": [
+  "intro_musikk.wav",
+  1.5,
+  1.0
+ ],
+ "vis_fh": false,
+ "biter": [
+  {
+   "k": "v",
+   "fra": 0.4,
+   "til": 3.25,
+   "skala": 1.0,
+   "y": 0.5,
+   "svisj": false,
+   "fart": 1.45,
+   "zoom": "inn",
+   "stempler": [
+    [
+     0.5,
+     "EKSAMENSTIPS #4",
+     2.6,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 3.25,
+   "til": 5.72,
+   "skala": 1.0,
+   "y": 0.5,
+   "svisj": false,
+   "tekst": [
+    [
+     3.3,
+     5.6,
+     "Det er eksamen, sant?"
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 5.72,
+   "til": 6.45,
+   "skala": 1.8,
+   "y": 0.38,
+   "svisj": false,
+   "tekst": [
+    [
+     5.72,
+     6.45,
+     "HÆ?! NÅ?!"
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 7.5,
+   "til": 10.75,
+   "skala": 1.0,
+   "y": 0.5,
+   "svisj": true,
+   "tekst": [
+    [
+     7.55,
+     8.15,
+     "Flaks!"
+    ],
+    [
+     8.15,
+     10.7,
+     "Jeg har akkurat sovet rett etter jeg har lest."
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 10.75,
+   "til": 13.15,
+   "skala": 1.65,
+   "y": 0.38,
+   "svisj": false,
+   "tekst": [
+    [
+     10.8,
+     13.1,
+     "Og det er noe av det lureste du kan gjøre."
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 27.95,
+   "til": 29.75,
+   "skala": 1.0,
+   "y": 0.5,
+   "svisj": false,
+   "tekst": [
+    [
+     28.0,
+     29.7,
+     "Søvn er viktig for læring,"
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 29.75,
+   "til": 33.14,
+   "skala": 1.7,
+   "y": 0.38,
+   "svisj": false,
+   "tekst": [
+    [
+     29.8,
+     31.4,
+     "for søvn gjør at ting går"
+    ],
+    [
+     31.4,
+     33.1,
+     "fra korttidsminnet til langtidsminnet."
+    ]
+   ],
+   "stempler": [
+    [
+     31.4,
+     "korttid → langtid 🧠",
+     1.8,
+     "forklaro"
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 20.42,
+   "til": 23.45,
+   "skala": 1.3,
+   "y": 0.42,
+   "svisj": false,
+   "tekst": [
+    [
+     20.5,
+     21.8,
+     "Det kalles for …"
+    ],
+    [
+     22.7,
+     23.45,
+     "Hva kalles det for nå?"
+    ]
+   ],
+   "stempler": [
+    [
+     22.8,
+     "🤔",
+     0.7,
+     "emojih"
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 23.45,
+   "til": 24.6,
+   "skala": 2.0,
+   "y": 0.36,
+   "svisj": false,
+   "stempler": [
+    [
+     23.5,
+     "KONSOLIDERING!",
+     1.1,
+     "topp"
+    ],
+    [
+     23.55,
+     "💡",
+     1.0,
+     "emojih"
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 33.14,
+   "til": 36.55,
+   "skala": 1.0,
+   "y": 0.5,
+   "svisj": true,
+   "tekst": [
+    [
+     33.2,
+     34.6,
+     "Så derfor er det ekstra lurt"
+    ],
+    [
+     34.6,
+     36.4,
+     "å sove rett etter du har lært deg noe."
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 36.6,
+   "til": 38.5,
+   "skala": 1.65,
+   "y": 0.38,
+   "svisj": false,
+   "tekst": [
+    [
+     36.8,
+     38.45,
+     "Søvn i eksamensperioden"
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 38.5,
+   "til": 40.2,
+   "skala": 1.0,
+   "y": 0.5,
+   "svisj": false,
+   "tekst": [
+    [
+     38.9,
+     40.1,
+     "er det viktigste du kan gjøre."
+    ]
+   ],
+   "stempler": [
+    [
+     38.95,
+     "SOV! 😴",
+     1.2,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "v",
+   "fra": 40.2,
+   "til": 48.2,
+   "skala": 1.0,
+   "y": 0.5,
+   "svisj": true,
+   "fart": 3.1,
+   "lyd": false,
+   "zoom": "inn",
+   "stempler": [
+    [
+     40.3,
+     "Har du tatt en nattøkt før eksamen? 🌙",
+     2.5,
+     "forklar"
+    ],
+    [
+     40.9,
+     "JA eller NEI? 👇",
+     1.8,
+     "forklar2"
+    ],
+    [
+     46.5,
+     "💤",
+     1.0,
+     "emoji"
+    ]
+   ]
+  }
+ ]
+}

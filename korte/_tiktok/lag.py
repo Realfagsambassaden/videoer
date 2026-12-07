@@ -95,10 +95,12 @@ def trombone():
         e = np.minimum(1, t / 0.04) * np.minimum(1, (du - t) / 0.12); out.append(np.convolve(x * e, np.ones(6) / 6, 'same'))
     return 0.18 * np.concatenate(out)
 svisj, pop, boing = les('svisj.wav'), les('pop.wav'), les('boing.wav')
-for k in kutt[1:]: legg(svisj, k - 0.15, .3)
+for k, b in zip(kutt[1:], C['biter'][1:]):
+    if b.get('svisj', C.get('svisj', True)): legg(svisj, k - 0.15, .3)   # "svisj": false = hardt kutt (f.eks. bytte av innzoom)
 for t0, v, tx, stil in stempler:
     if 'FAIL' in tx: legg(trombone(), t0, 1.0)
     elif any(w in tx for w in ('BOING', 'KRÆSJ', 'SPLÆSJ', 'BOM')): legg(boing, t0, .4)
+    elif '💡' in tx: legg(les('pling.wav'), t0, .5)
     elif stil not in ('forklar', 'forklar2') or True: legg(pop, t0, .3)
 legg(svisj, ut - 0.1, .4)
 mf, m0, mg = C.get('slutt_musikk', ['outro_musikk.wav', 0.0, 1.6]); m = les(mf)[int(m0 * sr):]
