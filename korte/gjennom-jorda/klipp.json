@@ -30,7 +30,7 @@
   {
    "k": "j",
    "fra": 17.85,
-   "til": 22.95,
+   "til": 25.4,
    "fart": 1.0,
    "zoom": "none",
    "lyd": true,
@@ -44,6 +44,11 @@
      19.95,
      22.9,
      "Så alle menneskene dør egentlig på grunn av eksperimentet."
+    ],
+    [
+     23.0,
+     25.3,
+     "Riktig. Det er en antakelse."
     ]
    ],
    "stempler": [
@@ -52,6 +57,12 @@
      "💀",
      1.4,
      "emoji"
+    ],
+    [
+     23.1,
+     "Antakelse ✅",
+     1.9,
+     "topp"
     ]
    ]
   },
@@ -104,7 +115,7 @@
   {
    "k": "j",
    "fra": 135.9,
-   "til": 143.0,
+   "til": 146.95,
    "fart": 1.0,
    "zoom": "none",
    "lyd": true,
@@ -133,18 +144,7 @@
      142.95,
      144.3,
      "Og i minutter så er jo det …"
-    ]
-   ],
-   "stempler": []
-  },
-  {
-   "k": "j",
-   "fra": 144.3,
-   "til": 146.95,
-   "fart": 1.0,
-   "zoom": "none",
-   "lyd": true,
-   "tekst": [
+    ],
     [
      144.35,
      145.2,
@@ -174,8 +174,7 @@
      0.95,
      "emoji"
     ]
-   ],
-   "svisj": false
+   ]
   }
  ],
  "slutt": 0

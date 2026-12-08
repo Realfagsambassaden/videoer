@@ -1,5 +1,5 @@
 {
- "ut": "03a_kopp_opp_ned_del1_tiktok.mp4",
+ "ut": "03_kopp_opp_ned_tiktok.mp4",
  "slutt": 0,
  "kilder": {
   "a": "/mnt/user-data/uploads/Filmprosjekt/ArtiFyssik/Kopp opp ned/IMG_5884.MOV",
@@ -35,63 +35,11 @@
   },
   {
    "k": "a",
-   "fra": 19.4,
-   "til": 20.9,
-   "fart": 1.0,
-   "zoom": "punch",
-   "tekst": [
-    [
-     19.45,
-     20.1,
-     "Eller cola?"
-    ],
-    [
-     20.2,
-     20.85,
-     "Nei."
-    ]
-   ],
-   "stempler": [
-    [
-     19.5,
-     "🥤",
-     1.4,
-     "emoji"
-    ]
-   ]
-  },
-  {
-   "k": "a",
-   "fra": 22.2,
-   "til": 25.0,
-   "fart": 1.0,
-   "zoom": "none",
-   "tekst": [
-    [
-     22.25,
-     23.5,
-     "Da kan jeg vise deg."
-    ],
-    [
-     23.6,
-     24.95,
-     "Jeg har nemlig et glass her."
-    ]
-   ],
-   "stempler": []
-  },
-  {
-   "k": "a",
-   "fra": 53.6,
+   "fra": 54.9,
    "til": 58.3,
    "fart": 1.0,
    "zoom": "inn",
    "tekst": [
-    [
-     53.7,
-     54.6,
-     "Sånn ja, bra."
-    ],
     [
      55.0,
      56.6,
@@ -110,7 +58,7 @@
   {
    "k": "a",
    "fra": 63.5,
-   "til": 68.6,
+   "til": 66.6,
    "fart": 1.0,
    "zoom": "inn",
    "tekst": [],
@@ -126,11 +74,48 @@
      "For mye kullsyre! 🫧",
      2.4,
      "topp"
+    ]
+   ]
+  },
+  {
+   "k": "b",
+   "fra": 3.5,
+   "til": 5.4,
+   "fart": 1.0,
+   "zoom": "punch",
+   "tekst": [
+    [
+     3.6,
+     5.3,
+     "Rister på den, så åpner jeg."
+    ]
+   ],
+   "stempler": []
+  },
+  {
+   "k": "b",
+   "fra": 31.0,
+   "til": 39.6,
+   "fart": 1.0,
+   "zoom": "punch",
+   "tekst": [],
+   "stempler": [
+    [
+     31.1,
+     "KÅFFER DET?! 🤯",
+     2.6,
+     "topp"
     ],
     [
-     67.3,
-     "Del 2: prøver på nytt 🔁👉",
-     1.4,
+     33.8,
+     "FYSIKK eller MAGI? 🤔",
+     3.6,
+     "topp"
+    ],
+    [
+     34.6,
+     "Skriv i kommentarene 👇",
+     2.8,
      "forklar"
     ]
    ]

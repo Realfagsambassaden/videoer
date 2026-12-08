@@ -1,6 +1,6 @@
 {
- "lengde": 16.700000000000003,
- "slutt": 16.700000000000003,
+ "lengde": 26.26666666666667,
+ "slutt": 26.26666666666667,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
@@ -11,18 +11,33 @@
   ],
   [
    4.75,
-   7.9,
-   "Vi kan sjekke om det stemmer"
-  ],
-  [
-   7.9,
-   11.7,
-   "hvis vi har en disse, eller huske som det heter på pent."
-  ],
-  [
-   11.85,
-   16.55,
+   9.45,
    "Ved Newtons andre lov kan vi vise at g skal være sånn."
+  ],
+  [
+   12.367,
+   15.867,
+   "Nå har vi vært ute og målt"
+  ],
+  [
+   15.967,
+   17.867,
+   "og svingeperioden var på 3.5 sekunder."
+  ],
+  [
+   18.067,
+   20.367,
+   "Da fant vi at g er"
+  ],
+  [
+   20.367,
+   22.567,
+   "9.67 meter per sekund i andre."
+  ],
+  [
+   22.667,
+   26.167,
+   "Altså ikke det teorien sier, det vi har lært på skolen."
   ]
  ],
  "stempler": [
@@ -39,21 +54,47 @@
    "emoji"
   ],
   [
-   13.55,
+   6.45,
    3.15,
    "g = 4π² · L / T²",
    "forklar"
   ],
   [
-   15.15,
-   1.5,
-   "Hva får vi? Del 2 👉",
+   9.633,
+   2.63,
+   "Tidtaking ⏱️",
    "topp"
+  ],
+  [
+   12.367,
+   3.5,
+   "L = 3 m",
+   "forklaro"
+  ],
+  [
+   16.067,
+   1.9,
+   "T = 3.5 s",
+   "midt"
+  ],
+  [
+   20.467,
+   2.6,
+   "g = 9.67 m/s² 😱",
+   "midt"
+  ],
+  [
+   23.167,
+   3.1,
+   "Avviket? En huske er ingen perfekt pendel 😉",
+   "forklar"
   ]
  ],
  "kutt": [
   0.0,
   4.7,
-  11.8
+  9.6,
+  12.267,
+  17.967
  ]
 }

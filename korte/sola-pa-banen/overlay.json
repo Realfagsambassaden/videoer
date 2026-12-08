@@ -1,6 +1,6 @@
 {
- "lengde": 24.1,
- "slutt": 24.1,
+ "lengde": 27.299999999999997,
+ "slutt": 27.299999999999997,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
@@ -16,27 +16,27 @@
   ],
   [
    6.1,
-   6.2,
+   8.8,
    "i forhold til den groteske kjempen?"
   ],
   [
-   6.25,
-   7.35,
+   8.95,
+   10.05,
    "Vi starter innerst:"
   ],
   [
-   13.967,
-   15.867,
+   16.667,
+   18.567,
    "Og det er avstandene."
   ],
   [
-   16.067,
-   20.967,
+   18.767,
+   23.667,
    "Ingen av planetene er egentlig så nær hverandre."
   ],
   [
-   21.267,
-   24.067,
+   24.467,
+   27.267,
    "Hvor på banen tror dere de egentlig skal være?"
   ]
  ],
@@ -48,67 +48,67 @@
    "topp"
   ],
   [
-   4.2,
-   1.8,
+   7.7,
+   1.2,
    "🤔",
    "emoji"
   ],
   [
-   7.55,
+   10.25,
    1.1,
    "MERKUR",
    "midt"
   ],
   [
-   8.2,
+   10.9,
    1.0,
    "VENUS",
    "midt"
   ],
   [
-   8.8,
+   11.5,
    1.1,
    "JORDA 🌍",
    "midt"
   ],
   [
-   9.5,
+   12.2,
    1.0,
    "MARS",
    "midt"
   ],
   [
-   10.1,
+   12.8,
    1.9,
    "JUPITER 😮",
    "midt"
   ],
   [
-   11.35,
+   14.05,
    1.4,
    "SATURN",
    "midt"
   ],
   [
-   12.25,
+   14.95,
    1.3,
    "URANUS",
    "midt"
   ],
   [
-   13.05,
+   15.75,
    0.82,
    "NEPTUN",
    "midt"
   ],
   [
-   13.967,
+   16.667,
    2.6,
    "Men én ting stemmer ikke … 📏",
    "topp"
   ],
   [
-   21.167,
+   24.367,
    2.93,
    "Svar i kommentarene 👇",
    "topp"
@@ -117,8 +117,8 @@
  "kutt": [
   0.0,
   3.8,
-  6.2,
-  13.867,
-  21.067
+  8.9,
+  16.567,
+  24.267
  ]
 }

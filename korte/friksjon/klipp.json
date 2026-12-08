@@ -43,42 +43,20 @@
   },
   {
    "k": "f",
-   "fra": 7.6,
-   "til": 12.1,
-   "zoom": "inn",
-   "tekst": [
-    [
-     7.7,
-     10.0,
-     "Og så kan vi skli på gresset, vått gress,"
-    ],
-    [
-     10.0,
-     12.0,
-     "og så kan vi skli på ishockeybanen,"
-    ]
-   ],
-   "stempler": [
-    [
-     8.0,
-     "🌱💦",
-     1.8,
-     "emoji"
-    ],
-    [
-     10.3,
-     "🏒",
-     1.6,
-     "emoji"
-    ]
-   ]
-  },
-  {
-   "k": "f",
-   "fra": 16.0,
+   "fra": 12.15,
    "til": 22.9,
    "zoom": "inn",
    "tekst": [
+    [
+     12.2,
+     14.2,
+     "så kutter vi til en tredemølle."
+    ],
+    [
+     14.2,
+     15.8,
+     "Vi legger oss på tredemølla."
+    ],
     [
      16.0,
      18.0,
@@ -97,13 +75,18 @@
    ],
    "stempler": [
     [
+     12.4,
+     "🏃‍♂️",
+     3.0,
+     "emoji"
+    ],
+    [
      20.2,
      "μ = friksjonstallet",
      2.6,
      "forklar"
     ]
-   ],
-   "svisj": false
+   ]
   },
   {
    "k": "f",
@@ -124,8 +107,7 @@
      2.8,
      "topp"
     ]
-   ],
-   "svisj": false
+   ]
   }
  ],
  "slutt": 0

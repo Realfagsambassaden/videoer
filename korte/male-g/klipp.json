@@ -1,5 +1,5 @@
 {
- "ut": "04a_male_g_del1_tiktok.mp4",
+ "ut": "04_male_g_tiktok.mp4",
  "kilder": {
   "t1": "/home/claude/kilder/e3_tavle1.mov",
   "t2": "/home/claude/kilder/e3_tavle2.mov",
@@ -36,25 +36,6 @@
   },
   {
    "k": "t1",
-   "fra": 113.1,
-   "til": 120.2,
-   "zoom": "none",
-   "tekst": [
-    [
-     113.15,
-     116.3,
-     "Vi kan sjekke om det stemmer"
-    ],
-    [
-     116.3,
-     120.1,
-     "hvis vi har en disse, eller huske som det heter på pent."
-    ]
-   ],
-   "stempler": []
-  },
-  {
-   "k": "t1",
    "fra": 127.25,
    "til": 132.15,
    "zoom": "inn",
@@ -71,12 +52,91 @@
      "g = 4π² · L / T²",
      8.0,
      "forklar"
+    ]
+   ]
+  },
+  {
+   "k": "p",
+   "fra": 13.5,
+   "til": 21.5,
+   "fart": 3.0,
+   "lyd": false,
+   "zoom": "none",
+   "stempler": [
+    [
+     13.6,
+     "Tidtaking ⏱️",
+     4.0,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "t2",
+   "fra": 50.8,
+   "til": 56.5,
+   "zoom": "none",
+   "tekst": [
+    [
+     50.9,
+     54.4,
+     "Nå har vi vært ute og målt"
     ],
     [
-     130.6,
-     "Hva får vi? Del 2 👉",
-     1.5,
-     "topp"
+     54.5,
+     56.4,
+     "og svingeperioden var på 3.5 sekunder."
+    ]
+   ],
+   "stempler": [
+    [
+     50.9,
+     "L = 3 m",
+     3.5,
+     "forklaro"
+    ],
+    [
+     54.6,
+     "T = 3.5 s",
+     1.9,
+     "midt"
+    ]
+   ]
+  },
+  {
+   "k": "t2",
+   "fra": 68.4,
+   "til": 76.7,
+   "zoom": "punch",
+   "tekst": [
+    [
+     68.5,
+     70.8,
+     "Da fant vi at g er"
+    ],
+    [
+     70.8,
+     73.0,
+     "9.67 meter per sekund i andre."
+    ],
+    [
+     73.1,
+     76.6,
+     "Altså ikke det teorien sier, det vi har lært på skolen."
+    ]
+   ],
+   "stempler": [
+    [
+     70.9,
+     "g = 9.67 m/s² 😱",
+     2.6,
+     "midt"
+    ],
+    [
+     73.6,
+     "Avviket? En huske er ingen perfekt pendel 😉",
+     3.1,
+     "forklar"
     ]
    ]
   }
