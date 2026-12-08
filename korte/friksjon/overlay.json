@@ -26,21 +26,21 @@
   ],
   [
    9.15,
-   10.75,
+   11.25,
    "Vi legger oss på tredemølla."
   ],
   [
-   10.95,
-   12.95,
+   11.433,
+   12.633,
    "Og så trykker noen på knappen,"
   ],
   [
-   12.95,
-   14.55,
+   13.133,
+   14.133,
    "og så sklir vi,"
   ],
   [
-   14.65,
+   14.25,
    17.75,
    "og så forklarer vi friksjonskoeffisienten."
   ],
@@ -70,6 +70,12 @@
    "emoji"
   ],
   [
+   11.383,
+   2.7,
+   "⏩ FULL FART",
+   "topp"
+  ],
+  [
    15.15,
    2.6,
    "μ = friksjonstallet",
@@ -78,13 +84,15 @@
   [
    17.933,
    2.8,
-   "Hvor skal Kenny skli? 👇",
+   "Har DU også en overengasjert fysikklærer? 👇",
    "topp"
   ]
  ],
  "kutt": [
   0.0,
   7.1,
+  11.333,
+  14.2,
   17.833
  ]
 }

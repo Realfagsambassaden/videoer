@@ -1,82 +1,33 @@
 {
- "lengde": 20.900000000000002,
- "slutt": 20.900000000000002,
+ "lengde": 15.9,
+ "slutt": 15.9,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
   [
-   16.7,
-   18.4,
+   12.7,
+   14.3,
    "Fysikk er viktig!"
   ],
   [
-   18.5,
-   20.8,
+   14.3,
+   15.8,
    "Eksperimentell fysikk!"
   ]
  ],
  "stempler": [
   [
-   0.0,
-   2.6,
-   "Kan Kenny velte bøttetårnet? 🪣",
-   "topp"
-  ],
-  [
-   3.4,
-   2.0,
-   "FAIL 😩",
-   "midt"
-  ],
-  [
-   6.5,
-   1.6,
-   "💡",
-   "emoji"
-  ],
-  [
-   8.3,
-   2.2,
-   "Forsøk 4 …",
-   "topp"
-  ],
-  [
-   10.65,
-   1.8,
-   "BOM! 💥",
-   "midt"
-  ],
-  [
-   12.7,
-   1.6,
-   "Sakte film 🐌",
-   "topp"
-  ],
-  [
-   13.2,
-   3.4,
-   "Tyngdepunktet havner utenfor støtteflaten …",
-   "forklar"
-  ],
-  [
-   14.6,
-   2.0,
-   "… og da VELTER tårnet 🪣💥",
-   "forklar2"
-  ],
-  [
-   16.65,
-   2.0,
-   "KÅFFER DET?! 🤯",
+   9.6,
+   6.2,
+   "Tagg en venn som MÅ prøve dette 👇",
    "topp"
   ]
  ],
  "kutt": [
   0.0,
-  2.6,
-  5.4,
-  8.2,
-  12.6,
-  16.6
+  2.2,
+  4.6,
+  6.8,
+  9.3
  ]
 }

@@ -18,4 +18,4 @@ Plan: bøtter på hodet blir en montasje «Aldri en normal dag på jobb for Ben 
 
 **Neste:** sjekk tallene tirsdag 15. desember (første timene per video, fullføringsgrad). Lag uke 2 fra køen (treghetsloven og sola har forside klar) og korte klipp fra Kosmologi med Ben.
 
-**Kosmologi med Ben** (NRK Skole, januar–februar 2027): slippes etter eksamenstips og ArtiFyssik, tidligst på nyåret. Bygg et lager av klipp fram til da: trailer i 16:9 på Facebook, reels/TikTok fra traileren (nøytronstjerne-teskje, sort hull 40 milliarder soler, universet fra en basketball), bloopers (Ben Fails), Einstein til Ben, Promo_1 klippet om med Ben-logo. Sjekk med NRK hva som kan brukes fra episodene.
+**Kosmologi med Ben** (NRK Skole, januar–februar 2027): slippes på Facebook, Instagram og TikTok etter eksamenstips og ArtiFyssik, tidligst på nyåret. Bygg et lager av klipp fram til da: trailer i 16:9 på Facebook, reels/TikTok fra traileren (nøytronstjerne-teskje, sort hull 40 milliarder soler, universet fra en basketball), bloopers (Ben Fails), Einstein til Ben, Promo_1 klippet om med Ben-logo. Sjekk med NRK hva som kan brukes fra episodene.

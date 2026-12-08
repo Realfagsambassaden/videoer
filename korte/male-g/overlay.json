@@ -1,100 +1,144 @@
 {
- "lengde": 26.26666666666667,
- "slutt": 26.26666666666667,
+ "lengde": 36.233333333333334,
+ "slutt": 36.233333333333334,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
   [
    0.1,
-   3.7,
-   "Stemmer det at tyngdeakselerasjonen er 9.81?"
+   3.3,
+   "Så fant vi ut at g er"
   ],
   [
-   4.75,
-   9.45,
-   "Ved Newtons andre lov kan vi vise at g skal være sånn."
-  ],
-  [
-   12.367,
-   15.867,
-   "Nå har vi vært ute og målt"
-  ],
-  [
-   15.967,
-   17.867,
-   "og svingeperioden var på 3.5 sekunder."
-  ],
-  [
-   18.067,
-   20.367,
-   "Da fant vi at g er"
-  ],
-  [
-   20.367,
-   22.567,
+   3.3,
+   5.5,
    "9.67 meter per sekund i andre."
   ],
   [
-   22.667,
+   5.6,
+   9.2,
+   "Altså ikke det teorien sier, det som blir lært på skolen."
+  ],
+  [
+   9.4,
+   13.3,
+   "Stemmer det at tyngdeakselerasjonen er 9.81 uansett?"
+  ],
+  [
+   13.45,
+   15.15,
+   "Ved Newtons andre lov"
+  ],
+  [
+   15.15,
+   18.05,
+   "kan vi nemlig vise at g skal være sånn."
+  ],
+  [
+   18.5,
+   20.95,
+   "Så vi må MÅLE svingeperioden til disse,"
+  ],
+  [
+   20.95,
+   23.35,
+   "og vi må MÅLE lengden på disse."
+  ],
+  [
    26.167,
-   "Altså ikke det teorien sier, det vi har lært på skolen."
+   29.667,
+   "Nå har vi vært ute og målt,"
+  ],
+  [
+   29.767,
+   31.667,
+   "og svingeperioden var på 3.5 sekunder."
+  ],
+  [
+   31.783,
+   35.783,
+   "Lengden på tauet målte vi pinlig nøyaktig til 3 meter."
+  ],
+  [
+   35.783,
+   36.233,
+   "Og da …"
   ]
  ],
  "stempler": [
   [
    0.05,
-   3.6,
-   "Er g virkelig 9.81? 🤨",
+   3.2,
+   "Vi målte g = 9.67 m/s² 😱",
    "topp"
   ],
   [
-   2.9,
-   1.6,
-   "✏️⬇️",
-   "emoji"
+   3.3,
+   2.25,
+   "4π² · 3 / 3.5² = 9.67",
+   "forklarf"
   ],
   [
-   6.45,
-   3.15,
+   5.6,
+   3.7,
+   "Har vi blitt lurt? 🤔 Kommenter 👇",
+   "topp"
+  ],
+  [
+   9.35,
+   4.0,
+   "Skal ikke g være 9.81? 🤨",
+   "topp"
+  ],
+  [
+   15.75,
+   7.6,
    "g = 4π² · L / T²",
-   "forklar"
+   "forklarf"
   ],
   [
-   9.633,
+   19.15,
+   1.8,
+   "⏱️ Mål T",
+   "midt"
+  ],
+  [
+   21.65,
+   1.7,
+   "📏 Mål L",
+   "midt"
+  ],
+  [
+   23.433,
    2.63,
-   "Tidtaking ⏱️",
+   "⏱️ Mål T: tid for 10 svingninger",
    "topp"
   ],
   [
-   12.367,
-   3.5,
-   "L = 3 m",
-   "forklaro"
-  ],
-  [
-   16.067,
-   1.9,
+   29.867,
+   1.8,
    "T = 3.5 s",
    "midt"
   ],
   [
-   20.467,
+   31.783,
    2.6,
-   "g = 9.67 m/s² 😱",
-   "midt"
+   "📏 Mål L",
+   "topp"
   ],
   [
-   23.167,
-   3.1,
-   "Avviket? En huske er ingen perfekt pendel 😉",
-   "forklar"
+   34.583,
+   1.65,
+   "L = 3 m",
+   "midt"
   ]
  ],
  "kutt": [
   0.0,
-  4.7,
-  9.6,
-  12.267,
-  17.967
+  9.3,
+  13.4,
+  23.4,
+  26.067,
+  31.733
  ]
 }

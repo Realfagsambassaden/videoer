@@ -17,7 +17,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
 <script>
 window.sett = f => {
   document.getElementById('bg').style.backgroundImage = `url(${f.bilde})`;
-  document.getElementById('a').innerHTML = `${f.serie || 'EKSAMENSTIPS'} <span>#${f.nr}</span>`;
+  document.getElementById('a').innerHTML = `${f.serie || 'EKSAMENSTIPS'}` + (f.nr ? ` <span>#${f.nr}</span>` : '');
   document.getElementById('k1').textContent = f.hoved || '';
   document.getElementById('gt').innerHTML = f.mellom || '';
   const k2 = document.getElementById('k2'); k2.querySelector('span').textContent = f.under || '';
