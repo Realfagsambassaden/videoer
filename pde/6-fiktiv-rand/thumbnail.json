@@ -1,12 +1,23 @@
 {
  "tema": "Matematikk · PDE",
  "tittel": "FIKTIV RAND",
- "undertittel": "Lat som!",
+ "undertittel": "Neumann-rand",
  "person": "person.png",
  "person_hoyde": 680,
  "tegning": "tegning.png",
  "tittel_bredde": 900,
  "person_hoyre": -150,
  "tegning_bredde": 600,
- "tegning_hoyde": 400
+ "tegning_hoyde": 400,
+ "ekstra": [
+  {
+   "tekst": "Lat som!",
+   "x": 980,
+   "y": 215,
+   "sz": 50,
+   "farge": "#6ef04a",
+   "vinkel": -9,
+   "opacity": 1
+  }
+ ]
 }
