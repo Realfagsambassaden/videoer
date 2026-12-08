@@ -32,6 +32,8 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 4. Lagre, skriv en melding i Source Control, **Commit** og **Sync Changes**.
 
 ## Lærerens stil
+
+- **Serien heter «Kosmologi med Ben»** (kommer på NRK Skole), ikke «Kosmologi til folket» (8. desember 2026). Gamle promoer med DrNormann og «Kommer på YouTube» klippes om med Ben-logoen.
 - **Luft mellom ting (film 5, 3. desember 2026):** Ingenting skal klemmes opp mot kartet øverst eller mot annet innhold. Titler og sjekklister skal ha minst 40 px luft under kartet (y ≥ 150 for en tittel). Det skal se rolig ut, ikke krampaktig.
 - **Læreren lenger inn i bildet,** så begge armene synes når han gestikulerer (hoveddel: `midt` ≈ 1450, ikke 1540). Flytt heller tavleinnholdet til venstre enn å dekke det.
 - **Tall skrives med siffer:** «4 steg», ikke «fire steg». Stegene i en liste nummereres med sifre i ring.

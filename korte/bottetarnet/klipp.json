@@ -7,89 +7,34 @@
  "biter": [
   {
    "k": "b",
-   "fra": 0.0,
+   "fra": 0.4,
    "til": 2.6,
    "zoom": "punch",
-   "stempler": [
-    [
-     0.05,
-     "Kan Kenny velte bøttetårnet? 🪣",
-     2.5,
-     "topp"
-    ]
-   ]
+   "stempler": []
   },
   {
    "k": "b",
-   "fra": 10.8,
+   "fra": 11.2,
    "til": 13.6,
    "zoom": "none",
-   "stempler": [
-    [
-     10.9,
-     "FAIL 😩",
-     2.0,
-     "midt"
-    ]
-   ]
+   "stempler": []
   },
   {
    "k": "i",
-   "fra": 16.2,
-   "til": 18.2,
-   "lyd": false,
-   "zoom": "inn",
-   "stempler": [
-    [
-     16.3,
-     "Ny vinkel. Nytt forsøk … 😤",
-     1.9,
-     "topp"
-    ]
-   ]
-  },
-  {
-   "k": "i",
-   "fra": 36.6,
+   "fra": 37.4,
    "til": 39.6,
    "zoom": "none",
-   "stempler": [
-    [
-     36.7,
-     "3 …",
-     0.9,
-     "midt"
-    ],
-    [
-     37.6,
-     "2 …",
-     0.9,
-     "midt"
-    ],
-    [
-     38.5,
-     "1 …",
-     1.0,
-     "midt"
-    ]
-   ]
+   "stempler": []
   },
   {
    "k": "i",
    "fra": 39.6,
-   "til": 41.0,
+   "til": 40.6,
    "fart": 0.4,
    "lyd": false,
    "zoom": "inn",
    "svisj": false,
-   "stempler": [
-    [
-     39.65,
-     "BOM! 💥",
-     1.3,
-     "midt"
-    ]
-   ]
+   "stempler": []
   },
   {
    "k": "i",
@@ -110,15 +55,9 @@
    ],
    "stempler": [
     [
-     41.1,
-     "YAHOO! 🎉",
-     2.4,
-     "midt"
-    ],
-    [
-     44.3,
-     "Kommenter om DU har en sånn fysikklærer 👇",
-     3.2,
+     41.3,
+     "Tagg en venn som MÅ prøve dette 👇",
+     6.2,
      "topp"
     ]
    ]
