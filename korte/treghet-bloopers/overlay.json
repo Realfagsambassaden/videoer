@@ -1,6 +1,6 @@
 {
- "lengde": 27.0,
- "slutt": 24.2,
+ "lengde": 20.8,
+ "slutt": 20.8,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
@@ -16,37 +16,37 @@
   ],
   [
    4.8,
-   7.9,
+   8.0,
    "Alt som har masse fortsetter med samme fart."
   ],
   [
-   10.0,
-   11.6,
+   8.3,
+   9.9,
    "Det var en dårlig sving."
   ],
   [
-   11.6,
-   12.9,
+   9.9,
+   11.2,
    "Du har krasjet litt her."
   ],
   [
+   11.5,
    13.2,
-   14.9,
    "Alt som har masse"
   ],
   [
-   15.3,
-   16.6,
+   13.6,
+   14.9,
    "fortsetter med samme fart"
   ],
   [
-   17.2,
-   19.6,
+   15.5,
+   17.9,
    "hvis summen av krefter er null."
   ],
   [
-   21.8,
-   24.1,
+   18.4,
+   20.7,
    "Jeg husker ikke hva jeg skal si."
   ]
  ],
@@ -64,19 +64,19 @@
    "topp"
   ],
   [
-   10.1,
+   8.4,
    1.4,
    "🙃",
    "emoji"
   ],
   [
-   13.1,
+   11.4,
    1.6,
    "Take 2 🎬",
    "topp"
   ],
   [
-   22.0,
+   18.6,
    2.0,
    "🤦‍♂️",
    "emoji"
@@ -85,7 +85,8 @@
  "kutt": [
   0.0,
   2.9,
-  9.8,
-  13.0
+  8.1,
+  11.3,
+  18.1
  ]
 }

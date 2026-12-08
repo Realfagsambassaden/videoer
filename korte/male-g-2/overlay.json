@@ -1,0 +1,82 @@
+{
+ "lengde": 20.0,
+ "slutt": 20.0,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.05,
+   3.3,
+   "Hvor lang tid bruker han på ti svingninger?"
+  ],
+  [
+   6.1,
+   9.6,
+   "Nå har vi vært ute og målt"
+  ],
+  [
+   9.7,
+   11.6,
+   "og svingeperioden var på 3.5 sekunder."
+  ],
+  [
+   11.8,
+   14.1,
+   "Da fant vi at g er"
+  ],
+  [
+   14.1,
+   16.3,
+   "9.67 meter per sekund i andre."
+  ],
+  [
+   16.4,
+   19.9,
+   "Altså ikke det teorien sier, det vi har lært på skolen."
+  ]
+ ],
+ "stempler": [
+  [
+   0.05,
+   2.5,
+   "Del 2: Er g virkelig 9.81? 🤨",
+   "topp"
+  ],
+  [
+   3.367,
+   2.63,
+   "Tidtaking ⏱️",
+   "topp"
+  ],
+  [
+   6.1,
+   3.5,
+   "L = 3 m",
+   "forklaro"
+  ],
+  [
+   9.8,
+   1.9,
+   "T = 3.5 s",
+   "midt"
+  ],
+  [
+   14.2,
+   2.6,
+   "g = 9.67 m/s² 😱",
+   "midt"
+  ],
+  [
+   16.9,
+   3.1,
+   "Avviket? En huske er ingen perfekt pendel 😉",
+   "forklar"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  3.333,
+  6.0,
+  11.7
+ ]
+}

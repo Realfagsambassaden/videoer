@@ -32,7 +32,7 @@
   {
    "k": "a",
    "fra": 3.3,
-   "til": 10.2,
+   "til": 8.5,
    "utsnitt": "boks",
    "forhold": 0.8,
    "x": 0.45,
@@ -45,7 +45,7 @@
     ],
     [
      5.2,
-     8.3,
+     8.4,
      "Alt som har masse fortsetter med samme fart."
     ]
    ],
@@ -90,7 +90,7 @@
   {
    "k": "b",
    "fra": 15.8,
-   "til": 27.0,
+   "til": 22.6,
    "utsnitt": "boks",
    "forhold": 0.8,
    "x": 0.25,
@@ -110,11 +110,6 @@
      20.0,
      22.4,
      "hvis summen av krefter er null."
-    ],
-    [
-     24.6,
-     26.9,
-     "Jeg husker ikke hva jeg skal si."
     ]
    ],
    "stempler": [
@@ -123,14 +118,34 @@
      "Take 2 🎬",
      1.6,
      "topp"
-    ],
+    ]
+   ]
+  },
+  {
+   "k": "b",
+   "fra": 24.3,
+   "til": 27.0,
+   "utsnitt": "boks",
+   "forhold": 0.8,
+   "x": 0.25,
+   "zoom": "inn",
+   "tekst": [
+    [
+     24.6,
+     26.9,
+     "Jeg husker ikke hva jeg skal si."
+    ]
+   ],
+   "stempler": [
     [
      24.8,
      "🤦‍♂️",
      2.0,
      "emoji"
     ]
-   ]
+   ],
+   "svisj": false
   }
- ]
+ ],
+ "slutt": 0
 }

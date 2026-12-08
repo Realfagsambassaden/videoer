@@ -1,6 +1,6 @@
 {
- "lengde": 29.400000000000002,
- "slutt": 26.6,
+ "lengde": 17.2,
+ "slutt": 17.2,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
@@ -10,91 +10,70 @@
    "Veldig behagelig tralle."
   ],
   [
-   2.5,
-   4.5,
-   "God tralle."
-  ],
-  [
-   5.1,
-   7.1,
+   2.617,
+   4.617,
    "Godt konstruert,"
   ],
   [
-   7.2,
-   8.9,
+   4.717,
+   6.417,
    "firehjulstrekk."
   ],
   [
-   9.1,
-   11.4,
+   6.617,
+   8.917,
    "Mye bra ventilasjon,"
   ],
   [
-   11.5,
-   13.5,
+   9.017,
+   11.017,
    "lufta kommer fra alle kanter."
   ],
   [
-   13.6,
-   14.9,
+   11.117,
+   12.417,
    "Og god sikt!"
   ],
   [
-   15.1,
-   19.4,
+   12.617,
+   16.917,
    "Jeg anbefaler tralla til alle som er ute etter en tralle."
-  ],
-  [
-   20.3,
-   22.4,
-   "Har du spørsmål?"
-  ],
-  [
-   22.5,
-   26.4,
-   "Jeg synes det er så klart som det kan bli."
   ]
  ],
  "stempler": [
   [
    0.1,
-   3.0,
+   2.37,
    "Ærlig anmeldelse av tralla 🛒",
    "topp"
   ],
   [
-   7.2,
+   4.717,
    1.6,
    "⭐⭐⭐⭐",
    "emoji"
   ],
   [
-   11.5,
+   9.017,
    1.4,
    "💨",
    "emoji"
   ],
   [
-   13.6,
+   11.117,
    1.3,
    "👀",
    "emoji"
   ],
   [
-   15.5,
+   13.017,
    3.2,
    "Treghet: 10/10 ⭐⭐⭐⭐⭐",
-   "topp"
-  ],
-  [
-   22.6,
-   3.6,
-   "Klart som det kan bli 😌",
    "topp"
   ]
  ],
  "kutt": [
   0.0,
-  20.1
+  2.467
  ]
 }

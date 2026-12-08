@@ -1,6 +1,6 @@
 # TikTok-rekka (15 snutter, november 2026)
 
-Ferdige filer: `Filmprosjekt/ArtiFyssik/TikTok/` på Macen (filnavnet starter med nummeret under). Alle er stående 1080×1920, med Ben-logo i hjørnet, teksting ord for ord og sluttkort «Mer fysikk med Ben @kosmoben» (laget på nytt 7. desember 2026 uten fysikkhjelp.no). Snurrings (02) er klippet om 7. desember: første 0.4 s og karusell-oppsnurringen kuttet, poenget er at ballen går i rett linje fra før til etter karusellen, og den slutter med «FYSIKK eller MAGI?». Oppsett per snutt: `korte/<mappe>/klipp.json`, laget med `korte/_tiktok/lag.py`.
+Ferdige filer: `Filmprosjekt/ArtiFyssik/TikTok/` på Macen (filnavnet starter med nummeret under). Alle er stående 1080×1920, med Ben-logo i hjørnet, teksting ord for ord og sluttkort «Mer fysikk med Ben @kosmoben» (laget på nytt 7. desember 2026 uten fysikkhjelp.no). **8. desember 2026: alle klippet om til ca. 15–24 s med sløyfe (ingen sluttkort), Ben-logo med ring og stjerner i hjørnet; Kopp opp ned og Måle g er delt i del 1 og del 2 (03a/03b, 04a/04b).** Snurrings (02) er klippet om 7. desember: første 0.4 s og karusell-oppsnurringen kuttet, poenget er at ballen går i rett linje fra før til etter karusellen, og den slutter med «FYSIKK eller MAGI?». Oppsett per snutt: `korte/<mappe>/klipp.json`, laget med `korte/_tiktok/lag.py`.
 
 | Nr | Mappe | Lengde | Krok (første sekunder) | Forslag til tekst på TikTok | Emneknagger |
 |---|---|---|---|---|---|

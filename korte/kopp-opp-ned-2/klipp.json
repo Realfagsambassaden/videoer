@@ -1,0 +1,100 @@
+{
+ "ut": "03b_kopp_opp_ned_del2_tiktok.mp4",
+ "slutt": 0,
+ "kilder": {
+  "a": "/mnt/user-data/uploads/Filmprosjekt/ArtiFyssik/Kopp opp ned/IMG_5884.MOV",
+  "b": "/mnt/user-data/uploads/Filmprosjekt/ArtiFyssik/Kopp opp ned/IMG_5885.MOV"
+ },
+ "biter": [
+  {
+   "k": "b",
+   "fra": 31.0,
+   "til": 35.2,
+   "fart": 1.0,
+   "zoom": "punch",
+   "tekst": [],
+   "stempler": [
+    [
+     31.1,
+     "Del 2: KÅFFER DET?! 🤯",
+     2.5,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "b",
+   "fra": 3.5,
+   "til": 5.4,
+   "fart": 1.0,
+   "zoom": "punch",
+   "tekst": [
+    [
+     3.6,
+     5.3,
+     "Rister på den, så åpner jeg."
+    ]
+   ],
+   "stempler": []
+  },
+  {
+   "k": "b",
+   "fra": 22.0,
+   "til": 25.05,
+   "fart": 1.0,
+   "zoom": "none",
+   "tekst": [
+    [
+     22.05,
+     25.0,
+     "Så nå skal jeg lære deg litt fysikk her."
+    ]
+   ],
+   "stempler": []
+  },
+  {
+   "k": "b",
+   "fra": 33.0,
+   "til": 39.6,
+   "fart": 1.0,
+   "zoom": "puls",
+   "tekst": [],
+   "stempler": [
+    [
+     33.2,
+     "🤯🤯🤯",
+     1.6,
+     "emoji"
+    ],
+    [
+     35.0,
+     "Lufta presser tallerkenen OPP ⬆️💨",
+     6.0,
+     "forklar"
+    ],
+    [
+     37.4,
+     "… mye hardere enn colaen presser NED ⬇️",
+     3.8,
+     "forklar2"
+    ]
+   ]
+  },
+  {
+   "k": "b",
+   "fra": 44.4,
+   "til": 49.6,
+   "fart": 1.0,
+   "zoom": "puls",
+   "tekst": [],
+   "stempler": [
+    [
+     48.7,
+     "SPLÆSJ! 💦",
+     1.0,
+     "midt"
+    ]
+   ]
+  }
+ ]
+}

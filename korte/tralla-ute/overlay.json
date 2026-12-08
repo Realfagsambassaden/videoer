@@ -1,78 +1,56 @@
 {
- "lengde": 28.8,
- "slutt": 26.0,
+ "lengde": 16.96666666666667,
+ "slutt": 16.96666666666667,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
   [
-   4.1,
-   7.9,
-   "Summen av kreftene er lik masse ganger akselerasjon!"
-  ],
-  [
-   8.1,
-   12.0,
-   "Dette hadde vært en bra eksamensoppgave!"
-  ],
-  [
-   12.2,
-   15.4,
+   3.167,
+   6.367,
    "Summen av kreftene er lik masse ganger akselerasjon."
   ],
   [
-   15.5,
-   17.5,
+   6.467,
+   8.467,
    "Newtons andre lov."
   ],
   [
-   17.8,
-   21.5,
+   8.767,
+   12.467,
    "Det er også den tidsderiverte av bevegelsesmengden"
   ],
   [
-   21.6,
-   24.4,
+   12.567,
+   15.367,
    "om du snakker nynorsk og liker den gamle definisjonen."
   ],
   [
-   24.5,
-   25.9,
+   15.467,
+   16.867,
    "Det er veldig bra."
   ]
  ],
  "stempler": [
   [
    0.0,
-   4.0,
+   3.07,
    "Newtons 2. lov på en tralle 🛒💨",
    "topp"
   ],
   [
-   4.7,
-   3.4,
+   3.267,
+   2.5,
    "ΣF = m · a",
    "topp"
   ],
   [
-   8.2,
-   1.6,
-   "📝",
-   "emoji"
-  ],
-  [
-   12.2,
-   1.6,
-   "Take 2 🎬",
-   "topp"
-  ],
-  [
-   18.3,
+   9.267,
    5.5,
    "F = dp/dt   (p = m · v)",
    "forklar"
   ],
   [
-   22.1,
+   13.067,
    1.6,
    "🤓",
    "emoji"
@@ -80,8 +58,7 @@
  ],
  "kutt": [
   0.0,
-  4.0,
-  12.1,
-  17.7
+  3.067,
+  8.667
  ]
 }

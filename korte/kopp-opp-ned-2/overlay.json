@@ -1,0 +1,57 @@
+{
+ "lengde": 20.966666666666665,
+ "slutt": 20.966666666666665,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   4.3,
+   6.0,
+   "Rister på den, så åpner jeg."
+  ],
+  [
+   6.15,
+   9.1,
+   "Så nå skal jeg lære deg litt fysikk her."
+  ]
+ ],
+ "stempler": [
+  [
+   0.1,
+   2.5,
+   "Del 2: KÅFFER DET?! 🤯",
+   "topp"
+  ],
+  [
+   9.367,
+   1.6,
+   "🤯🤯🤯",
+   "emoji"
+  ],
+  [
+   11.167,
+   4.6,
+   "Lufta presser tallerkenen OPP ⬆️💨",
+   "forklar"
+  ],
+  [
+   13.567,
+   2.2,
+   "… mye hardere enn colaen presser NED ⬇️",
+   "forklar2"
+  ],
+  [
+   20.067,
+   0.9,
+   "SPLÆSJ! 💦",
+   "midt"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  4.2,
+  6.1,
+  9.167,
+  15.767
+ ]
+}

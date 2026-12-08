@@ -1,6 +1,6 @@
 {
- "lengde": 28.400000000000002,
- "slutt": 25.6,
+ "lengde": 21.0,
+ "slutt": 21.0,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
@@ -15,23 +15,23 @@
    "Jeg skal ringe vaktmesteren."
   ],
   [
-   13.4,
-   16.8,
+   8.8,
+   12.2,
    "Arrivederci!"
   ],
   [
-   17.6,
-   21.5,
+   13.0,
+   16.9,
    "Ciao! Tau, hvor langt er?"
   ],
   [
-   22.3,
-   23.5,
+   17.7,
+   18.9,
    "Tre metro."
   ],
   [
-   23.6,
-   25.5,
+   19.0,
+   20.9,
    "Ja vel, det er bra."
   ]
  ],
@@ -43,25 +43,25 @@
    "topp"
   ],
   [
-   4.3,
+   4.2,
    3.0,
    "Vaktmesteren er italiensk 🇮🇹",
    "topp"
   ],
   [
-   8.0,
+   6.05,
    1.6,
    "🤌",
    "emoji"
   ],
   [
-   13.5,
+   8.9,
    1.4,
    "🍝",
    "emoji"
   ],
   [
-   22.4,
+   17.8,
    3.1,
    "L = 3 m ✅",
    "topp"
@@ -69,6 +69,7 @@
  ],
  "kutt": [
   0.0,
-  4.1
+  4.1,
+  8.7
  ]
 }

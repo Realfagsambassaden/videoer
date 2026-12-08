@@ -1,6 +1,6 @@
 {
- "lengde": 31.7,
- "slutt": 28.9,
+ "lengde": 21.5,
+ "slutt": 21.5,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
@@ -30,38 +30,23 @@
    "og så kan vi skli på ishockeybanen,"
   ],
   [
-   11.7,
-   13.7,
-   "så kutter vi til en tredemølle."
-  ],
-  [
-   13.7,
-   15.3,
-   "Vi legger oss på tredemølla."
-  ],
-  [
-   15.5,
-   17.5,
+   11.6,
+   13.6,
    "Og så trykker noen på knappen,"
   ],
   [
-   17.5,
-   19.1,
+   13.6,
+   15.2,
    "og så sklir vi,"
   ],
   [
-   19.2,
-   22.3,
+   15.3,
+   18.4,
    "og så forklarer vi friksjonskoeffisienten."
   ],
   [
-   22.45,
-   24.5,
-   "Og så kan vi skli på ryggen."
-  ],
-  [
-   26.1,
-   28.5,
+   18.7,
+   21.1,
    "Altså, mange andre ting sikkert!"
   ]
  ],
@@ -91,20 +76,14 @@
    "emoji"
   ],
   [
-   11.9,
-   3.0,
-   "🏃‍♂️",
-   "emoji"
-  ],
-  [
-   19.7,
+   15.8,
    2.6,
    "μ = friksjonstallet",
    "forklar"
   ],
   [
-   25.5,
-   3.4,
+   18.6,
+   2.8,
    "Hvor skal Kenny skli? 👇",
    "topp"
   ]
@@ -112,6 +91,7 @@
  "kutt": [
   0.0,
   7.1,
-  22.4
+  11.6,
+  18.5
  ]
 }
