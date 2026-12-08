@@ -1,0 +1,58 @@
+{
+ "ut": "kosmo_noytronstjerne.mp4",
+ "kilder": {
+  "e": "/home/claude/kilder/kosmo/e0.mp4"
+ },
+ "biter": [
+  {
+   "k": "e",
+   "fra": 60.4,
+   "til": 72.3,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "tekst": [
+    [
+     60.5,
+     63.4,
+     "Eller nøytronstjerner,"
+    ],
+    [
+     63.4,
+     66.2,
+     "som er så vanvittig kompakte"
+    ],
+    [
+     66.2,
+     69.0,
+     "at bare en teskje nøytronstjernestoff"
+    ],
+    [
+     69.0,
+     72.2,
+     "ville veid mer enn alle menneskene på jorda til sammen."
+    ]
+   ],
+   "stempler": [
+    [
+     60.45,
+     "1 teskje = tyngre enn ALLE mennesker?! 🤯",
+     4.0,
+     "topp"
+    ],
+    [
+     68.8,
+     "🥄",
+     3.3,
+     "emoji"
+    ],
+    [
+     69.2,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     3.0,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}

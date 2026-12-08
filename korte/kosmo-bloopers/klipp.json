@@ -1,0 +1,102 @@
+{
+ "ut": "kosmo_bloopers.mp4",
+ "kilder": {
+  "f": "/home/claude/kilder/kosmo/fails.mp4"
+ },
+ "biter": [
+  {
+   "k": "f",
+   "fra": 3.3,
+   "til": 7.8,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "tekst": [
+    [
+     3.4,
+     6.6,
+     "Teorien om at universet har en begynnelse"
+    ],
+    [
+     6.6,
+     7.7,
+     "det regnes i dag som …"
+    ]
+   ],
+   "stempler": [
+    [
+     3.35,
+     "Bak kulissene 🎬 Kosmologi med Ben",
+     3.0,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "f",
+   "fra": 7.8,
+   "til": 11.3,
+   "utsnitt": 0.5,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     7.9,
+     8.9,
+     "NEI!"
+    ],
+    [
+     9.6,
+     11.2,
+     "… med god bevis."
+    ]
+   ],
+   "stempler": [
+    [
+     7.9,
+     "Nytt forsøk … 😩",
+     1.6,
+     "midt"
+    ]
+   ]
+  },
+  {
+   "k": "f",
+   "fra": 12.4,
+   "til": 14.6,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "svisj": false,
+   "tekst": [
+    [
+     12.45,
+     14.5,
+     "«En god bevis» – det er så bra norsk 😂"
+    ]
+   ]
+  },
+  {
+   "k": "f",
+   "fra": 16.3,
+   "til": 18.0,
+   "utsnitt": 0.5,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     16.35,
+     17.9,
+     "Gerrit sitter her og flirer"
+    ]
+   ],
+   "stempler": [
+    [
+     16.35,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     1.6,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}
