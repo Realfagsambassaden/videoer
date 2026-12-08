@@ -306,10 +306,27 @@ function del2(){ // 414–718: fiktivt punkt, speilbilde, ny ligning, matrisen
  const ns=vis(445.0,456.5);if(ns>0){pil(XS(0)-14,Yt-30,XS(-0.25)+14,Yt-30,GUL,4,pv(445.0,0.4),ns,12);pil(XS(0)+14,Yt-30,XS(0.25)-14,Yt-30,GUL,4,pv(445.0,0.4),ns,12)}
  // sentraldifferanse i randpunktet
  {const v=vis(457.2,559.0);if(v>0){tx('sentraldifferanse i U_0',640,170,64,GRONN,v,pv(457.2,0.8),'center');
-   const rb=vis(485.4,559.0);if(rb>0){tx('u_x(0) = 0',380,640,60,ORANSJE,rb,pv(485.4,0.6))}
-   const cd=vis(491.0,559.0);if(cd>0){g.save();g.translate(640,800);brok([['U_1 − U_{−1}',TURKIS]],[['2h',KRITT]],0,0,64,cd,pv(491.0,1.0));tx('= 0',150,22,64,KRITT,cd,pv(492.5,0.4));g.restore()}
+   // Randbetingelsen u_x(0) = 0 settes INN i sentraldifferansen (læreren 8. desember 2026: vis at de to uttrykkene handler om den samme deriverte).
+   // Sentraldifferansen «u_x(0) ≈ (U_1 − U_{−1})/2h» blir stående; nullen fra randbetingelsen flyr inn i plassen til u_x(0), så forsvinner 2h, og U_{−1} = U_1 kommer ut.
+   const rb=vis(485.4,559.0),yU=560,xU=380,x0U=xU+maal('u_x(0) = ',60);
+   const p0=ease(kl((tv-M(495.0))/0.7));                  // nullen flyr ned
+   if(rb>0){tx('u_x(0) = ',xU,yU,60,ORANSJE,rb,pv(485.4,0.6));tx('0',x0U,yU,60,ORANSJE,rb*(p0>0?0.35:1),pv(485.4,0.6))}   // nullen: en svak kopi blir stående igjen
+   const cd=vis(492.6,559.0),yC=780,xF=640,wN=maal('U_1 − U_{−1}',64),xR=xF-wN/2-26;
+   if(cd>0){const pd=ease(kl((tv-M(3319.2))/0.7));          // «så det medfører»: 2h og brøkstreken forsvinner
+     const ut=1-kl((tv-M(494.9))/0.25);                       // «u_x(0) ≈» ut, «0 =» inn
+     tx('u_x(0) ≈',xR,yC+22,64,ORANSJE,cd*ut,pv(492.6,0.6),'right');
+     if(p0>=1)tx('=',xR,yC+22,64,KRITT,cd,1,'right');
+     const yT=yC-64*0.32+(yC+22-(yC-64*0.32))*pd;
+     likn([['U_1 − U_{−1}',TURKIS]],xF-wN/2,yT,64,cd,pv(492.8,0.8));
+     if(pd<1){const w=wN+24;strek(xF-w/2,yC,xF+w/2,yC,KRITT,4,pv(492.8,0.8),cd*(1-pd));tx('2h',xF,yC+64*0.98,64,KRITT,cd*(1-pd),pv(493.2,0.4),'center')}
+     // nullen: fra randbetingelsen ned til venstre side
+     if(p0>0){window.FLYGER=p0<1;const xz=x0U+(xR-maal('= ',64)-maal('0',64)-x0U)*p0,yz=yU+(yC+22-yU)*p0-90*Math.sin(Math.PI*p0);
+       const gl=0.5+0.5*Math.sin(Math.PI*kl((tv-M(3301.6))/0.8));    // «… lik null» i innklippet: nullen lyser
+       g.save();if(tv>M(3301.6)&&tv<M(3302.4)){g.shadowColor=ORANSJE;g.shadowBlur=30*gl}tx('0',xz,yz,64,ORANSJE,cd);g.restore();window.FLYGER=false}}
    const lik=vis(3320.2,559.0);if(lik>0){const s=pop(3320.2);g.save();g.translate(640,960);g.scale(s,s);tx('U_{−1} = U_1',0,0,72,GRONN,lik,1,'center');g.restore();boks(420,895,440,95,GRONN,lik)}
-   const ge=vis(3321.8,559.0);if(ge>0){tx('generelt:',720,600,38,GRA,ge,pv(3321.8,0.4));tx('U_{−1} = U_1 − 2h·u_x(0)',720,650,38,GRA,ge,pv(3322.2,0.9))}
+   // det generelle resultatet: tydelig, i gul ramme over, med pop (læreren 8. desember 2026: «ikke like anonymt»)
+   const ge=vis(3322.6,559.0);if(ge>0){const s=pop(3322.6);g.save();g.translate(1070,780);g.scale(s,s);g.translate(-1070,-780);boks(850,712,440,136,GUL,ge);
+     tx('generelt (u_x(0) ≠ 0):',872,756,34,GUL,ge);tx('U_{−1} = U_1 − 2h·u_x(0)',872,816,40,GUL,ge);g.restore()}
    const sp=vis(3322.2,559.0);if(sp>0){tx('speil',XS(0),Yt-80,40,GUL,sp,1,'center');
      const b=0.5+0.5*Math.sin((tv-M(3322.2))*8);[[-0.25,GRA],[0.25,TURKIS]].forEach(([x,c])=>{g.save();g.globalAlpha=sp*b;g.strokeStyle=GUL;g.lineWidth=4;g.beginPath();g.arc(XS(x),Yt,30,0,7);g.stroke();g.restore()})}}}
  // sett inn i u_xx i randpunktet

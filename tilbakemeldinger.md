@@ -4,6 +4,8 @@ Hvert `###` skiller ulike versjoner (utkast) av samme video. Det som går igjen 
 
 
 Video 6 (Fiktiv rand):
+Utkast 6 (8. desember 2026):
+- [x] 2:15: Vis aktivt at de to uttrykkene handler om det samme – den deriverte. Start med sentraldifferansen som blir stående, sett u_x(0) = 0 inn i den, og vis at U₋₁ = U₁. Det generelle resultatet skal stå tydelig (over/poppe fram). (nullen fra u_x(0) = 0 flyr inn i plassen til u_x(0) i «u_x(0) ≈ (U₁ − U₋₁)/2h», 2h forsvinner, U₋₁ = U₁ i grønn boks; «generelt (u_x(0) ≠ 0): U₋₁ = U₁ − 2h·u_x(0)» i gul ramme med pop. Det generelle resultatet sies ikke i opptaket med riktig fortegn.)
 Utkast 5 (8. desember 2026): «perfekt», bortsett fra:
 - [x] Speilbildet U₋₁ = U₁ er et spesialtilfelle – si det hvis det finnes i et opptak. («Og her, i akkurat dette problemet, er den deriverte på venstre endepunkt lik null» fra «Nye setninger.mov» 297 s, lagt inn foran «så det medfører …»)
 Utkast 4 (7. desember 2026):
