@@ -18,3 +18,7 @@
 - Følgere: 247, mest 25–54 år (følgerne er en annen gruppe enn seerne av eksamenstipsene).
 - Seerne var mest aktive rundt midnatt (6.–7. desember, kl. 00–01). Tallgrunnlaget er lite.
 - De fleste slutter å se etter 1 sekund i alle eksamenstipsene.
+
+## Plan (bestemt 8. desember 2026)
+- De nye eksamenstipsene (fra #5 energidrikk) lages på 15–20 s med sløyfe og kroken fra første bilde. Mål snitt sett tid og andel som ser hele videoen opp mot tallene over.
+- **Til neste eksamensperiode (vår 2027):** klipp om eksamenstips #1–4 etter samme oppskrift (15–20 s, sløyfe, krok fra første bilde, spørsmålet tidlig) og post dem på nytt.
