@@ -45,6 +45,15 @@
 
 *Kilder:* FHI, «Koffein og koffeinholdige drikker»; EFSA 2015, «EFSA explains risk assessment: Caffeine».
 
+## 01f Energidrikk – kort versjon med sløyfe (15–20 s, 8. desember 2026)
+*[Du: åpner boksen rett foran kamera – PSSHT – første bilde]*
+> Én stor boks energidrikk er 160 milligram koffein. Drikker du den klokka fire, har du fortsatt halvparten i kroppen klokka ni. Da sover du dårligere – og husker dårligere. Så: koffein før lunsj, vann etter. Hvor mange bokser drikker DU?
+*[Du: løfter boksen for å drikke – kutt. Sløyfen går rett tilbake til PSSHT.]*
+
+Ca. 40 ord ≈ 16 s tale + 1–2 s handling. *På skjermen:* fra første bilde «Hvor mange bokser drikker DU? ⚡👇» øverst; «0.5 l = 160 mg ☕☕»; klokke 16:00 → 21:00 med «160 mg → 80 mg»; «😴❌ 🧠❌»; «☀️ koffein · 🌙 vann 💧». Ingen «EKSAMENSTIPS #5»-tittel i starten (bare på forsiden og i innleggsteksten), ingen sluttkort som bryter sløyfen – Ben-logoen står i hjørnet hele tiden.
+
+*Faglig sjekk:* 32 mg/100 ml (FHI) × 500 ml = 160 mg; halveringstid ca. 5 t (FHI, varierer fra person til person) → ca. 80 mg igjen etter 5 t. Søvn: norsk SHoT-studie (Kaldenbach mfl., BMJ Open 2024): daglige brukere sov ca. 30 min mindre og hadde omtrent dobbelt så høy risiko for under 6 t søvn (sammenheng, ikke bevist årsak).
+
 ## 02 Enhetssjekken
 > Dette trikset redder poeng på hver eneste fysikkeksamen. Når du har fått et svar: sjekk enheten. Skal du finne en fart og får kilogram ganger meter? Da har du gjort en feil et sted. Enheter lyver aldri. Sjekk dem på hvert svar, så finner du feilen før sensor gjør det.
 

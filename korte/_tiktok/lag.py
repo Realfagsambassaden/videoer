@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Felles klippeverktøy for korte videoer (TikTok/Reels/Shorts), 1080×1920, 30 bilder/s.
 Bruk: python3 korte/_tiktok/lag.py korte/<slug>   (leser <slug>/klipp.json)
-klipp.json: {"kilder": {navn: sti}, "biter": [...], "slutt": 2.8, "ut": "filnavn.mp4"}
+klipp.json: {"kilder": {navn: sti}, "biter": [...], "slutt": 2.8 (0 = sløyfe uten sluttkort), "ut": "filnavn.mp4"}
 bit: {"k": kilde, "fra": s, "til": s, "fart": 1, "zoom": "none|punch|inn|ut|puls", "lyd": true,
       "utsnitt": null (stående kilde) | "boks" (liggende bilde på uskarp bakgrunn) | x (0–1, midten av stående utsnitt av liggende kilde),
       "skala": 1 (ekstra innzoom av utsnittet), "y": 0.5 (vertikal midte ved skala>1),
@@ -102,9 +102,10 @@ for t0, v, tx, stil in stempler:
     elif any(w in tx for w in ('BOING', 'KRÆSJ', 'SPLÆSJ', 'BOM')): legg(boing, t0, .4)
     elif '💡' in tx: legg(les('pling.wav'), t0, .5)
     elif stil not in ('forklar', 'forklar2') or True: legg(pop, t0, .3)
-legg(svisj, ut - 0.1, .4)
-mf, m0, mg = C.get('slutt_musikk', ['outro_musikk.wav', 0.0, 1.6]); m = les(mf)[int(m0 * sr):]
-m = m[:int((L - ut) * sr)]; m = m * np.minimum(1, (len(m) - np.arange(len(m))) / (0.25 * sr)); legg(m, ut, mg)
+if L - ut > 0.05:   # "slutt": 0 = sløyfe uten sluttkort, svisj eller musikk
+  legg(svisj, ut - 0.1, .4)
+  mf, m0, mg = C.get('slutt_musikk', ['outro_musikk.wav', 0.0, 1.6]); m = les(mf)[int(m0 * sr):]
+  m = m[:int((L - ut) * sr)]; m = m * np.minimum(1, (len(m) - np.arange(len(m))) / (0.25 * sr)); legg(m, ut, mg)
 sf.write('tmp/lyd.wav', np.clip(lyd[:int(L * sr)], -1, 1), sr)
 UT = C.get('ut', os.path.basename(os.path.abspath('.')) + '_tiktok.mp4')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'tmp/grunn.mkv', '-i', 'tmp/overlay.mov', '-i', 'tmp/lyd.wav', '-filter_complex',
