@@ -1,7 +1,8 @@
 {
  "ut": "05_friksjon_tiktok.mp4",
  "kilder": {
-  "f": "/home/claude/kilder/k_friksjon.mov"
+  "f": "/home/claude/kilder/k_friksjon.mov",
+  "m": "/mnt/user-data/uploads/Filmprosjekt/Eksamenstips/Tips2/IMG_6395.MOV"
  },
  "biter": [
   {
@@ -44,7 +45,7 @@
   {
    "k": "f",
    "fra": 12.15,
-   "til": 22.9,
+   "til": 16.4,
    "zoom": "inn",
    "tekst": [
     [
@@ -54,23 +55,8 @@
     ],
     [
      14.2,
-     15.8,
+     16.3,
      "Vi legger oss på tredemølla."
-    ],
-    [
-     16.0,
-     18.0,
-     "Og så trykker noen på knappen,"
-    ],
-    [
-     18.0,
-     19.6,
-     "og så sklir vi,"
-    ],
-    [
-     19.7,
-     22.8,
-     "og så forklarer vi friksjonskoeffisienten."
     ]
    ],
    "stempler": [
@@ -79,7 +65,54 @@
      "🏃‍♂️",
      3.0,
      "emoji"
+    ]
+   ]
+  },
+  {
+   "k": "m",
+   "fra": 4.2,
+   "til": 15.6,
+   "vo": [
+    "f",
+    16.4,
+    19.25
+   ],
+   "zoom": "none",
+   "tekst": [
+    [
+     16.5,
+     17.7,
+     "Og så trykker noen på knappen,"
     ],
+    [
+     18.2,
+     19.2,
+     "og så sklir vi,"
+    ]
+   ],
+   "stempler": [
+    [
+     16.45,
+     "⏩ FULL FART",
+     2.7,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "f",
+   "fra": 19.25,
+   "til": 22.9,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     19.3,
+     22.8,
+     "og så forklarer vi friksjonskoeffisienten."
+    ]
+   ],
+   "stempler": [
     [
      20.2,
      "μ = friksjonstallet",
@@ -103,7 +136,7 @@
    "stempler": [
     [
      26.5,
-     "Hvor skal Kenny skli? 👇",
+     "Har DU også en overengasjert fysikklærer? 👇",
      2.8,
      "topp"
     ]

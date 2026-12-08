@@ -1,5 +1,5 @@
 {
- "ut": "06_bottetarnet_tiktok.mp4",
+ "ut": "04_bottetarnet_tiktok.mp4",
  "kilder": {
   "b": "/home/claude/kilder/k_botte.mov",
   "i": "/home/claude/kilder/k_ide2.mov"
@@ -12,9 +12,9 @@
    "zoom": "punch",
    "stempler": [
     [
-     0.0,
+     0.05,
      "Kan Kenny velte bøttetårnet? 🪣",
-     2.6,
+     2.5,
      "topp"
     ]
    ]
@@ -23,10 +23,10 @@
    "k": "b",
    "fra": 10.8,
    "til": 13.6,
-   "zoom": "inn",
+   "zoom": "none",
    "stempler": [
     [
-     11.6,
+     10.9,
      "FAIL 😩",
      2.0,
      "midt"
@@ -35,88 +35,90 @@
   },
   {
    "k": "i",
-   "fra": 9.8,
-   "til": 12.6,
-   "zoom": "punch",
+   "fra": 16.2,
+   "til": 18.2,
+   "lyd": false,
+   "zoom": "inn",
    "stempler": [
     [
-     10.9,
-     "💡",
-     1.6,
-     "emoji"
+     16.3,
+     "Ny vinkel. Nytt forsøk … 😤",
+     1.9,
+     "topp"
     ]
    ]
   },
   {
    "k": "i",
-   "fra": 37.0,
-   "til": 41.4,
+   "fra": 36.6,
+   "til": 39.6,
    "zoom": "none",
    "stempler": [
     [
-     37.1,
-     "Forsøk 4 …",
-     2.2,
-     "topp"
+     36.7,
+     "3 …",
+     0.9,
+     "midt"
     ],
     [
-     39.45,
-     "BOM! 💥",
-     1.8,
+     37.6,
+     "2 …",
+     0.9,
+     "midt"
+    ],
+    [
+     38.5,
+     "1 …",
+     1.0,
      "midt"
     ]
    ]
   },
   {
    "k": "i",
-   "fra": 39.0,
+   "fra": 39.6,
    "til": 41.0,
-   "fart": 0.5,
+   "fart": 0.4,
    "lyd": false,
-   "zoom": "puls",
+   "zoom": "inn",
+   "svisj": false,
    "stempler": [
     [
-     39.05,
-     "Sakte film 🐌",
-     1.6,
-     "topp"
-    ],
-    [
-     39.3,
-     "Tyngdepunktet havner utenfor støtteflaten …",
-     4.6,
-     "forklar"
-    ],
-    [
-     40.0,
-     "… og da VELTER tårnet 🪣💥",
-     2.6,
-     "forklar2"
+     39.65,
+     "BOM! 💥",
+     1.3,
+     "midt"
     ]
    ]
   },
   {
    "k": "i",
-   "fra": 44.2,
-   "til": 48.5,
+   "fra": 41.0,
+   "til": 47.6,
    "zoom": "punch",
    "tekst": [
     [
-     44.3,
+     44.4,
      46.0,
      "Fysikk er viktig!"
     ],
     [
-     46.1,
-     48.4,
+     46.0,
+     47.5,
      "Eksperimentell fysikk!"
     ]
    ],
    "stempler": [
     [
-     44.25,
-     "KÅFFER DET?! 🤯",
-     2.0,
+     41.1,
+     "YAHOO! 🎉",
+     2.4,
+     "midt"
+    ],
+    [
+     44.3,
+     "Kommenter om DU har en sånn fysikklærer 👇",
+     3.2,
      "topp"
     ]
    ]

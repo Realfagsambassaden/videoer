@@ -1,0 +1,17 @@
+# Publiseringsplan TikTok (GATEFYSIKK / ArtiFyssik)
+
+Nummeret i filnavnet i `Filmprosjekt/ArtiFyssik/TikTok/` = plassen i rekka som er lagt ut eller planlagt. Ikke planlagte snutter heter `ko_<navn>`.
+Alt legges ut kl. 21:00 (fast tidspunkt uka 8.–14. desember 2026, så tallene kan sammenlignes. Tirsdag 15. desember: se på de første timene i TikTok Studio og vurder å teste 18:00 uka etter).
+
+| Nr | Dato | Snutt | Mappe | Status |
+|---|---|---|---|---|
+| 01 | tir. 8. des. | Kopp opp ned | `kopp-opp-ned` | planlagt i TikTok |
+| 02 | ons. 9. des. | Snurrings | `snurrings` | planlagt i TikTok |
+| 03 | tor. 10. des. | Gardinen («ENDELIG! 😎») – legg på en populær lyd i TikTok | `gardinen` | klar |
+| 04 | fre. 11. des. | Bøttetårnet (spenning, spark, «Eksperimentell fysikk!») | `bottetarnet` | klar |
+| 05 | lør. 12. des. | Friksjonsfysikk (Kenny på tredemølla) | `friksjon` | klar |
+| 06 | søn. 13. des. | Måle g (9.67 → formel → mål T og L → sløyfe) | `male-g` | klar |
+| 07 | man. 14. des. | Gjennom jorda | `gjennom-jorda` | klar |
+
+I køen: treghetsloven, sola på banen, ballong, tralla ute, tralle-anmeldelse, treghet-bloopers, vaktmesteren.
+Plan: bøtter på hodet blir en montasje «Aldri en normal dag på jobb for Ben & Ken» (Ken i samme skrift som Ben-logoen) med flere rare klipp.

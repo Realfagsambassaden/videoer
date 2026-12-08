@@ -3,55 +3,103 @@
  "kilder": {
   "t1": "/home/claude/kilder/e3_tavle1.mov",
   "t2": "/home/claude/kilder/e3_tavle2.mov",
-  "p": "/home/claude/kilder/e3_pendel.mov",
-  "v": "/home/claude/kilder/e3_vakt.mov"
+  "p": "/home/claude/kilder/e3_pendel.mov"
  },
  "biter": [
   {
-   "k": "t1",
-   "fra": 36.3,
-   "til": 41.0,
+   "k": "t2",
+   "fra": 67.5,
+   "til": 76.8,
    "zoom": "punch",
    "tekst": [
     [
-     36.4,
-     40.0,
-     "Stemmer det at tyngdeakselerasjonen er 9.81?"
+     67.6,
+     70.8,
+     "Så fant vi ut at g er"
+    ],
+    [
+     70.8,
+     73.0,
+     "9.67 meter per sekund i andre."
+    ],
+    [
+     73.1,
+     76.7,
+     "Altså ikke det teorien sier, det som blir lært på skolen."
     ]
    ],
    "stempler": [
     [
-     36.35,
-     "Er g virkelig 9.81? 🤨",
-     3.6,
+     67.55,
+     "Vi målte g = 9.67 m/s² 😱",
+     5.5,
      "topp"
     ],
     [
-     39.2,
-     "✏️⬇️",
-     1.6,
-     "emoji"
+     73.1,
+     "Har vi blitt lurt? 🤔 Kommenter 👇",
+     3.7,
+     "topp"
     ]
    ]
   },
   {
    "k": "t1",
-   "fra": 127.25,
-   "til": 132.15,
-   "zoom": "inn",
+   "fra": 36.3,
+   "til": 40.4,
+   "zoom": "punch",
+   "svisj": false,
    "tekst": [
     [
-     127.3,
-     132.0,
-     "Ved Newtons andre lov kan vi vise at g skal være sånn."
+     36.4,
+     40.3,
+     "Stemmer det at tyngdeakselerasjonen er 9.81 uansett?"
     ]
    ],
    "stempler": [
     [
-     129.0,
+     36.35,
+     "Skal ikke g være 9.81? 🤨",
+     4.0,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "t1",
+   "fra": 132.3,
+   "til": 137.25,
+   "zoom": "inn",
+   "tekst": [
+    [
+     132.35,
+     134.8,
+     "Så vi må MÅLE svingeperioden til disse,"
+    ],
+    [
+     134.8,
+     137.2,
+     "og vi må MÅLE lengden på disse."
+    ]
+   ],
+   "stempler": [
+    [
+     132.35,
      "g = 4π² · L / T²",
-     8.0,
-     "forklar"
+     4.9,
+     "topp"
+    ],
+    [
+     133.0,
+     "⏱️ Mål T",
+     1.8,
+     "midt"
+    ],
+    [
+     135.5,
+     "📏 Mål L",
+     1.7,
+     "midt"
     ]
    ]
   },
@@ -65,8 +113,8 @@
    "stempler": [
     [
      13.6,
-     "Tidtaking ⏱️",
-     4.0,
+     "⏱️ Mål T: tid for 10 svingninger",
+     7.9,
      "topp"
     ]
    ]
@@ -74,13 +122,13 @@
   {
    "k": "t2",
    "fra": 50.8,
-   "til": 56.5,
+   "til": 56.45,
    "zoom": "none",
    "tekst": [
     [
      50.9,
      54.4,
-     "Nå har vi vært ute og målt"
+     "Nå har vi vært ute og målt,"
     ],
     [
      54.5,
@@ -90,53 +138,43 @@
    ],
    "stempler": [
     [
-     50.9,
-     "L = 3 m",
-     3.5,
-     "forklaro"
-    ],
-    [
      54.6,
      "T = 3.5 s",
-     1.9,
+     1.8,
      "midt"
     ]
    ]
   },
   {
    "k": "t2",
-   "fra": 68.4,
-   "til": 76.7,
+   "fra": 56.45,
+   "til": 60.95,
    "zoom": "punch",
+   "svisj": false,
    "tekst": [
     [
-     68.5,
-     70.8,
-     "Da fant vi at g er"
+     56.5,
+     60.5,
+     "Lengden på tauet målte vi pinlig nøyaktig til 3 meter."
     ],
     [
-     70.8,
-     73.0,
-     "9.67 meter per sekund i andre."
-    ],
-    [
-     73.1,
-     76.6,
-     "Altså ikke det teorien sier, det vi har lært på skolen."
+     60.5,
+     60.95,
+     "Og da …"
     ]
    ],
    "stempler": [
     [
-     70.9,
-     "g = 9.67 m/s² 😱",
+     56.5,
+     "📏 Mål L",
      2.6,
-     "midt"
+     "topp"
     ],
     [
-     73.6,
-     "Avviket? En huske er ingen perfekt pendel 😉",
-     3.1,
-     "forklar"
+     59.3,
+     "L = 3 m",
+     1.65,
+     "midt"
     ]
    ]
   }
