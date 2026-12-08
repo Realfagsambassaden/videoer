@@ -26,7 +26,7 @@ B=[
 (2015.08,2024.95,'3','denne løsningen fant vi ved å la punktet snakke med naboene – syforeningen – jeg blir litt forarget'),
 (2026.32,2026.64,'3','romtone etter «forarget» (læreren 8. desember 2026: «forarget» ble kuttet for tidlig – neste ord «Det» starter 2024.96)'),
 (1004.4,1004.56,'3','«Men» (læreren 4. desember 2026: kutt rett til «men prøv dem på noen oppgaver»)'),
-(1006.28,1007.52,'3','prøv dem på noen oppgave(r) – slutter rett før «unge mann» (1007.53); læreren 8. desember 2026: «oppgaver» ble kuttet'),
+(1006.28,1011.20,'3','prøv dem på noen oppgaver, unge mann, eller kvinne, eller hva de enn måtte være – hele setningen (læreren 8. desember 2026: kuttet etter «oppgave» to ganger); tale slutter 1010.44'),
 ]
 PAUSE={}
 START={413.3:413.88}   # NB: lyden i bitene fra Macen ligger 0.085 s tidligere enn i lyd16k – kuttider = lyd16k-tid + 0.085   # tvungen start (kutter et ord i begynnelsen)
