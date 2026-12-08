@@ -2,12 +2,23 @@
  "tema": "Matematikk · PDE",
  "tittel": "RANDVERDI-",
  "tittel2": "PROBLEM",
- "undertittel": "Løst i hodet?!",
+ "undertittel": "Løst numerisk",
  "person": "person.png",
  "person_hoyde": 680,
  "tegning": "tegning.png",
  "tittel_bredde": 1000,
  "person_hoyre": -150,
  "tegning_bredde": 600,
- "tegning_hoyde": 400
+ "tegning_hoyde": 400,
+ "ekstra": [
+  {
+   "tekst": "Løst i hodet?!",
+   "x": 930,
+   "y": 215,
+   "sz": 46,
+   "farge": "#6ef04a",
+   "vinkel": -9,
+   "opacity": 1
+  }
+ ]
 }
