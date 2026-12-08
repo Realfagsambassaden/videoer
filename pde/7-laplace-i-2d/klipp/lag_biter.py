@@ -10,6 +10,7 @@ if sys.argv[1]=='plan':
     for a,b,s,m in B:
         if s=='X': biter.append([F(a),F(b),s,m]); continue
         i0,i1=int(a*50),int(b*50); on=db[i0:i1]>-45; idx=np.where(on)[0]
+        if 'romtone' in m or len(idx)==0: biter.append([F(a),F(b),s,m]); continue
         ts=a+idx[0]*0.02; on55=np.where(db[i0:i1]>-55)[0]; te=a+on55[-1]*0.02
         start=max(a,ts-0.2); slutt=b if s=='K' else min(b,te+0.3)
         if 'START' in globals() and a in START: start=START[a]

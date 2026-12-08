@@ -15,7 +15,6 @@ B=[
 (757.0,769.4,'3','etter første runde: bare raden ved den varme kanten, 25 °C'),
 (776.2,793.3,'3','de neste radene forblir 0 – ny runde, ny runde'),
 (810.7,815.7,'3','varmen siver bare ett punkt om gangen'),
-(819.3,820.4,'3','det er tregt'),
 (838.0,852.9,'3','§Gauss-Seidel: bruk de nye verdiene med en gang'),
 (873.8,881.6,'3','varmen når helt ned allerede i første runde'),
 (3453.1,3458.35,'3','NYTT OPPTAK: for denne type problem er Gauss–Seidel omtrent dobbelt så rask som Jacobi'),
@@ -24,7 +23,8 @@ B=[
 (946.4,952.1,'3','gjennomsnittet av de fire kantene'),
 (2006.2,2014.9,'3','§i 2D: hvert punkt er gjennomsnittet av fire naboer – som en god nordmann'),
 (3556.9,3584.1,'3','NYTT OPPTAK: det rene gjennomsnittet gjelder bare Laplace; kildeledd/koeffisienter gir annet uttrykk; Jacobi og Gauss–Seidel virker likt'),
-(2015.08,2024.92,'3','denne løsningen fant vi ved å la punktet snakke med naboene – syforeningen – jeg blir litt forarget'),
+(2015.08,2024.95,'3','denne løsningen fant vi ved å la punktet snakke med naboene – syforeningen – jeg blir litt forarget'),
+(2026.32,2026.64,'3','romtone etter «forarget» (læreren 8. desember 2026: «forarget» ble kuttet for tidlig – neste ord «Det» starter 2024.96)'),
 (1004.4,1004.56,'3','«Men» (læreren 4. desember 2026: kutt rett til «men prøv dem på noen oppgaver»)'),
 (1006.28,1007.48,'3','prøv dem på noen oppgaver'),
 ]

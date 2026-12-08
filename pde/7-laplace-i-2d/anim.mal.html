@@ -470,11 +470,18 @@ function del7(){ // 2005–1011: oppsummering – punktene prater med naboene (�
  tx('i 2D',640,230,80,GUL,vis(2006.6,null),pv(2006.6,0.6),'center');
  const N=[[X-D,Y],[X+D,Y],[X,Y-D],[X,Y+D]];
  for(const [nx,ny] of N){strek(X,Y,nx,ny,GRONN,4,pv(2007.4,0.6),a*0.7);prikk(nx,ny,TURKIS,a,22)}prikk(X,Y,GRONN,a,28);
- const f=vis(2008.6,null);if(f>0){tx('U =',700,Y+18,60,KRITT,f,pv(2008.6,0.4),'right');brok([['V + Ø + S + N',KRITT]],[['4',KRITT]],915,Y,54,f,pv(2009.0,0.9))}
+ const f=vis(2008.6,null);if(f>0){tx('U =',700,Y+18,60,KRITT,f,pv(2008.6,0.4),'right');
+   // kildeledd (nytt opptak, læreren 8. desember 2026: vis endringen i stedet for tekst): − h²f vokser inn i telleren, venstre kant står stille
+   const e=ease(pv(3565.6,0.6)),T0=[['V + Ø + S + N',KRITT]],ekst=maal(' − h²f',54);
+   const T=e>0?[...T0,[' − h²f',ORANSJE]]:T0;brok(T,[['4',KRITT]],915+(e>0?ekst/2:0),Y,54,f,e>0?1:pv(2009.0,0.9))}
  lapp('gjennomsnittet av fire naboer',110,880,GUL,2009.8,null,46);// det rene gjennomsnittet gjelder bare Laplace – metoden virker også ellers (nytt opptak 4. desember 2026)
- lapp('– bare for Laplace!',110+maal('gjennomsnittet av fire naboer',46)+20,880,ORANSJE,3562.0,null,46);
- lapp('kildeledd / andre koeffisienter → litt annet uttrykk',110,960,GRA,3565.0,null,38);
- lapp('Jacobi og Gauss–Seidel: samme metode',110,1035,GRONN,3572.0,null,40);
+ // «bare for Laplace»: Laplace-ligningen dukker opp; ved «kildeledd» strekes 0 over og f spretter inn (Poisson), og telleren over får − h²f
+ {const la=vis(3561.6,null);if(la>0){const x=110,y=1000,sz=54;let xx=x;[['u_{xx}',TURKIS],[' + ',KRITT],['u_{yy}',LILLA],[' = ',KRITT]].forEach(([d,c])=>{tx(d,xx,y,sz,c,la,pv(3561.6,0.7));xx+=maal(d,sz)});
+   const w0=maal('0',sz),k=vis(3565.0,null);tx('0',xx,y,sz,KRITT,la*(1-0.6*k),pv(3562.2,0.3));
+   if(k>0){strek(xx-6,y+6,xx+w0+6,y-sz*0.62,ROD,6,pv(3565.0,0.3),k);const sc=pop(3565.3);g.save();g.translate(xx+w0+30,y);g.scale(sc,sc);tx('f',0,0,sz,ORANSJE,vis(3565.3,null),1);g.restore()}}}
+ // «Gauss-Seidel og Jacobi … fortsatt fempunktsformelen»: begge navnene får hake under brøken
+ {const j=vis(3572.7,null),gs=vis(3571.6,null);if(gs>0){tx('Gauss–Seidel',920,1000,46,GRONN,gs,pv(3571.6,0.6));hake(920+maal('Gauss–Seidel',46)+16,985,vis(3572.2,null));
+   tx('Jacobi',700,1000,46,GRA,j,pv(3572.7,0.5));hake(700+maal('Jacobi',46)+16,985,vis(3573.2,null))}}
  lapp('5-punktsformelen',890-maal('5-punktsformelen',44)/2,450,GRONN,2008.8,null,44);
  // pratingen: hvert punkt har sin egen boblepass (over/ved siden av punktet), og punktene snakker etter tur
  const P=[[X+60,Y-40],[N[0][0],N[0][1]-40],[N[1][0],N[1][1]-40],[N[2][0]+80,N[2][1]-10],[N[3][0]+80,N[3][1]-10]];
