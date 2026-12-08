@@ -88,14 +88,81 @@
      "Gerrit sitter her og flirer"
     ]
    ],
-   "stempler": [
+   "stempler": []
+  },
+  {
+   "k": "f",
+   "fra": 28.8,
+   "til": 31.5,
+   "utsnitt": 0.6,
+   "zoom": "none",
+   "svisj": false,
+   "tekst": [
     [
-     16.35,
-     "Kosmologi med Ben · kommer på NRK Skole",
-     1.6,
-     "forklaro"
+     30.3,
+     31.4,
+     "Filler'n altså 😂"
     ]
    ]
+  },
+  {
+   "k": "f",
+   "fra": 34.3,
+   "til": 37.6,
+   "utsnitt": 0.62,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     34.4,
+     37.5,
+     "Jeg så bare at han sto og rista 😂"
+    ]
+   ]
+  },
+  {
+   "k": "f",
+   "fra": 40.9,
+   "til": 42.6,
+   "utsnitt": 0.45,
+   "zoom": "none",
+   "svisj": false
+  },
+  {
+   "k": "f",
+   "fra": 49.3,
+   "til": 51.7,
+   "utsnitt": "boks",
+   "zoom": "none",
+   "stempler": [
+    [
+     50.4,
+     "🍎💥",
+     1.2,
+     "emoji"
+    ]
+   ]
+  },
+  {
+   "k": "f",
+   "fra": 50.1,
+   "til": 50.9,
+   "fart": 0.35,
+   "lyd": false,
+   "utsnitt": "boks",
+   "skala": 1.7,
+   "y": 0.45,
+   "zoom": "none",
+   "svisj": false,
+   "stempler": [
+    [
+     50.12,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     0.78,
+     "forklaro"
+    ]
+   ],
+   "x": 0.8
   }
  ],
  "slutt": 0

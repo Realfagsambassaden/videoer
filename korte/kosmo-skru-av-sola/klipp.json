@@ -1,0 +1,112 @@
+{
+ "ut": "kosmo_skru_av_sola.mp4",
+ "kilder": {
+  "s": "/home/claude/kilder/kosmo/e2_sol_063.mp4"
+ },
+ "biter": [
+  {
+   "k": "s",
+   "fra": 0.85,
+   "til": 10.95,
+   "utsnitt": 0.55,
+   "zoom": "none",
+   "tekst": [
+    [
+     0.93,
+     3.8,
+     "Lyset fra sola bruker"
+    ],
+    [
+     3.89,
+     6.2,
+     "ikke mer enn 8 minutter på å nå oss."
+    ],
+    [
+     8.41,
+     10.9,
+     "Som for øvrig betyr at hvis jeg …"
+    ]
+   ],
+   "stempler": [
+    [
+     0.9,
+     "Hva skjer om vi skrur AV sola? ☀️",
+     4.2,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 10.95,
+   "til": 22.6,
+   "utsnitt": "boks",
+   "zoom": "none",
+   "tekst": [
+    [
+     11.0,
+     13.8,
+     "… tar og skrur av sola nå."
+    ],
+    [
+     14.13,
+     15.5,
+     "Nei!"
+    ],
+    [
+     15.6,
+     17.6,
+     "Det var feil knapp. Det er den der."
+    ],
+    [
+     18.05,
+     20.1,
+     "Så hvis jeg tar og skrur av sola nå,"
+    ],
+    [
+     20.41,
+     22.5,
+     "så blir det mørkt …"
+    ]
+   ],
+   "stempler": [
+    [
+     14.15,
+     "🚨",
+     1.4,
+     "emoji"
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 25.9,
+   "til": 29.2,
+   "utsnitt": 0.55,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     26.37,
+     29.1,
+     "… om åtte minutter."
+    ]
+   ],
+   "stempler": [
+    [
+     26.4,
+     "8 min 20 s ⏱️",
+     2.7,
+     "midt"
+    ],
+    [
+     26.4,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     2.7,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}

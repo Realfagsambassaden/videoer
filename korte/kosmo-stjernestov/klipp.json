@@ -1,0 +1,77 @@
+{
+ "ut": "kosmo_stjernestov.mp4",
+ "kilder": {
+  "e": "/home/claude/kilder/kosmo/e0.mp4"
+ },
+ "biter": [
+  {
+   "k": "e",
+   "fra": 17.25,
+   "til": 41.65,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "tekst": [
+    [
+     17.33,
+     18.5,
+     "Stjernehavet."
+    ],
+    [
+     19.37,
+     22.2,
+     "Millioner og milliarder"
+    ],
+    [
+     22.33,
+     24.4,
+     "av enorme ildkuler"
+    ],
+    [
+     24.61,
+     27.3,
+     "som blinker mot oss fra det fjerne der oppe."
+    ],
+    [
+     28.13,
+     31.4,
+     "Og noen ganger eksploderer de i ville supernovaer"
+    ],
+    [
+     31.4,
+     34.9,
+     "og slynger ut stjernestøv"
+    ],
+    [
+     35.41,
+     38.0,
+     "som igjen samler seg og blir til nye soler."
+    ],
+    [
+     38.0,
+     39.8,
+     "Nye solsystemer."
+    ],
+    [
+     39.8,
+     41.6,
+     "Nye sivilisasjoner."
+    ]
+   ],
+   "stempler": [
+    [
+     17.3,
+     "Du er laget av stjernestøv ✨",
+     4.0,
+     "topp"
+    ],
+    [
+     38.6,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     3.0,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}

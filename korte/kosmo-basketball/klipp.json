@@ -1,0 +1,78 @@
+{
+ "ut": "kosmo_basketball.mp4",
+ "kilder": {
+  "e": "/home/claude/kilder/kosmo/e0.mp4"
+ },
+ "biter": [
+  {
+   "k": "e",
+   "fra": 76.2,
+   "til": 97.4,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "tekst": [
+    [
+     76.31,
+     77.7,
+     "Universet er vilt."
+    ],
+    [
+     77.87,
+     80.7,
+     "Det er skremmende og samtidig fantastisk"
+    ],
+    [
+     80.79,
+     82.3,
+     "og vakkert."
+    ],
+    [
+     83.51,
+     86.0,
+     "Og alt dette her, hele stjernehimmelen,"
+    ],
+    [
+     86.47,
+     89.9,
+     "skal ifølge våre beste teorier kunne føres tilbake"
+    ],
+    [
+     90.11,
+     93.0,
+     "til et område på størrelse med en basketball."
+    ],
+    [
+     94.27,
+     95.8,
+     "Hvor stort er egentlig universet?"
+    ],
+    [
+     96.31,
+     97.3,
+     "Og hvor gammelt?"
+    ]
+   ],
+   "stempler": [
+    [
+     76.25,
+     "Hele universet fra … en basketball?! 🏀",
+     4.5,
+     "topp"
+    ],
+    [
+     94.3,
+     "Hva tror du? 👇",
+     3.0,
+     "topp"
+    ],
+    [
+     90.2,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     3.4,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}
