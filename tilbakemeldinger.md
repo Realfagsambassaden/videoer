@@ -4,6 +4,8 @@ Hvert `###` skiller ulike versjoner (utkast) av samme video. Det som går igjen 
 
 
 Video 6 (Fiktiv rand):
+Utkast 5 (8. desember 2026): «perfekt», bortsett fra:
+- [x] Speilbildet U₋₁ = U₁ er et spesialtilfelle – si det hvis det finnes i et opptak. («Og her, i akkurat dette problemet, er den deriverte på venstre endepunkt lik null» fra «Nye setninger.mov» 297 s, lagt inn foran «så det medfører …»)
 Utkast 4 (7. desember 2026):
 - [x] 0:06: «Jo» er kuttet ut. (med igjen)
 - [x] 0:34: Svamp ut i stedet. Bildet av meg som skal vises ETTER overgangen vises FØR overgangen – ikke gjør det, fade meg til svart om det trengs. Gjelder generelt. (årsak: bildet av læreren er forskjøvet 0.18 s for leppesynk, så de siste 0.18 s før hver overgang viste neste bit. Nå holdes siste rute av egen bit – `maks` i plan.json, komponer.py – i alle filmene; svamp her)

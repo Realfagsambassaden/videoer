@@ -16,6 +16,7 @@ B=[
 (442.1,450.1,'2','U−1. Det finnes ikke, men gir et punkt på hver side (ikke midt i en setning – læreren 7. desember 2026)'),
 (456.7,461.6,'2','da kan vi bruke sentraldifferansen også der'),
 (484.9,496.4,'2','randbetingelsen: den deriverte i null er null – med sentraldifferansen'),
+(3296.9,3303.2,'2','NYTT OPPTAK: og her, i akkurat dette problemet, er den deriverte på venstre endepunkt lik null (spesialtilfellet sies – læreren 8. desember 2026)'),
 (3318.85,3324.85,'2','NYTT OPPTAK: så det medfører at U−1 blir et speilbilde av U1 (opplesningen av formelen og gjentakelsen kuttet – læreren 7. desember 2026: logikken er det viktige)'),
 (560.1,567.4,'2','§sett alt inn i uttrykket for u_xx i randpunktet'),
 (572.0,574.4,'2','det fiktive punktet forsvinner igjen'),
