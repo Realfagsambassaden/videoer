@@ -1,0 +1,34 @@
+TITTEL
+Laplace-ligningen i 2D – hvert punkt er gjennomsnittet av naboene
+
+BESKRIVELSE
+Hva er temperaturen midt på en plate når én kant holdes på 100 °C og de tre andre på 0 °C? Svaret er overraskende enkelt.
+
+Laplace-ligningen u_xx + u_yy = 0 beskriver den stasjonære tilstanden i to dimensjoner. Vi legger et rutenett over plata og bytter de deriverte ut med differanser i hver retning. Da får vi fempunktsformelen: hvert punkt er gjennomsnittet av sine fire naboer. Derfor kan det ikke finnes topper eller bunner inne på plata – de må ligge på randen.
+
+Et fullt ligningssystem A·U = b blir fort enormt (100 × 100 punkter gir en matrise med 100 millioner tall, nesten alle null). I stedet gjetter vi og oppdaterer punkt for punkt:
+• Jacobi-iterasjon: hele den nye runden regnes ut fra forrige runde
+• Gauss–Seidel: bruker nye verdier med en gang – omtrent dobbelt så rask her
+
+Midtpunktet ender på 25 °C. Med et kildeledd, u_xx + u_yy = f, får fempunktsformelen et ekstra ledd (− h²f), men metoden er den samme.
+
+Kapitler
+0:00 Temperaturen midt på en plate
+0:16 Laplace-ligningen i 2D
+0:39 Rutenett over plata
+1:04 Fempunktsformelen
+1:13 Hvert punkt er gjennomsnittet av naboene
+1:41 Hvorfor ikke bare løse A·U = b?
+2:10 Gjett og oppdater
+2:47 Jacobi-iterasjon
+3:23 Gauss–Seidel
+3:53 Svaret: 25 °C
+4:15 Kildeledd og andre ligninger
+
+Dette er video 7 i serien «PDE-er og numerikk», for deg som tar ingeniørmatematikk, matematikk 4 eller fysikk på universitet eller høgskole.
+Forrige video, «Fiktiv rand»: https://youtu.be/Dvb_SUyhG1I
+Hele serien: https://www.youtube.com/playlist?list=PLBvlQmi5MNVI
+
+Flere videoer og oppgaver: matematikkhjelp.no
+
+#PDE #Laplace #numerikk #endeligedifferanser #matematikk #ingeniørmatematikk
