@@ -17,6 +17,7 @@
 //   "tegning": "tegning.png",           valgfri: nøkkeltegning eller eksperiment (PNG/SVG, gjennomsiktig) nede til venstre
 //   "tegning_bredde": 520, "tegning_hoyde": 190   valgfri: største størrelse på tegningen (px av 1280×720)
 //   "ekstra": [{"tekst": "Parabolsk?", "x": 700, "y": 520, "sz": 50, "farge": "#e0573d", "vinkel": -8, "opacity": 0.85}]   valgfri: ekstra ord i bakgrunnen
+//   "logo": "ben",                      valgfri: Ben uten ring (standard er Ben-ringen med tre stjerner)
 //   "formel": "E_p = ½kx²"              valgfri: nøkkelformel i håndskrift nede i midten (vektorpil: skriv F\u20d7, dvs. bokstav + U+20D7)
 // }
 const { chromium } = require('playwright');
@@ -49,7 +50,7 @@ const path = require('path');
   #tegning{left:30px;bottom:22px;max-width:${c.tegning_bredde || 520}px;max-height:${c.tegning_hoyde || 190}px}
   #formel .vek{position:relative;display:inline-block;line-height:1}#formel .vek::after{content:'';position:absolute;left:8%;right:8%;top:-.04em;height:.06em;background:currentColor;border-radius:2px}#formel .vek::before{content:'';position:absolute;right:6%;top:-.135em;width:.18em;height:.18em;border-top:.06em solid currentColor;border-right:.06em solid currentColor;transform:rotate(45deg)}
   #formel{left:40px;bottom:30px;font:58px Hand;color:#ecefe6;text-shadow:0 2px 8px #000;white-space:nowrap}
-  #logo{right:22px;bottom:14px;height:96px}
+  #logo{right:18px;bottom:12px;height:${c.logo === 'ben' ? 96 : 112}px}
   </style></head><body>
   <div class="a" id="bg"></div><div class="a" id="glod"></div>
   ${c.tegning ? `<img class="a" id="tegning" src="${url(c.tegning)}">` : ''}
@@ -59,7 +60,7 @@ const path = require('path');
   <div class="a" id="tema">${c.tema || c.emne || ''}</div>
   <div class="a" id="tittel">${c.tittel || ''}${c.tittel2 ? '<br>' + c.tittel2 : ''}</div>
   <div class="a" id="under">${c.undertittel || ''}</div>
-  <img class="a" id="logo" src="file://${V}/ben/ben-neon-transparent.svg">
+  <img class="a" id="logo" src="file://${V}/ben/${c.logo === 'ben' ? 'ben-neon-transparent.svg' : 'ben-ring-stjerner.png'}">
   <script>
   window.klar = (async () => {
     await document.fonts.ready;
