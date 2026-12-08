@@ -24,13 +24,14 @@ Tre idéer: (1) semi-diskretisering: diskretiser rommet først – da får hvert
 > Varmeligningen, u t lik u x x, har både rom og tid. Trikset er å ta dem én om gangen.
 > Først rommet: Vi diskretiserer staven som før og bytter u x x med differansen. Da har hvert punkt sin egen temperatur, som bare avhenger av tiden – og den endrer seg etter hvor mye punktet avviker fra naboene sine. Vi har fått en vanlig differensialligning for hvert punkt.
 > Så tiden: Vi tar små steg, delta t, med Eulers metode. Den nye temperaturen er den gamle, pluss r ganger differansen, der r er delta t delt på h i andre.
+> Alt på høyre side kjenner vi allerede. Den nye verdien står alene og kan regnes rett ut, punkt for punkt. Det er det som kalles en *eksplisitt* metode.
 
 **[Du: ved «én om gangen»: én finger, så to. Ved «små steg»: gå to små skritt på stedet.]**
 *På skjermen:*
 1. Staven (elleve punkter) med en varm «firkant» i midten (rødt) og kalde ender (blått). «u_t = u_xx» stort over.
 2. Den grønne boksen for u_xx flyr inn i hvert punkt; hvert punkt får sin egen lille klokke: «U_i(t)».
 3. Et rutenett med tid oppover: rad n (kjent, fylt) og rad n + 1 (tom). Grønn boks: «U_i^{n+1} = U_i^n + r(U_{i+1}^n − 2U_i^n + U_{i−1}^n)», og under: «r = Δt/h²» (vannrett brøkstrek).
-4. Tre fylte prikker i rad n sender piler opp til ett tomt punkt i rad n + 1 (pling når det fylles). Rad n + 1 fylles ett punkt om gangen. Lapp: «eksplisitt».
+4. Tre fylte prikker i rad n sender piler opp til ett tomt punkt i rad n + 1 (pling når det fylles). Rad n + 1 fylles ett punkt om gangen. Ved «eksplisitt»: høyresiden i formelen lyser opp som «kjent» (rad n), U_i^{n+1} står alene til venstre – ordet «eksplisitt» skrives under.
 
 ### 2. Hvorfor r ≤ ½ (1:00–2:20)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
@@ -50,12 +51,12 @@ Tre idéer: (1) semi-diskretisering: diskretiser rommet først – da får hvert
 ### 3. Implisitt (2:20–3:05)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> Vil du slippe denne grensen, bruker du verdiene i *neste* tidssteg i differansen. Da har hver ligning tre ukjente, så vi må løse et tridiagonalt ligningssystem i hvert eneste steg – akkurat som randverdiproblemet. Det koster mer per steg, men det er stabilt uansett hvor store steg du tar.
+> Vil du slippe denne grensen, bruker du verdiene i *neste* tidssteg i differansen. Da står den nye verdien ikke lenger alene: Hver ligning har tre ukjente – punktet og de to nye naboene. Den nye verdien er bare gitt *implisitt*, gjemt i et ligningssystem. Det må vi løse i hvert eneste steg – akkurat som randverdiproblemet. Det koster mer per steg, men det er stabilt uansett hvor store steg du tar.
 > Kort sagt: Eksplisitt er billig, men krever små steg. Implisitt er dyrere, men tåler store steg. Prøv deg på noen oppgaver!
 
 **[Du: ved «tre ukjente»: hendene flettet i hverandre. Ved «kort sagt»: én hånd for hver. Pek ned mot oppgavene til slutt.]**
 *På skjermen:*
-1. Stensilet snus: én fylt prikk i rad n, tre tomme i rad n + 1 bundet sammen med strek. Hele rad n + 1 lenkes til en kjede, og en tridiagonal matrise spretter opp (pop) for hvert steg. Lapp: «implisitt · stabil for alle Δt ✓».
+1. Stensilet snus: én fylt prikk i rad n, tre tomme i rad n + 1 bundet sammen med strek. I formelen flytter U_{i−1}^{n+1} og U_{i+1}^{n+1} over til venstre side ved siden av U_i^{n+1} (tre ukjente – ingen står alene). Hele rad n + 1 lenkes til en kjede, og en tridiagonal matrise spretter opp (pop) for hvert steg. Ved «implisitt» skrives ordet under; «stabil for alle Δt ✓» kommer når det sies.
 2. Til slutt to små ikoner side om side: pil opp «eksplisitt: billig, små steg» og pil ned «implisitt: dyrere, store steg».
 
 ---
