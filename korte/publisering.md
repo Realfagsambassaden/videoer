@@ -8,7 +8,7 @@ Alt legges ut kl. 21:00 (fast tidspunkt uka 8.–14. desember 2026, så tallene 
 | 01 | tir. 8. des. | Kopp opp ned | `kopp-opp-ned` | planlagt i TikTok |
 | 02 | ons. 9. des. | Snurrings | `snurrings` | planlagt i TikTok |
 | 03 | tor. 10. des. | Gardinen («ENDELIG! 😎») – legg på en populær lyd i TikTok | `gardinen` | planlagt i TikTok (lyd: Feeling Good, Michael Bublé) |
-| 04 | fre. 11. des. | Bøttetårnet (spenning, spark, «Eksperimentell fysikk!») | `bottetarnet` | klar |
+| 04 | fre. 11. des. | Bøttetårnet (spenning, spark, «Eksperimentell fysikk!») | `bottetarnet` | planlagt i TikTok (lyd: Mission Impossible Theme) |
 | 05 | lør. 12. des. | Friksjonsfysikk (Kenny på tredemølla) | `friksjon` | klar |
 | 06 | søn. 13. des. | Måle g (9.67 → formel → mål T og L → sløyfe) | `male-g` | planlagt i TikTok |
 | 07 | man. 14. des. | Gjennom jorda | `gjennom-jorda` | klar |
