@@ -56,7 +56,7 @@ Tre idéer: (1) sentraldifferansen for den andrederiverte i både rom og tid –
 **[Du: ved «høyst én»: én finger. Ved «rekker bølgen lenger»: en hånd som springer fra deg. Ved «hundre tusen»: grip deg til hodet.]**
 *På skjermen:*
 1. Rom–tid-rutenettet. En skrå linje (bølgen) fra et punkt: når den holder seg innenfor nabopunktene i neste rad, lyser det grønt; når r > 1 og linja går utenfor, blir det rødt (lyd: knirk). Grønn boks: «r = cΔt/Δx ≤ 1».
-2. To strenger side om side med tikk-lyd: «r = 1» svinger pent; «r = 1.1» blir sagtakket og flyr ut av bildet (alarm), teller «× 2.7 · 10⁵ etter 20 steg».
+2. To strenger side om side med tikk-lyd: «r = 1» svinger pent; «r = 1.1» blir sagtakket og flyr ut av bildet (alarm), teller «× 1.2 · 10⁵ etter 20 steg».
 
 ### 4. Avslutning (3:00–3:15)
 *Kartet:* lyser på «endelige differanser (hele grenen)».
@@ -64,8 +64,8 @@ Tre idéer: (1) sentraldifferansen for den andrederiverte i både rom og tid –
 > Så: Sentraldifferanse i rom og tid, et Taylorsteg for å komme i gang, og r høyst én. Prøv deg på noen oppgaver!
 
 **[Du: tre fingre; pek ned mot oppgavene.]**
-*På skjermen:* Frosken, den grønne boksen og «r ≤ 1». Fysikkhjelp-logoen.
+*På skjermen:* Frosken, den grønne boksen og «r ≤ 1» spretter fram etter tur (pop).
 
 ---
 
-**Tall (regnet i Python):** Streng på [0, 1] med 21 punkter, plukket som en trekant med topp i x = 0.3 og høyde 1, sluppet fra ro (g = 0), faste ender. Leapfrog med oppstart fra Taylorpolynomet: r = 1 – maks utslag holder seg på 0.93 i 120 steg; r = 1.1 – maks utslag 2.7 · 10⁵ etter 20 steg (1.2 · 10²⁸ etter 80). CFL-betingelse i 1D: r ≤ 1; i 2D: r ≤ 1/√2 (kompendiet §3.3.7).
+**Tall (regnet i Python):** Streng på [0, 1] med 21 punkter, plukket som en trekant med topp i x = 0.3 og høyde 1, sluppet fra ro (g = 0), faste ender. Leapfrog med oppstart fra Taylorpolynomet: r = 1 – maks utslag holder seg på 1.0 i 120 steg; r = 1.1 – maks utslag 1.2 · 10⁵ etter 20 steg (4.9 · 10²⁷ etter 80). (Rettet 8. desember 2026, regnet på nytt i Python.) CFL-betingelse i 1D: r ≤ 1; i 2D: r ≤ 1/√2 (kompendiet §3.3.7).

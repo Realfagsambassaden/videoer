@@ -56,7 +56,7 @@ Tre idéer: (1) semi-diskretisering: diskretiser rommet først – da får hvert
 **[Du: ved «tre ukjente»: hendene flettet i hverandre. Ved «kort sagt»: én hånd for hver. Pek ned mot oppgavene til slutt.]**
 *På skjermen:*
 1. Stensilet snus: én fylt prikk i rad n, tre tomme i rad n + 1 bundet sammen med strek. Hele rad n + 1 lenkes til en kjede, og en tridiagonal matrise spretter opp (pop) for hvert steg. Lapp: «implisitt · stabil for alle Δt ✓».
-2. Til slutt to små ikoner side om side: pil opp «eksplisitt: billig, små steg» og pil ned «implisitt: dyrere, store steg». Fysikkhjelp-logoen.
+2. Til slutt to små ikoner side om side: pil opp «eksplisitt: billig, små steg» og pil ned «implisitt: dyrere, store steg».
 
 ---
 
