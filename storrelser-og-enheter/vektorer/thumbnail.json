@@ -1,0 +1,12 @@
+{
+ "tema": "Mekanikk",
+ "tittel": "VEKTORER",
+ "undertittel": "piler med retning",
+ "person": "person.png",
+ "tegning": "tegning.png",
+ "tegning_bredde": 420,
+ "tegning_hoyde": 260,
+ "formel": "A⃗ = [Aₓ, Aᵧ]",
+ "person_hoyde": 500,
+ "person_hoyre": -120
+}
