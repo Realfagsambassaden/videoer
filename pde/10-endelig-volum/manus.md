@@ -1,6 +1,6 @@
 # Manus: Endelig volum – bevaring i hver celle
 
-**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 4.5–5 min ferdig film (ca. 450 ord tale – bør kortes)**
+**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 4–4.5 min ferdig film (ca. 410 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.2, §3.4–3.5)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 **Grunnlag:** foilene F23–F24.
@@ -14,7 +14,7 @@ Tre idéer: (1) bevaringsloven – endring = inn − ut + produksjon, (2) endeli
 ### 0. Kald start (ca. 6 s)
 *Kartet:* lyser på «endelig volum».
 
-> Det som går ut av én celle, må gå inn i den neste. Det høres opplagt ut – men det er hele hemmeligheten bak metoden som brukes i nesten all strømningsprogramvare.
+> Det som går ut av én celle, må gå inn i den neste. Det høres opplagt ut – men det er hele hemmeligheten bak metoden som de fleste strømningsprogrammer bygger på.
 
 **[Du: hold opp to knyttnever ved siden av hverandre som to celler; «vift» noe fra den ene over i den andre ved «går inn i den neste». Lur mine ved «hele hemmeligheten».]**
 *På skjermen:* En rad med fem celler. Røde varmepiler hopper fra celle til celle (pop-pop-pop). «ut av én = inn i neste» spretter inn.
@@ -43,9 +43,9 @@ Tre idéer: (1) bevaringsloven – endring = inn − ut + produksjon, (2) endeli
 ### 3. Randen og kilder (2:05–3:15)
 *Kartet:* lyser på «1D (rand og kilder)».
 
-> Ved randen er avstanden fra noden til kanten bare en *halv* celle. Og ledningsevnen er omvendt proporsjonal med avstanden – halv vei, dobbelt så lett for varmen. Da blir ledningsevnen dobbel. Vi klipper koblingen til randen, og legger den kjente temperaturen inn i S u – og den doble ledningsevnen inn i S P.
+> Ved randen er avstanden fra noden til kanten bare en *halv* celle – halv vei, dobbelt så lett for varmen. Ledningsevnen blir dobbel. Vi klipper koblingen til randen og legger den kjente temperaturen inn i S u, og minus den doble ledningsevnen inn i S P.
 > Er det i stedet *fluksen* som er kjent, legger vi den bare inn i S u. En isolert vegg gir ingenting i det hele tatt.
-> Og en kilde – for eksempel varme fra strøm – skrives som S u pluss S P ganger T P. S P skal være null eller negativ. *Hvorfor?* En negativ S P er et sluk som blir sterkere jo varmere det er – det bremser seg selv. En positiv S P ville gjort at varmt blir enda varmere, og da kan løsningen stikke av.
+> Og en kilde – for eksempel varme fra strøm – skrives som S u pluss S P ganger T P. S P må være null eller negativ: et sluk som blir sterkere jo varmere det er, og som bremser seg selv. En positiv S P gjør varmt enda varmere – og løsningen kan stikke av.
 > Prøv med en stav som er hundre grader i den ene enden og fem hundre i den andre. Fem celler gir hundre og førti, to hundre og tjue, tre hundre, tre hundre og åtti og fire hundre og seksti grader. Akkurat en rett linje – den eksakte løsningen.
 
 **[Du: vis en halv celle med hendene ved «halv vei»; trekk på skuldrene ved «isolert vegg gir ingenting»; ved «stikke av»: hånda som skyter oppover. Til slutt: pek på den rette linja på tavla.]**
@@ -54,10 +54,10 @@ Tre idéer: (1) bevaringsloven – endring = inn − ut + produksjon, (2) endeli
 ### 4. Avslutning (3:15–3:30)
 *Kartet:* lyser på «endelig volum (1D)».
 
-> Endelig volum: bevaringsloven, skrevet opp for hver celle. Fluksene på flatene, én ligning per celle, og randen og kildene i de samme skuffene. Prøv deg på noen oppgaver!
+> Endelig volum: bevaringsloven, skrevet opp for hver celle – én ligning per celle, med randen og kildene i de samme skuffene. Prøv deg på noen oppgaver!
 
 **[Du: åpne armer ved oppsummeringen; pek ned mot oppgavene til slutt.]**
-*På skjermen:* Grønn boks «a_P T_P = Σ a_nb T_nb + S^u, a_P = Σ a_nb − S_P». Fysikkhjelp-logoen.
+*På skjermen:* Grønn boks «a_P T_P = Σ a_nb T_nb + S^u, a_P = Σ a_nb − S_P» spretter fram (pop), med de fem cellene og pilene fra eksempelet som et lite bilde ved siden av.
 
 ---
 
