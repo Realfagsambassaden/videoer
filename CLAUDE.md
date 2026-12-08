@@ -120,7 +120,7 @@ Hver video får et miniatyrbilde i fast mal, laget med `npm run thumbnail -- <vi
 - **stor hvit tittel** (Montserrat Black) og **kort grønn, lysende undertittel**
 - **læreren til høyre**, klippet ut fra opptaket med grønn glød rundt (`sett_sammen.py --utklipp <sekund> --opptak … --ut <mappe>/person.png`). Velg et øyeblikk med tydelig ansiktsuttrykk eller gest – gjerne et litt spørrende eller overrasket blikk. Hent ut flere kandidater og vis dem for læreren.
 - **nøkkeltegning** nede til venstre (lærerens tegning eller TikZ, gjennomsiktig PNG) og **nøkkelformel** i håndskrift
-- DrNormann-logoen nede til høyre, tavlebakgrunn med grønt lys bak læreren
+- **Ben-ringen med tre stjerner** (`_verktoy/ben/ben-ring-stjerner.png`) nede til høyre – ikke DrNormann (8. desember 2026; `"logo": "ben"` gir Ben uten ring). Eldre bilder med DrNormann: `python3 _verktoy/bytt_logo.py <inn> <ut>`. Tavlebakgrunn med grønt lys bak læreren.
 
 Miniatyrbildene skal være **litt små-spektakulære**: noe som vekker nysgjerrighet. **Er det et eksperiment eller en rekvisitt i videoen, skal det med** – bruk helst et utklipp der læreren holder eller gjør eksperimentet (f.eks. ballen i lufta, fjæra som presses sammen), og la tittel/undertittel spille på det. Hold teksten kort (2–4 ord totalt i undertittelen). Bildet blir 2560×1440 JPG under 2 MB, som YouTube krever. Vis det for læreren; juster etter ønske.
 
