@@ -19,3 +19,9 @@ Plan: bøtter på hodet blir en montasje «Aldri en normal dag på jobb for Ben 
 **Neste:** sjekk tallene tirsdag 15. desember (første timene per video, fullføringsgrad). Lag uke 2 fra køen (treghetsloven og sola har forside klar) og korte klipp fra Kosmologi med Ben.
 
 **Kosmologi med Ben** (NRK Skole, januar–februar 2027): slippes på Facebook, Instagram og TikTok etter eksamenstips og ArtiFyssik, tidligst på nyåret. Bygg et lager av klipp fram til da: trailer i 16:9 på Facebook, reels/TikTok fra traileren (nøytronstjerne-teskje, sort hull 40 milliarder soler, universet fra en basketball), bloopers (Ben Fails), Einstein til Ben, Promo_1 klippet om med Ben-logo. Sjekk med NRK hva som kan brukes fra episodene.
+
+### Facebook-lansering (bestemt 9. desember 2026)
+- Ben spiller inn en velkomstvideo (20–30 s, manus i chatten) i løpet av uka og legger den i `kosmoben/Kosmologi med Ben/Opptak`. Claude klipper inn glimt fra serien (sola på Lerkendal, Neptun i Granåsen, bloopers), teksting og Ben-logo, i stående og liggende versjon.
+- Tirs. 15. eller ons. 16. des. kl. 19–20: lansering med velkomstvideoen, inviter venner.
+- 2–3 dager etter: Sola på Lerkendal. Uka før jul: Betlehemsstjerna (tekst), nøytronstjerna, bloopers («kommer på NRK Skole i januar»). Romjula: asteroidebeltet eller skru av sola.
+- Ferdige reels: `kosmoben/Kosmologi med Ben/Reels/` (11 stk.).
