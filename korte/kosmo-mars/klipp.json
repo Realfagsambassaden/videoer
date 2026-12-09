@@ -1,0 +1,143 @@
+{
+ "ut": "kosmo_mars.mp4",
+ "kilder": {
+  "s": "/home/claude/kilder/kosmo/e1_203.mp4"
+ },
+ "biter": [
+  {
+   "k": "s",
+   "fra": 4.3,
+   "til": 19.0,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "tekst": [
+    [
+     4.4,
+     6.9,
+     "Og så finner du den siste steinplaneten,"
+    ],
+    [
+     6.99,
+     9.8,
+     "Mars, her inne på Gløshaugen."
+    ],
+    [
+     11.39,
+     15.0,
+     "Og hit er det forresten at NASA har tenkt å sende folk."
+    ],
+    [
+     15.71,
+     18.9,
+     "Men vi kom først!"
+    ]
+   ],
+   "stempler": [
+    [
+     4.35,
+     "Første mann på Mars? 🚀🔴",
+     4.5,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 28.9,
+   "til": 50.4,
+   "utsnitt": 0.5,
+   "zoom": "inn",
+   "svisj": false,
+   "tekst": [
+    [
+     29.0,
+     30.1,
+     "📞 Ring ring …"
+    ],
+    [
+     31.55,
+     32.7,
+     "This is NASA."
+    ],
+    [
+     32.91,
+     35.6,
+     "We heard that you're the first person ever to reach Mars?"
+    ],
+    [
+     35.79,
+     37.6,
+     "Oh, well, thank you, sir."
+    ],
+    [
+     37.6,
+     40.1,
+     "But it's really just Gløshaugen Mars."
+    ],
+    [
+     40.27,
+     42.3,
+     "Gløshaugen Mars or the real Mars …"
+    ],
+    [
+     42.63,
+     43.7,
+     "It's the same thing!"
+    ],
+    [
+     43.87,
+     45.4,
+     "The medal is on its way in the mail."
+    ],
+    [
+     45.55,
+     47.1,
+     "We love you!"
+    ],
+    [
+     48.03,
+     50.0,
+     "I love you too, sir."
+    ]
+   ],
+   "stempler": [
+    [
+     31.55,
+     "☎️ NASA",
+     3.0,
+     "midt"
+    ],
+    [
+     43.9,
+     "🏅",
+     3.0,
+     "emoji"
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 51.8,
+   "til": 53.5,
+   "utsnitt": 0.5,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     51.99,
+     53.4,
+     "Det er det samme ting."
+    ]
+   ],
+   "stempler": [
+    [
+     51.9,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     1.6,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}

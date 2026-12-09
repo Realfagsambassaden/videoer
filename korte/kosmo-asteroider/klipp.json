@@ -1,0 +1,82 @@
+{
+ "ut": "kosmo_asteroider.mp4",
+ "kilder": {
+  "s": "/home/claude/kilder/kosmo/e1_203.mp4"
+ },
+ "biter": [
+  {
+   "k": "s",
+   "fra": 60.4,
+   "til": 92.0,
+   "utsnitt": 0.55,
+   "zoom": "none",
+   "tekst": [
+    [
+     60.47,
+     63.9,
+     "Nå er vi altså på vei …"
+    ],
+    [
+     64.31,
+     65.6,
+     "Ja, stemmer det!"
+    ],
+    [
+     66.11,
+     69.1,
+     "… mellom Mars og Jupiter."
+    ],
+    [
+     69.63,
+     73.2,
+     "Og der er det asteroidebeltet: steinrester"
+    ],
+    [
+     73.35,
+     76.6,
+     "fra da solsystemet ble dannet."
+    ],
+    [
+     77.43,
+     80.4,
+     "De kan være en kilometer i diameter og mer,"
+    ],
+    [
+     80.71,
+     83.0,
+     "men likevel for små til å kalles planeter."
+    ],
+    [
+     83.03,
+     85.3,
+     "Vi kaller dem rett og slett asteroider."
+    ],
+    [
+     86.35,
+     88.7,
+     "Og det er jo rett og slett … steroider!"
+    ],
+    [
+     89.03,
+     91.5,
+     "Så her får vi beskytte oss som best vi kan. Kom!"
+    ]
+   ],
+   "stempler": [
+    [
+     60.45,
+     "Asteroidebeltet – i Trondheim ☄️☂️",
+     4.0,
+     "topp"
+    ],
+    [
+     83.1,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     2.5,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}

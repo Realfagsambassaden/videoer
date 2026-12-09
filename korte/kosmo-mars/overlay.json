@@ -1,0 +1,114 @@
+{
+ "lengde": 37.900000000000006,
+ "slutt": 37.900000000000006,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.1,
+   2.6,
+   "Og så finner du den siste steinplaneten,"
+  ],
+  [
+   2.69,
+   5.5,
+   "Mars, her inne på Gløshaugen."
+  ],
+  [
+   7.09,
+   10.7,
+   "Og hit er det forresten at NASA har tenkt å sende folk."
+  ],
+  [
+   11.41,
+   14.6,
+   "Men vi kom først!"
+  ],
+  [
+   14.8,
+   15.9,
+   "📞 Ring ring …"
+  ],
+  [
+   17.35,
+   18.5,
+   "This is NASA."
+  ],
+  [
+   18.71,
+   21.4,
+   "We heard that you're the first person ever to reach Mars?"
+  ],
+  [
+   21.59,
+   23.4,
+   "Oh, well, thank you, sir."
+  ],
+  [
+   23.4,
+   25.9,
+   "But it's really just Gløshaugen Mars."
+  ],
+  [
+   26.07,
+   28.1,
+   "Gløshaugen Mars or the real Mars …"
+  ],
+  [
+   28.43,
+   29.5,
+   "It's the same thing!"
+  ],
+  [
+   29.67,
+   31.2,
+   "The medal is on its way in the mail."
+  ],
+  [
+   31.35,
+   32.9,
+   "We love you!"
+  ],
+  [
+   33.83,
+   35.8,
+   "I love you too, sir."
+  ],
+  [
+   36.39,
+   37.8,
+   "Det er det samme ting."
+  ]
+ ],
+ "stempler": [
+  [
+   0.05,
+   4.5,
+   "Første mann på Mars? 🚀🔴",
+   "topp"
+  ],
+  [
+   17.35,
+   3.0,
+   "☎️ NASA",
+   "midt"
+  ],
+  [
+   29.7,
+   3.0,
+   "🏅",
+   "emoji"
+  ],
+  [
+   36.3,
+   1.6,
+   "Kosmologi med Ben · kommer på NRK Skole",
+   "forklaro"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  14.7,
+  36.2
+ ]
+}

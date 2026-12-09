@@ -1,0 +1,75 @@
+{
+ "lengde": 31.6,
+ "slutt": 31.6,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.07,
+   3.5,
+   "Nå er vi altså på vei …"
+  ],
+  [
+   3.91,
+   5.2,
+   "Ja, stemmer det!"
+  ],
+  [
+   5.71,
+   8.7,
+   "… mellom Mars og Jupiter."
+  ],
+  [
+   9.23,
+   12.8,
+   "Og der er det asteroidebeltet: steinrester"
+  ],
+  [
+   12.95,
+   16.2,
+   "fra da solsystemet ble dannet."
+  ],
+  [
+   17.03,
+   20.0,
+   "De kan være en kilometer i diameter og mer,"
+  ],
+  [
+   20.31,
+   22.6,
+   "men likevel for små til å kalles planeter."
+  ],
+  [
+   22.63,
+   24.9,
+   "Vi kaller dem rett og slett asteroider."
+  ],
+  [
+   25.95,
+   28.3,
+   "Og det er jo rett og slett … steroider!"
+  ],
+  [
+   28.63,
+   31.1,
+   "Så her får vi beskytte oss som best vi kan. Kom!"
+  ]
+ ],
+ "stempler": [
+  [
+   0.05,
+   4.0,
+   "Asteroidebeltet – i Trondheim ☄️☂️",
+   "topp"
+  ],
+  [
+   22.7,
+   2.5,
+   "Kosmologi med Ben · kommer på NRK Skole",
+   "forklaro"
+  ]
+ ],
+ "kutt": [
+  0.0
+ ]
+}
