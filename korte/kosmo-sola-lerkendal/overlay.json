@@ -1,0 +1,145 @@
+{
+ "lengde": 57.9,
+ "slutt": 57.9,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.11,
+   2.4,
+   "Se for deg at jeg plasserer sola midt på Lerkendal,"
+  ],
+  [
+   2.43,
+   4.95,
+   "som en svær ball med én meter radius."
+  ],
+  [
+   5.03,
+   5.9,
+   "Åh!"
+  ],
+  [
+   5.99,
+   7.7,
+   "Gudbevares, gurimalla!"
+  ],
+  [
+   7.87,
+   9.2,
+   "Saftsuse!"
+  ],
+  [
+   9.43,
+   11.9,
+   "For et monster!"
+  ],
+  [
+   12.07,
+   13.9,
+   "Da kan man jo saktens spørre:"
+  ],
+  [
+   13.95,
+   15.4,
+   "Hvor store tror du planetene er"
+  ],
+  [
+   15.43,
+   19.3,
+   "i forhold til den glødende gasskjempen?"
+  ],
+  [
+   19.45,
+   22.8,
+   "Vi starter innerst, i riktig rekkefølge:"
+  ],
+  [
+   22.93,
+   24.4,
+   "Merkur."
+  ],
+  [
+   24.49,
+   28.8,
+   "Venus. Jorda."
+  ],
+  [
+   29.49,
+   31.1,
+   "Mars."
+  ],
+  [
+   31.1,
+   35.8,
+   "Jupiter. Wow, den er svær!"
+  ],
+  [
+   35.8,
+   38.8,
+   "Saturn."
+  ],
+  [
+   38.85,
+   41.0,
+   "Uranus."
+  ],
+  [
+   41.09,
+   42.9,
+   "Og Neptun!"
+  ],
+  [
+   43.25,
+   46.8,
+   "Det var de åtte planetene: fire steinplaneter innerst,"
+  ],
+  [
+   46.85,
+   50.3,
+   "så to gasskjemper"
+  ],
+  [
+   50.73,
+   57.8,
+   "og til slutt to iskjemper. I riktig størrelsesforhold."
+  ]
+ ],
+ "stempler": [
+  [
+   0.05,
+   4.3,
+   "Hvis sola lå på Lerkendal … ☀️⚽",
+   "topp"
+  ],
+  [
+   15.5,
+   3.8,
+   "Gjett! 👇",
+   "topp"
+  ],
+  [
+   25.2,
+   3.6,
+   "Sola 2 m → jorda 2 cm 🌍",
+   "forklaro"
+  ],
+  [
+   31.9,
+   3.6,
+   "Jupiter 20 cm 🪐",
+   "forklaro"
+  ],
+  [
+   53.4,
+   4.4,
+   "Kosmologi med Ben · kommer på NRK Skole",
+   "forklaro"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  12.0,
+  19.4
+ ]
+}

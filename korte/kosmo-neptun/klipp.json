@@ -1,0 +1,115 @@
+{
+ "ut": "kosmo_neptun.mp4",
+ "kilder": {
+  "s": "/home/claude/kilder/kosmo/e1_300.mp4"
+ },
+ "biter": [
+  {
+   "k": "s",
+   "fra": 112.7,
+   "til": 144.1,
+   "utsnitt": 0.62,
+   "zoom": "none",
+   "tekst": [
+    [
+     112.75,
+     115.3,
+     "Går vi 30 astronomiske enheter fra sola på Lerkendal,"
+    ],
+    [
+     115.3,
+     118.0,
+     "havner vi her:"
+    ],
+    [
+     118.15,
+     121.6,
+     "i det vakre VM-anlegget i Granåsen."
+    ],
+    [
+     121.79,
+     124.6,
+     "Her finner vi den siste av de åtte planetene:"
+    ],
+    [
+     124.79,
+     126.0,
+     "Neptun."
+    ],
+    [
+     126.31,
+     128.6,
+     "Neptun?"
+    ],
+    [
+     129.19,
+     129.9,
+     "Ja."
+    ],
+    [
+     130.35,
+     131.8,
+     "Den er forresten litt genert."
+    ],
+    [
+     132.19,
+     133.75,
+     "Faktisk er det den eneste planeten"
+    ],
+    [
+     133.79,
+     137.4,
+     "vi ikke greier å se med det blotte øyet."
+    ],
+    [
+     140.63,
+     143.9,
+     "Den er forresten av is, på samme måte som Uranus."
+    ]
+   ],
+   "stempler": [
+    [
+     112.7,
+     "Hvor langt unna er Neptun? 🥶",
+     4.5,
+     "topp"
+    ],
+    [
+     117.4,
+     "30 AU = 6.5 km fra Lerkendal",
+     3.0,
+     "forklaro"
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 151.5,
+   "til": 155.2,
+   "utsnitt": 0.62,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     151.67,
+     152.4,
+     "Neptun?"
+    ],
+    [
+     152.51,
+     155.0,
+     "Jeg tror vi må gi opp den her, altså."
+    ]
+   ],
+   "stempler": [
+    [
+     151.6,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     3.5,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}

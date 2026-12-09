@@ -1,0 +1,121 @@
+{
+ "ut": "kosmo_uranus.mp4",
+ "kilder": {
+  "s": "/home/claude/kilder/kosmo/e1_300.mp4"
+ },
+ "biter": [
+  {
+   "k": "s",
+   "fra": 57.3,
+   "til": 68.6,
+   "utsnitt": 0.38,
+   "zoom": "none",
+   "tekst": [
+    [
+     57.39,
+     61.6,
+     "På Baklidammen, 20 astronomiske enheter fra sola,"
+    ],
+    [
+     61.75,
+     64.2,
+     "finner vi planeten Uranus."
+    ],
+    [
+     64.31,
+     66.5,
+     "Og den er litt rar."
+    ],
+    [
+     66.63,
+     68.5,
+     "Alle planetene snurrer jo rundt sin egen akse"
+    ]
+   ],
+   "stempler": [
+    [
+     57.35,
+     "Planeten som ligger på siden 🪐",
+     4.0,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 68.6,
+   "til": 99.9,
+   "utsnitt": "boks",
+   "skala": 1.25,
+   "x": 0.55,
+   "zoom": "none",
+   "svisj": false,
+   "tekst": [
+    [
+     68.63,
+     73.3,
+     "i tillegg til at de går i bane rundt sola."
+    ],
+    [
+     74.15,
+     76.9,
+     "Og de fleste snurrer i samme retning"
+    ],
+    [
+     76.99,
+     79.5,
+     "som de går i bane rundt sola."
+    ],
+    [
+     79.91,
+     84.2,
+     "Men ikke Venus – og for så vidt heller ikke Uranus."
+    ],
+    [
+     84.35,
+     89.9,
+     "De snurrer nemlig motsatt vei av baneretningen."
+    ],
+    [
+     90.75,
+     93.9,
+     "Og Uranus er den rareste av dem alle,"
+    ],
+    [
+     94.19,
+     99.8,
+     "for der er snurreaksen til og med bikket ned i baneplanet."
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 99.9,
+   "til": 106.9,
+   "utsnitt": 0.55,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     99.95,
+     103.3,
+     "Og det gjør at en dag på Uranus"
+    ],
+    [
+     103.79,
+     106.8,
+     "tilsvarer 42 jordår."
+    ]
+   ],
+   "stempler": [
+    [
+     103.8,
+     "På polene: 42 år med sol, så 42 år med mørke 🌓",
+     3.0,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}

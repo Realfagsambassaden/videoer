@@ -1,0 +1,173 @@
+{
+ "ut": "kosmo_sola_lerkendal.mp4",
+ "kilder": {
+  "s": "/home/claude/kilder/kosmo/e1_040.mp4"
+ },
+ "biter": [
+  {
+   "k": "s",
+   "fra": 3.0,
+   "til": 15.0,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "tekst": [
+    [
+     3.11,
+     5.4,
+     "Se for deg at jeg plasserer sola midt på Lerkendal,"
+    ],
+    [
+     5.43,
+     7.95,
+     "som en svær ball med én meter radius."
+    ],
+    [
+     8.03,
+     8.9,
+     "Åh!"
+    ],
+    [
+     8.99,
+     10.7,
+     "Gudbevares, gurimalla!"
+    ],
+    [
+     10.87,
+     12.2,
+     "Saftsuse!"
+    ],
+    [
+     12.43,
+     14.9,
+     "For et monster!"
+    ]
+   ],
+   "stempler": [
+    [
+     3.05,
+     "Hvis sola lå på Lerkendal … ☀️⚽",
+     4.3,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 15.0,
+   "til": 22.4,
+   "utsnitt": 0.5,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     15.07,
+     16.9,
+     "Da kan man jo saktens spørre:"
+    ],
+    [
+     16.95,
+     18.4,
+     "Hvor store tror du planetene er"
+    ],
+    [
+     18.43,
+     22.3,
+     "i forhold til den glødende gasskjempen?"
+    ]
+   ],
+   "stempler": [
+    [
+     18.5,
+     "Gjett! 👇",
+     3.8,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 22.5,
+   "til": 61.0,
+   "utsnitt": "boks",
+   "zoom": "none",
+   "tekst": [
+    [
+     22.55,
+     25.9,
+     "Vi starter innerst, i riktig rekkefølge:"
+    ],
+    [
+     26.03,
+     27.5,
+     "Merkur."
+    ],
+    [
+     27.59,
+     31.9,
+     "Venus. Jorda."
+    ],
+    [
+     32.59,
+     34.2,
+     "Mars."
+    ],
+    [
+     34.2,
+     38.9,
+     "Jupiter. Wow, den er svær!"
+    ],
+    [
+     38.9,
+     41.9,
+     "Saturn."
+    ],
+    [
+     41.95,
+     44.1,
+     "Uranus."
+    ],
+    [
+     44.19,
+     46.0,
+     "Og Neptun!"
+    ],
+    [
+     46.35,
+     49.9,
+     "Det var de åtte planetene: fire steinplaneter innerst,"
+    ],
+    [
+     49.95,
+     53.4,
+     "så to gasskjemper"
+    ],
+    [
+     53.83,
+     60.9,
+     "og til slutt to iskjemper. I riktig størrelsesforhold."
+    ]
+   ],
+   "stempler": [
+    [
+     28.3,
+     "Sola 2 m → jorda 2 cm 🌍",
+     3.6,
+     "forklaro"
+    ],
+    [
+     35.0,
+     "Jupiter 20 cm 🪐",
+     3.6,
+     "forklaro"
+    ],
+    [
+     56.5,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     4.4,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}

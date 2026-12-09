@@ -1,0 +1,92 @@
+{
+ "lengde": 49.6,
+ "slutt": 49.6,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.09,
+   4.3,
+   "På Baklidammen, 20 astronomiske enheter fra sola,"
+  ],
+  [
+   4.45,
+   6.9,
+   "finner vi planeten Uranus."
+  ],
+  [
+   7.01,
+   9.2,
+   "Og den er litt rar."
+  ],
+  [
+   9.33,
+   11.2,
+   "Alle planetene snurrer jo rundt sin egen akse"
+  ],
+  [
+   11.33,
+   16.0,
+   "i tillegg til at de går i bane rundt sola."
+  ],
+  [
+   16.85,
+   19.6,
+   "Og de fleste snurrer i samme retning"
+  ],
+  [
+   19.69,
+   22.2,
+   "som de går i bane rundt sola."
+  ],
+  [
+   22.61,
+   26.9,
+   "Men ikke Venus – og for så vidt heller ikke Uranus."
+  ],
+  [
+   27.05,
+   32.6,
+   "De snurrer nemlig motsatt vei av baneretningen."
+  ],
+  [
+   33.45,
+   36.6,
+   "Og Uranus er den rareste av dem alle,"
+  ],
+  [
+   36.89,
+   42.5,
+   "for der er snurreaksen til og med bikket ned i baneplanet."
+  ],
+  [
+   42.65,
+   46.0,
+   "Og det gjør at en dag på Uranus"
+  ],
+  [
+   46.49,
+   49.5,
+   "tilsvarer 42 jordår."
+  ]
+ ],
+ "stempler": [
+  [
+   0.05,
+   4.0,
+   "Planeten som ligger på siden 🪐",
+   "topp"
+  ],
+  [
+   46.5,
+   3.0,
+   "På polene: 42 år med sol, så 42 år med mørke 🌓",
+   "forklaro"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  11.3,
+  42.6
+ ]
+}

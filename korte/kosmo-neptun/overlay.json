@@ -1,0 +1,97 @@
+{
+ "lengde": 35.1,
+ "slutt": 35.1,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.05,
+   2.6,
+   "Går vi 30 astronomiske enheter fra sola på Lerkendal,"
+  ],
+  [
+   2.6,
+   5.3,
+   "havner vi her:"
+  ],
+  [
+   5.45,
+   8.9,
+   "i det vakre VM-anlegget i Granåsen."
+  ],
+  [
+   9.09,
+   11.9,
+   "Her finner vi den siste av de åtte planetene:"
+  ],
+  [
+   12.09,
+   13.3,
+   "Neptun."
+  ],
+  [
+   13.61,
+   15.9,
+   "Neptun?"
+  ],
+  [
+   16.49,
+   17.2,
+   "Ja."
+  ],
+  [
+   17.65,
+   19.1,
+   "Den er forresten litt genert."
+  ],
+  [
+   19.49,
+   21.05,
+   "Faktisk er det den eneste planeten"
+  ],
+  [
+   21.09,
+   24.7,
+   "vi ikke greier å se med det blotte øyet."
+  ],
+  [
+   27.93,
+   31.2,
+   "Den er forresten av is, på samme måte som Uranus."
+  ],
+  [
+   31.57,
+   32.3,
+   "Neptun?"
+  ],
+  [
+   32.41,
+   34.9,
+   "Jeg tror vi må gi opp den her, altså."
+  ]
+ ],
+ "stempler": [
+  [
+   0.0,
+   4.5,
+   "Hvor langt unna er Neptun? 🥶",
+   "topp"
+  ],
+  [
+   4.7,
+   3.0,
+   "30 AU = 6.5 km fra Lerkendal",
+   "forklaro"
+  ],
+  [
+   31.5,
+   3.5,
+   "Kosmologi med Ben · kommer på NRK Skole",
+   "forklaro"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  31.4
+ ]
+}
