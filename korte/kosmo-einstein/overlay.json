@@ -1,0 +1,82 @@
+{
+ "lengde": 29.5,
+ "slutt": 29.5,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.09,
+   2.35,
+   "Selv Einstein hadde problemer"
+  ],
+  [
+   2.41,
+   6.0,
+   "med å akseptere den revolusjonerende ideen."
+  ],
+  [
+   6.17,
+   8.3,
+   "Ja, faktisk var han ganske frekk mot Lemaître."
+  ],
+  [
+   8.57,
+   11.4,
+   "Hallo, kamerat!"
+  ],
+  [
+   11.57,
+   14.1,
+   "Hallo, det er Albert."
+  ],
+  [
+   14.25,
+   17.1,
+   "Jeg sitter her og leser artikkelen din."
+  ],
+  [
+   17.33,
+   21.2,
+   "Matematikken er riktig, altså …"
+  ],
+  [
+   21.2,
+   23.6,
+   "… men fysikken er helt motbydelig!"
+  ],
+  [
+   23.6,
+   26.2,
+   "Helt motbydelig. Ufordragelig!"
+  ],
+  [
+   28.05,
+   29.4,
+   "For en grinebiter!"
+  ]
+ ],
+ "stempler": [
+  [
+   0.05,
+   4.0,
+   "Da Einstein slaktet Big Bang 😤📞",
+   "topp"
+  ],
+  [
+   17.4,
+   4.0,
+   "Einstein sa det faktisk, i 1927 🤯",
+   "topp"
+  ],
+  [
+   23.7,
+   5.6,
+   "Kosmologi med Ben · kommer på NRK Skole",
+   "forklaro"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  8.4
+ ]
+}

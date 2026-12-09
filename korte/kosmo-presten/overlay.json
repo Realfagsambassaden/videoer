@@ -1,0 +1,87 @@
+{
+ "lengde": 45.833333333333336,
+ "slutt": 45.833333333333336,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.12,
+   1.733,
+   "Men Lemaître? Hvem er det?"
+  ],
+  [
+   2.463,
+   6.133,
+   "Jo, Georges Lemaître var katolsk prest og kosmolog,"
+  ],
+  [
+   6.303,
+   9.633,
+   "og den som best forsto hva de nye observasjonene betydde."
+  ],
+  [
+   10.243,
+   13.833,
+   "«I begynnelsen skapte Gud …» Ja, i begynnelsen."
+  ],
+  [
+   14.003,
+   17.833,
+   "Hva sier egentlig vitenskapen om det?"
+  ],
+  [
+   18.363,
+   22.233,
+   "Han prøvde å forestille seg et univers som utvider seg,"
+  ],
+  [
+   22.403,
+   25.033,
+   "når man spoler tida tilbake."
+  ],
+  [
+   25.243,
+   29.633,
+   "Setter vi inn Einsteins ligninger og Hubbles målinger,"
+  ],
+  [
+   30.043,
+   34.233,
+   "så vil alle galaksene komme tettere og tettere,"
+  ],
+  [
+   34.323,
+   38.133,
+   "inntil all materie er samlet i ett eneste punkt."
+  ],
+  [
+   39.163,
+   45.733,
+   "Universet som vi kjenner det, har en begynnelse."
+  ]
+ ],
+ "stempler": [
+  [
+   0.05,
+   1.68,
+   "Presten som oppdaget Big Bang ⛪💥",
+   "topp"
+  ],
+  [
+   39.233,
+   4.5,
+   "Kosmologi med Ben · kommer på NRK Skole",
+   "forklaro"
+  ],
+  [
+   1.733,
+   2.5,
+   "Presten som oppdaget Big Bang ⛪💥",
+   "topp"
+  ]
+ ],
+ "kutt": [
+  0.0,
+  1.733
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "lengde": 47.733333333333334,
+ "slutt": 47.733333333333334,
+ "sluttkort": "ben",
+ "vis_fh": false,
+ "tekst": [
+  [
+   0.12,
+   3.25,
+   "Men det gikk også andre veien noen ganger."
+  ],
+  [
+   3.56,
+   7.15,
+   "Noen kloke hoder satte seg ned"
+  ],
+  [
+   7.36,
+   9.65,
+   "og regnet ut at hvis universet har en begynnelse,"
+  ],
+  [
+   10.08,
+   15.25,
+   "så burde vi kunne se mikrobølger overalt i universet."
+  ],
+  [
+   15.56,
+   19.75,
+   "En slags etterglød etter det store smellet."
+  ],
+  [
+   20.92,
+   26.15,
+   "Og ganske riktig: I 1965 fant vi mikrobølgene."
+  ],
+  [
+   26.72,
+   30.05,
+   "Fra da av var det ingen som tvilte på teorien lenger."
+  ],
+  [
+   31.12,
+   33.45,
+   "At universet har en begynnelse"
+  ],
+  [
+   33.56,
+   37.25,
+   "er en av de største oppdagelsene i moderne kosmologi."
+  ],
+  [
+   37.72,
+   41.65,
+   "Begynnelsen var for rundt regnet 14 milliarder år siden,"
+  ],
+  [
+   41.68,
+   44.65,
+   "og siden har universet utvidet seg."
+  ],
+  [
+   45.52,
+   47.65,
+   "Utvidet seg, ja. Men hvorfor?"
+  ]
+ ],
+ "stempler": [
+  [
+   0.05,
+   4.5,
+   "Ettergløden fra Big Bang – vi kan måle den 📡",
+   "topp"
+  ],
+  [
+   20.95,
+   3.5,
+   "1965: Penzias og Wilson",
+   "forklaro"
+  ],
+  [
+   45.55,
+   2.1,
+   "Hva tror du? 👇",
+   "topp"
+  ]
+ ],
+ "kutt": [
+  0.0
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "ut": "kosmo_ettergloed.mp4",
+ "kilder": {
+  "s": "/home/claude/kilder/kosmo/e4_384.mp4"
+ },
+ "biter": [
+  {
+   "k": "s",
+   "fra": 96.35,
+   "til": 144.1,
+   "utsnitt": 0.48,
+   "zoom": "none",
+   "tekst": [
+    [
+     96.47,
+     99.6,
+     "Men det gikk også andre veien noen ganger."
+    ],
+    [
+     99.91,
+     103.5,
+     "Noen kloke hoder satte seg ned"
+    ],
+    [
+     103.71,
+     106.0,
+     "og regnet ut at hvis universet har en begynnelse,"
+    ],
+    [
+     106.43,
+     111.6,
+     "så burde vi kunne se mikrobølger overalt i universet."
+    ],
+    [
+     111.91,
+     116.1,
+     "En slags etterglød etter det store smellet."
+    ],
+    [
+     117.27,
+     122.5,
+     "Og ganske riktig: I 1965 fant vi mikrobølgene."
+    ],
+    [
+     123.07,
+     126.4,
+     "Fra da av var det ingen som tvilte på teorien lenger."
+    ],
+    [
+     127.47,
+     129.8,
+     "At universet har en begynnelse"
+    ],
+    [
+     129.91,
+     133.6,
+     "er en av de største oppdagelsene i moderne kosmologi."
+    ],
+    [
+     134.07,
+     138.0,
+     "Begynnelsen var for rundt regnet 14 milliarder år siden,"
+    ],
+    [
+     138.03,
+     141.0,
+     "og siden har universet utvidet seg."
+    ],
+    [
+     141.87,
+     144.0,
+     "Utvidet seg, ja. Men hvorfor?"
+    ]
+   ],
+   "stempler": [
+    [
+     96.4,
+     "Ettergløden fra Big Bang – vi kan måle den 📡",
+     4.5,
+     "topp"
+    ],
+    [
+     117.3,
+     "1965: Penzias og Wilson",
+     3.5,
+     "forklaro"
+    ],
+    [
+     141.9,
+     "Hva tror du? 👇",
+     2.1,
+     "topp"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}

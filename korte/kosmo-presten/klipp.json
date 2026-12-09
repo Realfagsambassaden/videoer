@@ -1,0 +1,105 @@
+{
+ "ut": "kosmo_presten.mp4",
+ "kilder": {
+  "s": "/home/claude/kilder/kosmo/e4_384.mp4"
+ },
+ "biter": [
+  {
+   "k": "s",
+   "fra": 4.55,
+   "til": 6.3,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "tekst": [
+    [
+     4.67,
+     6.8,
+     "Men Lemaître? Hvem er det?"
+    ]
+   ],
+   "stempler": [
+    [
+     4.6,
+     "Presten som oppdaget Big Bang ⛪💥",
+     4.5,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "s",
+   "fra": 6.3,
+   "til": 50.4,
+   "utsnitt": 0.3,
+   "zoom": "none",
+   "tekst": [
+    [
+     7.03,
+     10.7,
+     "Jo, Georges Lemaître var katolsk prest og kosmolog,"
+    ],
+    [
+     10.87,
+     14.2,
+     "og den som best forsto hva de nye observasjonene betydde."
+    ],
+    [
+     14.81,
+     18.4,
+     "«I begynnelsen skapte Gud …» Ja, i begynnelsen."
+    ],
+    [
+     18.57,
+     22.4,
+     "Hva sier egentlig vitenskapen om det?"
+    ],
+    [
+     22.93,
+     26.8,
+     "Han prøvde å forestille seg et univers som utvider seg,"
+    ],
+    [
+     26.97,
+     29.6,
+     "når man spoler tida tilbake."
+    ],
+    [
+     29.81,
+     34.2,
+     "Setter vi inn Einsteins ligninger og Hubbles målinger,"
+    ],
+    [
+     34.61,
+     38.8,
+     "så vil alle galaksene komme tettere og tettere,"
+    ],
+    [
+     38.89,
+     42.7,
+     "inntil all materie er samlet i ett eneste punkt."
+    ],
+    [
+     43.73,
+     50.3,
+     "Universet som vi kjenner det, har en begynnelse."
+    ]
+   ],
+   "stempler": [
+    [
+     43.8,
+     "Kosmologi med Ben · kommer på NRK Skole",
+     4.5,
+     "forklaro"
+    ],
+    [
+     6.3,
+     "Presten som oppdaget Big Bang ⛪💥",
+     2.5,
+     "topp"
+    ]
+   ],
+   "svisj": false
+  }
+ ],
+ "slutt": 0
+}
