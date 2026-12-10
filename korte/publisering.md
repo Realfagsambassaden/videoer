@@ -22,6 +22,6 @@ Plan: bøtter på hodet blir en montasje «Aldri en normal dag på jobb for Ben 
 
 ### Facebook-lansering (bestemt 9. desember 2026)
 - Ben spiller inn en velkomstvideo (20–30 s, manus i chatten) i løpet av uka og legger den i `kosmoben/Kosmologi med Ben/Opptak`. Claude klipper inn glimt fra serien (sola på Lerkendal, Neptun i Granåsen, bloopers), teksting og Ben-logo, i stående og liggende versjon.
-- Torsdag 10. des. kl. 19–20 (ellers tirs. 15. eller ons. 16. des.): lansering med velkomstvideoen, inviter venner.
+- Tirsdag 15. des. kl. 19–20: lansering med velkomstvideoen (Ben i bevegelse, med kameramann), inviter venner.
 - 2–3 dager etter: Sola på Lerkendal. Uka før jul: Betlehemsstjerna (tekst), nøytronstjerna, bloopers («kommer på NRK Skole i januar»). Romjula: asteroidebeltet eller skru av sola.
 - Ferdige reels: `kosmoben/Kosmologi med Ben/Reels/` (11 stk.).
