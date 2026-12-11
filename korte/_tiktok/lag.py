@@ -67,6 +67,21 @@ for i, b in enumerate(C['biter']):
     af += f",apad,atrim=end={d}"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *inn, '-filter_complex', fc, '-map', '[v]', *amap, '-frames:v', str(n), '-af', af, '-ac', '2', '-ar', '48000',
                     '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-c:a', 'pcm_s16le', f'tmp/bit{i:02d}.mkv'], check=True)
+    ov_inn, ov_ut = b.get('inn'), b.get('ut')   # overganger: "inn": "dra" (dras inn fra midten), "ut": "sug" (suges inn i skjermen)
+    if ov_inn or ov_ut:
+        Ti, Tu = 0.5, 0.4
+        g = []
+        if ov_inn == 'dra':
+            g.append(f"[0:v]split[a][b];[a]scale=270:480,boxblur=20,scale=1080:1920,eq=brightness=-0.25[bg];"
+                     f"[b]scale=w='2*trunc(1080*(if(lt(t,{Ti}),0.08+0.92*(1-pow(1-t/{Ti},3)),1))/2)':h='2*trunc(1920*(if(lt(t,{Ti}),0.08+0.92*(1-pow(1-t/{Ti},3)),1))/2)':eval=frame[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2:eval=frame[m]")
+        else: g.append("[0:v]null[m]")
+        if ov_ut == 'sug':
+            Nt = int(Tu * FPS); N0 = n - Nt
+            g.append(f"[m]zoompan=z='if(gt(on,{N0}),1+5*pow((on-{N0})/{Nt},2),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS}[v]")
+        else: g.append("[m]null[v]")
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'tmp/bit{i:02d}.mkv', '-filter_complex', ';'.join(g), '-map', '[v]', '-map', '0:a', '-frames:v', str(n),
+                        '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-c:a', 'copy', f'tmp/bit{i:02d}b.mkv'], check=True)
+        os.replace(f'tmp/bit{i:02d}b.mkv', f'tmp/bit{i:02d}.mkv')
     f = (lambda T: ut + (T - vo[1]) / vs) if vo else (lambda T: ut + (T - a) / s)   # tekst/stempler i taletid for voice-over
     for t0, t1, tt in b.get('tekst', []): tekst.append([round(f(t0), 3), round(min(f(t1), ut + d), 3), tt])
     for t0, tt, v, stil in b.get('stempler', []): stempler.append([round(f(t0), 3), round(min(v, ut + d - f(t0)), 2), tt, stil])

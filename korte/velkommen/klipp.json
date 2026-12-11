@@ -1,0 +1,325 @@
+{
+ "ut": "velkommen_kosmologi_med_ben.mp4",
+ "kilder": {
+  "a": "/home/claude/kilder/velkommen/v6492.mov",
+  "u": "/home/claude/kilder/velkommen/v6493.mov",
+  "f": "/home/claude/kilder/velkommen/v6494.mov",
+  "q": "/home/claude/kilder/velkommen/v6495.mov",
+  "m": "/home/claude/kilder/velkommen/v6496.mov",
+  "e": "/home/claude/kilder/kosmo/e0.mp4"
+ },
+ "biter": [
+  {
+   "k": "a",
+   "fra": 2.0,
+   "til": 10.35,
+   "zoom": "none",
+   "ut": "sug",
+   "tekst": [
+    [
+     2.07,
+     3.6,
+     "Jeg har begynt."
+    ],
+    [
+     3.75,
+     5.8,
+     "Alle har et spørsmål om universet."
+    ],
+    [
+     5.95,
+     8.9,
+     "Derfor trenger vi rett og slett"
+    ],
+    [
+     8.99,
+     10.3,
+     "litt mer folkopplysning om universet!"
+    ]
+   ],
+   "stempler": [
+    [
+     2.05,
+     "Hva lurer folk på om universet? 🌌",
+     4.0,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "a",
+   "fra": 45.9,
+   "til": 53.5,
+   "zoom": "none",
+   "inn": "dra",
+   "tekst": [
+    [
+     45.99,
+     49.4,
+     "Universet – i dine ord, hva er det?"
+    ],
+    [
+     49.75,
+     53.4,
+     "Det er ganske kaldt, det."
+    ]
+   ]
+  },
+  {
+   "k": "a",
+   "fra": 60.75,
+   "til": 62.35,
+   "zoom": "punch",
+   "svisj": false,
+   "tekst": [
+    [
+     60.83,
+     62.3,
+     "Universet er jo iskaldt!"
+    ]
+   ],
+   "stempler": []
+  },
+  {
+   "k": "a",
+   "fra": 65.85,
+   "til": 72.3,
+   "zoom": "none",
+   "ut": "sug",
+   "tekst": [
+    [
+     65.95,
+     69.1,
+     "Arne, hva lurer du på om universet?"
+    ],
+    [
+     69.75,
+     72.2,
+     "Det angår vel alt, så jeg lurer på alt."
+    ]
+   ]
+  },
+  {
+   "k": "f",
+   "fra": 0.3,
+   "til": 8.9,
+   "zoom": "none",
+   "inn": "dra",
+   "tekst": [
+    [
+     0.47,
+     4.3,
+     "Og her, i selve grunnstrukturen til universitetet,"
+    ],
+    [
+     4.3,
+     7.2,
+     "finner vi den dypeste av dem alle:"
+    ],
+    [
+     7.35,
+     8.8,
+     "filosofen Bjørn."
+    ]
+   ],
+   "stempler": [
+    [
+     7.4,
+     "🧠",
+     1.4,
+     "emoji"
+    ]
+   ]
+  },
+  {
+   "k": "m",
+   "fra": 19.45,
+   "til": 30.55,
+   "zoom": "none",
+   "ut": "sug",
+   "tekst": [
+    [
+     19.59,
+     22.4,
+     "Jeg har hørt at svaret på alt er 42."
+    ],
+    [
+     22.83,
+     24.9,
+     "Hva er distansen på et maraton?"
+    ],
+    [
+     25.75,
+     26.4,
+     "42!"
+    ],
+    [
+     26.51,
+     28.4,
+     "Åh, for en sammenheng!"
+    ],
+    [
+     28.4,
+     30.45,
+     "Det kan ikke være tilfeldig!"
+    ]
+   ],
+   "stempler": [
+    [
+     25.75,
+     "🏃‍♂️ 42.195 km",
+     2.0,
+     "midt"
+    ]
+   ]
+  },
+  {
+   "k": "a",
+   "fra": 134.95,
+   "til": 145.3,
+   "zoom": "none",
+   "inn": "dra",
+   "tekst": [
+    [
+     135.07,
+     140.0,
+     "Bare vent – se for deg hva som møter oss her ute:"
+    ],
+    [
+     140.07,
+     142.8,
+     "supernovaer, sorte hull …"
+    ],
+    [
+     142.8,
+     145.25,
+     "UNIVERSET!"
+    ]
+   ]
+  },
+  {
+   "k": "u",
+   "fra": 2.8,
+   "til": 11.3,
+   "zoom": "none",
+   "tekst": [
+    [
+     2.95,
+     7.85,
+     "Og hvis du lurer på alle stjernene, planetene og sorte hullene du ser her,"
+    ],
+    [
+     7.91,
+     9.0,
+     "så skal jeg forklare alt sammen."
+    ],
+    [
+     9.11,
+     11.2,
+     "Men Ben, vi ser jo egentlig ingenting her."
+    ]
+   ]
+  },
+  {
+   "k": "u",
+   "fra": 11.3,
+   "til": 13.6,
+   "zoom": "punch",
+   "svisj": false,
+   "ut": "sug",
+   "stempler": [
+    [
+     11.35,
+     "Stjernehimmel i Trondheim i desember: FAIL ☁️",
+     2.2,
+     "topp"
+    ]
+   ]
+  },
+  {
+   "k": "e",
+   "fra": 4.0,
+   "til": 6.75,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "inn": "dra",
+   "tekst": [
+    [
+     4.19,
+     5.2,
+     "Oi!"
+    ],
+    [
+     5.27,
+     6.7,
+     "Stjerneskudd!"
+    ]
+   ]
+  },
+  {
+   "k": "e",
+   "fra": 17.25,
+   "til": 22.3,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "svisj": false,
+   "tekst": [
+    [
+     17.33,
+     18.5,
+     "Stjernehavet."
+    ],
+    [
+     19.37,
+     22.25,
+     "Millioner og milliarder …"
+    ]
+   ]
+  },
+  {
+   "k": "e",
+   "fra": 24.5,
+   "til": 35.7,
+   "utsnitt": 0.5,
+   "zoom": "none",
+   "svisj": false,
+   "vo": [
+    "a",
+    147.3,
+    158.5
+   ],
+   "tekst": [
+    [
+     147.43,
+     149.85,
+     "Og selvsagt må vi ha en side på norsk"
+    ],
+    [
+     149.87,
+     154.1,
+     "om universet og kosmologi."
+    ],
+    [
+     154.99,
+     158.4,
+     "Det er det du finner her."
+    ]
+   ],
+   "stempler": [
+    [
+     150.0,
+     "Velkommen! 🌌",
+     4.0,
+     "topp"
+    ],
+    [
+     154.0,
+     "Kosmologi med Ben · NRK Skole i januar",
+     4.4,
+     "forklaro"
+    ]
+   ]
+  }
+ ],
+ "slutt": 0
+}
