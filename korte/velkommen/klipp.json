@@ -48,19 +48,47 @@
   },
   {
    "k": "a",
-   "fra": 45.9,
-   "til": 53.5,
+   "fra": 11.95,
+   "til": 21.0,
    "zoom": "none",
    "inn": "dra",
    "tekst": [
     [
-     45.99,
-     49.4,
-     "Universet – i dine ord, hva er det?"
+     12.01,
+     13.6,
+     "Hva lurer du på om universet?"
     ],
     [
-     49.75,
-     53.4,
+     13.77,
+     15.3,
+     "Hva er det?"
+    ],
+    [
+     15.41,
+     19.35,
+     "Det som er utenfor?"
+    ],
+    [
+     19.41,
+     20.9,
+     "Hva heter det, utenfor universet?"
+    ]
+   ]
+  },
+  {
+   "k": "a",
+   "fra": 47.8,
+   "til": 53.0,
+   "zoom": "none",
+   "tekst": [
+    [
+     47.85,
+     50.5,
+     "Du, Anders: universet, i dine ord?"
+    ],
+    [
+     50.73,
+     52.9,
      "Det er ganske kaldt, det."
     ]
    ]
@@ -82,15 +110,14 @@
   },
   {
    "k": "a",
-   "fra": 65.85,
+   "fra": 67.4,
    "til": 72.3,
    "zoom": "none",
-   "ut": "sug",
    "tekst": [
     [
-     65.95,
+     67.47,
      69.1,
-     "Arne, hva lurer du på om universet?"
+     "Hva lurer du på om universet?"
     ],
     [
      69.75,
@@ -100,21 +127,68 @@
    ]
   },
   {
+   "k": "a",
+   "fra": 85.25,
+   "til": 94.65,
+   "zoom": "none",
+   "tekst": [
+    [
+     85.31,
+     88.5,
+     "Hva lurer du på om universet, Siebe?"
+    ],
+    [
+     89.51,
+     92.0,
+     "Hvor begynte universet?"
+    ],
+    [
+     92.07,
+     94.6,
+     "Det er akkurat det jeg tenker på."
+    ]
+   ]
+  },
+  {
+   "k": "a",
+   "fra": 119.95,
+   "til": 129.0,
+   "zoom": "none",
+   "ut": "sug",
+   "tekst": [
+    [
+     120.03,
+     121.7,
+     "Hva lurer dere på om universet?"
+    ],
+    [
+     124.63,
+     125.2,
+     "Hvor stort er det?"
+    ],
+    [
+     125.27,
+     127.5,
+     "Åh, så bra spørsmål! Og du?"
+    ],
+    [
+     127.67,
+     128.9,
+     "Hvordan det ble til?"
+    ]
+   ]
+  },
+  {
    "k": "f",
-   "fra": 0.3,
+   "fra": 4.25,
    "til": 8.9,
    "zoom": "none",
    "inn": "dra",
    "tekst": [
     [
-     0.47,
-     4.3,
-     "Og her, i selve grunnstrukturen til universitetet,"
-    ],
-    [
      4.3,
      7.2,
-     "finner vi den dypeste av dem alle:"
+     "Og her finner vi den dypeste av dem alle:"
     ],
     [
      7.35,
@@ -175,25 +249,28 @@
   },
   {
    "k": "a",
-   "fra": 134.95,
+   "fra": 139.95,
    "til": 145.3,
    "zoom": "none",
    "inn": "dra",
    "tekst": [
     [
-     135.07,
-     140.0,
-     "Bare vent – se for deg hva som møter oss her ute:"
-    ],
-    [
      140.07,
      142.8,
-     "supernovaer, sorte hull …"
+     "Supernovaer, sorte hull …"
     ],
     [
      142.8,
      145.25,
      "UNIVERSET!"
+    ]
+   ],
+   "stempler": [
+    [
+     139.97,
+     "Ut og se på stjernehimmelen! 🔭",
+     2.6,
+     "topp"
     ]
    ]
   },

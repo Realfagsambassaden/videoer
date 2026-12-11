@@ -1,6 +1,6 @@
 {
- "lengde": 83.86666666666667,
- "slutt": 83.86666666666667,
+ "lengde": 98.46666666666665,
+ "slutt": 98.46666666666665,
  "sluttkort": "ben",
  "vis_fh": false,
  "tekst": [
@@ -25,133 +25,178 @@
    "litt mer folkopplysning om universet!"
   ],
   [
-   8.423,
-   11.833,
-   "Universet – i dine ord, hva er det?"
+   8.393,
+   9.983,
+   "Hva lurer du på om universet?"
   ],
   [
-   12.183,
-   15.833,
+   10.153,
+   11.683,
+   "Hva er det?"
+  ],
+  [
+   11.793,
+   15.733,
+   "Det som er utenfor?"
+  ],
+  [
+   15.793,
+   17.283,
+   "Hva heter det, utenfor universet?"
+  ],
+  [
+   17.45,
+   20.1,
+   "Du, Anders: universet, i dine ord?"
+  ],
+  [
+   20.33,
+   22.5,
    "Det er ganske kaldt, det."
   ],
   [
-   16.013,
-   17.483,
+   22.68,
+   24.15,
    "Universet er jo iskaldt!"
   ],
   [
-   17.633,
-   20.783,
-   "Arne, hva lurer du på om universet?"
+   24.27,
+   25.9,
+   "Hva lurer du på om universet?"
   ],
   [
-   21.433,
-   23.883,
+   26.55,
+   29.0,
    "Det angår vel alt, så jeg lurer på alt."
   ],
   [
-   24.17,
-   28.0,
-   "Og her, i selve grunnstrukturen til universitetet,"
+   29.16,
+   32.35,
+   "Hva lurer du på om universet, Siebe?"
   ],
   [
-   28.0,
-   30.9,
-   "finner vi den dypeste av dem alle:"
+   33.36,
+   35.85,
+   "Hvor begynte universet?"
   ],
   [
-   31.05,
-   32.5,
-   "filosofen Bjørn."
+   35.92,
+   38.45,
+   "Det er akkurat det jeg tenker på."
   ],
   [
-   32.74,
-   35.55,
-   "Jeg har hørt at svaret på alt er 42."
+   38.58,
+   40.25,
+   "Hva lurer dere på om universet?"
   ],
   [
-   35.98,
-   38.05,
-   "Hva er distansen på et maraton?"
-  ],
-  [
-   38.9,
-   39.55,
-   "42!"
-  ],
-  [
-   39.66,
-   41.55,
-   "Åh, for en sammenheng!"
-  ],
-  [
-   41.55,
-   43.6,
-   "Det kan ikke være tilfeldig!"
+   43.18,
+   43.75,
+   "Hvor stort er det?"
   ],
   [
    43.82,
-   48.75,
-   "Bare vent – se for deg hva som møter oss her ute:"
+   46.05,
+   "Åh, så bra spørsmål! Og du?"
   ],
   [
-   48.82,
-   51.55,
-   "supernovaer, sorte hull …"
+   46.22,
+   47.45,
+   "Hvordan det ble til?"
   ],
   [
-   51.55,
-   54.0,
+   47.583,
+   50.483,
+   "Og her finner vi den dypeste av dem alle:"
+  ],
+  [
+   50.633,
+   52.083,
+   "filosofen Bjørn."
+  ],
+  [
+   52.34,
+   55.15,
+   "Jeg har hørt at svaret på alt er 42."
+  ],
+  [
+   55.58,
+   57.65,
+   "Hva er distansen på et maraton?"
+  ],
+  [
+   58.5,
+   59.15,
+   "42!"
+  ],
+  [
+   59.26,
+   61.15,
+   "Åh, for en sammenheng!"
+  ],
+  [
+   61.15,
+   63.2,
+   "Det kan ikke være tilfeldig!"
+  ],
+  [
+   63.42,
+   66.15,
+   "Supernovaer, sorte hull …"
+  ],
+  [
+   66.15,
+   68.6,
    "UNIVERSET!"
   ],
   [
-   54.217,
-   59.117,
+   68.817,
+   73.717,
    "Og hvis du lurer på alle stjernene, planetene og sorte hullene du ser her,"
   ],
   [
-   59.177,
-   60.267,
+   73.777,
+   74.867,
    "så skal jeg forklare alt sammen."
   ],
   [
-   60.377,
-   62.467,
+   74.977,
+   77.067,
    "Men Ben, vi ser jo egentlig ingenting her."
   ],
   [
-   65.057,
-   66.067,
+   79.657,
+   80.667,
    "Oi!"
   ],
   [
-   66.137,
-   67.567,
+   80.737,
+   82.167,
    "Stjerneskudd!"
   ],
   [
-   67.68,
-   68.85,
+   82.28,
+   83.45,
    "Stjernehavet."
   ],
   [
-   69.72,
-   72.6,
+   84.32,
+   87.2,
    "Millioner og milliarder …"
   ],
   [
-   72.797,
-   75.217,
+   87.397,
+   89.817,
    "Og selvsagt må vi ha en side på norsk"
   ],
   [
-   75.237,
-   79.467,
+   89.837,
+   94.067,
    "om universet og kosmologi."
   ],
   [
-   80.357,
-   83.767,
+   94.957,
+   98.367,
    "Det er det du finner her."
   ]
  ],
@@ -163,31 +208,37 @@
    "topp"
   ],
   [
-   31.1,
+   50.683,
    1.4,
    "🧠",
    "emoji"
   ],
   [
-   38.9,
+   58.5,
    2.0,
    "🏃‍♂️ 42.195 km",
    "midt"
   ],
   [
-   62.617,
+   63.32,
+   2.6,
+   "Ut og se på stjernehimmelen! 🔭",
+   "topp"
+  ],
+  [
+   77.217,
    2.2,
    "Stjernehimmel i Trondheim i desember: FAIL ☁️",
    "topp"
   ],
   [
-   75.367,
+   89.967,
    4.0,
    "Velkommen! 🌌",
    "topp"
   ],
   [
-   79.367,
+   93.967,
    4.4,
    "Kosmologi med Ben · NRK Skole i januar",
    "forklaro"
@@ -196,15 +247,18 @@
  "kutt": [
   0.0,
   8.333,
-  15.933,
-  17.533,
-  24.0,
-  32.6,
-  43.7,
-  54.067,
-  62.567,
-  64.867,
-  67.6,
-  72.667
+  17.4,
+  22.6,
+  24.2,
+  29.1,
+  38.5,
+  47.533,
+  52.2,
+  63.3,
+  68.667,
+  77.167,
+  79.467,
+  82.2,
+  87.267
  ]
 }
