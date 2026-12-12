@@ -79,7 +79,7 @@ def nokkel(rgb):
     return np.stack([r, g2, b], -1).clip(0, 255).astype(np.uint8), a
 
 # --- kilder
-src = subprocess.Popen(['ffmpeg', '-v', 'error', '-t', str(L), '-i', 'intro.mp4', '-vf', 'crop=1080:1080:420:0', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+src = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', '0.16', '-t', str(L), '-i', 'intro.mp4', '-vf', 'crop=1080:1080:420:0', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{S}x{S}', '-r', str(FPS), '-i', '-',
                         '-t', str(L), '-i', 'intro.mp4', '-map', '0:v', '-map', '1:a', '-af', f'highpass=f=80,loudnorm=I=-14:TP=-1.5,afade=t=out:st={L-0.6}:d=0.6',
                         '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'ben_blir_influenser.mp4'], stdin=subprocess.PIPE)
