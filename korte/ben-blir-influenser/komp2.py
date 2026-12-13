@@ -16,18 +16,18 @@ BG = 'bg/'; FB = '../fbintro/'
 TR = 0.5                    # overgangslengde
 
 # layout for Ben: (skala, senter-x)
-MIDT = (0.9, 540); INTRO = (0.8, 540); HOY = (0.74, 705); VEN = (0.74, 375); EIN = (0.72, 540)
+MIDT = (0.9, 540); INTRO = (0.8, 540); HOY = (0.74, 705); VEN = (0.74, 375); EIN = (0.72, 540); KORT = (0.64, 540)
 # (start, fil, offset, layout, overgang inn)
 SEG = [
     (0.0,   'STARS', 0, INTRO, None),
     (13.3,  FB + 'C.mp4', 0, MIDT, 'iris'),
-    (27.3,  FB + 'D.mp4', 0, HOY, 'zoom'),
+    (27.3,  BG + 'D2.mp4', 0, HOY, 'zoom'),
     (38.1,  BG + 'E1.mp4', 0, HOY, 'whip'),
     (47.27, BG + 'M1.mp4', 0, HOY, 'glitch'),
     (51.32, BG + 'E2.mp4', 0, VEN, 'zoom'),
     (53.42, BG + 'F.mp4', 0, HOY, 'whip'),
     (59.12, BG + 'M2.mp4', 0, HOY, 'glitch'),
-    (63.5,  FB + 'G1.mp4', 0, MIDT, 'flash'),
+    (63.5,  BG + 'G1b.mp4', 0, KORT, 'flash'),
     (70.5,  BG + 'G2.mp4', 0, VEN, 'whip'),
     (75.5,  BG + 'EIN.mp4', 0, EIN, 'iris'),
     (82.8,  BG + 'H.mp4', 0, VEN, 'zoom'),
@@ -210,7 +210,7 @@ def komponer(n, fr):
         legg(ut, RAMME, 0, 0)
         if int(t * 2) % 2 == 0: cv2.circle(ut, (88, 86), 15, (235, 30, 30), -1, cv2.LINE_AA)
         tc = timecode(t); legg(ut, tc, S - 300 - 70, 62)
-    elif not (T0 <= t < T1):
+    elif not (T0 <= t < T1) and not (63.5 <= t < 70.5):
         legg(ut, LOGO, S - 150 - 24, 22)
     if T0 <= t < T1 and not gronn(t):
         legg(ut, TITTEL, 0, 120, min(1, (t - T0) / 0.3, (T1 - t) / 0.4))
