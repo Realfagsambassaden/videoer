@@ -1,6 +1,6 @@
 # Manus: Leapfrog – bølgeligningen steg for steg
 
-**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 503 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 528 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.3.7)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -53,12 +53,12 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
 > For å starte hele prosedyren trenger vi altså to tidssteg. Hvordan løser vi det dersom det eneste vi kjenner er initialbetingelser: altså fart og posisjon ved t=0?
-> Jo, da kjenner vi altså u(x,0) og det neste tidssteget finner vi med Taylorpolynomet – de tre første leddene: posisjonen nå, pluss farten ganger delta t, pluss en halv ganger akselerasjonen ganger delta t i andre. Det er samme formel som for en ball i fritt fall: Over ett lite tidssteg endrer akselerasjonen seg nesten ikke. Farten er null når vi slipper. Og akselerasjonen? Den gir bølgeligningen selv: c i andre ganger krumningen.
+> Jo, da kjenner vi altså u(x,0) og det neste tidssteget finner vi med Taylorpolynomet – de tre første leddene: posisjonen nå, pluss farten ganger delta t, pluss en halv ganger akselerasjonen ganger delta t i andre. Det er samme formel som for en ball i fritt fall: Over ett lite tidssteg endrer akselerasjonen seg nesten ikke. Farten er startfarten, g, fra initialbetingelsen – slipper vi strengen fra ro, som her, er den null. Og akselerasjonen? Den gir bølgeligningen selv: c i andre ganger krumningen.
 
 **[Du: ved «slipper den»: plukk og slipp strikken. Ved «fritt fall»: slipp noe lite (en penn) fra hånda. Ved «akselerasjonen»: pek på den grønne boksen.]**
 *På skjermen:*
 1. Strengen plukket som en trekant (rad 0: «U^0 = f»). Rad 1 er tom med et «?».
-2. En liten ball faller ved siden av: «s = s₀ + v·t + ½a·t²» i grått. Under bygges Taylorpolynomet ledd for ledd med samme farger (pop): «U^1 = f + Δt·g + ½Δt²·u_tt». «g = 0» (sluppet fra ro) blinker, og «c²·u_xx» flyr inn i plassen til u_tt. Rad 1 fylles (pling).
+2. En liten ball faller ved siden av: «s = s₀ + v·t + ½a·t²» i grått. Under bygges Taylorpolynomet ledd for ledd med samme farger (pop): «U^1 = f + Δt·g + ½Δt²·u_tt». Under «g» står «startfart (initialbetingelse)»; så blinker «g = 0 her: sluppet fra ro», og «c²·u_xx» flyr inn i plassen til u_tt. Rad 1 fylles (pling).
 
 ### 4. Ikke for store steg: r ≤ 1 (2:35–3:40)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
