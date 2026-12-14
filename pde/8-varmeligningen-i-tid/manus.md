@@ -1,6 +1,6 @@
 # Manus: Varmeligningen – marsjere i tid
 
-**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 3–3.5 min ferdig film (ca. 305 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 420 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.3.6)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -46,19 +46,26 @@ Tre idéer: (1) semi-diskretisering: diskretiser rommet først – da får hvert
 1. Formelen stokkes om med popp: «U_i^{n+1} = r·U_{i−1}^n + (1 − 2r)·U_i^n + r·U_{i+1}^n» – vektene i gult.
 2. Tre søyler viser vektene. Når r dras forbi ½, krysser den midterste søylen null og blir rød (lyd: knirk). Grønn boks: «r ≤ ½».
 3. To ruter side om side, tikk-lyd for hvert steg: «r = 0.4» – firkanten glattes pent ut; «r = 0.6» – kurven blir sagtakket, aksen må zoome ut (alarm), og en teller ruller opp mot «1.8 · 10⁶».
+   Ved «det svinger – og det vokser»: verste tilfelle vises rent – en sagtann (opp, ned, opp …). Hver topp har to daler som naboer, så den nye verdien blir toppen ganget med (1 − 4r): «r = 0.4: × (−0.6)» krymper og bytter side; «r = 0.6: × (−1.4)» vokser og bytter side.
 4. Et lite pluss-stensil (fem prikker): «2D: r ≤ ¼».
 
-### 3. Implisitt (2:20–3:05)
+### 3. Implisitt – og hvorfor det er stabilt (2:20–3:30)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> Vil du slippe denne grensen, bruker du verdiene i *neste* tidssteg i differansen. Da står den nye verdien ikke lenger alene: Hver ligning har tre ukjente – punktet og de to nye naboene. Den nye verdien er bare gitt *implisitt*, gjemt i et ligningssystem. Det må vi løse i hvert eneste steg – akkurat som randverdiproblemet. Det koster mer per steg, men det er stabilt uansett hvor store steg du tar.
-> Kort sagt: Eksplisitt er billig, men krever små steg. Implisitt er dyrere, men tåler store steg. Prøv deg på noen oppgaver!
+> Vil du slippe denne grensen, bruker du verdiene i *neste* tidssteg i differansen. Da står den nye verdien ikke lenger alene: Hver ligning har tre ukjente – punktet og de to nye naboene. Den nye verdien er bare gitt *implisitt*, gjemt i et ligningssystem, som vi må løse i hvert eneste steg.
+> Men hvorfor er det stabilt? Stokk om igjen: Den nye verdien er den gamle, pluss r ganger hver av de *nye* naboene – alt delt på én pluss to r. Også et vektet gjennomsnitt! Men nå er alle vektene positive, uansett hvor stor r er.
+> Eksplisitt ser på naboene slik de *var*, og med store steg overreagerer den. Implisitt ser på hvor naboene *havner* – og lander i balanse. Sagtanna som eksploderte i stad, krymper nå i hvert steg, selv med r lik fem.
+> Kort sagt: Eksplisitt er billig, men krever små steg. Implisitt koster et ligningssystem per steg, men tåler store steg. Prøv deg på noen oppgaver!
 
-**[Du: ved «tre ukjente»: hendene flettet i hverandre. Ved «kort sagt»: én hånd for hver. Pek ned mot oppgavene til slutt.]**
+**[Du: ved «tre ukjente»: hendene flettet i hverandre. Ved «vektet gjennomsnitt»: vektskåla med hendene igjen. Ved «slik de var»: se over skulderen bakover; ved «hvor naboene havner»: se fremover. Ved «kort sagt»: én hånd for hver. Pek ned mot oppgavene til slutt.]**
 *På skjermen:*
-1. Stensilet snus: én fylt prikk i rad n, tre tomme i rad n + 1 bundet sammen med strek. I formelen flytter U_{i−1}^{n+1} og U_{i+1}^{n+1} over til venstre side ved siden av U_i^{n+1} (tre ukjente – ingen står alene). Hele rad n + 1 lenkes til en kjede, og en tridiagonal matrise spretter opp (pop) for hvert steg. Ved «implisitt» skrives ordet under; «stabil for alle Δt ✓» kommer når det sies.
-2. Til slutt to små ikoner side om side: pil opp «eksplisitt: billig, små steg» og pil ned «implisitt: dyrere, store steg».
+1. Stensilet snus: én fylt prikk i rad n, tre tomme i rad n + 1 bundet sammen med strek. I formelen flytter U_{i−1}^{n+1} og U_{i+1}^{n+1} over til venstre side ved siden av U_i^{n+1} (tre ukjente – ingen står alene). Hele rad n + 1 lenkes til en kjede, og en tridiagonal matrise spretter opp (pop). Ved «implisitt» skrives ordet under.
+2. Ved «stokk om igjen»: ligningen «(1 + 2r)·U_i^{n+1} − r·U_{i−1}^{n+1} − r·U_{i+1}^{n+1} = U_i^n» masseres: de to naboleddene hopper over til høyre side, og (1 + 2r) flytter ned som felles nevner: «U_i^{n+1} = (U_i^n + r·U_{i−1}^{n+1} + r·U_{i+1}^{n+1}) / (1 + 2r)» (vannrett brøkstrek). Vektene lyser i gult: 1/(1 + 2r), r/(1 + 2r), r/(1 + 2r), og en liten lapp «sum = 1».
+3. Vektsøylene fra del 2 kommer tilbake, nå to sett side om side: «eksplisitt» (r, 1 − 2r, r) og «implisitt» (r, 1, r)/(1 + 2r). En glidebryter for r går fra 0 til 5: den midterste eksplisitte søylen krysser null og blir rød ved ½ (knirk), mens alle de implisitte søylene holder seg over null hele veien (den midterste blir lav, men aldri negativ) – grønn hake.
+4. Ved «slik de var» / «hvor naboene havner»: to små piler fra punktet, én bakover til rad n (eksplisitt), én sidelengs til naboene i rad n + 1 (implisitt).
+5. Sagtanna fra del 2, to ruter side om side med tikk-lyd: «eksplisitt, r = 0.6: × (−1.4) per steg» – vokser og bytter side; «implisitt, r = 5: × 0.05 per steg» – flater ut nesten med én gang. Grønn boks: «implisitt: stabil for alle Δt ✓».
+6. Til slutt to små ikoner side om side: pil opp «eksplisitt: billig, små steg» og pil ned «implisitt: ligningssystem, store steg».
 
 ---
 
-**Tall (regnet i Python):** u_t = u_xx, h = 0.1 (elleve punkter), U = 100 i nodene 3–7 og 0 ellers, 40 steg: Δt = 0.004 (r = 0.4) gir maks 18.3; Δt = 0.006 (r = 0.6) gir maks 1.8 · 10⁶. Sagtannfeilen (−1)^i ε forsterkes med G = 1 − 4r per steg (|G| ≤ 1 ⇔ r ≤ ½); i 2D sjakkbrett, G = 1 − 8r ⇒ r ≤ ¼ (kompendiet §3.3.6).
+**Tall (regnet i Python):** u_t = u_xx, h = 0.1 (elleve punkter), U = 100 i nodene 3–7 og 0 ellers, 40 steg: Δt = 0.004 (r = 0.4) gir maks 18.3; Δt = 0.006 (r = 0.6) gir maks 1.8 · 10⁶. Sagtannfeilen (−1)^i ε forsterkes med G = 1 − 4r per steg (|G| ≤ 1 ⇔ r ≤ ½); i 2D sjakkbrett, G = 1 − 8r ⇒ r ≤ ¼ (kompendiet §3.3.6). Implisitt: U_i^{n+1} = (U_i^n + r(U_{i−1}^{n+1} + U_{i+1}^{n+1}))/(1 + 2r), alle vekter positive for alle r; sagtann G = 1/(1 + 4r): 0.29 ved r = 0.6, 0.05 ved r = 5. Samme flekk implisitt: r = 0.6 gir maks 9.2 etter 40 steg; r = 5 gir maks 64.7 etter ett steg og 27.6 etter tre (regnet 14. desember 2026).
