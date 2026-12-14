@@ -258,13 +258,13 @@ function del5(){ // eksempel: 100 °C og 500 °C, fem celler → A·T = b → re
  const X=260,Y=190,c=150,h=80;const sa=vis(q('eks'),q('p6'));
  const Tl=[140,220,300,380,460];const lo=vis(q('løsning'),q('p6'));
  const farg=lo>0?Tl.map((v,i)=>kl((tv-M(q('løsning'))-i*0.3)/0.4)>0?varmefarge((v-100)/400):null):null;
- stav(X,Y,5,c,h,sa,4,farg);noder(X,Y,5,c,h,sa*(1-0.6*lo));
+ stav(X,Y,5,c,h,sa,4,farg);noder(X,Y,5,c,h,sa*(1-lo));
  tx('100 °C',X-30,Y+h/2+12,38,BLA,vis(q('100'),q('p6')),1,'right');tx('500 °C',X+5*c+30,Y+h/2+12,38,ROD,vis(q('500'),q('p6')),1,'left');
  if(vis(q('100'),q('p6'))>0)strek(X,Y-14,X,Y+h+14,BLA,9,1,vis(q('100'),q('p6')));if(vis(q('500'),q('p6'))>0)strek(X+5*c,Y-14,X+5*c,Y+h+14,ROD,9,1,vis(q('500'),q('p6')));
  txS('κA/δx = 100',X+5*c+30,Y+h+50,26,GRA,vis(q('500'),q('p6')));
  Tl.forEach((v,i)=>{const al=lo*kl((tv-M(q('løsning'))-i*0.3)/0.4);tx(String(v),X+(i+0.5)*c,Y+h/2+14,36,KRITT,al,1,'center')});
  // matrisa bygges rad for rad
- const ma=vis(q('fem'),q('p6'));if(ma>0){const diag=[300,200,200,200,300];const b=['2.0·10⁴','0','0','0','1.0·10⁵'];
+ const ma=vis(q('fem'),q('p6'));if(ma>0){const diag=[300,200,200,200,300];const b=['20 000','0','0','0','100 000'];
   const R=[];for(let i=0;i<5;i++){const ri=kl((tv-M(q('fem'))-0.4-i*0.45)/0.3);const row=[];for(let j=0;j<5;j++){let s='0',col=GRA,aa=0.45;if(i===j){s=String(diag[i]);col=GRONN;aa=1}else if(Math.abs(i-j)===1){s='−100';col=ROD;aa=1}row.push([s,col,aa*ri])}R.push(row);
    if(ri>0&&ri<1){g.save();g.globalAlpha=ma*(1-ri)*0.4;g.fillStyle=GRONN;g.fillRect(X+i*c,Y,c,h);g.restore()}}
   // båndet
