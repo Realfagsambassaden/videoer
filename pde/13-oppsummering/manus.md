@@ -34,8 +34,9 @@ Idé: alle begrepene på ett kart – hva vi har (PDE, type, betingelser), hvord
 
 ### 3. Hva må vi løse? (1:15–2:20)
 
-> Står ingenting og endrer seg i tid, får vi et ligningssystem: A ganger U er lik b. Det kan vi løse direkte, eller iterativt med Jacobi eller Gauss–Seidel.
-> Går tiden, marsjerer vi ett steg om gangen. Eksplisitt regner vi den nye verdien rett ut av de gamle – raskt, men tidssteget må være lite nok. I én dimensjon er r høyst en halv for varme og høyst én for bølger. I flere dimensjoner er grensen strengere, og i endelig volum er randcellene strengest. Implisitt bruker vi de nye verdiene – da må vi løse et ligningssystem i hvert steg, men det er stabilt uansett tidssteg.
+> Når ingenting endrer seg i tid, får vi et ligningssystem: A ganger U er lik b. Det kan vi løse direkte, eller vi kan løse det iterativt i stedet, ved Jacobi eller Gauss–Seidel.
+
+> I PDE-er som involverer tid, marsjerer vi ett steg om gangen, og løser PDEen for hvert steg. Her skilte vi mellom to typer metoder: Ved *eksplisitt* metode regner vi den nye verdien rett ut av de gamle – raskt, men det krever et lite tidssteg for at løsningen skal være stabil. I *implisitt* metode bruker vi de nye verdiene – da må vi løse et ligningssystem Au=b i hvert steg, igjen. Treigere metode, men stabil uansett tidssteg.
 
 **[Du: ved «ligningssystem»: hendene som en firkant (matrise). Ved «Jacobi eller Gauss–Seidel»: en hånd som snurrer (gjentar). Ved «marsjerer»: små skritt med to fingre. Ved «lite nok»: tommel og pekefinger tett sammen.]**
 *På skjermen:* Fra «én ligning per punkt / celle» går to piler:
