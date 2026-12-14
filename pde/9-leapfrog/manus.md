@@ -38,7 +38,7 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 
 > I stedet må vi bruke sentraldifferansen for den andrederiverte to ganger: i rommet for krumningen, og i tiden for akselerasjonen. Løser vi for den nye verdien, får vi: *dette* , hvor r er gitt ved *dette*. 
 > Se på de to første leddene: to ganger nå, minus forrige gang. Det er det samme som nå, pluss forskjellen mellom nå og forrige gang. Og den forskjellen er hvor langt punktet flyttet seg i forrige steg. Uten det siste leddet flytter punktet seg altså like langt igjen – det fortsetter med samme fart. Det siste leddet er dytten fra krumningen.
-> Den nye verdien står alene, så metoden er eksplisitt. Men legg merke til: For å finne neste bilde av strengen trenger vi *to* bilder – slik den ser ut nå, og slik den så ut ett steg tidligere. Forskjellen mellom dem er farten. Steget går fra forrige bilde til neste – over nivået i midten, og med støtte i det. Akkurat som når barn leker bukken: Du hopper over den i midten, med hendene på ryggen hans. Derfor heter metoden leapfrog.
+> Den nye verdien står alene, så metoden er eksplisitt. Men legg merke til: For å finne neste bilde av strengen trenger vi *to* bilder – slik den ser ut nå, og slik den så ut ett steg tidligere. Forskjellen mellom dem er farten. Steget går fra forrige bilde til neste – med støtte fra steget i midten. Akkurat som når barn leker bukken: Du hopper over den i midten, med hendene på ryggen hans. Derfor heter metoden hoppe-bukk, eller leapfrog.
 
 **[Du: ved «samme fart»: før hånda jevnt fremover; ved «dytt»: et lite puff med den andre hånda. Ved «leker bukken»: et lite hopp (eller en hånd som hopper over den andre).]**
 *På skjermen:*
@@ -52,8 +52,8 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 ### 3. Hvordan kommer vi i gang? (1:50–2:35)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> Men for å starte trenger vi to tidsnivåer, og vi kjenner bare formen strengen har når vi slipper den.
-> Det neste nivået finner vi med Taylorpolynomet – de tre første leddene: posisjonen nå, pluss farten ganger delta t, pluss en halv ganger akselerasjonen ganger delta t i andre. Det er samme formel som for en ball i fritt fall: Over ett lite tidssteg endrer akselerasjonen seg nesten ikke. Farten er null når vi slipper. Og akselerasjonen? Den gir bølgeligningen selv: c i andre ganger krumningen.
+> For å starte hele prosedyren trenger vi altså to tidssteg. Hvordan løser vi det dersom det eneste vi kjenner er initialbetingelser: altså fart og posisjon ved t=0?
+> Jo, da kjenner vi altså u(x,0) og det neste tidssteget finner vi med Taylorpolynomet – de tre første leddene: posisjonen nå, pluss farten ganger delta t, pluss en halv ganger akselerasjonen ganger delta t i andre. Det er samme formel som for en ball i fritt fall: Over ett lite tidssteg endrer akselerasjonen seg nesten ikke. Farten er null når vi slipper. Og akselerasjonen? Den gir bølgeligningen selv: c i andre ganger krumningen.
 
 **[Du: ved «slipper den»: plukk og slipp strikken. Ved «fritt fall»: slipp noe lite (en penn) fra hånda. Ved «akselerasjonen»: pek på den grønne boksen.]**
 *På skjermen:*
