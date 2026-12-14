@@ -1,6 +1,6 @@
 # Manus: PDE-er – hele kartet
 
-**Tema: Partielle differensialligninger · undertema: Oppsummering · ca. 2.5 min ferdig film (ca. 203 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Oppsummering · ca. 2.5 min ferdig film (ca. 217 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.9 Oppsummering)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -20,10 +20,10 @@ Idé: alle begrepene på ett kart – hva vi har (PDE, type, betingelser), hvord
 
 ### 1. Hva har vi? (0:00–0:35)
 
-> Vi starter med en PDE: en ukjent funksjon av flere variabler. Den har en type – varme jevner ut, bølger frakter, Laplace finner likevekt. Og den trenger betingelser: initialbetingelser i tid og randbetingelser på kanten.
+> Vi starter med en PDE: en ukjent funksjon av flere variabler. Den har en type: parabolsk, hyperbolsk eller elliptisk – som varme, bølger og Laplace. Typen avgjør hvilke betingelser vi trenger: Elliptiske trenger bare randbetingelser. Parabolske trenger i tillegg én initialbetingelse, og hyperbolske to – både posisjon og fart.
 
-**[Du: tell tre fingre ved typene.]**
-*På skjermen:* Boksen «PDE» (u(x, t) med to piler ut). Pil til «type»: tre ikoner – varmeflekk som flyter ut (parabolsk), bølge (hyperbolsk), såpehinne (elliptisk). Pil til «betingelser»: turkis «initial» på tidsaksen, oransje «rand» på kantene.
+**[Du: tell tre fingre ved typene; ved «to – både posisjon og fart»: to fingre.]**
+*På skjermen:* Boksen «PDE» (u(x, t) med to piler ut). Pil til «type»: tre store ord som spretter fram når de sies – «parabolsk», «hyperbolsk», «elliptisk» (grønne) – med eksempelet lite og grått under hvert: «varme», «bølge», «Laplace» (og et lite ikon: varmeflekk, bølge, såpehinne). Pil fra «type» til «betingelser» (oransje «rand» på kantene, turkis «initial» på tidsaksen), og under hver type fylles en liten rad: «elliptisk: rand» · «parabolsk: rand + 1 initial» · «hyperbolsk: rand + 2 initial (u og u_t)».
 
 ### 2. Fra PDE til tall (0:35–1:15)
 
