@@ -1,6 +1,6 @@
 # Manus: PDE-er – hele kartet
 
-**Tema: Partielle differensialligninger · undertema: Oppsummering · ca. 2.5 min ferdig film (ca. 230 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Oppsummering · ca. 2.5 min ferdig film (ca. 242 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.9 Oppsummering)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -36,12 +36,12 @@ Idé: alle begrepene på ett kart – hva vi har (PDE, type, betingelser), hvord
 
 > Når ingenting endrer seg i tid, får vi et ligningssystem: A ganger U er lik b. Det kan vi løse direkte, eller vi kan løse det iterativt i stedet, ved Jacobi eller Gauss–Seidel.
 
-> I PDE-er som involverer tid, marsjerer vi ett steg om gangen, og løser PDEen for hvert steg. Her skilte vi mellom to typer metoder: Ved *eksplisitt* metode regner vi den nye verdien rett ut av de gamle – raskt, men det krever et lite tidssteg for at løsningen skal være stabil. I *implisitt* metode bruker vi de nye verdiene – da må vi løse et ligningssystem Au=b i hvert steg, igjen. Treigere metode, men stabil uansett tidssteg.
+> I PDE-er som involverer tid, marsjerer vi ett steg om gangen, og regner ut nye verdier for hvert steg. Her skiller vi mellom to typer metoder: Ved *eksplisitt* metode regner vi den nye verdien rett ut av de gamle – raskt, men det krever et lite tidssteg for at løsningen skal være stabil. I *implisitt* metode bruker vi de nye verdiene – da må vi løse et ligningssystem, A U er lik b, i hvert steg, igjen. Tregere per steg, men stabil uansett tidssteg.
 
 **[Du: ved «ligningssystem»: hendene som en firkant (matrise). Ved «Jacobi eller Gauss–Seidel»: en hånd som snurrer (gjentar). Ved «marsjerer»: små skritt med to fingre. Ved «lite nok»: tommel og pekefinger tett sammen.]**
 *På skjermen:* Fra «én ligning per punkt / celle» går to piler:
 1. «stasjonært» → «A · U = b» (tridiagonal matrise i miniatyr) → to små bokser: «direkte» og «iterativt: Jacobi · Gauss–Seidel» (piler i ring).
-2. «tid» → tidsakse med steg (tikk) → to bokser: «eksplisitt: ny fra gamle» med gul lapp «Δt lite nok» og en liten tabell: kolonner «1D» og «2D», rader «varme: r ≤ ½ | r ≤ ¼» og «bølge: r ≤ 1 | r ≤ 1/√2» (2D-kolonnen tones inn ved «flere dimensjoner»), og under «endelig volum: randcellen strengest» med en liten celle mot en oransje vegg, og «implisitt: ligningssystem hvert steg» med grønn hake «stabil for alle Δt». En liten pil fra «implisitt» tilbake til «A · U = b» (samme løsere).
+2. «tid» → tidsakse med steg (tikk) → to bokser: «eksplisitt: ny fra gamle» med gul lapp «Δt lite nok» og en liten tabell: kolonner «1D» og «2D», rader «varme: r ≤ ½ | r ≤ ¼» og «bølge: r ≤ 1 | r ≤ 1/√2» (vises ved «lite tidssteg»), og under «endelig volum: randcellen strengest» med en liten celle mot en oransje vegg, og «implisitt: ligningssystem hvert steg» med grønn hake «stabil for alle Δt». En liten pil fra «implisitt» tilbake til «A · U = b» (samme løsere).
 
 ### 4. Avslutning (2:20–2:35)
 *Kartet:* hele kartet lyser.
