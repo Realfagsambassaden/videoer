@@ -32,6 +32,12 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 4. Lagre, skriv en melding i Source Control, **Commit** og **Sync Changes**.
 
 ## Lærerens stil
+- **Omforminger skal animeres, ikke beskrives (14. desember 2026):** når en ligning løses eller stokkes om, flyttes leddene fysisk (ganges/deles over, flyttes over likhetstegnet med fortegnsskift, 2U deles i U + U, parentes kommer på plass), slik at det man løser for, står alene til slutt. Ingen tekstlinje under som forklarer hva som skjer, og ingen egen hjelpelinje ved siden av. Verktøy: `lay()`/`glid()` i `pde/9-leapfrog/anim.mal.html`.
+- **Lys opp nøyaktig det som sies (14. desember 2026):** sier læreren «nå», lyser bare leddene ved tid n; «forrige gang» bare n−1; «neste» bare n+1 – ett ord, ett ledd, aldri hele uttrykket. Blinking og bilde må støtte det som sies.
+- **Det som er tegnet, skal stå (14. desember 2026):** ikke visk ut noe som nettopp er skrevet, og ikke tegn noe som vises bare et sekund eller to. Trengs det samme på tavla etter en overgang, dropp overgangen (eller krøll bort bare læreren). Aldri visk ut og tegn det samme opp igjen.
+- **Samme farge og notasjon hele veien (14. desember 2026):** et ledd får fargen sin første gang det vises og beholder den. Er superskript (tidssteg) brukt, brukes det overalt, også for deriverte: (u_t)ᵢ⁰, (u_xx)ᵢ⁰. Skriv ² som ekte superskript.
+- **Tid går loddrett oppover** i rom–tid-figurer (rader n−1, n, n+1 nedenfra og opp).
+- **Strenger og figurer skal se fysisk riktige ut:** en strekt streng er en jevn, symmetrisk bue; kraftpiler symmetriske og merket.
 - **YouTube-beskrivelser:** aldri < eller > (YouTube avviser vinkelparenteser) – skriv «over»/«under» eller ≤/≥. Gi tittel og beskrivelse i hver sin kodeblokk (kopierbart).
 
 - **Serien heter «Kosmologi med Ben»** (kommer på NRK Skole), ikke «Kosmologi til folket» (8. desember 2026). Gamle promoer med DrNormann og «Kommer på YouTube» klippes om med Ben-logoen.

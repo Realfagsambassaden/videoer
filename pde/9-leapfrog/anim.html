@@ -19,8 +19,8 @@ canvas{position:absolute;left:0;top:0}
 <div id="sone"></div>
 <div style="position:absolute;left:-999px;font-family:AD">Aa λξη</div><div style="position:absolute;left:-999px;font:900 20px Mont">Aa</div>
 <script>
-const KART=[[0, 14.28, 51.68, 65.96, "K"], [14.28, 23.76, 91.12, 100.6, "1"], [23.76, 31.52, 140.56, 148.32, "1"], [31.52, 37.64, 148.84, 154.96, "1"], [37.64, 40.92, 159.4, 162.68, "1"], [40.92, 51.8, 210.12, 221.0, "2"], [51.8, 57.88, 235.92, 242.0, "2"], [57.88, 61.8, 242.48, 246.4, "2"], [61.8, 63.52, 250.16, 251.88, "2"], [63.52, 70.04, 269.28, 275.8, "2"], [70.04, 75.8, 297.6, 303.36, "2"], [75.8, 81.88, 320.4, 326.48, "2"], [81.88, 87.92, 336.6, 342.64, "2"], [87.92, 90.56, 346.8, 349.44, "2"], [90.56, 94.64, 353.2, 357.28, "2"], [94.64, 96.36, 362.32, 364.04, "2"], [96.36, 104.2, 374.6, 382.44, "2"], [104.2, 117.48, 414.0, 427.28, "3"], [117.48, 120.24, 443.6, 446.36, "3"], [120.24, 126.4, 462.2, 468.36, "3"], [126.4, 132.36, 472.24, 478.2, "3"], [132.36, 138.68, 478.8, 485.12, "3"], [138.68, 149.96, 537.4, 548.68, "4"], [149.96, 158.88, 549.08, 558.0, "4"], [158.88, 163.84, 574.4, 579.36, "4"], [163.84, 179.76, 586.8, 602.72, "4"], [179.76, 187.4, 603.24, 610.88, "4"], [187.4, 196.04, 611.28, 619.92, "4"], [196.04, 209.28, 678.6, 691.84, "5"], [209.28, 213.76, 709.2, 713.68, "5"], [213.76, 218.04, 737.92, 742.2, "5"], [218.04, 224.84, 755.68, 762.48, "5"], [224.84, 227.36, 769.0, 771.52, "5"], [227.36, 231.48, 779.2, 783.32, "5"], [231.48, 233.28, 783.84, 785.64, "5"], [233.28, 242.24, 794.48, 803.44, "5"], [242.24, 244.84, 808.6, 811.2, "5"], [244.84, 254.4, 868.8, 878.36, "5"], [254.4, 260.4, 883.28, 889.28, "5"], [260.4, 279.2, 906.48, 925.28, "5"], [279.2, 287.72, 934.32, 942.84, "5"]], TEMPO=1;
-const LENGDE=287.72;
+const KART=[[0, 14.8, 51.68, 66.48, "K"], [14.8, 24.28, 91.12, 100.6, "1"], [24.28, 32.04, 140.56, 148.32, "1"], [32.04, 38.16, 148.84, 154.96, "1"], [38.16, 41.44, 159.4, 162.68, "1"], [41.44, 51.32, 211.12, 221.0, "2"], [51.32, 57.4, 235.92, 242.0, "2"], [57.4, 61.32, 242.48, 246.4, "2"], [61.32, 63.04, 250.16, 251.88, "2"], [63.04, 69.56, 269.28, 275.8, "2"], [69.56, 75.32, 297.6, 303.36, "2"], [75.32, 81.4, 320.4, 326.48, "2"], [81.4, 87.44, 336.6, 342.64, "2"], [87.44, 90.08, 346.8, 349.44, "2"], [90.08, 94.16, 353.2, 357.28, "2"], [94.16, 95.88, 362.32, 364.04, "2"], [95.88, 103.72, 374.6, 382.44, "2"], [103.72, 117.0, 414.0, 427.28, "3"], [117.0, 119.76, 443.6, 446.36, "3"], [119.76, 125.92, 462.2, 468.36, "3"], [125.92, 131.88, 472.24, 478.2, "3"], [131.88, 138.2, 478.8, 485.12, "3"], [138.2, 149.48, 537.4, 548.68, "4"], [149.48, 158.4, 549.08, 558.0, "4"], [158.4, 163.36, 574.4, 579.36, "4"], [163.36, 179.28, 586.8, 602.72, "4"], [179.28, 186.92, 603.24, 610.88, "4"], [186.92, 195.56, 611.28, 619.92, "4"], [195.56, 208.8, 678.6, 691.84, "5"], [208.8, 213.28, 709.2, 713.68, "5"], [213.28, 217.56, 737.92, 742.2, "5"], [217.56, 224.36, 755.68, 762.48, "5"], [224.36, 226.88, 769.0, 771.52, "5"], [226.88, 231.0, 779.2, 783.32, "5"], [231.0, 232.8, 783.84, 785.64, "5"], [232.8, 241.76, 794.48, 803.44, "5"], [241.76, 244.36, 808.6, 811.2, "5"], [244.36, 253.92, 868.8, 878.36, "5"], [253.92, 259.92, 883.28, 889.28, "5"], [259.92, 278.72, 906.48, 925.28, "5"], [278.72, 287.24, 934.32, 942.84, "5"]], TEMPO=1;
+const LENGDE=287.24;
 // kildetid → videotid
 function M(T){for(const pass of [0,1])for(const [a,b,c,d,s] of KART){if(s==='K'||(pass===0)===(s==='X'))continue;if(T>=c&&T<=d)return (a+(T-c)*(b-a)/(d-c))/TEMPO}
  let best=null;for(const [a,b,c,d,s] of KART){if(s==='B')continue;if(c>T&&(!best||c<best[2]))best=[a,b,c]}return best?best[0]/TEMPO:LENGDE;}
@@ -38,7 +38,7 @@ let tv=0; // videotid nå
 const UT=0.45; // innhold blir stående UT s etter t1 mens det glir/tones ut
 // 1 s-pausene foran hvert nytt steg (kilde: start, slutt). Der dekker overgang.py hele bildet; det som hører til forrige steg,
 // skal være borte bak overgangen (ellers står f.eks. NUMERIKK igjen når papiret er krøllet vekk).
-const PAUSER=[[210.12, 211.12], [414.0, 415.0], [537.4, 538.4], [678.6, 679.6]];
+const PAUSER=[[414.0, 415.0], [537.4, 538.4], [678.6, 679.6]];
 function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
 function fersk(t0){FASTE.add(t0);return t0}  // grunnfigur som blir stående gjennom overgangene (tegnes ikke på nytt)
 const FASTE=new Set();  // grunnfigurer som blir stående gjennom overganger (ikke vaskes ut og tegnes på nytt – læreren 3. desember 2026)
@@ -130,7 +130,7 @@ function lfT(r,s){s=Math.max(0,s);const n=Math.floor(s),f=s-n;const A=lf(r,n),B=
 const FY=250;
 function txS(s,x,y,sz,col,a=1,align='left'){if(a<=0)return 0;g.save();g.globalAlpha*=a;g.font=`600 ${sz}px "DejaVu Sans", Arial, sans-serif`;g.fillStyle=col;g.textAlign=align;g.fillText(s,x,y);const w=g.measureText(s).width;g.restore();return w}
 function formel(deler,x,y,sz,a,fr=1,align='center'){const w=deler.reduce((s,d)=>s+maal(d[0],sz),0);if(align==='center')x-=w/2;return likn(deler,x,y,sz,a,fr)}
-const LFF=[['U_i^{n+1}',TURKIS],[' = ',KRITT],['2U_i^n − U_i^{n−1}',KRITT],[' + r²(',KRITT],['U_{i+1}^n − 2U_i^n + U_{i−1}^n',ORANSJE],[')',KRITT]];
+const LFF_GAMMEL=[['U_i^{n+1}',TURKIS],[' = ',KRITT],['2U_i^n − U_i^{n−1}',KRITT],[' + r^{2}(',KRITT],['U_{i+1}^n − 2U_i^n + U_{i−1}^n',ORANSJE],[')',KRITT]];
 
 function kaldstart(){ // tv 0–KS (kilde 51.68 + tv): datamaskin, gitarstreng, ett tidssteg av gangen – for stort: eksploderer
  const KSv=KART.filter(q=>q[4]==='K').reduce((m,q)=>Math.max(m,q[1]),0)/TEMPO;if(tv>=KSv)return;const a=kl(tv/0.3);const T0=51.68;
@@ -141,97 +141,147 @@ function kaldstart(){ // tv 0–KS (kilde 51.68 + tv): datamaskin, gitarstreng, 
  if(ts<0)U=plukk0().map(v=>0);else if(tv<63.4-T0)U=lfT(1,ts*4);else U=lfT(1.1,(63.4-T0-(54.3-T0))*4+(tv-(63.4-T0))*14);
  streng9(200,900,600,U,180,a*kl(ts/0.4),ORANSJE,{prikker:true,klipp:[125,305,1050,550]});
  const n=Math.floor(Math.max(0,(tv-(58.9-T0)))*4);if(tv>58.9-T0&&tv<63.4-T0)tx(`steg ${n}`,640,820,44,TURKIS,a,1,'center');
- const f=a*kl((tv-(57.8-T0))/0.4);if(f>0){formel([['u_{tt}',TURKIS],[' = c²',KRITT],['u_{xx}',ORANSJE]],1000,250,50,f*kl(1-(tv-(62.0-T0))/0.4)*1)}
+ const f=a*kl((tv-(57.8-T0))/0.4);if(f>0){formel([['u_{tt}',TURKIS],[' = c^{2}',KRITT],['u_{xx}',ORANSJE]],1000,250,50,f*kl(1-(tv-(62.0-T0))/0.4)*1)}
  const q=a*kl((tv-(64.4-T0))/0.3);if(q>0){const s=1+0.3*Math.sin(Math.PI*kl((tv-(64.4-T0))/0.4));g.save();g.translate(640,580);g.scale(s,s);tx('?!',0,0,170,GUL,q,1,'center');g.restore()}}
 
 function del1(){ // 91–162.7: Newtons 2. lov; krumning drar tilbake; ikke Euler
  if(tv<M(91.0)-0.1||tv>M(210.12)+UT)return;
  const a=vis(91.3,210.12);
- {const s=pop(91.3);g.save();g.translate(420,FY);g.scale(s,s);likn([['u_{tt}',TURKIS],[' = c²',KRITT],['u_{xx}',ORANSJE]],-170,0,80,a);g.restore()}
+ {const s=pop(91.3);g.save();g.translate(420,FY);g.scale(s,s);likn([['u_{tt}',TURKIS],[' = c^{2}',KRITT],['u_{xx}',ORANSJE]],-170,0,80,a);g.restore()}
  const nl=vis(93.8,210.12);if(nl>0){tx('↔  a = F/m',700,FY,56,GRA,nl,pv(93.8,0.8))}
  tx('akselerasjon',330,FY+80,40,TURKIS,vis(97.6,210.12),pv(97.6,0.6),'center');tx('krumning',575,FY+80,40,ORANSJE,vis(99.5,210.12),pv(99.5,0.6),'center');
  // strengen bøyes, kreftene drar mot den rette linja, strengen spretter tilbake
  const st=vis(140.7,210.12);if(st>0){const N=41,U=[];const b0=kl((tv-M(140.7))/0.6),slipp=tv-M(145.4);
-   for(let i=0;i<N;i++){const x=i/(N-1);let u=-Math.exp(-Math.pow((x-0.5)/0.13,2))*(1-Math.pow(2*x-1,8));U.push(u)}
+   for(let i=0;i<N;i++){const x=i/(N-1);U.push(-0.9*Math.sin(Math.PI*x))}
    const amp=slipp<0?b0:Math.cos(slipp*9)*Math.exp(-slipp*1.2);streng9(150,1000,600,U.map(v=>v*amp),200,st);
-   const fa=vis(143.0,210.12)*(slipp<0?1:kl(1-slipp/0.5));if(fa>0){for(let i=3;i<N-3;i+=3){const k=(U[i+1]-2*U[i]+U[i-1])*(N-1)*(N-1)/30;const X=150+i*1000/(N-1),Y=600-U[i]*amp*200;if(Math.abs(k)<0.08)continue;pil(X,Y,X,Y-k*60*amp,ROD,4,1,fa,12)}}
+   const fa=vis(143.0,210.12)*(slipp<0?1:kl(1-slipp/0.5));if(fa>0){for(let i=4;i<=N-5;i+=4){const k=(U[i+1]-2*U[i]+U[i-1])*(N-1)*(N-1);const X=150+i*1000/(N-1),Y=600-U[i]*amp*200,Ln=k*12*amp;if(Math.abs(Ln)<14)continue;pil(X,Y-10,X,Y-10-Ln,ROD,5,pv(143.0,0.5),fa,14)}tx('kraft',700,600+180*amp-150,36,ROD,fa,pv(143.3,0.5),'left')}
    strek(150,600,1150,600,GRA,2,pv(146.9,0.6),vis(146.9,210.12)*0.6)}
- // Euler: fart (u_t) mot akselerasjon (u_tt)
- const eu=vis(152.1,210.12);if(eu>0){tx('Euler:',200,900,48,GRA,eu,pv(152.1,0.5));likn([['u_t',TURKIS]],370,900,52,vis(159.6,210.12));tx('fart',385,960,38,TURKIS,vis(160.5,210.12),pv(160.5,0.5));
-   kryss(372,884,vis(161.2,210.12));tx('her:',720,900,48,GRA,vis(161.4,210.12));likn([['u_{tt}',TURKIS]],830,900,52,vis(161.5,210.12));tx('akselerasjon',870,960,38,TURKIS,vis(161.9,210.12),pv(161.9,0.6),'center')}
 }
+
+// ---- ligninger som flyttes rundt: oppsett med id-er, og glidning mellom to oppsett (læreren 14. desember 2026: animer omformingene)
+function rw(L){return L.reduce((s,i)=>s+maal(i.s,LSZ),0)}
+let LSZ=46;
+function lay(items,cx,y,sz){LSZ=sz;const W=it=>it.frac?Math.max(rw(it.num),rw(it.den))+24:maal(it.s,sz);const tot=items.reduce((s,i)=>s+W(i),0);let x=cx-tot/2;const R={};
+ for(const it of items){const w=W(it);
+  if(it.frac){let xn=x+(w-rw(it.num))/2;for(const n of it.num){R[n.id]={x:xn,y:y-sz*0.32,s:n.s,col:n.col,sz};xn+=maal(n.s,sz)}
+   let xd=x+(w-rw(it.den))/2;for(const n of it.den){R[n.id]={x:xd,y:y+sz*0.98,s:n.s,col:n.col,sz};xd+=maal(n.s,sz)}
+   R[it.id]={bar:true,x,w,y,col:it.col||KRITT,sz}}
+  else R[it.id]={x,y:y+sz*0.3,s:it.s,col:it.col,sz};
+  x+=w}
+ return R}
+// tegner overgangen A → B (u = 0..1); fra: id som fødes ut av en annen id; dim: id → alfa; returnerer posisjonene
+function glid(A,B,u,alpha,fra={},dim={}){const e=ease(u);const P={};const ids=[...new Set([...Object.keys(A),...Object.keys(B)])];
+ for(const id of ids){let a=A[id],b=B[id];if(!a&&b&&fra[id]&&A[fra[id]])a={...A[fra[id]],s:b.s,col:b.col,w:b.w};
+  let p,al;if(a&&b){const lang=LOFT.has(id)&&Math.abs(b.x-a.x)>60;p={...b,x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e-(lang?Math.sin(Math.PI*e)*45:0),col:e<0.5?a.col:b.col};if(a.bar)p.w=a.w+(b.w-a.w)*e;al=1}
+  else if(a){p=a;al=1-kl(u*2.5)}else{p=b;al=kl(u*2.5-1.5)}
+  const d=dim[id]??1;P[id]=p;if(al<=0)continue;
+  if(p.bar)strek(p.x,p.y,p.x+p.w,p.y,p.col,Math.max(3,p.sz/16),1,alpha*al*d);else tx(p.s,p.x,p.y,p.sz,p.col,alpha*al*d)}
+ return P}
+const LOFT=new Set(['dt','u2','u0','ua','ub']);
+function glHver(P,ids,col,v){ids.forEach(id=>gl(P,[id],col,v))}
+function gl(P,ids,col,v){if(v<=0)return;let x0=1e9,x1=-1e9,y=0,sz=40;for(const id of ids){const p=P[id];if(!p)continue;x0=Math.min(x0,p.x);x1=Math.max(x1,p.x+(p.bar?p.w:maal(p.s,p.sz)));y=p.y;sz=p.sz}if(x1<x0)return;
+ g.save();g.globalAlpha=v*(0.30+0.12*Math.sin(tv*6));g.fillStyle=col;g.shadowColor=col;g.shadowBlur=20;g.beginPath();g.ellipse((x0+x1)/2,y-sz*0.32,(x1-x0)/2+14,sz*0.78,0,0,7);g.fill();g.restore()}
+function kant(P,ids){let x0=1e9,x1=-1e9;for(const id of ids){const p=P[id];if(!p)continue;x0=Math.min(x0,p.x);x1=Math.max(x1,p.x+(p.bar?p.w:maal(p.s,p.sz)))}return [x0,x1]}
+const T_=(id,s,col)=>({id,s,col});
+const ORA=[T_('o1','U_{i+1}^n',ORANSJE),T_('o2',' − 2',ORANSJE),T_('o3','U_i^n',ORANSJE),T_('o4',' + ',ORANSJE),T_('o5','U_{i−1}^n',ORANSJE)];
+const VENSTRE=[T_('t1','U_i^{n+1}',TURKIS),T_('m1',' − ',TURKIS),T_('u2','2U_i^n',TURKIS),T_('p1',' + ',TURKIS),T_('u0','U_i^{n−1}',TURKIS)];
+const ST={
+ P:[T_('ltt','u_{tt} ≈ ',TURKIS),{id:'fl',frac:true,num:VENSTRE,den:[T_('dt','Δt^{2}',KRITT)]},T_('g1','        ',KRITT),T_('lxx','u_{xx} ≈ ',ORANSJE),{id:'fr',frac:true,num:ORA,den:[T_('dx','Δx^{2}',KRITT)]}],
+ 0:[{id:'fl',frac:true,num:VENSTRE,den:[T_('dt','Δt^{2}',KRITT)]},T_('eq',' = ',KRITT),T_('c2','c^{2}',KRITT),T_('dot',' · ',KRITT),{id:'fr',frac:true,num:ORA,den:[T_('dx','Δx^{2}',KRITT)]}],
+ 1:[...VENSTRE,T_('eq',' = ',KRITT),{id:'fk',frac:true,num:[T_('c2','c^{2}',KRITT),T_('dt','Δt^{2}',KRITT)],den:[T_('dx','Δx^{2}',KRITT)]},T_('lpo','(',KRITT),...ORA,T_('rpo',')',KRITT)],
+ 2:[T_('t1','U_i^{n+1}',TURKIS),T_('eq',' = ',KRITT),T_('u2','2U_i^n',TURKIS),T_('m2',' − ',TURKIS),T_('u0','U_i^{n−1}',TURKIS),T_('p2',' + ',KRITT),{id:'fk',frac:true,num:[T_('c2','c^{2}',KRITT),T_('dt','Δt^{2}',KRITT)],den:[T_('dx','Δx^{2}',KRITT)]},T_('lpo','(',KRITT),...ORA,T_('rpo',')',KRITT)],
+ 3:[T_('t1','U_i^{n+1}',TURKIS),T_('eq',' = ',KRITT),T_('u2','2U_i^n',TURKIS),T_('m2',' − ',TURKIS),T_('u0','U_i^{n−1}',TURKIS),T_('p2',' + ',KRITT),T_('r2','r^{2}',KRITT),T_('lpo','(',KRITT),...ORA,T_('rpo',')',KRITT)],
+ 4:[T_('t1','U_i^{n+1}',TURKIS),T_('eq',' = ',KRITT),T_('ua','U_i^n',TURKIS),T_('p3',' + ',TURKIS),T_('ub','U_i^n',TURKIS),T_('m2',' − ',TURKIS),T_('u0','U_i^{n−1}',TURKIS),T_('p2',' + ',KRITT),T_('r2','r^{2}',KRITT),T_('lpo','(',KRITT),...ORA,T_('rpo',')',KRITT)],
+ 5:[T_('t1','U_i^{n+1}',TURKIS),T_('eq',' = ',KRITT),T_('ua','U_i^n',TURKIS),T_('p3',' + ',TURKIS),T_('lp','(',TURKIS),T_('ub','U_i^n',TURKIS),T_('m2',' − ',TURKIS),T_('u0','U_i^{n−1}',TURKIS),T_('rp',')',TURKIS),T_('p2',' + ',KRITT),T_('r2','r^{2}',KRITT),T_('lpo','(',KRITT),...ORA,T_('rpo',')',KRITT)],
+ 6:[T_('t1','U_i^{n+1}',TURKIS),T_('m4',' − ',TURKIS),T_('ua','U_i^n',TURKIS),T_('eq',' = ',KRITT),T_('lp','(',TURKIS),T_('ub','U_i^n',TURKIS),T_('m2',' − ',TURKIS),T_('u0','U_i^{n−1}',TURKIS),T_('rp',')',TURKIS),T_('p2',' + ',KRITT),T_('r2','r^{2}',KRITT),T_('lpo','(',KRITT),...ORA,T_('rpo',')',KRITT)]};
+const SISTE=['p2','r2','lpo','o1','o2','o3','o4','o5','rpo'],NTOK=['ua','ub','o1','o3','o5'];
+const LC=new Map();function L(k,cx,y,sz){const key=k+'|'+cx+'|'+y+'|'+sz;if(!LC.has(key))LC.set(key,lay(ST[k],cx,y,sz));return LC.get(key)}
+
+// Euler-raden: står fra den sies til formelen settes sammen (ingen overgang her – læreren 14. desember 2026)
+function euler(){const eu=vis(152.1,236.9);if(eu<=0)return;const Y=985;
+ tx('Euler:',200,Y,48,GRA,eu,pv(152.1,0.5));likn([['u_t',TURKIS]],370,Y,52,vis(159.6,236.9));tx('fart',385,Y+55,38,TURKIS,vis(160.5,236.9),pv(160.5,0.5));
+ kryss(372,Y-16,vis(161.2,236.9));tx('her:',720,Y,48,GRA,vis(161.4,236.9));likn([['u_{tt}',TURKIS]],830,Y,52,vis(161.5,236.9));tx('akselerasjon',870,Y+55,38,TURKIS,vis(161.9,236.9),pv(161.9,0.6),'center')}
 
 // rom–tid-rutenett for differansene (del 2): 5 kolonner, 3 rader
 const GX0=240,GDX=110,GY={n1:500,n:640,n0:780},gx=i=>GX0+i*GDX;
-function del2(){ // 210–382: sentraldifferanser, formelen, stokk om, samme fart + dytt, eksplisitt
+function del2(){ // 211–414: sentraldifferanser, formelen flyttes fram, deles opp, ett punkt med tid oppover, eksplisitt
  if(tv<M(210.12)-0.1||tv>M(414.0)+UT)return;
- const a=vis(211.2,414.0);
- if(tv>=M(211.12)&&tv<M(217.4)+0.4){const e=kl((M(217.4)+0.4-tv)/0.4)*kl((tv-M(211.12))/0.2);tx('Euler:',200,980,48,GRA,e);likn([['u_t',TURKIS]],370,980,52,e);tx('fart',385,1040,38,TURKIS,e);kryss(372,964,e);tx('her:',720,980,48,GRA,e);likn([['u_{tt}',TURKIS]],830,980,52,e);tx('akselerasjon',870,1040,38,TURKIS,e,1,'center')}
- // differansene øverst (til formelen kommer)
+ const a=vis(211.2,414.0);const CX=620,SZ=46;
+ // rutenett med boksene: loddrett (tid) og vannrett (rom)
  const ut=1-kl((tv-M(236.9))/0.5);
- const sm=vis(236.9,260.0);if(sm>0){const opp=ease(pv(242.7,0.8)),sz=42-12*opp,y=FY-110*opp;
-  const wt=maal('U_i^{n+1} − 2U_i^n + U_i^{n−1}',sz)+24,wx=maal('U_{i+1}^n − 2U_i^n + U_{i−1}^n',sz)+24,wm=maal(' = c² · ',sz),W=wt+wm+wx,x0=640-W/2;
-  brok([['U_i^{n+1}',TURKIS],[' − 2U_i^n + U_i^{n−1}',KRITT]],[['Δt²',KRITT]],x0+wt/2,y,sz,sm);tx(' = c² · ',x0+wt,y+sz*0.3,sz,KRITT,sm);brok([['U_{i+1}^n − 2U_i^n + U_{i−1}^n',ORANSJE]],[['Δx²',KRITT]],x0+wt+wm+wx/2,y,sz,sm);
-  const h=vis(239.6,242.7);if(h>0)formel([['ganger med Δt², løser for ',GUL],['U_i^{n+1}',TURKIS]],640,y+120,36,h,pv(239.6,0.8));
-  if(opp<0.05){const gl=vis(240.5,242.7);if(gl>0){g.save();g.globalAlpha=gl*(0.25+0.15*Math.sin(tv*6));g.fillStyle=TURKIS;g.beginPath();g.ellipse(x0+wt/2-60,y-14,70,34,0,0,7);g.fill();g.restore()}}}
- if(ut>0){const d1=vis(217.4,414.0),d2=vis(219.3,414.0);
-  if(d1>0&&tv<M(236.9)){tx('u_{tt} ≈',300,FY+16,46,TURKIS,d1*ut,1,'right');brok([['U_i^{n+1} − 2U_i^n + U_i^{n−1}',TURKIS]],[['Δt²',KRITT]],520,FY,42,d1*ut,pv(217.6,0.8))}
-  if(d2>0&&tv<M(236.9)){tx('u_{xx} ≈',900,FY+16,46,ORANSJE,d2*ut,1,'right');brok([['U_{i+1}^n − 2U_i^n + U_{i−1}^n',ORANSJE]],[['Δx²',KRITT]],1120,FY,42,d2*ut,pv(219.5,0.8))}
-  // rutenett med boksene: loddrett (tid) og vannrett (rom)
-  const gr=vis(212.2,414.0)*ut;if(gr>0){[['n+1',GY.n1],['n',GY.n],['n−1',GY.n0]].forEach(([l,y])=>{tx(l,GX0-50,y+14,40,KRITT,gr,1,'right');for(let i=0;i<5;i++)node(gx(i),y,gr,true,GRA,12)});
+ const gr=vis(212.2,414.0)*ut;if(gr>0){[['n+1',GY.n1],['n',GY.n],['n−1',GY.n0]].forEach(([l,y])=>{tx(l,GX0-50,y+14,40,KRITT,gr,1,'right');for(let i=0;i<5;i++)node(gx(i),y,gr,true,GRA,12)});
     pil(GX0-110,860,GX0-110,460,TURKIS,3,1,gr,12);tx('t',GX0-120,450,38,TURKIS,gr,1,'right');pil(GX0-110,860,gx(4)+80,860,ORANSJE,3,1,gr,12);tx('x',gx(4)+90,872,38,ORANSJE,gr);
     const bt=vis(217.4,414.0)*ut;if(bt>0)boks(gx(2)-30,GY.n1-30,60,GY.n0-GY.n1+60,TURKIS,bt);
     const bx=vis(219.3,414.0)*ut;if(bx>0)boks(gx(1)-30,GY.n-30,gx(3)-gx(1)+60,60,ORANSJE,bx);
-    [[2,GY.n1],[2,GY.n],[2,GY.n0],[1,GY.n],[3,GY.n]].forEach(([i,y])=>node(gx(i),y,Math.max(bt,bx),false,KRITT,12))}}
- // formelen
- const f=vis(242.7,414.0);if(f>0){const sz=48,w=LFF.reduce((s,d)=>s+maal(d[0],sz),0),x0=640-w/2;
-   const om=ease(pv(302.6,0.9));   // stokkes om: 2U − U  →  U + (U − U)
-   const D=om<1?LFF:[['U_i^{n+1}',TURKIS],[' = ',KRITT],['U_i^n',KRITT],[' + ',KRITT],['(U_i^n − U_i^{n−1})',TURKIS],[' + r²(',KRITT],['U_{i+1}^n − 2U_i^n + U_{i−1}^n',ORANSJE],[')',KRITT]];
-   const lys=vis(270.4,414.0);
-   if(om>0&&om<1){g.save();g.globalAlpha=f*Math.sin(Math.PI*om)*0.4;g.fillStyle=GUL;g.shadowColor=GUL;g.shadowBlur=30;g.beginPath();g.ellipse(560,FY-16,220,44,0,0,7);g.fill();g.restore()}
-   const pos=formel(D,640,FY,sz,f,pv(242.7,1.6));
-   if(om<1&&lys>0&&tv<M(302.4)){const [px,pw]=pos[2];g.save();g.globalAlpha=lys*0.3*(0.7+0.3*Math.sin(tv*5));g.fillStyle=GUL;g.beginPath();g.ellipse(px+pw/2,FY-16,pw/2+16,40,0,0,7);g.fill();g.restore()}
-   const W=D.reduce((s,d)=>s+maal(d[0],sz),0);boks(640-W/2-30,FY-70,W+60,105,GRONN,vis(243.2,414.0));
-   if(om>=1){tx('nå',pos[2][0]+pos[2][1]/2,FY+70,38,KRITT,vis(303.0,414.0),pv(303.0,0.5),'center');
-     tx('flyttet sist',pos[4][0]+pos[4][1]/2,FY+70,38,TURKIS,vis(322.5,414.0),pv(322.5,0.6),'center');
-     tx('dytt fra krumningen',pos[6][0]+pos[6][1]/2,FY+70,38,ORANSJE,vis(355.5,414.0),pv(355.5,0.7),'center')}}
- // hjelpelinjer: 2Uⁿ − Uⁿ⁻¹ = Uⁿ + Uⁿ − Uⁿ⁻¹ = Uⁿ + (Uⁿ − Uⁿ⁻¹)
- const h1=vis(271.8,320.4);if(h1>0){const L=[['2U_i^n − U_i^{n−1}',KRITT,1],[' = U_i^n + ',KRITT,pv(297.9,0.5)],['U_i^n',TURKIS,pv(297.9,0.5)],[' − U_i^{n−1}',TURKIS,pv(297.9,0.5)]];formel(L,640,420,44,h1,1);
-  const h2=vis(301.7,320.4);if(h2>0)formel([['= U_i^n + ',KRITT],['(U_i^n − U_i^{n−1})',TURKIS]],640,500,44,h2,pv(301.7,0.8))}
+    [[2,GY.n1],[2,GY.n],[2,GY.n0],[1,GY.n],[3,GY.n]].forEach(([i,y])=>node(gx(i),y,Math.max(bt,bx),false,KRITT,12))}
+ // ligningen: hvert steg flyttes fram mens det sies
+ const d1=vis(217.4,414.0),d2=vis(219.3,414.0);if(d1<=0)return;
+ const steg=[[236.9,'P','0',0.7],[237.8,'0','1',0.9],[239.0,'1','2',1.0],[245.9,'2','3',0.8],[298.5,'3','4',0.7],[299.9,'4','5',0.6],[338.2,'5','6',0.8],[353.4,'6','5',0.8]];
+ let A='P',B='P',u=0;for(const [t0,fa,til,d] of steg){if(tv>=M(t0)){A=fa;B=til;u=kl((tv-M(t0))/d)}}
+ const fra={ua:'u2',ub:'u2',r2:'fk',m4:'p3'};
+ // «uten det siste leddet»: blinker ut (337.3), kommer tilbake (354.1)
+ const borte=tv>=M(337.3)&&tv<M(354.1)?(tv<M(337.3)+0.6?(Math.floor((tv-M(337.3))/0.12)%2?0.15:1):0.15):1;
+ const dim={};SISTE.forEach(id=>dim[id]=borte);
+ // skrives fram første gang (differansene)
+ if(A==='P'&&B==='P'){const P=L('P',CX,FY,SZ);for(const [id,p] of Object.entries(P)){const rad2=['lxx','fr','dx','o1','o2','o3','o4','o5'].includes(id);const al=rad2?d2:d1;const sk=rad2?pv(219.5,0.8):pv(217.6,0.8);if(p.bar)strek(p.x,p.y,p.x+p.w,p.y,p.col,3,sk,al);else tx(p.s,p.x,p.y,p.sz,p.col,al,sk)}return}
+ const P=glid(L(A,CX,FY,SZ),L(B,CX,FY,SZ),u,a,fra,dim);
+ // lys: det som sies
+ gl(P,['t1'],TURKIS,vis(240.1,242.0));
+ gl(P,['u2','m2','u0'],GUL,vis(270.4,271.9));gl(P,['u2'],GUL,vis(273.6,274.1));gl(P,['u0'],GUL,vis(274.2,275.8));
+ gl(P,['ua'],GUL,vis(299.0,299.9));gl(P,['lp','ub','m2','u0','rp'],TURKIS,vis(299.9,301.7));gl(P,['ub'],GUL,vis(302.1,302.4));gl(P,['u0'],GUL,vis(302.45,303.3));
+ gl(P,['t1','m4','ua'],TURKIS,vis(339.2,342.0));gl(P,['lp','ub','m2','u0','rp'],TURKIS,vis(340.7,342.0));
+ gl(P,SISTE.slice(1),ORANSJE,vis(354.1,357.3));gl(P,['t1'],TURKIS,vis(375.0,377.5));
+ // ramme rundt det ferdige uttrykket
+ const bo=vis(242.9,414.0);if(bo>0){const ks=Object.keys(L(B,CX,FY,SZ));const [x0,x1]=kant(P,ks);let y0=1e9,y1=-1e9;ks.forEach(k=>{const q=L(B,CX,FY,SZ)[k];if(q.bar)return;y0=Math.min(y0,q.y-q.sz*0.95);y1=Math.max(y1,q.y+q.sz*0.35)});boks(x0-26,y0-14,x1-x0+52,y1-y0+28,GRONN,bo)}
+ // merkelapper under leddene (følger leddene; borte mens Uⁿ står på venstre side)
+ const v6=(B==='6'||(A==='6'&&u<1))?0:1;
+ if(P.ua&&B!=='3'){const [x0,x1]=kant(P,['ua']);tx('nå',(x0+x1)/2,FY+80,36,KRITT,vis(299.2,414.0)*v6,pv(299.2,0.4),'center')}
+ if(P.lp){const [x0,x1]=kant(P,['lp','rp']);tx('flyttet sist',(x0+x1)/2,FY+80,36,TURKIS,vis(322.5,414.0),pv(322.5,0.6),'center')}
+ {const [x0,x1]=kant(P,['r2','rpo']);tx('dytt fra krumningen',(x0+x1)/2,FY+80,36,ORANSJE,vis(355.5,414.0),pv(355.5,0.7),'center')}
  // r = cΔt/Δx
- const r=vis(245.9,414.0);if(r>0){tx('r =',1470,FY+6,52,GUL,r,pv(245.9,0.4),'right');brok([['c',KRITT],['Δt',TURKIS]],[['Δx',ORANSJE]],1550,FY-10,52,r,pv(250.6,0.8))}
- // ett punkt sett fra siden: n−1, n, (n+1)
- const pp=vis(320.9,414.0);if(pp>0){const X=[260,560,860],Y0=860,Y1=720,Yg=580,Yn=670;tx('n−1',X[0],950,38,GRA,pp,1,'center');tx('n',X[1],950,38,GRA,pp,1,'center');tx('n+1',X[2],950,38,GRA,pp,1,'center');
-   pil(160,950-60,1000,950-60,TURKIS,2,1,pp*0.6,10);
-   prikk(X[0],Y0,KRITT,pp,13);prikk(X[1],Y1,KRITT,pp,13);
-   const fl=vis(322.8,414.0);if(fl>0){strek(X[0]+20,Y0,X[1]-20,Y1,TURKIS,5,pv(322.8,0.6),fl)}
-   const sf=vis(339.2,414.0);if(sf>0){g.save();g.setLineDash([12,12]);strek(X[1]+20,Y1,X[2],Yg,TURKIS,4,pv(339.2,0.8),sf);g.restore();node(X[2],Yg,sf*pv(340.2,0.4),true,TURKIS,13);tx('samme fart',X[2]+40,Yg-10,38,TURKIS,vis(348.6,414.0),pv(348.6,0.6))}
-   const dy=vis(355.5,414.0);if(dy>0){pil(X[2],Yg+16,X[2],Yn-16,ORANSJE,6,pv(355.5,0.5),dy,14);prikk(X[2],Yn,GUL,dy*pv(356.0,0.3),15);tx('dytt',X[2]+40,Yn+30,40,ORANSJE,dy,pv(355.6,0.5))}}
- if(vis(379.0,414.0)>0)stempel('eksplisitt',1060,400,GUL,379.0,414.0,48);
+ const r=vis(245.9,414.0);if(r>0){tx('r =',1500,FY+16,52,GUL,r,pv(245.9,0.4),'right');brok([['c',KRITT],['Δt',TURKIS]],[['Δx',ORANSJE]],1590,FY,52,r,pv(250.6,0.8))}
+ // ett punkt, tid oppover: n−1, n, n+1 – utslaget vannrett
+ const pp=vis(320.9,414.0);if(pp>0){const R={n0:900,n:740,n1:580},X0=420,DX=220,AX=270;
+   pil(AX,960,AX,500,GRA,3,1,pp,12);tx('tid',AX,480,34,GRA,pp,1,'center');pil(AX,960,1220,960,GRA,3,1,pp*0.7,12);tx('utslag',1150,1005,32,GRA,pp*0.7,1,'center');
+   [['n−1',R.n0],['n',R.n],['n+1',R.n1]].forEach(([l,y])=>{tx(l,AX-24,y+12,36,KRITT,pp,1,'right');g.save();g.setLineDash([6,12]);strek(AX+10,y,1200,y,GRA,2,1,pp*0.35);g.restore()});
+   prikk(X0,R.n0,KRITT,pp,13);prikk(X0+DX,R.n,KRITT,vis(321.2,414.0),13);
+   // flyttet seg: verdenslinja og forskyvningen
+   const fl=vis(322.8,414.0);if(fl>0){strek(X0,R.n0,X0+DX,R.n,TURKIS,4,pv(322.8,0.6),fl*0.7);node(X0,R.n,fl*0.5,true,GRA,11);pil(X0+14,R.n,X0+DX-16,R.n,TURKIS,5,pv(323.5,0.6),fl,14)}
+   // like langt igjen: samme pil glir opp én rad
+   const lk=vis(339.2,414.0);if(lk>0){const k=ease(pv(339.9,1.0));const y=R.n+(R.n1-R.n)*k,x=X0+DX*k;pil(x+14,y,x+DX-16,y,TURKIS,5,1,lk,14);
+     g.save();g.setLineDash([10,10]);strek(X0+DX,R.n,X0+2*DX,R.n1,TURKIS,4,pv(340.7,0.6),lk*0.7);g.restore();if(k>=1)node(X0+2*DX,R.n1,lk,true,TURKIS,14);
+     tx('samme fart',X0+1.5*DX,R.n1-34,36,TURKIS,vis(348.2,414.0),pv(348.2,0.6),'center')}
+   // dytten fra krumningen flytter det nye punktet
+   const dy=vis(355.5,414.0);if(dy>0){const d=-80;pil(X0+2*DX-16,R.n1+34,X0+2*DX+d+16,R.n1+34,ORANSJE,5,pv(355.5,0.5),dy,14);prikk(X0+2*DX+d,R.n1,GUL,dy*pv(356.0,0.3),15);tx('dytt',X0+2*DX+30,R.n1+48,36,ORANSJE,dy,pv(355.6,0.5),'left')}}
+ if(vis(379.0,414.0)>0)stempel('eksplisitt',1060,440,GUL,379.0,414.0,48);
 }
 
 // tre bilder av strengen stablet: n−1 nederst, n i midten, n+1 øverst
 const BY={n1:480,n:660,n0:840};function bilde(y,U,a,col,tom=false){if(a<=0)return;if(tom){g.save();g.setLineDash([10,10]);strek(250,y,1050,y,GRA,3,1,a*0.7);g.restore();tx('?',650,y-20,60,TURKIS,a,1,'center');return}streng9(250,800,y,U,90,a,col)}
-function del3(){ // 414–485: to bilder, farten, hoppe bukk
+function lysStreng(y,U,v,col){if(v<=0)return;g.save();g.globalAlpha=v*(0.5+0.3*Math.sin(tv*6));streng9(250,800,y,U,90,1,col,{lw:12});g.restore()}
+function del3(){ // 414–537: to bilder, farten, hoppe bukk
  if(tv<M(414.0)-0.1||tv>M(537.4)+UT)return;
  const a=vis(418.3,537.4);const U0=lf(1,3),U1=lf(1,4);
- // tidsaksen
  pil(1110,880,1110,440,GRA,3,1,a,12);tx('tid',1110,420,36,GRA,a,1,'center');
- // formelen øverst; leddene lyser når de brukes
- {const pos=formel(LFF,640,300,40,a,pv(418.3,1.0));const glod=(i,t0,t1,col)=>{const v=vis(t0,t1);if(v<=0)return;const [x,w]=pos[i];g.save();g.globalAlpha=v*(0.28+0.12*Math.sin(tv*6));g.fillStyle=col;g.beginPath();g.ellipse(x+w/2,286,w/2+14,34,0,0,7);g.fill();g.restore()};
-  glod(0,418.6,421.0,TURKIS);glod(4,424.4,426.0,KRITT);glod(2,424.4,426.0,KRITT);glod(2,426.2,428.0,GRA);
-  glod(2,463.3,465.6,GRA);glod(4,465.7,467.3,KRITT);glod(0,467.4,469.5,TURKIS);
-  const fv=vis(445.6,462.0);if(fv>0)formel([['U_i^n − U_i^{n−1}',TURKIS],[' = hvor langt punktet flyttet seg på Δt  →  farten',KRITT]],640,375,32,fv,pv(445.6,1.0))}
+ // formelen øverst (samme form som sist); bare leddene som sies, lyser
+ const P=L('5',640,300,40);const sk=pv(418.3,1.0);for(const p of Object.values(P)){if(p.bar)continue;}
+ glid(P,P,1,a);
+ // frosken: av på n−1, hendene på n, lander på n+1 (gjentas)
+ const fr=vis(474.1,537.4),per=1.6,uf=fr>0?((tv-M(474.1))%per)/per:-1;
+ const fase=uf<0?null:(uf<0.25?'av':uf<0.7?'midt':'land');
+ const lN=Math.max(vis(424.4,426.0),vis(466.4,468.4),fase==='midt'?fr:0),lF=Math.max(vis(426.2,428.0),vis(463.9,465.1),fase==='av'?fr:0),lT=Math.max(vis(418.6,421.0),vis(465.2,466.3),fase==='land'?fr:0);
+ glHver(P,NTOK,GUL,lN);gl(P,['u0'],GUL,lF);gl(P,['t1'],TURKIS,lT);gl(P,['lp','ub','m2','u0','rp'],TURKIS,vis(445.6,448.0));
  [['n+1',BY.n1],['n',BY.n],['n−1',BY.n0]].forEach(([l,y])=>tx(l,200,y+14,40,KRITT,a,1,'right'));
+ lysStreng(BY.n,U1,lN*0.6,GUL);lysStreng(BY.n0,U0,lF*0.6,GUL);
  bilde(BY.n1,null,a,TURKIS,true);bilde(BY.n,U1,vis(421.2,537.4),KRITT);bilde(BY.n0,U0,vis(421.6,537.4),GRA);
+ if(lT>0){g.save();g.globalAlpha=lT*(0.5+0.3*Math.sin(tv*6));g.setLineDash([10,10]);strek(250,BY.n1,1050,BY.n1,TURKIS,8,1,1);g.restore()}
  tx('nå',200,BY.n+56,32,KRITT,vis(424.4,537.4),pv(424.4,0.4),'right');tx('steget før',200,BY.n0+56,32,GRA,vis(426.2,537.4),pv(426.2,0.5),'right');
  // farten: små piler fra n−1 til n
- const fa=vis(445.6,537.4);if(fa>0){for(let i=2;i<NS-1;i+=3){const X=250+i*800/(NS-1),y0=BY.n0-U0[i]*90,y1=BY.n-U1[i]*90;pil(X,y0-8,X,y1+8,TURKIS,3,pv(445.6,0.6),fa*0.8,10)}tx('fart',200,(BY.n+BY.n0)/2+40,32,TURKIS,fa*(1-vis(473.6,null)),pv(445.6,0.5),'right')}
- // steget: bue fra n−1 til n+1 over n, med «hendene» på n
- const bu=vis(463.3,537.4);if(bu>0){qpil(150,BY.n0,40,BY.n,150,BY.n1,GUL,pv(463.3,1.2),bu,5);prikk(100,BY.n,GUL,vis(465.7,537.4)*(0.6+0.4*Math.sin(tv*6)),12)}
- // frosken hopper bukk: fra n−1 over n til n+1, hendene ned på n midt i hoppet
- const fr=vis(474.1,537.4);if(fr>0){const per=1.6,u=((tv-M(474.1))%per)/per;const q=1-u,px=q*q*150+2*q*u*40+u*u*150,py=q*q*BY.n0+2*q*u*BY.n+u*u*BY.n1;frosk(px-10,py-8,0.75,fr,Math.sin(Math.PI*u),false);
-   if(Math.abs(u-0.5)<0.12)prikk(100,BY.n,GUL,fr,14)}
+ const fa=vis(445.6,537.4);if(fa>0){for(let i=2;i<NS-1;i+=3){const X=250+i*800/(NS-1),y0=BY.n0-U0[i]*90,y1=BY.n-U1[i]*90;pil(X,y0-8,X,y1+8,TURKIS,3,pv(445.6,0.6),fa*0.8,10)}tx('fart',200,(BY.n+BY.n0)/2+40,32,TURKIS,fa,pv(445.6,0.5),'right')}
+ // steget: rett pil fra n−1 til n+1, gjennom n (støtten)
+ const st=vis(463.9,537.4);if(st>0){pil(1190,BY.n0,1190,BY.n1+14,GUL,5,pv(463.9,1.2),st,16);prikk(1190,BY.n,GUL,Math.max(vis(466.4,537.4)*0.7,lN),12)}
+ if(fr>0){const X=380+uf*120;let y;if(uf<0.5){const k=uf/0.5;y=BY.n0-U0[8]*90+(BY.n-(BY.n0-U0[8]*90))*k-Math.sin(Math.PI*k)*60}else{const k=(uf-0.5)/0.5;y=BY.n-U1[9]*90+(BY.n1-(BY.n-U1[9]*90))*k-Math.sin(Math.PI*k)*60}
+   frosk(X,y-6,0.75,fr,Math.sin(Math.PI*uf*2)**2,false);if(fase==='midt'&&Math.abs(uf-0.5)<0.1)prikk(X+20,BY.n-U1[9]*90,GUL,fr,13)}
  if(vis(480.8,537.4)>0)stempel('leapfrog',650,980,GUL,483.3,537.4,52);
 }
 
@@ -245,15 +295,15 @@ function del4(){ // 537–620: oppstart – Taylor
  if(tv<M(577.3)){g.save();g.setLineDash([10,10]);strek(250,r0,1050,r0,GRA,3,1,a*0.6);g.restore()}else streng9(250,800,r0,U0,150,fy,KRITT);
  const vi=vis(551.4,678.6);if(vi>0){tx('kjent: posisjon og fart',650,r0+80,34,KRITT,vi,pv(552.7,0.8),'center')}
  const U1=lf(1,1);const ny=vis(610.4,678.6);if(tv<M(610.4)){g.save();g.setLineDash([10,10]);strek(250,r1,1050,r1,GRA,3,1,a*0.6);g.restore();tx('?',650,r1-20,60,TURKIS,a,1,'center')}else streng9(250,800,r1,U1,150,ny,TURKIS);
- // Taylor: U¹ = f + Δt·g + ½Δt²·u_tt  (u_tt byttes med c²u_xx)
+ // Taylor: U¹ = f + Δt·g + ½Δt^{2}·u_tt  (u_tt byttes med c^{2}u_xx)
  const T=vis(590.4,678.6);if(T>0){const sb=ease(pv(605.0,0.8)),sz=50;
-   const D=[['U_i^{1}',TURKIS],[' = ',KRITT],['U_i^{0}',KRITT],[' + ',KRITT],['Δt·u_t',TURKIS],[' + ½Δt²·',KRITT],[sb<0.5?'u_{tt}':'c²',sb<0.5?TURKIS:KRITT],[sb<0.5?'':'u_{xx}',ORANSJE]];
+   const D=[['U_i^{1}',TURKIS],[' = ',KRITT],['U_i^{0}',KRITT],[' + ',KRITT],['Δt·(u_t)_i^{0}',TURKIS],[' + ½Δt^{2}·',KRITT],[sb<0.5?'(u_{tt})_i^{0}':'c^{2}',sb<0.5?TURKIS:KRITT],[sb<0.5?'':'(u_{xx})_i^{0}',ORANSJE]];
    const ak=[1,1,vis(592.9,678.6),vis(595.8,678.6),vis(595.8,678.6),vis(599.6,678.6),vis(599.6,678.6),vis(599.6,678.6)];
    const w=D.reduce((s,d)=>s+maal(d[0],sz),0);let x=640-w/2;const pos=[];D.forEach(([d,c],k)=>{pos.push([x,maal(d,sz)]);tx(d,x,FY+40,sz,c,T*ak[k]*(k>=6?(sb<0.5?1-sb*2:sb*2-1):1));x+=maal(d,sz)});
    tx('posisjon',pos[2][0]+pos[2][1]/2,FY+105,34,GRA,vis(593.0,678.6),1,'center');tx('fart',pos[4][0]+pos[4][1]/2,FY+105,34,GRA,vis(595.9,678.6),1,'center');tx('akselerasjon',pos[6][0]+pos[6][1]/2,FY+105,34,GRA,vis(601.4,678.6)*(1-kl((tv-M(605.0))/0.3)),1,'center');
    tx('krumning',pos[7][0]+pos[7][1]/2,FY+105,34,ORANSJE,vis(609.7,678.6),1,'center');
    boks(640-w/2-30,FY-30,w+60,100,GRONN,vis(611.9,678.6));
-   const bl=vis(604.2,678.6);if(bl>0){formel([['u_{tt}',TURKIS],[' = c²',KRITT],['u_{xx}',ORANSJE]],1560,FY+40,44,bl*(1-kl((tv-M(612))/0.5)))}}
+   const bl=vis(604.2,678.6);if(bl>0){formel([['u_{tt}',TURKIS],[' = c^{2}',KRITT],['u_{xx}',ORANSJE]],1560,FY+40,44,bl*(1-kl((tv-M(612))/0.5)))}}
  const ig=vis(617.7,678.6);if(ig>0){hake(1090,r1-10,ig);hake(1090,r0-90,ig*0)}
 }
 
@@ -298,6 +348,6 @@ function del6(){ // 934–: ikke hopp bukk over oppgavene
 }
 
 window.render=function(n,t){tv=t;g.clearRect(0,0,1920,1080);document.getElementById('fh').style.opacity=0;
- kaldstart();del1();del2();del3();del4();del5();del6();
+ kaldstart();del1();euler();del2();del3();del4();del5();del6();
  kart('tid',tv>M(91.0)?1:0)};
 </script></body></html>

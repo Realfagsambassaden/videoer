@@ -1,11 +1,11 @@
 # Klippeliste for «Leapfrog» fra «9_take1.mov» (kildetider i s, 25 fps). § = nytt steg med overgang. 'K' kald start.
 B=[
-(51.7,65.95,'K','hvordan beregner en datamaskin hvordan en gitarstreng svinger? – et tidssteg av gangen – for stort: eksploderer'),
+(51.7,66.5,'K','hvordan beregner en datamaskin hvordan en gitarstreng svinger? – et tidssteg av gangen – for stort: eksploderer'),
 (91.1,100.6,'1','§bølgeligningen er Newtons andre lov i forkledning; u_tt akselerasjon, u_xx krumning'),
 (140.55,148.3,'1','der strengen bøyer seg mye, drar spenningen den tilbake mot en rett linje'),
 (148.85,154.95,'1','derfor kan vi ikke bruke Eulers metode'),
 (159.4,162.7,'1','i Eulers metode har vi fart, men her har vi akselerasjon'),
-(211.1,221.0,'2','§sentraldifferanse for den andrederiverte to ganger: tid (akselerasjon) og rom (krumning)'),
+(211.1,221.0,'2','sentraldifferanse for den andrederiverte to ganger: tid (akselerasjon) og rom (krumning)'),
 (235.9,251.9,'2','løser for den nye verdien – så får vi dette, hvor r er gitt ved her'),
 (269.3,275.8,'2','se på de to første leddene: to ganger nå minus forrige gang'),
 (297.6,303.35,'2','det samme som nå pluss forskjellen mellom nå og forrige gang'),
@@ -36,4 +36,4 @@ B=[
 ]
 PAUSE={}
 START={}
-OVERGANG={211.12:'svamp',415.0:'sveip',538.4:'svamp',679.6:'knurv'}
+OVERGANG={415.0:'sveip',538.4:'svamp',679.6:'knurv'}
