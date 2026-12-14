@@ -1,6 +1,6 @@
 # Manus: Varmeligningen – marsjere i tid
 
-**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 420 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 430 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.3.6)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -44,10 +44,10 @@ Tre idéer: (1) semi-diskretisering: diskretiser rommet først – da får hvert
 **[Du: ved «vektet gjennomsnitt»: en vektskål med hendene. Ved «svinger – og det vokser»: hånda som hopper opp og ned, større og større. Ved «to millioner»: grip deg til hodet.]**
 *På skjermen:*
 1. Formelen stokkes om med popp: «U_i^{n+1} = r·U_{i−1}^n + (1 − 2r)·U_i^n + r·U_{i+1}^n» – vektene i gult.
-2. Tre søyler viser vektene. Når r dras forbi ½, krysser den midterste søylen null og blir rød (lyd: knirk). Grønn boks: «r ≤ ½».
+2. Tre søyler viser vektene. Når r dras forbi ½, krysser den midterste søylen null og blir rød (lyd: knirk). Grønn boks: «r ≤ ½ (1D)».
 3. To ruter side om side, tikk-lyd for hvert steg: «r = 0.4» – firkanten glattes pent ut; «r = 0.6» – kurven blir sagtakket, aksen må zoome ut (alarm), og en teller ruller opp mot «1.8 · 10⁶».
    Ved «det svinger – og det vokser»: verste tilfelle vises rent – en sagtann (opp, ned, opp …). Hver topp har to daler som naboer, så den nye verdien blir toppen ganget med (1 − 4r): «r = 0.4: × (−0.6)» krymper og bytter side; «r = 0.6: × (−1.4)» vokser og bytter side.
-4. Et lite pluss-stensil (fem prikker): «2D: r ≤ ¼».
+4. Et lite pluss-stensil (fem prikker): «2D: r ≤ ¼» (med Δx = Δy) – ved siden av den grønne boksen «1D: r ≤ ½», så begge står samtidig.
 
 ### 3. Implisitt – og hvorfor det er stabilt (2:20–3:30)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».

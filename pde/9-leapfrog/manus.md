@@ -1,6 +1,6 @@
 # Manus: Leapfrog – bølgeligningen steg for steg
 
-**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 480 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 507 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.3.7)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -64,15 +64,17 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 ### 4. Ikke for store steg: r ≤ 1 (2:35–3:40)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> Så marsjerer vi. Men som for varmeligningen er det en grense: r må være høyst én. Altså c delta t høyst delta x.
+> Så marsjerer vi. Men som for varmeligningen er det en grense: For en streng – i én dimensjon – må r være høyst én. Altså c delta t høyst delta x.
 > Hvorfor? Den nye verdien henter bare informasjon fra nabopunktene – ett punkt til hver side. Men på ett tidssteg flytter den ekte bølgen seg c ganger delta t. Rekker den lenger enn én rute, avhenger det riktige svaret av punkter metoden ikke ser. Da kan den umulig regne riktig.
 > Og det blir verre enn feil: Med r lik én komma én blir den raskeste sikk-sakk-bølgen to komma fire ganger større for hvert steg. Etter tjue steg er utslaget over hundre tusen ganger for stort! Med r lik én svinger strengen pent.
+> I to dimensjoner – tenk en trommehinne – er grensen strengere: r høyst én delt på roten av to.
 
 **[Du: ved «ett punkt til hver side»: armene ut, én hånd på hver side. Ved «rekker den lenger»: en hånd som springer forbi armen. Ved «hundre tusen»: grip deg til hodet.]**
 *På skjermen:*
-1. Rom–tid-rutenettet. Fra det nye punktet i rad n + 1 går en grønn trekant ned til de tre punktene i rad n som metoden ser (i − 1, i, i + 1), og en avstandspil «Δx» mellom to av dem. Den ekte bølgen tegnes som to skrå oransje linjer fra det nye punktet ned til rad n, med vannrett avstand «cΔt» til hver side. Når cΔt ≤ Δx, treffer linjene innenfor de tre punktene (hake). Når cΔt > Δx, treffer de utenfor – der dukker et rødt «?» opp på et punkt metoden ikke ser (lyd: knirk). Grønn boks: «cΔt ≤ Δx ⇔ r ≤ 1».
+1. Rom–tid-rutenettet. Fra det nye punktet i rad n + 1 går en grønn trekant ned til de tre punktene i rad n som metoden ser (i − 1, i, i + 1), og en avstandspil «Δx» mellom to av dem. Den ekte bølgen tegnes som to skrå oransje linjer fra det nye punktet ned til rad n, med vannrett avstand «cΔt» til hver side. Når cΔt ≤ Δx, treffer linjene innenfor de tre punktene (hake). Når cΔt > Δx, treffer de utenfor – der dukker et rødt «?» opp på et punkt metoden ikke ser (lyd: knirk). Grønn boks: «1D: cΔt ≤ Δx ⇔ r ≤ 1».
 2. Ved «den raskeste sikk-sakk-bølgen»: strengen tegnes som sikk-sakk (opp, ned, opp … mellom punktene). «r = 1.1: × (−2.4) per steg» – den bytter side og vokser for hvert tikk; ved siden av «r = 1: × (−1)» – den bytter side, men holder størrelsen.
 3. To strenger side om side med tikk-lyd, samme plukk som i kald start: «r = 1.1» blir sagtakket og flyr ut av bildet (alarm), teller «× 1.2 · 10⁵ etter 20 steg»; «r = 1» svinger pent videre.
+4. Ved «to dimensjoner»: en liten trommehinne (rutenett med pluss-stensil) ved siden av den grønne boksen: «2D: r ≤ 1/√2» (med Δx = Δy).
 
 ### 5. Avslutning (3:40–3:55)
 *Kartet:* lyser på «endelige differanser (hele grenen)».
