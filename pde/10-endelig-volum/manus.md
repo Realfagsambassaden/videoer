@@ -14,7 +14,7 @@ Tre idéer: (1) bevaringsloven – endring = inn − ut + produksjon, (2) endeli
 ### 0. Kald start (ca. 6 s)
 *Kartet:* lyser på «endelig volum».
 
-> Det som går ut av én celle, må gå inn i den neste. Det høres opplagt ut – men det er hele hemmeligheten bak metoden som de fleste strømningsprogrammer bygger på.
+> Det som går ut av én celle, må gå inn i den neste. Det høres opplagt ut – men det er hele hemmeligheten bak metoden som de nummeriske beregningsprogram for strømning bygger på.
 
 **[Du: hold opp to knyttnever ved siden av hverandre som to celler; «vift» noe fra den ene over i den andre ved «går inn i den neste». Lur mine ved «hele hemmeligheten».]**
 *På skjermen:* En rad med fem celler. Røde varmepiler hopper fra celle til celle (pop-pop-pop). «ut av én = inn i neste» spretter inn.
@@ -22,9 +22,9 @@ Tre idéer: (1) bevaringsloven – endring = inn − ut + produksjon, (2) endeli
 ### 1. Bevaringsloven (0:00–0:55)
 *Kartet:* lyser på «numerisk metode → endelig volum (fra bevaringsloven)».
 
-> Se på en liten bit av en stav. Varmen i biten kan bare endre seg på tre måter: Den strømmer inn på den ene siden, den strømmer ut på den andre, eller den lages inni biten, av en kilde.
+> Se på en liten bit av en stav som er isolert. Varmen i biten kan bare endre seg på tre måter: Den strømmer inn på den ene siden, den strømmer ut på den andre, eller den lages inni biten, av en kilde.
 > Endring er lik inn minus ut, pluss produksjon. Det er en bevaringslov.
-> Lar vi biten bli uendelig liten, blir det en PDE – for eksempel varmeligningen. Men endelig volum-metoden gjør det motsatte: Den lar bitene være *endelige*, og bruker loven direkte.
+> Lar vi biten bli uendelig liten, blir det en PDE – for eksempel varmeligningen. Men endelig volum-metoden gjør det motsatte: Den lar bitene være *endelige*, og bruker bevaringsloven direkte.
 
 **[Du: vis «en liten bit» mellom tommel og pekefinger; pek inn fra én side og ut på den andre; knipse-gest for «lages inni». Ved «endelige»: hold hendene et lite stykke fra hverandre og la dem stå.]**
 *På skjermen:* Tittel «Endelig volum» (oransje). En grå celle med en rød pil inn fra venstre «fluks inn», en rød pil ut til høyre «fluks ut», en gul stjerne inni «kilde S». Grønn boks: «endring = inn − ut + produksjon». En pil ned med «δx → 0» til «ρc T_t = (κT_x)_x + S» (grå), og en pil til siden med «δx endelig» til «endelig volum» (grønn).
@@ -33,8 +33,7 @@ Tre idéer: (1) bevaringsloven – endring = inn − ut + produksjon, (2) endeli
 *Kartet:* lyser på «bevaring i cellen».
 
 > Vi ser på en stav der temperaturen har satt seg. Da er endringen null: Det som strømmer inn, må strømme ut.
-> Vi deler staven i celler. Midt i hver celle er en node – der vil vi finne temperaturen. Mellom cellene er flatene.
-> Ser vi på én celle, P, med naboene W og E: Fluksen gjennom en flate tilnærmer vi med en rett linje mellom nodene. Varmen går fra varmt til kaldt, så fluksen er ledningsevnen ganger temperaturforskjellen.
+> Vi deler staven i celler. Midt i hver celle er det vi kaller noder. Det er punktene hvor vi vil finne temperaturen. Ser vi på én celle, P, kaller vi henholdsvis vest- og øst-veggen til cella for W og E: Fluksen gjennom en flate tilnærmer vi med en rett linje mellom nodene. Varmen går fra varmt til kaldt, så fluksen er ledningsevnen ganger temperaturforskjellen.
 > Samler vi alt, får vi én ligning per celle: a P T P er lik a W T W pluss a E T E pluss S u. a-ene er rett og slett ledningsevner – hvor lett varmen slipper over til naboen.
 > Og det fine: Fluksen gjennom en flate regnes ut med samme formel fra begge sider. Det som går ut av én celle, går nøyaktig inn i neste. Bevaringen er eksakt – uansett hvor grovt gitteret er.
 
