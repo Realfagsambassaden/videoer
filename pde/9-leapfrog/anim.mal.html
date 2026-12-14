@@ -226,7 +226,7 @@ function del3(){ // 414–485: to bilder, farten, hoppe bukk
  bilde(BY.n1,null,a,TURKIS,true);bilde(BY.n,U1,vis(421.2,537.4),KRITT);bilde(BY.n0,U0,vis(421.6,537.4),GRA);
  tx('nå',200,BY.n+56,32,KRITT,vis(424.4,537.4),pv(424.4,0.4),'right');tx('steget før',200,BY.n0+56,32,GRA,vis(426.2,537.4),pv(426.2,0.5),'right');
  // farten: små piler fra n−1 til n
- const fa=vis(445.6,537.4);if(fa>0){for(let i=2;i<NS-1;i+=3){const X=250+i*800/(NS-1),y0=BY.n0-U0[i]*90,y1=BY.n-U1[i]*90;pil(X,y0-8,X,y1+8,TURKIS,3,pv(445.6,0.6),fa*0.8,10)}tx('fart',200,(BY.n+BY.n0)/2+40,32,TURKIS,fa,pv(445.6,0.5),'right')}
+ const fa=vis(445.6,537.4);if(fa>0){for(let i=2;i<NS-1;i+=3){const X=250+i*800/(NS-1),y0=BY.n0-U0[i]*90,y1=BY.n-U1[i]*90;pil(X,y0-8,X,y1+8,TURKIS,3,pv(445.6,0.6),fa*0.8,10)}tx('fart',200,(BY.n+BY.n0)/2+40,32,TURKIS,fa*(1-vis(473.6,null)),pv(445.6,0.5),'right')}
  // steget: bue fra n−1 til n+1 over n, med «hendene» på n
  const bu=vis(463.3,537.4);if(bu>0){qpil(150,BY.n0,40,BY.n,150,BY.n1,GUL,pv(463.3,1.2),bu,5);prikk(100,BY.n,GUL,vis(465.7,537.4)*(0.6+0.4*Math.sin(tv*6)),12)}
  // frosken hopper bukk: fra n−1 over n til n+1, hendene ned på n midt i hoppet
@@ -263,7 +263,7 @@ function del5(){ // 678–925: marsjere; r ≤ 1; hvorfor (trekanten); verre enn
  // marsjering: strengen svinger pent (r = 1), frosken hopper
  const ms=vis(679.8,754.6);if(ms>0){const s=(tv-M(682.0))*6;streng9(200,900,640,lfT(1,Math.max(0,s)),180,ms,ORANSJE,{prikker:true});
    const u=((tv-M(682.0))%0.8)/0.8;if(tv>M(682.0))frosk(240+((Math.floor((tv-M(682.0))/0.8))%6)*150+150*u,880-60*Math.sin(Math.PI*u),0.9,ms*vis(684.0,754.6),Math.sin(Math.PI*u))}
- const rb=vis(712.3,null);if(rb>0){const s=pop(712.3);g.save();g.translate(1580,FY);g.scale(s,s);txS('1D:',-70,16,44,GRONN,rb,'right');tx('r ≤ 1',-50,14,52,GRONN,rb,1,'left');boks(-150,-50,300,90,GRONN,rb);g.restore();const rd=rb*(1-vis(914.6,null));tx('r =',1540,FY+130,40,GUL,rd,1,'right');brok([['c',KRITT],['Δt',TURKIS]],[['Δx',ORANSJE]],1610,FY+116,40,rd)}
+ const rb=vis(712.3,null);if(rb>0){const s=pop(712.3);g.save();g.translate(1580,FY);g.scale(s,s);txS('1D:',-70,16,44,GRONN,rb,'right');{const w=tx('r ≤',-50,14,52,GRONN,rb,1,'left');txS('1',-50+w+14,16,46,GRONN,rb)}boks(-200,-50,330,90,GRONN,rb);g.restore();const rd=rb*(1-vis(914.6,null));tx('r =',1540,FY+130,40,GUL,rd,1,'right');brok([['c',KRITT],['Δt',TURKIS]],[['Δx',ORANSJE]],1610,FY+116,40,rd)}
  const cd=vis(738.5,null);if(cd>0){formel([['c',KRITT],['Δt',TURKIS],[' ≤ ',KRITT],['Δx',ORANSJE]],640,FY,60,cd,pv(738.5,1.2))}
  // hvorfor: rutenett, trekanten og den ekte bølgen
  const X0=280,DX=150,xs=i=>X0+i*DX,Rn=820,Rn1=560;
@@ -286,7 +286,7 @@ function del5(){ // 678–925: marsjere; r ≤ 1; hvorfor (trekanten); verre enn
  // 2D: trommehinne
  const td=vis(914.6,null);if(td>0){g.save();g.globalAlpha=td;g.strokeStyle=KRITT;g.lineWidth=4;g.beginPath();g.ellipse(1600,380,110,32,0,0,7);g.stroke();g.beginPath();g.moveTo(1490,380);g.lineTo(1500,330);g.moveTo(1710,380);g.lineTo(1700,330);g.stroke();g.restore();
    plussStensil(1600,375,22,vis(917.9,null));
-   const r2=vis(922.8,null);if(r2>0){const s=pop(922.8);g.save();g.translate(1580,FY-120);g.scale(s,s);txS('2D:',-90,16,40,GRONN,r2,'right');tx('r ≤ 1/√2',-70,14,48,GRONN,r2,1,'left');g.restore()}}
+   const r2=vis(922.8,null);if(r2>0){const s=pop(922.8);g.save();g.translate(1580,FY-120);g.scale(s,s);txS('2D:',-90,16,40,GRONN,r2,'right');{const w=tx('r ≤',-70,14,48,GRONN,r2,1,'left');txS('1/√2',-70+w+14,16,42,GRONN,r2)};g.restore()}}
 }
 
 function del6(){ // 934–: ikke hopp bukk over oppgavene
