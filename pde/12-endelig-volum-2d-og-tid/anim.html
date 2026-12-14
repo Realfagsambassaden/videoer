@@ -130,7 +130,7 @@ function krull(x1,x2,y,col,a){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeSt
 // plata 3 × 4 (nord øverst), løsning fra manus (Python)
 const PL=[[146.3,129.7,124.0],[205.6,178.2,166.2],[242.3,211.2,196.5],[260.0,227.8,212.2]];
 function plate(x,y,c,a,fyll=0,tall=0){if(a<=0)return;for(let i=0;i<4;i++)for(let j=0;j<3;j++){const f=kl(fyll*12-(i*3+j)*0.6);if(f>0){g.save();g.globalAlpha=a*0.7*f;g.fillStyle=varmefarge((PL[i][j]-100)/160);g.fillRect(x+j*c,y+i*c,c,c);g.restore()}
-  if(tall>0&&f>0)tx(String(Math.round(PL[i][j])),x+(j+0.5)*c,y+(i+0.5)*c+12,30,KRITT,a*tall*f,1,'center')}
+  if(tall>0&&f>0)txS(String(Math.round(PL[i][j])),x+(j+0.5)*c,y+(i+0.5)*c+10,26,KRITT,a*tall*f,'center')}
  g.save();g.globalAlpha=a;g.strokeStyle=BLA;g.lineWidth=3;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(x,y+i*c);g.lineTo(x+3*c,y+i*c);g.stroke()}for(let j=0;j<=3;j++){g.beginPath();g.moveTo(x+j*c,y);g.lineTo(x+j*c,y+4*c);g.stroke()}g.restore()}
 function skravur(x1,y1,x2,y2,a,ut){if(a<=0)return;g.save();g.globalAlpha=a*0.8;g.strokeStyle=GRA;g.lineWidth=2.5;const L=Math.hypot(x2-x1,y2-y1),n=Math.floor(L/20);const ux=(x2-x1)/L,uy=(y2-y1)/L;for(let k=0;k<=n;k++){const X=x1+ux*k*20,Y=y1+uy*k*20;g.beginPath();g.moveTo(X,Y);g.lineTo(X+ut[0]*16+ux*10,Y+ut[1]*16+uy*10);g.stroke()}g.restore()}
 // eksplisitt simulering: 5 celler, vest isolert, øst holdes 0 °C, start 200 °C; r = aΔt/C
