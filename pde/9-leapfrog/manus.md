@@ -1,6 +1,6 @@
 # Manus: Leapfrog – bølgeligningen steg for steg
 
-**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 430 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 489 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.3.7)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -29,8 +29,9 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 **[Du: hold strikken stram og dytt midten ned med en finger – «der den bøyer seg» – og slipp, så den spretter tilbake.]**
 *På skjermen:*
 1. Strengen mellom to fester (oransje), «u_tt = c²·u_xx» stort over.
-2. Ved «Newtons andre lov»: under ligningen dukker «a = F/m» opp i grått, og pilene kobler «u_tt» ↔ «akselerasjon» og «u_xx» ↔ «krumning».
-3. Strengen bøyes ned i midten; små røde krefter (piler) på hver bit peker mot den rette linja – størst der den bøyer mest. Strengen spretter tilbake (boing).
+2. Pilene kobler «u_tt» ↔ «akselerasjon» og «u_xx» ↔ «krumning» (når ordene sies).
+3. Strengen bøyes ned i midten; små røde krefter (piler) på hver bit peker mot den rette linja – størst der den bøyer mest, null der den er rett. Strengen spretter tilbake (boing).
+4. Ved «Newtons andre lov» står det i grått under: «u_tt = c²·u_xx  ↔  a = F/m, c² = stramming/masse per lengde» (kort, så det ikke blir en utledning).
 
 ### 2. Fortsett med samme fart – pluss en dytt (0:50–1:50)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
@@ -45,7 +46,8 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 2. De to smelter sammen til grønn boks: «U_i^{n+1} = 2U_i^n − U_i^{n−1} + r²(U_{i+1}^n − 2U_i^n + U_{i−1}^n)», og «r = cΔt/Δx».
 3. Ved «stokk om»: «2U_i^n − U_i^{n−1}» deles opp med popp til «U_i^n + (U_i^n − U_i^{n−1})». Over leddene: «nå» (kritt), «flyttet sist = fart · Δt» (turkis), «dytt fra krumningen» (oransje) over r²-leddet.
 4. Ett punkt på strengen, sett fra siden: en prikk ved nivå n − 1 og n, en stiplet pil som forlenger bevegelsen («samme fart»), og en oransje pil som bøyer den av («dytt») til nivå n + 1.
-5. Et rom–tid-rutenett: fem prikker (tre i rad n, én i rad n − 1) sender piler opp til det nye punktet i rad n + 1. En liten tegnet frosk hopper fra rad n − 1 over rad n til rad n + 1 og setter «hendene» ned på punktet i rad n midt i hoppet (lyd: «boing»). Rad n lyser kort som «støtte». Lapp: «leapfrog = bukken».
+5. Ved «eksplisitt»: U_i^{n+1} står alene til venstre, alt til høyre lyser som kjent – lappen «eksplisitt» (samme som for varmeligningen).
+6. Et rom–tid-rutenett: fem prikker (tre i rad n, én i rad n − 1) sender piler opp til det nye punktet i rad n + 1. En liten tegnet frosk hopper fra rad n − 1 over rad n til rad n + 1 og setter «hendene» ned på punktet i rad n midt i hoppet (lyd: «boing»). Rad n lyser kort som «støtte». Lapp: «leapfrog = bukken».
 
 ### 3. Hvordan kommer vi i gang? (1:50–2:35)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
@@ -62,14 +64,14 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
 > Så marsjerer vi. Men som for varmeligningen er det en grense: r må være høyst én. Altså c delta t høyst delta x.
-> Hvorfor? Den nye verdien henter bare informasjon fra nabopunktene – ett punkt til hver side. Men på ett tidssteg flytter den ekte bølgen seg c ganger delta t. Rekker den lenger enn én rute, avhenger svaret av punkter metoden ikke ser. Da gjetter den feil – og feilen vokser for hvert steg.
-> Med r lik én svinger strengen pent i det uendelige. Med r lik én komma én blir sagtanna to komma fire ganger større for hvert steg – og etter tjue steg er utslaget over hundre tusen ganger for stort!
+> Hvorfor? Den nye verdien henter bare informasjon fra nabopunktene – ett punkt til hver side. Men på ett tidssteg flytter den ekte bølgen seg c ganger delta t. Rekker den lenger enn én rute, avhenger det riktige svaret av punkter metoden ikke ser. Da kan den umulig regne riktig.
+> Og det blir verre enn feil: Med r lik én komma én blir den raskeste sikk-sakk-bølgen to komma fire ganger større for hvert steg. Etter tjue steg er utslaget over hundre tusen ganger for stort! Med r lik én svinger strengen pent.
 
 **[Du: ved «ett punkt til hver side»: armene ut, én hånd på hver side. Ved «rekker den lenger»: en hånd som springer forbi armen. Ved «hundre tusen»: grip deg til hodet.]**
 *På skjermen:*
-1. Rom–tid-rutenettet. Fra det nye punktet går en trekant ned til rad n: de tre punktene metoden ser (grønn). Den ekte bølgen tegnes som to skrå linjer fra det nye punktet med helning cΔt. Når r ≤ 1, ligger linjene innenfor den grønne trekanten (hake). Når r > 1, går linjene utenfor – punktene der blir røde «?» (lyd: knirk). Grønn boks: «r = cΔt/Δx ≤ 1».
-2. Sagtanna fra varmeligningen kommer tilbake: «r = 1: × (−1) per steg» – svinger, men holder størrelsen; «r = 1.1: × (−2.4) per steg» – vokser og bytter side.
-3. To strenger side om side med tikk-lyd: «r = 1» svinger pent; «r = 1.1» blir sagtakket og flyr ut av bildet (alarm), teller «× 1.2 · 10⁵ etter 20 steg».
+1. Rom–tid-rutenettet. Fra det nye punktet i rad n + 1 går en grønn trekant ned til de tre punktene i rad n som metoden ser (i − 1, i, i + 1), og en avstandspil «Δx» mellom to av dem. Den ekte bølgen tegnes som to skrå oransje linjer fra det nye punktet ned til rad n, med vannrett avstand «cΔt» til hver side. Når cΔt ≤ Δx, treffer linjene innenfor de tre punktene (hake). Når cΔt > Δx, treffer de utenfor – der dukker et rødt «?» opp på et punkt metoden ikke ser (lyd: knirk). Grønn boks: «cΔt ≤ Δx ⇔ r ≤ 1».
+2. Ved «den raskeste sikk-sakk-bølgen»: strengen tegnes som sikk-sakk (opp, ned, opp … mellom punktene). «r = 1.1: × (−2.4) per steg» – den bytter side og vokser for hvert tikk; ved siden av «r = 1: × (−1)» – den bytter side, men holder størrelsen.
+3. To strenger side om side med tikk-lyd, samme plukk som i kald start: «r = 1.1» blir sagtakket og flyr ut av bildet (alarm), teller «× 1.2 · 10⁵ etter 20 steg»; «r = 1» svinger pent videre.
 
 ### 5. Avslutning (3:40–3:55)
 *Kartet:* lyser på «endelige differanser (hele grenen)».
