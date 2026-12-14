@@ -65,7 +65,7 @@ Tre idéer: (1) bevaringsloven for en fast boks: endring + ut ved konveksjon = i
 ### 4. Avslutning (3:50–4:10)
 *Kartet:* lyser på «endelig volum».
 
-> Så: Bevaring for en boks. Divergensteoremet fra overflaten til punktene inni. Og baklengs igjen til celler – det er endelig volum. Prøv deg på noen oppgaver!
+> Så: ved hjelp av divergensteoremet kan vi løse en veldig generell PDE nummerisk, ved å dele opp i endelige volum, og krever at en bevaringslov er oppfylt for hvert volum. Det kalles for Endelig-volum-metoden. 
 
 **[Du: tre fingre; pek ned mot oppgavene til slutt.]**
 *På skjermen:* Tre små tegninger spretter fram etter tur (pop): boksen med piler, småboksene med kansellerte piler, cellene med flukspiler.
