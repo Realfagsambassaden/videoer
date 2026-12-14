@@ -1,6 +1,6 @@
 # Manus: PDE-er – hele kartet
 
-**Tema: Partielle differensialligninger · undertema: Oppsummering · ca. 2.5 min ferdig film (ca. 217 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Oppsummering · ca. 2.5 min ferdig film (ca. 230 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.9 Oppsummering)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -35,12 +35,12 @@ Idé: alle begrepene på ett kart – hva vi har (PDE, type, betingelser), hvord
 ### 3. Hva må vi løse? (1:15–2:20)
 
 > Står ingenting og endrer seg i tid, får vi et ligningssystem: A ganger U er lik b. Det kan vi løse direkte, eller iterativt med Jacobi eller Gauss–Seidel.
-> Går tiden, marsjerer vi ett steg om gangen. Eksplisitt regner vi den nye verdien rett ut av de gamle – raskt, men tidssteget må være lite nok: r høyst en halv for varme, r høyst én for bølger, og minst ved randen. Implisitt bruker vi de nye verdiene – da må vi løse et ligningssystem i hvert steg, men det er stabilt uansett tidssteg.
+> Går tiden, marsjerer vi ett steg om gangen. Eksplisitt regner vi den nye verdien rett ut av de gamle – raskt, men tidssteget må være lite nok. I én dimensjon er r høyst en halv for varme og høyst én for bølger. I flere dimensjoner er grensen strengere, og i endelig volum er randcellene strengest. Implisitt bruker vi de nye verdiene – da må vi løse et ligningssystem i hvert steg, men det er stabilt uansett tidssteg.
 
 **[Du: ved «ligningssystem»: hendene som en firkant (matrise). Ved «Jacobi eller Gauss–Seidel»: en hånd som snurrer (gjentar). Ved «marsjerer»: små skritt med to fingre. Ved «lite nok»: tommel og pekefinger tett sammen.]**
 *På skjermen:* Fra «én ligning per punkt / celle» går to piler:
 1. «stasjonært» → «A · U = b» (tridiagonal matrise i miniatyr) → to små bokser: «direkte» og «iterativt: Jacobi · Gauss–Seidel» (piler i ring).
-2. «tid» → tidsakse med steg (tikk) → to bokser: «eksplisitt: ny fra gamle» med gul lapp «Δt lite nok: r ≤ ½ (varme) · r ≤ 1 (bølge) · minst ved randen», og «implisitt: ligningssystem hvert steg» med grønn hake «stabil for alle Δt». En liten pil fra «implisitt» tilbake til «A · U = b» (samme løsere).
+2. «tid» → tidsakse med steg (tikk) → to bokser: «eksplisitt: ny fra gamle» med gul lapp «Δt lite nok» og en liten tabell: kolonner «1D» og «2D», rader «varme: r ≤ ½ | r ≤ ¼» og «bølge: r ≤ 1 | r ≤ 1/√2» (2D-kolonnen tones inn ved «flere dimensjoner»), og under «endelig volum: randcellen strengest» med en liten celle mot en oransje vegg, og «implisitt: ligningssystem hvert steg» med grønn hake «stabil for alle Δt». En liten pil fra «implisitt» tilbake til «A · U = b» (samme løsere).
 
 ### 4. Avslutning (2:20–2:35)
 *Kartet:* hele kartet lyser.
@@ -52,4 +52,4 @@ Idé: alle begrepene på ett kart – hva vi har (PDE, type, betingelser), hvord
 
 ---
 
-**Faglig kontroll:** r ≤ ½ for eksplisitt varmeligning i 1D (r = Δt/Δx² · diffusivitet), r ≤ 1 for leapfrog i 1D (r = cΔt/Δx); i endelig volum er grensen at vekten på cellen selv er positiv, strengest i randcellene. Implisitt (bakover Euler) er stabilt for alle Δt. Jacobi og Gauss–Seidel løser A · U = b iterativt (film 7); A er tridiagonal i 1D.
+**Faglig kontroll:** r ≤ ½ for eksplisitt varmeligning i 1D og r ≤ ¼ i 2D med Δx = Δy (r = diffusivitet · Δt/Δx²), r ≤ 1 for leapfrog i 1D og r ≤ 1/√2 i 2D (r = cΔt/Δx) – som i film 8 og 9 og kompendiet §3.3.6–3.3.7; i endelig volum er grensen at vekten på cellen selv er positiv, strengest i randcellene. Implisitt (bakover Euler) er stabilt for alle Δt. Jacobi og Gauss–Seidel løser A · U = b iterativt (film 7); A er tridiagonal i 1D.
