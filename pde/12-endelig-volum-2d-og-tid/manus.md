@@ -45,8 +45,8 @@ Tre idéer: (1) i 2D får hver celle fire naboer – ellers er alt som før, (2)
 *Kartet:* lyser på «tid (stabilitet)».
 
 > Men vekten på cellen selv er det som blir igjen av én når naboene har fått sitt. Og naboenes vekter vokser med tidssteget. Blir tidssteget for stort, blir vekten på cellen selv negativ: Er cellen varm nå, blir den for kald neste gang – og så for varm igjen. Det svinger, og det vokser.
-> Og se på randcellen! Der er koblingen mot randen to a, så naboene trekker med a pluss to a – tre a i stedet for to a. Den som er koblet sterkest til omgivelsene, endrer seg raskest – og tåler derfor minst tidssteg. Ta en plate som er to hundre grader, og sett den ene siden plutselig til null. Da endrer temperaturen seg bare i én retning, så det holder å regne på én rad med celler – i én dimensjon. For de indre cellene er vekten positiv opp til åtte sekunder – i 2D, med fire naboer, bare halvparten – for randcellen bare opp til fem komma tre tre.
-> Med to sekunder kryper kulda pent innover. Med ti sekunder blir randcellen kaldere enn veggen allerede i første steg – og så svinger det, og vokser, fra randen og innover.
+> Og se på randcellen! Der er koblingen mot randen to a, så naboene trekker med a pluss to a – tre a i stedet for to a. Den som er koblet sterkest til omgivelsene, endrer seg raskest – og tåler derfor minst tidssteg. 
+
 > Vil du slippe denne grensen, kan du bruke et *implisitt* skjema i stedet: Da regnes fluksene med de nye, ukjente temperaturene, og du må løse et ligningssystem i hvert steg. Men ordner vi ligningen, blir den nye temperaturen et vektet gjennomsnitt av den gamle temperaturen i cellen og de *nye* temperaturene i naboene. Nå trekkes ingenting fra – alle vektene er positive, uansett tidssteg. Derfor er det stabilt. Nøyaktig blir det fortsatt bare med små steg.
 
 **[Du: ved «svinger, og det vokser»: hånda som hopper opp og ned, større og større. Pek på randcellen på tavla. Ved «fem komma tre tre»: grimase. Ved «implisitt»: hendene flettet i hverandre (alt henger sammen).]**
