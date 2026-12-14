@@ -37,7 +37,7 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 
 > Vi bruker sentraldifferansen for den andrederiverte to ganger: i rommet for krumningen, og i tiden for akselerasjonen. Løser vi for den nye verdien, får vi: to ganger verdien nå, minus verdien forrige gang, pluss r i andre ganger differansen i rommet. Her er r lik c delta t delt på delta x.
 > Stokk om: To ganger nå minus forrige gang er det samme som *nå*, pluss *hvor langt vi flyttet oss sist*. Altså: Fortsett med samme fart – og få en dytt fra krumningen.
-> Den nye verdien står alene, så metoden er eksplisitt. Men den trenger *to* tidligere nivåer: nå og forrige gang. Den hopper over det gamle nivået, som når barn leker bukken. Derfor heter den leapfrog.
+> Den nye verdien står alene, så metoden er eksplisitt. Men den trenger *to* tidligere nivåer: nå og forrige gang. Steget går fra forrige gang til neste gang – over nivået i midten, og med støtte i det. Akkurat som når barn leker bukken: Du hopper over den i midten, med hendene på ryggen hans. Derfor heter metoden leapfrog.
 
 **[Du: ved «samme fart»: før hånda jevnt fremover; ved «dytt»: et lite puff med den andre hånda. Ved «leker bukken»: et lite hopp (eller en hånd som hopper over den andre).]**
 *På skjermen:*
@@ -45,7 +45,7 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 2. De to smelter sammen til grønn boks: «U_i^{n+1} = 2U_i^n − U_i^{n−1} + r²(U_{i+1}^n − 2U_i^n + U_{i−1}^n)», og «r = cΔt/Δx».
 3. Ved «stokk om»: «2U_i^n − U_i^{n−1}» deles opp med popp til «U_i^n + (U_i^n − U_i^{n−1})». Over leddene: «nå» (kritt), «flyttet sist = fart · Δt» (turkis), «dytt fra krumningen» (oransje) over r²-leddet.
 4. Ett punkt på strengen, sett fra siden: en prikk ved nivå n − 1 og n, en stiplet pil som forlenger bevegelsen («samme fart»), og en oransje pil som bøyer den av («dytt») til nivå n + 1.
-5. Et rom–tid-rutenett: fem prikker (tre i rad n, én i rad n − 1) sender piler opp til det nye punktet i rad n + 1. En liten tegnet frosk hopper fra rad n − 1 over rad n til rad n + 1 (lyd: «boing»). Lapp: «leapfrog».
+5. Et rom–tid-rutenett: fem prikker (tre i rad n, én i rad n − 1) sender piler opp til det nye punktet i rad n + 1. En liten tegnet frosk hopper fra rad n − 1 over rad n til rad n + 1 og setter «hendene» ned på punktet i rad n midt i hoppet (lyd: «boing»). Rad n lyser kort som «støtte». Lapp: «leapfrog = bukken».
 
 ### 3. Hvordan kommer vi i gang? (1:50–2:35)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
