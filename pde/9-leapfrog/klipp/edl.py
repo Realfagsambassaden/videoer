@@ -22,7 +22,7 @@ B=[
 (574.4,579.35,'4','første tidssteg er greit – utslaget er initialbetingelsen'),
 (586.8,619.9,'4','neste tidssteg: taylorutvikle – posisjon, fart, akselerasjon fra bølgeligningen – voilà, i gang'),
 (679.6,691.85,'5','§marsjere oppover – som for varmeligningen: skranke på r'),
-(709.2,713.1,'5','for bølgeligningen i én dimensjon: r høyst én'),
+(709.2,713.7,'5','for bølgeligningen i én dimensjon: r høyst én'),
 (737.9,742.2,'5','c Δt høyst Δx'),
 (755.7,762.5,'5','hvorfor? den nye verdien henter informasjon kun fra nabopunktene'),
 (769.0,771.5,'5','ett punkt til hver side'),

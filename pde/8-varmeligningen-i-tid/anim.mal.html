@@ -111,7 +111,7 @@ function stegIm(U,r){const n=NPT-2,a=-r,b=1+2*r,c=-r;const cp=[],dp=[];for(let i
 const CACHE={};function sim(type,r,n){const k=type+r;if(!CACHE[k])CACHE[k]=[startU()];const A=CACHE[k];while(A.length<=n)A.push(type==='ex'?stegEx(A[A.length-1],r):stegIm(A[A.length-1],r));return A[n]}
 // jevn overgang mellom steg n og n+1 (overgangen tar 0.35 av steget)
 function simT(type,r,s){s=Math.max(0,s);const n=Math.floor(s),f=s-n;const A=sim(type,r,n),B=sim(type,r,n+1);const e=ease(kl(f/0.35));return A.map((v,i)=>v+(B[i]-v)*e)}
-const SX0=150,SW=950,sx=i=>SX0+i*SW/(NPT-1);
+const SX0=150,SW=900,sx=i=>SX0+i*SW/(NPT-1);
 // stavplott: prikker med høyde ∝ U (sk px per grad), farget etter temperatur, med linje mellom; klipp = [x,y,w,h]
 function stavplott(x0,W,y0,U,sk,a,{r=11,lin=ROD,klipp=null,ring=null}={}){if(a<=0)return;const dx=W/(U.length-1);g.save();if(klipp){g.beginPath();g.rect(...klipp);g.clip()}
  strek(x0-20,y0,x0+W+20,y0,GRA,2,1,a*0.5);
@@ -150,11 +150,11 @@ function formel(deler,x,y,sz,a,fr=1,align='center'){const w=deler.reduce((s,d)=>
 function kaldstart(){ // tv 0–KS: «Hittil har ingenting endret seg i tid. Nå setter vi klokka i gang – og ser hva som skjer når vi går litt for fort.»
  const KSv=KART.filter(q=>q[4]==='K').reduce((m,q)=>Math.max(m,q[1]),0)/TEMPO;if(tv>=KSv)return;const a=kl(tv/0.3);
  {const k=kl((tv-0.2)/0.3),s=1+0.25*Math.sin(Math.PI*k);g.save();g.translate(640,190);g.scale(s,s);tx('Varmeligningen i tid',0,0,84,ORANSJE,a*k,1,'center');g.restore()}
- const ka=a*kl((tv-2.1)/0.3);klokke2(1120,330,62,TURKIS,ka,tv>2.1?(tv-2.1)*3:0);
+ const ka=a*kl((tv-2.1)/0.3);klokke2(1180,190,62,TURKIS,ka,tv>2.1?(tv-2.1)*3:0);
  // til 5.3 s: pent (r = 0.4); fra ca. 6.0 s («litt for fort»): r = 0.6, raskt – sagtakket og flyr ut av bildet
  let U;if(tv<2.4)U=startU();else if(tv<5.9)U=simT('ex',0.4,(tv-2.4)*3);else U=simT('ex',0.6,(tv-5.9)*16);
  stavplott(SX0,SW,760,U,2.6,a,{klipp:[0,330,1180,750]});
- const q=a*kl((tv-7.2)/0.3);if(q>0){g.save();g.globalAlpha=q*0.9;g.fillStyle='#0d1110';g.beginPath();g.arc(640,510,120,0,7);g.fill();g.restore();const s=pop(0)>0?1+0.3*Math.sin(Math.PI*kl((tv-7.2)/0.4)):1;g.save();g.translate(640,560);g.scale(s,s);tx('?!',0,0,170,GUL,q,1,'center');g.restore()}}
+ const q=a*kl((tv-7.2)/0.3);if(q>0){g.save();g.globalAlpha=q*0.9;g.fillStyle='#0d1110';g.beginPath();g.ellipse(640,500,170,150,0,0,7);g.fill();g.restore();const s=pop(0)>0?1+0.3*Math.sin(Math.PI*kl((tv-7.2)/0.4)):1;g.save();g.translate(640,560);g.scale(s,s);tx('?!',0,0,170,GUL,q,1,'center');g.restore()}}
 
 function del1(){ // 54–181.6: rommet først – én ODE per punkt
  if(tv<M(53.9)-0.1||tv>M(348.28)+UT)return;
