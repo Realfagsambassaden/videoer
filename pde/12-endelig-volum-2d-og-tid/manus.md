@@ -1,6 +1,6 @@
 # Manus: Endelig volum i 2D og i tid
 
-**Tema: Partielle differensialligninger · undertema: Endelig volum-metoden i 2D og for tidsavhengige problemer · ca. 4–4.5 min ferdig film (ca. 531 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelig volum-metoden i 2D og for tidsavhengige problemer · ca. 4–4.5 min ferdig film (ca. 515 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.6–3.8)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 **Grunnlag:** foilene F25–F26.
@@ -52,13 +52,13 @@ Tre idéer: (1) i 2D får hver celle fire naboer – ellers er alt som før, (2)
 **[Du: ved «svinger, og det vokser»: hånda som hopper opp og ned, større og større. Pek på randcellen på tavla. Ved «fem komma tre tre»: grimase. Ved «implisitt»: hendene flettet i hverandre (alt henger sammen).]**
 *På skjermen:* Vekten «(a_P⁰ − a_W − a_E)/a_P⁰» lyser; «a_P⁰ = ρcΔV/Δt» med en glidebryter for Δt – når Δt øker, krymper a_P⁰, og den midterste vekten krymper og blir rød og negativ; en graf som sager opp og ned med økende utslag (lyd: «boing-boing-BOING»). Grønn boks: «a_P⁰ ≥ a_W + a_E − S_P». Fem celler (alle røde, «200 °C»), vestvegg isolert, østveggen blir blå «0 °C» (lyd: «klang»). Tabell over når vekten er positiv: «celle mot isolert vegg: Δt ≤ 16 s · indre celler: Δt ≤ 8 s · randcelle: Δt ≤ 5.33 s» (den siste i gult). To animasjoner side om side med tikk-lyd: «Δt = 2 s» – fargene glir pent fra rødt til blått fra øst; «Δt = 10 s» – randcellen blir blå forbi 0 (−50 °C i første steg), så blinker den rødt–blått med økende utslag som brer seg innover, og grafen får sagtenner (alarm). Tall (Python): 200, 200, 200, 200, −50 → 200, 200, 200, 44, 169 → … . Ved «implisitt»: grønn boks «a_P T_P^{n+1} = a_W T_W^{n+1} + a_E T_E^{n+1} + a_P⁰ T_P^n + S^u», «a_P = a_P⁰ + a_W + a_E − S_P» (ingen minus foran a_W og a_E). Vektene «a_W/a_P», «a_E/a_P», «a_P⁰/a_P» lyser grønt med «> 0 for alle Δt» (hake). Ved siden av den eksplisitte vekten «(a_P⁰ − a_W − a_E)/a_P⁰» med minuset i rødt, til sammenligning. Kort: «Δt = 10 s, implisitt» – kulda kryper pent innover (pling).
 
-### 4. Oppsummering av PDE-delen (3:15–3:35)
-*Kartet:* lyser på «hele kartet lyser».
+### 4. Avslutning (3:15–3:30)
+*Kartet:* lyser på «endelig volum → 1D · 2D · tid».
 
-> Så: Varme jevner ut, bølger frakter, Laplace finner likevekt. Endelige differanser bytter deriverte med differanser. Endelig volum skriver bevaringsloven opp for hver celle. Og når tiden går – pass på tidssteget, særlig ved randen. Prøv deg på noen oppgaver!
+> Så: fire naboer i 2D, et vektet gjennomsnitt i tid – og pass på tidssteget, særlig ved randen. Prøv deg på noen oppgaver!
 
-**[Du: tell på fingrene gjennom oppsummeringen; pek ned mot oppgavene til slutt.]**
-*På skjermen:* Fire små tegninger som spretter fram etter tur, hentet fra tavlene i serien: tre familier, tre prikker med sekant, en celle med piler, en klokke.
+**[Du: tre fingre; pek ned mot oppgavene til slutt.]**
+*På skjermen:* Tre små tegninger spretter fram etter tur (pop): cellen med fire naboer, vektskåla, randcellen med gul «Δt».
 
 ---
 
