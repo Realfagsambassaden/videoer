@@ -1,13 +1,13 @@
-# Manus: Endelig volum – bevaring i hver celle
+# Manus: Endelig volum – den stasjonære varmeligningen
 
-**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 4–4.5 min ferdig film (ca. 565 ord tale)**
-**Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.2, §3.4–3.5)
+**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 4–4.5 min ferdig film (ca. 513 ord tale)**
+**Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.5)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 **Grunnlag:** foilene F23–F24.
 
 **Grafisk språk:** se `pde/LESMEG.md` (kartet, faste farger, formler som bygges). Gangen er alltid fra det generelle til det konkrete.
 
-Tre idéer: (1) bevaringsloven – endring = inn − ut + produksjon, (2) endelig volum skriver den opp for hver celle (koblinger a og kilde S^u), og bevaring blir eksakt, (3) kilder som følger temperaturen (S_P) og randen går inn i den samme ligningen.
+Tre idéer (bygger på transportligningen, film 10): (1) stasjonær varme i en stav – endringen er null, (2) endelig volum skriver den opp for hver celle (koblinger a og kilde S^u), og bevaring blir eksakt, (3) kilder som følger temperaturen (S_P) og randen går inn i den samme ligningen.
 
 ---
 
@@ -19,15 +19,13 @@ Tre idéer: (1) bevaringsloven – endring = inn − ut + produksjon, (2) endeli
 **[Du: hold opp to knyttnever ved siden av hverandre som to celler; «vift» noe fra den ene over i den andre ved «går inn i den neste». Lur mine ved «hele hemmeligheten».]**
 *På skjermen:* En rad med fem celler. Røde varmepiler hopper fra celle til celle (pop-pop-pop). «ut av én = inn i neste» spretter inn.
 
-### 1. Bevaringsloven (0:00–0:55)
-*Kartet:* lyser på «numerisk metode → endelig volum (fra bevaringsloven)».
+### 1. Den stasjonære varmeligningen (0:00–0:30)
+*Kartet:* lyser på «endelig volum → 1D».
 
-> Se på en liten bit av en stav som er isolert langs sidene. Varmen i biten kan bare endre seg på tre måter: Den strømmer inn på den ene siden, den strømmer ut på den andre, eller den lages inni biten, av en kilde.
-> Endring er lik inn minus ut, pluss produksjon. Det er en bevaringslov.
-> Lar vi biten bli uendelig liten, blir det en PDE – for eksempel varmeligningen. Men endelig volum-metoden gjør det motsatte: Den lar bitene være *endelige*, og bruker bevaringsloven direkte.
+> Vi tar det enkleste eksempelet på transportligningen: varme i en stav som er isolert langs sidene, uten strømning. For hver bit av staven sier bevaringsloven: Endring er lik inn minus ut, pluss produksjon.
 
-**[Du: vis «en liten bit» mellom tommel og pekefinger; pek inn fra én side og ut på den andre; knipse-gest for «lages inni». Ved «endelige»: hold hendene et lite stykke fra hverandre og la dem stå.]**
-*På skjermen:* Tittel «Endelig volum» (oransje). En grå celle med en rød pil inn fra venstre «fluks inn», en rød pil ut til høyre «fluks ut», en gul stjerne inni «kilde S». Grønn boks: «endring = inn − ut + produksjon». En pil ned med «δx → 0» til «ρc T_t = (κT_x)_x + S» (grå), og en pil til siden med «δx endelig» til «endelig volum» (grønn).
+**[Du: vis «en bit» mellom tommel og pekefinger; pek inn fra én side og ut på den andre; knipse-gest for «produksjon».]**
+*På skjermen:* Tittel «Endelig volum: stasjonær varme» (oransje). Transportligningen i grått; «u = 0», «φ = T» setter seg inn, og den blir «ρc T_t = (κT_x)_x + S». En grå celle i en stav med en rød pil inn fra venstre «inn», en rød pil ut til høyre «ut», en gul stjerne inni «kilde S». Grønn boks: «endring = inn − ut + produksjon».
 
 ### 2. Bevaring i hver celle (0:55–2:05)
 *Kartet:* lyser på «bevaring i cellen».

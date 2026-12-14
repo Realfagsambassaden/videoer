@@ -1,6 +1,6 @@
 # PDE-videoene (matematikk)
 
-Sju korte filmer til PDE-delen (kompendiet IMAx3012, kapittel 3), med **læreren på video** foran grønnskjerm nede til høyre og tavla bak (animert Dashman i hjørnet ble prøvd 12. november 2026, men fungerte ikke godt nok). Hver film har høyst tre idéer. Som hovedregel dekker én film høyst ett delkapittel (noen samler flere), men §3.1 er delt i to filmer (bestemt 12. november 2026): en helt grunnleggende om ODE mot PDE, orden, lineær og homogen, og en om de tre typene. Betingelsene er skilt ut fra «Tre typer» (20. november 2026), og §3.3 er også delt i to (13. november 2026): endelige differanser, og kunsten å løse PDE-er med dem (RVP og marsjering i tid).
+Korte filmer (nå tolv) til PDE-delen (kompendiet IMAx3012, kapittel 3), med **læreren på video** foran grønnskjerm nede til høyre og tavla bak (animert Dashman i hjørnet ble prøvd 12. november 2026, men fungerte ikke godt nok). Hver film har høyst tre idéer. Som hovedregel dekker én film høyst ett delkapittel (noen samler flere), men §3.1 er delt i to filmer (bestemt 12. november 2026): en helt grunnleggende om ODE mot PDE, orden, lineær og homogen, og en om de tre typene. Betingelsene er skilt ut fra «Tre typer» (20. november 2026), og §3.3 er også delt i to (13. november 2026): endelige differanser, og kunsten å løse PDE-er med dem (RVP og marsjering i tid).
 
 | Film | Delkapittel | Idéer |
 |---|---|---|
@@ -13,8 +13,9 @@ Sju korte filmer til PDE-delen (kompendiet IMAx3012, kapittel 3), med **læreren
 | `7-laplace-i-2d` | 3.3.5 (og 3.3.3) RVP i 2D | fempunktsformelen · hvert punkt er gjennomsnittet av naboene · Jacobi og Gauss-Seidel |
 | `8-varmeligningen-i-tid` | 3.3.6 Varmeligningen | semi-diskretisering: rom først, så tid · eksplisitt = vektet gjennomsnitt → r ≤ ½ (¼ i 2D) · implisitt |
 | `9-leapfrog` | 3.3.7 Leapfrog for bølgeligningen | sentraldifferanse i rom og tid (to tidsnivåer) · oppstart med Taylorpolynom · r ≤ 1 |
-| `10-endelig-volum` | 3.2, 3.4, 3.5 Bevaringslover og EVM i 1D | bevaringsloven · bevaring i hver celle · randen og kilder |
-| `11-endelig-volum-2d-og-tid` | 3.6, 3.7 (og 3.8) EVM i 2D og i tid | fire naboer · eksplisitt tidsskjema · tidssteget ved randen |
+| `10-transportligningen` | 3.2, 3.4 Bevaringslover og transportligningen | bevaring for en boks (integralform) · divergensteoremet: indre flukser kansellerer · to veier: PDE og endelig volum, én ligning for alt |
+| `11-endelig-volum` | 3.5 EVM i 1D: stasjonær varme | stasjonær: endring = 0 · bevaring i hver celle · kilder og randen |
+| `12-endelig-volum-2d-og-tid` | 3.6, 3.7 (og 3.8) EVM i 2D og i tid | fire naboer · eksplisitt tidsskjema · tidssteget ved randen |
 
 **Lengde:** alt under 5 minutter er greit (bestemt 12. november 2026). **Anslag:** ferdig film ≈ 0.6 s per ord i sitatblokkene (målt på film 1, 3 og 4: 0.57–0.63 s/ord, med speeding, pauser, overganger, intro og outro). Manuset skal derfor ha høyst ca. 450 ord tale; 300 ord gir ca. 3–3.5 min. (Tidligere anslag i manusene var for lave: «ca. 3 min» ble 5–6 min.) Endelige differanser ble delt i fem filmer (5–9) 2. desember 2026.
 
