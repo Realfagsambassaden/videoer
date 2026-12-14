@@ -35,7 +35,7 @@ B=[
 (1146.7,1156.6,'4','fluksene med de nye temperaturene → et ligningssystem'),
 (1176.7,1181.9,'4','en ligning i hvert punkt – et ligningssystem for hvert tidssteg'),
 (1203.9,1219.8,'4','igjen et vektet gjennomsnitt – men av de nye nabotemperaturene'),
-(1229.0,1235.6,'4','ingenting trekkes fra: alle vektene positive – stabilt'),
+(1229.0,1233.3,'4','ingenting trekkes fra: alle vektene positive'),
 (1244.9,1254.1,'4','stabilt uansett tidssteg; nøyaktig bare med små steg'),
 (1293.0,1303.5,'5','§i 2D flere naboer; i tid eksplisitt eller implisitt'),
 ]

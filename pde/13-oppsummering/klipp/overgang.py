@@ -120,5 +120,7 @@ for n,(t0,typ) in enumerate(T):
     m=f'knurv/k{n:02d}'; i0=lag(t0,m,typ); inn+=['-itsoffset',f'{i0/FPS:.4f}','-i',f'{m}.mov']
     filt.append(f'[{sist}][{n+1}:v]overlay=eof_action=pass[v{n}]'); sist=f'v{n}'
     print(typ,n,round(t0,2),flush=True)
+if not filt:
+    import shutil; shutil.copy(INN,UT); print('ingen overganger'); sys.exit(0)
 subprocess.run(['ffmpeg','-v','error','-y','-i',INN]+inn+['-filter_complex',';'.join(filt),'-map',f'[{sist}]','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',UT],check=True)
 print('ferdig',UT)
