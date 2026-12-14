@@ -1,6 +1,6 @@
 # Manus: Endelig volum i 2D og i tid
 
-**Tema: Partielle differensialligninger · undertema: Endelig volum-metoden i 2D og for tidsavhengige problemer · ca. 4–4.5 min ferdig film (ca. 410 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelig volum-metoden i 2D og for tidsavhengige problemer · ca. 4–4.5 min ferdig film (ca. 470 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.6–3.8)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 **Grunnlag:** foilene F25–F26.
@@ -33,23 +33,23 @@ Tre idéer: (1) i 2D får hver celle fire naboer – ellers er alt som før, (2)
 ### 2. Tid: et vektet gjennomsnitt (1:05–2:10)
 *Kartet:* lyser på «tid».
 
-> Med tid integrerer vi også over et lite tidssteg, delta t. Det enkleste er å regne ut fluksene med de temperaturene vi allerede har – et *eksplisitt* skjema. Da står den nye temperaturen alene på venstre side, og hver celle kan regnes ut for seg.
-> Del på a P null – og se: Den nye temperaturen er et *vektet gjennomsnitt* av den gamle temperaturen i cellen og temperaturene i naboene.
+> Nå er endringen i cellen ikke lenger null: Den er varmekapasiteten i cellen ganger temperaturendringen, delt på et lite tidssteg, delta t. Det enkleste er å regne ut fluksene med de temperaturene vi allerede har – et *eksplisitt* skjema. Da står den nye temperaturen alene på venstre side, og hver celle kan regnes ut for seg.
+> Del på a P null – og se: Vektene summerer seg til én. Den nye temperaturen er altså et *vektet gjennomsnitt* av den gamle temperaturen i cellen og temperaturene i naboene.
 > Så lenge alle vektene er positive, kan det ikke dukke opp nye topper eller daler. Varmen bare jevner seg ut, steg for steg.
 
 **[Du: ved «vektet gjennomsnitt»: hendene som en vektskål som balanserer; ved «jevner seg ut»: flat hånd som glatter ut.]**
-*På skjermen:* Tidsakse t_n → t_{n+1} med «Δt». Grønn boks: «a_P⁰ T_P^{n+1} = a_W T_W^n + a_E T_E^n + (a_P⁰ − a_W − a_E + S_P) T_P^n + S^u», «a_P⁰ = ρcΔV/Δt». Så tre piler inn mot T_P^{n+1} med vektene «a_W/a_P⁰», «a_E/a_P⁰» og «(a_P⁰ − a_W − a_E + S_P)/a_P⁰», og en vektskål. Verdiene marsjerer mot høyre (tikk, tikk, tikk).
+*På skjermen:* Tidsakse t_n → t_{n+1} med «Δt». «endring = ρcΔV (T_P^{n+1} − T_P^n)/Δt» bygges ut fra «endring = inn − ut + produksjon». Grønn boks: «a_P⁰ T_P^{n+1} = a_W T_W^n + a_E T_E^n + (a_P⁰ − a_W − a_E + S_P) T_P^n + S^u», «a_P⁰ = ρcΔV/Δt». Så tre piler inn mot T_P^{n+1} med vektene «a_W/a_P⁰», «a_E/a_P⁰» og «(a_P⁰ − a_W − a_E + S_P)/a_P⁰», og en vektskål. Ved «summerer seg til én»: de tre vektene legges sammen → «= 1» (med S_P = 0). Verdiene marsjerer mot høyre (tikk, tikk, tikk).
 
 ### 3. Tidssteget ved randen (2:10–3:15)
 *Kartet:* lyser på «tid (stabilitet)».
 
 > Men vekten på cellen selv kan bli *negativ* hvis tidssteget er for stort. Da betyr det: jo varmere nå, jo kaldere neste gang – og så varmere igjen. Det svinger, og det vokser.
-> Og se på randcellen! Der er ledningsevnen mot randen dobbel, så summen av koblingene blir én pluss to – tre i stedet for to. Den som er koblet sterkest til omgivelsene, endrer seg raskest – og tåler derfor minst tidssteg. Ta en plate som er to hundre grader, og sett den ene siden plutselig til null. De indre cellene tåler åtte sekunder, men randcellen bare fem komma tre tre.
+> Og se på randcellen! Der er ledningsevnen mot randen dobbel, så summen av koblingene blir én pluss to – tre i stedet for to. Den som er koblet sterkest til omgivelsene, endrer seg raskest – og tåler derfor minst tidssteg. Ta en plate som er to hundre grader, og sett den ene siden plutselig til null. For de indre cellene er vekten positiv opp til åtte sekunder, for randcellen bare opp til fem komma tre tre.
 > Med to sekunder kryper kulda pent innover. Med ti sekunder blir randcellen kaldere enn veggen allerede i første steg – og så svinger det, og vokser, fra randen og innover.
-> Vil du slippe denne grensen, kan du bruke et *implisitt* skjema i stedet: Da regnes fluksene med de nye, ukjente temperaturene, og du må løse et ligningssystem i hvert steg – men tidssteget kan være så stort du vil.
+> Vil du slippe denne grensen, kan du bruke et *implisitt* skjema i stedet: Da regnes fluksene med de nye, ukjente temperaturene, og du må løse et ligningssystem i hvert steg – men da er det stabilt, uansett hvor stort tidssteget er. Nøyaktig blir det fortsatt bare med små steg.
 
-**[Du: ved «svinger, og det vokser»: hånda som hopper opp og ned, større og større. Pek på randcellen på tavla. Ved «seks sekunder»: grimase. Ved «implisitt»: hendene flettet i hverandre (alt henger sammen).]**
-*På skjermen:* Den midterste vekten krymper og blir rød og negativ; en graf som sager opp og ned med økende utslag (lyd: «boing-boing-BOING»). Grønn boks: «a_P⁰ ≥ a_W + a_E − S_P». Fem celler (alle røde, «200 °C»), vestvegg isolert, østveggen blir blå «0 °C» (lyd: «klang»). Tabell: «isolert celle: 16 s · indre celler: 8 s · randcelle: 5.33 s» (den siste i gult). To animasjoner side om side med tikk-lyd: «Δt = 2 s» – fargene glir pent fra rødt til blått fra øst; «Δt = 10 s» – randcellen blir blå forbi 0 (−50 °C i første steg), så blinker den rødt–blått med økende utslag som brer seg innover, og grafen får sagtenner (alarm). Tall (Python): 200, 200, 200, 200, −50 → 200, 200, 200, 44, 169 → … .
+**[Du: ved «svinger, og det vokser»: hånda som hopper opp og ned, større og større. Pek på randcellen på tavla. Ved «fem komma tre tre»: grimase. Ved «implisitt»: hendene flettet i hverandre (alt henger sammen).]**
+*På skjermen:* Den midterste vekten krymper og blir rød og negativ; en graf som sager opp og ned med økende utslag (lyd: «boing-boing-BOING»). Grønn boks: «a_P⁰ ≥ a_W + a_E − S_P». Fem celler (alle røde, «200 °C»), vestvegg isolert, østveggen blir blå «0 °C» (lyd: «klang»). Tabell over når vekten er positiv: «celle mot isolert vegg: Δt ≤ 16 s · indre celler: Δt ≤ 8 s · randcelle: Δt ≤ 5.33 s» (den siste i gult). To animasjoner side om side med tikk-lyd: «Δt = 2 s» – fargene glir pent fra rødt til blått fra øst; «Δt = 10 s» – randcellen blir blå forbi 0 (−50 °C i første steg), så blinker den rødt–blått med økende utslag som brer seg innover, og grafen får sagtenner (alarm). Tall (Python): 200, 200, 200, 200, −50 → 200, 200, 200, 44, 169 → … .
 
 ### 4. Oppsummering av PDE-delen (3:15–3:35)
 *Kartet:* lyser på «hele kartet lyser».
