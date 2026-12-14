@@ -29,7 +29,7 @@ POP=[49.3,74.5,75.2,76.5,89.8,95.9,99.4,104.1,143.7,182.7,450.0,455.8,481.4,514.
 PLING=[217.4,525.4]+[540.0+k*0.25 for k in range(8)]
 spor=[(t,po,0.25,0) for t in POP]+[(t,pl,0.3,0) for t in PLING]
 spor+=[(500.2,bo,0.3,0),(463.4,sw,0.3,0)]+[(467.0+k*0.5,tk,0.25,0) for k in range(4)]
-for tt,y,v in [(0.3,sw,0.3),(1.0,pl,0.25)]::   # kald start (videotid)
+for tt,y,v in [(0.3,sw,0.3),(1.0,pl,0.25)]:   # kald start (videotid)
     i=int(tt*sr); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v
 for t,y,v,fo in spor:
     i=max(0,int((M(t)-fo)*sr)); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v

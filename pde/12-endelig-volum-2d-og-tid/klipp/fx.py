@@ -29,7 +29,7 @@ POP=[57.7,58.2,59.3,59.6,180.7,348.6,364.2,843.7,1052.8,1136.7,1155.5,1296.3,129
 PLING=[553.6,868.9,1232.5]
 spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(t,po,0.25,0) for t in POP]+[(t,pl,0.35,0) for t in PLING]
 spor+=[(68.7,sw,0.3,0),(141.8,sm,0.4,0),(982.2,bo,0.2,0),(983.5,bo,0.28,0),(984.7,bo,0.38,0),(993.8,al,0.3,0)]+[(940.7+k*0.6,tk,0.25,0) for k in range(8)]
-for tt,y,v in [(7.1+k*0.5,tk,0.25) for k in range(7)]+[(11.6,al,0.3)]::   # kald start (videotid)
+for tt,y,v in [(7.1+k*0.5,tk,0.25) for k in range(7)]+[(11.6,al,0.3)]:   # kald start (videotid)
     i=int(tt*sr); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v
 for t,y,v,fo in spor:
     i=max(0,int((M(t)-fo)*sr)); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v
