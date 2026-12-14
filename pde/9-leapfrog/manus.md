@@ -1,6 +1,6 @@
 # Manus: Leapfrog – bølgeligningen steg for steg
 
-**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 528 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 480 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.3.7)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -38,7 +38,7 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 
 > I stedet må vi bruke sentraldifferansen for den andrederiverte to ganger: i rommet for krumningen, og i tiden for akselerasjonen. Løser vi for den nye verdien, får vi: *dette* , hvor r er gitt ved *dette*. 
 > Se på de to første leddene: to ganger nå, minus forrige gang. Det er det samme som nå, pluss forskjellen mellom nå og forrige gang. Og den forskjellen er hvor langt punktet flyttet seg i forrige steg. Uten det siste leddet flytter punktet seg altså like langt igjen – det fortsetter med samme fart. Det siste leddet er dytten fra krumningen.
-> Den nye verdien står alene, så metoden er eksplisitt. Men legg merke til: For å finne neste bilde av strengen trenger vi *to* bilder – slik den ser ut nå, og slik den så ut ett steg tidligere. Forskjellen mellom dem er farten. Steget går fra forrige bilde til neste – med støtte fra steget i midten. Akkurat som når barn leker bukken: Du hopper over den i midten, med hendene på ryggen hans. Derfor heter metoden hoppe-bukk, eller leapfrog.
+> Den nye verdien står alene, så metoden er eksplisitt. Men legg merke til: For å finne neste bilde av strengen trenger vi *to* bilder – slik den ser ut nå, og slik den så ut ett steg tidligere. Forskjellen mellom dem er farten. Steget går fra forrige bilde til neste – med støtte fra bildet i midten. Akkurat som når barn leker bukken: Du hopper over den i midten, med hendene på ryggen hans. Derfor heter metoden hoppe-bukk, eller leapfrog.
 
 **[Du: ved «samme fart»: før hånda jevnt fremover; ved «dytt»: et lite puff med den andre hånda. Ved «leker bukken»: et lite hopp (eller en hånd som hopper over den andre).]**
 *På skjermen:*
@@ -52,14 +52,14 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 ### 3. Hvordan kommer vi i gang? (1:50–2:35)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> For å starte hele prosedyren trenger vi altså å kjene de to første tidsstegene. Men... som regel kjenner vi bare initialbetingelser, typ fart og posisjon ved t=0. Hvordan løser vi det?
+> For å starte hele prosedyren trenger vi altså å kjenne de to første tidsstegene. Men... som regel kjenner vi bare initialbetingelser, typ fart og posisjon ved t=0. Hvordan løser vi det?
 
-> Vel, første tidssteg er greit; der kjenner vi utslaget. Utslaget ved neste tidssteg finner vi med Taylorpolynomet – de tre første leddene inneholder initialutslaget, initialfarten og akselerasjonen. Ved å sette inn fra bølgelikningen får vi da elegant utslaget i neste tidssteg, og voilla så er vi i gang.
+> Vel, første tidssteg er greit; der kjenner vi utslaget. Utslaget ved neste tidssteg finner vi med Taylorpolynomet – de tre første leddene inneholder initialutslaget, initialfarten og akselerasjonen. Ved å sette inn fra bølgelikningen får vi da elegant utslaget i neste tidssteg, og voilà så er vi i gang.
 
-**[Du: ved «slipper den»: plukk og slipp strikken. Ved «fritt fall»: slipp noe lite (en penn) fra hånda. Ved «akselerasjonen»: pek på den grønne boksen.]**
+**[Du: ved «fart og posisjon ved t=0»: hold strikken plukket, og slipp. Ved «sette inn fra bølgelikningen»: pek på den grønne boksen.]**
 *På skjermen:*
 1. Strengen plukket som en trekant (rad 0: «U^0 = f»). Rad 1 er tom med et «?».
-2. En liten ball faller ved siden av: «s = s₀ + v·t + ½a·t²» i grått. Under bygges Taylorpolynomet ledd for ledd med samme farger (pop): «U^1 = f + Δt·g + ½Δt²·u_tt». Under «g» står «startfart (initialbetingelse)»; så blinker «g = 0 her: sluppet fra ro», og «c²·u_xx» flyr inn i plassen til u_tt. Rad 1 fylles (pling).
+2. Taylorpolynomet bygges ledd for ledd med samme farger (pop): «U^1 = f + Δt·g + ½Δt²·u_tt». Under «g» står «startfart (initialbetingelse)»; så blinker «g = 0 her: sluppet fra ro», og «c²·u_xx» flyr inn i plassen til u_tt. Rad 1 fylles (pling).
 
 ### 4. Ikke for store steg: r ≤ 1 (2:35–3:40)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
@@ -79,8 +79,8 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 
 > Og nå må ikke du bli så inspirert at du hopper bukk over oppgaveregningen, sant?! 
 
-**[Du: fire fingre; pek ned mot oppgavene.]**
-*På skjermen:* Fire små tegninger spretter fram etter tur (pop): den bøyde strengen med piler, prikken med «samme fart + dytt», den fallende ballen og frosken med «r ≤ 1».
+**[Du: pek ned mot oppgavene, og rist på pekefingeren ved «sant?!».]**
+*På skjermen:* Frosken fra leapfrog-scenen kommer hoppende mot en lapp «Oppgaver» – og bremser brått foran den (lyd: skrens). «?!»
 
 ---
 
