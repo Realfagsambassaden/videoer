@@ -1,6 +1,6 @@
 # Manus: Endelig volum i 2D og i tid
 
-**Tema: Partielle differensialligninger · undertema: Endelig volum-metoden i 2D og for tidsavhengige problemer · ca. 4–4.5 min ferdig film (ca. 497 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelig volum-metoden i 2D og for tidsavhengige problemer · ca. 4–4.5 min ferdig film (ca. 504 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.6–3.8)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 **Grunnlag:** foilene F25–F26.
@@ -14,7 +14,7 @@ Tre idéer: (1) i 2D får hver celle fire naboer – ellers er alt som før, (2)
 ### 0. Kald start (ca. 6 s)
 *Kartet:* lyser på «endelig volum → 2D · tid».
 
-> Til nå har varmen fått roe seg. Nå lar vi klokka gå – og ser hva som skjer hvis vi går litt for fort.
+> Vi skal nå bruke endelig volum på varme i ei plate – først i to dimensjoner, så når tiden går. Og se hva som skjer hvis vi går litt for fort!
 
 **[Du: se på klokka (eller armen) ved «lar vi klokka gå»; løft øyenbrynene ved «litt for fort».]**
 *På skjermen:* En klokke som tikker. En rad med celler som skifter fra rødt mot blått – så begynner én celle ytterst å blinke rødt–blått–rødt (lyd: alarm). «?!» spretter inn.
