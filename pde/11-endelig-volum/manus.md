@@ -1,6 +1,6 @@
 # Manus: Endelig volum – den stasjonære varmeligningen
 
-**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 4–4.5 min ferdig film (ca. 504 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 4–4.5 min ferdig film (ca. 523 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.5)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 **Grunnlag:** foilene F23–F24.
@@ -30,19 +30,19 @@ Tre idéer (bygger på film 10, transportligningen): (1) fra integralformen til 
 ### 2. Bevaring i hver celle (0:55–2:05)
 *Kartet:* lyser på «bevaring i cellen».
 
-> Vi deler staven i celler. Midt i hver celle er det vi kaller en node. Det er punktene hvor vi vil finne temperaturen. Se på én celle, P. Nabocellene i vest og øst kaller vi W og E, og veggene mellom dem w og e. Fluksen gjennom en vegg tilnærmer vi med en rett linje mellom nodene. Varmen går fra varmt til kaldt, så fluksen er temperaturforskjellen ganger en kobling, a: hvor lett varmen slipper over til naboen.
+> Vi deler staven i celler. Midt i hver celle er det vi kaller en node. Det er punktene hvor vi vil finne temperaturen. Se på én celle, P. Nabocellene i vest og øst kaller vi W og E, og veggene mellom dem w og e. Fluksen gjennom en vegg tilnærmer vi med en rett linje mellom nodene. Fluksen er da ledningsevnen kappa ganger arealet A ganger stigningen: temperaturforskjellen delt på avstanden delta x. Alt foran temperaturforskjellen samler vi i én kobling, a, lik kappa A delt på delta x. Den sier hvor lett varmen slipper over til naboen.
 > Varme inn fra vest, pluss varme inn fra øst, pluss det kilden lager i cellen – S u – blir null. Ordner vi det, får vi én ligning per celle: a P T P er lik a W T W pluss a E T E pluss S u. Her er a P summen av koblingene.
 > Og naboene bruker samme fluks gjennom veggen de deler, så bevaringen er eksakt – uansett hvor grovt gitteret er.
 
 **[Du: pek på cellene på tavla; vis en pil fra varmt til kaldt med hånda. Ved «samme formel fra begge sider»: før hånda over en tenkt flate og tilbake. Armene opp ved «eksakt».]**
-*På skjermen:* Staven deles i fem celler (svisj for hvert snitt), prikker midt i cellene, stiplede flater. Én celle lyser: nodene W, P, E (prikker) og veggene w, e (stiplet, merket). En graf med en rett linje mellom T_P og T_E og stigningen «(T_E − T_P)/δx». Formelen bygges med «popp»: de deriverte i formelen fra del 1 byttes med stigningene (popp): «κA(T_E − T_P)/δx − κA(T_P − T_W)/δx + S·ΔV = 0» → grønn boks «a_P T_P = a_W T_W + a_E T_E + S^u» med «a = κA/δx», «S^u = S·ΔV» og lappen «a = kobling = κA/δx: hvor lett varmen slipper over»; «a_P = a_W + a_E» og «S^u = det kilden lager» (gul stjerne). Så de fem cellene igjen med like store røde piler over hver flate, som hopper videre: «bevaring: eksakt ✓».
+*På skjermen:* Staven deles i fem celler (svisj for hvert snitt), prikker midt i cellene, stiplede flater. Én celle lyser: nodene W, P, E (prikker) og veggene w, e (stiplet, merket). En graf med en rett linje mellom T_P og T_E og stigningen «(T_E − T_P)/δx». Ved «fluksen er da»: «fluks = κA · (T_E − T_P)/δx»; «κA/δx» rammes inn og blir «a» (popp) → «fluks = a (T_E − T_P)». Formelen bygges med «popp»: de deriverte i formelen fra del 1 byttes med stigningene (popp): «κA(T_E − T_P)/δx − κA(T_P − T_W)/δx + S·ΔV = 0» → grønn boks «a_P T_P = a_W T_W + a_E T_E + S^u» med «a = κA/δx», «S^u = S·ΔV» og lappen «a = kobling = κA/δx: hvor lett varmen slipper over»; «a_P = a_W + a_E» og «S^u = det kilden lager» (gul stjerne). Så de fem cellene igjen med like store røde piler over hver flate, som hopper videre: «bevaring: eksakt ✓».
 
 ### 3. Randen og kilder (2:05–3:15)
 *Kartet:* lyser på «1D (rand og kilder)».
 
 > Noen kilder avhenger av temperaturen selv. Da skriver vi kilden som S u pluss S P ganger T P: en fast del, og en del som følger temperaturen i cellen. Leddet med T P flytter vi over til venstre, så a P blir summen av koblingene minus S P.
 > S P må være null eller negativ: et sluk som blir sterkere jo varmere det er. En positiv S P gjør varmt enda varmere – og løsningen kan stikke av.
-> Og randen? Der er avstanden fra noden til kanten bare en *halv* celle. Fluksen inn fra randen er da kappa A ganger temperaturforskjellen, delt på delta x over to. Å dele på en halv er det samme som å gange med to. Så koblingen til randen blir to a. Varmen inn fra randen er da to a ganger randtemperaturen, minus to a ganger T P – akkurat på formen S u pluss S P ganger T P! Så vi klipper koblingen og legger randen inn som en kilde.
+> Og randen? Der er avstanden fra noden til kanten bare en *halv* celle. Fluksen inn fra randen er da kappa A ganger temperaturforskjellen, delt på delta x over to. Å dele på en halv er det samme som å gange med to. Så koblingen til randen blir to a. Ganger vi ut, får vi to a ganger randtemperaturen, minus to a ganger T P – akkurat på formen S u pluss S P ganger T P! Så vi klipper koblingen og legger randen inn som en kilde.
 > Er det i stedet *fluksen* som er kjent, er den en fast kilde: rett inn i S u. En isolert vegg gir ingenting i det hele tatt.
 > Prøv med en stav uten kilder, hundre grader i den ene enden og fem hundre i den andre. Med fem celler får vi hundre og førti, to hundre og tjue og så videre – akkurat en rett linje. Det er den eksakte løsningen: Uten kilder er den ekte temperaturen en rett linje, og det var akkurat det vi antok mellom nodene.
 
