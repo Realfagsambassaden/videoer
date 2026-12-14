@@ -52,8 +52,9 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 ### 3. Hvordan kommer vi i gang? (1:50–2:35)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> For å starte hele prosedyren trenger vi altså to tidssteg. Hvordan løser vi det dersom det eneste vi kjenner er initialbetingelser: altså fart og posisjon ved t=0?
-> Jo, da kjenner vi altså u(x,0) og det neste tidssteget finner vi med Taylorpolynomet – de tre første leddene: posisjonen nå, pluss farten ganger delta t, pluss en halv ganger akselerasjonen ganger delta t i andre. Det er samme formel som for en ball i fritt fall: Over ett lite tidssteg endrer akselerasjonen seg nesten ikke. Farten er startfarten, g, fra initialbetingelsen – slipper vi strengen fra ro, som her, er den null. Og akselerasjonen? Den gir bølgeligningen selv: c i andre ganger krumningen.
+> For å starte hele prosedyren trenger vi altså å kjene de to første tidsstegene. Men... som regel kjenner vi bare initialbetingelser, typ fart og posisjon ved t=0. Hvordan løser vi det?
+
+> Vel, første tidssteg er greit; der kjenner vi utslaget. Utslaget ved neste tidssteg finner vi med Taylorpolynomet – de tre første leddene inneholder initialutslaget, initialfarten og akselerasjonen. Ved å sette inn fra bølgelikningen får vi da elegant utslaget i neste tidssteg, og voilla så er vi i gang.
 
 **[Du: ved «slipper den»: plukk og slipp strikken. Ved «fritt fall»: slipp noe lite (en penn) fra hånda. Ved «akselerasjonen»: pek på den grønne boksen.]**
 *På skjermen:*
@@ -76,7 +77,7 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 ### 5. Avslutning (3:40–3:55)
 *Kartet:* lyser på «endelige differanser (hele grenen)».
 
-> Så: Akselerasjon er krumning. Fortsett med samme fart, pluss en dytt. Et steg som i fritt fall for å komme i gang. Og r høyst én. Prøv deg på noen oppgaver!
+> Og nå må ikke du bli så inspirert at du hopper bukk over oppgaveregningen, sant?! 
 
 **[Du: fire fingre; pek ned mot oppgavene.]**
 *På skjermen:* Fire små tegninger spretter fram etter tur (pop): den bøyde strengen med piler, prikken med «samme fart + dytt», den fallende ballen og frosken med «r ≤ 1».
