@@ -1,6 +1,6 @@
 # Manus: Transportligningen og divergensteoremet
 
-**Tema: Partielle differensialligninger · undertema: Bevaringslover og transportligningen · ca. 4.5 min ferdig film (ca. 392 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Bevaringslover og transportligningen · ca. 4.5 min ferdig film (ca. 406 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.2 og §3.4: «Utledning av transportligningen», «Én ligning – mange fysiske lover», «Integralformen»)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -65,10 +65,10 @@ Tre idéer: (1) bevaringsloven for en fast boks: endring + ut ved konveksjon = i
 ### 4. Avslutning (3:50–4:10)
 *Kartet:* lyser på «endelig volum».
 
-> Så: ved hjelp av divergensteoremet kan vi løse en veldig generell PDE nummerisk, ved å dele opp i endelige volum, og krever at en bevaringslov er oppfylt for hvert volum. Det kalles for Endelig-volum-metoden. 
+> Så: Ved hjelp av divergensteoremet kan vi løse en hel familie av PDE-er numerisk – alle som kommer fra en bevaringslov. Vi deler opp i endelige volum, og krever at bevaringsloven er oppfylt for hvert volum. Det kalles endelig volum-metoden. 
 
-**[Du: tre fingre; pek ned mot oppgavene til slutt.]**
-*På skjermen:* Tre små tegninger spretter fram etter tur (pop): boksen med piler, småboksene med kansellerte piler, cellene med flukspiler.
+**[Du: ved «dele opp»: hakk med hånda; ved «hvert volum»: pek på cellene på tavla.]**
+*På skjermen:* Tre små tegninger spretter fram når de nevnes (pop): småboksene med kansellerte piler («divergensteoremet»), tabellen i miniatyr («en hel familie»), cellene med flukspiler og en hake i hver («bevaring i hvert volum»). Lapp: «endelig volum-metoden» (oransje).
 
 ---
 
