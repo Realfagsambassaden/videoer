@@ -42,7 +42,7 @@ Tre idéer (bygger på film 10, transportligningen): (1) fra integralformen til 
 
 > Noen kilder avhenger av temperaturen selv. Da skriver vi kilden som S u pluss S P ganger T P: en fast del, og en del som følger temperaturen i cellen. Leddet med T P flytter vi over til venstre, så a P blir summen av koblingene minus S P.
 > S P må være null eller negativ: et sluk som blir sterkere jo varmere det er. En positiv S P gjør varmt enda varmere – og løsningen kan stikke av.
-> Og randen? Der er avstanden fra noden til kanten bare en *halv* celle. Fluksen inn fra randen er da kappa A ganger temperaturforskjellen, delt på delta x over to. Å dele på en halv er det samme som å gange med to. Så koblingen til randen blir to a. Ganger vi ut, får vi to a ganger randtemperaturen, minus to a ganger T P – akkurat på formen S u pluss S P ganger T P! Så vi klipper koblingen og legger randen inn som en kilde.
+> Og randen? Der er avstanden fra noden til kanten bare en *halv* celle. Fluksen inn fra randen er da kappa A ganger temperaturforskjellen, delt på delta x over to. Kobliner til randen blir derfor to a. Ganger vi ut, får vi to a ganger randtemperaturen, minus to a ganger T P – akkurat på formen S u pluss S P ganger T P! Så vi klipper koblingen og legger randen inn som en kilde.
 > Er det i stedet *fluksen* som er kjent, er den en fast kilde: rett inn i S u. En isolert vegg gir ingenting i det hele tatt.
 > Prøv med en stav uten kilder, hundre grader i den ene enden og fem hundre i den andre. Med fem celler får vi hundre og førti, to hundre og tjue og så videre – akkurat en rett linje. Det er den eksakte løsningen: Uten kilder er den ekte temperaturen en rett linje, og det var akkurat det vi antok mellom nodene.
 
