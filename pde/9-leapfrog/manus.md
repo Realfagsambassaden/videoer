@@ -1,6 +1,6 @@
 # Manus: Leapfrog – bølgeligningen steg for steg
 
-**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 489 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Endelige differanser · ca. 4 min ferdig film (ca. 503 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.3.7)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 
@@ -37,14 +37,14 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
 > I stedet må vi bruke sentraldifferansen for den andrederiverte to ganger: i rommet for krumningen, og i tiden for akselerasjonen. Løser vi for den nye verdien, får vi: *dette* , hvor r er gitt ved *dette*. 
-> Stokk om: To ganger nå minus forrige gang er det samme som *nå*, pluss *hvor langt vi flyttet oss sist*. Altså: Fortsett med samme fart – og få en dytt fra krumningen.
+> Se på de to første leddene: to ganger nå, minus forrige gang. Det er det samme som nå, pluss forskjellen mellom nå og forrige gang. Og den forskjellen er hvor langt punktet flyttet seg i forrige steg. Uten det siste leddet flytter punktet seg altså like langt igjen – det fortsetter med samme fart. Det siste leddet er dytten fra krumningen.
 > Den nye verdien står alene, så metoden er eksplisitt. Men legg merke til: For å finne neste bilde av strengen trenger vi *to* bilder – slik den ser ut nå, og slik den så ut ett steg tidligere. Forskjellen mellom dem er farten. Steget går fra forrige bilde til neste – over nivået i midten, og med støtte i det. Akkurat som når barn leker bukken: Du hopper over den i midten, med hendene på ryggen hans. Derfor heter metoden leapfrog.
 
 **[Du: ved «samme fart»: før hånda jevnt fremover; ved «dytt»: et lite puff med den andre hånda. Ved «leker bukken»: et lite hopp (eller en hånd som hopper over den andre).]**
 *På skjermen:*
 1. Den grønne boksen for u_xx står vannrett langs strengen. En lik boks dreies opp og legger seg loddrett, langs tidsaksen: «(U_i^{n+1} − 2U_i^n + U_i^{n−1})/Δt²» (vannrett brøkstrek).
 2. De to smelter sammen til grønn boks: «U_i^{n+1} = 2U_i^n − U_i^{n−1} + r²(U_{i+1}^n − 2U_i^n + U_{i−1}^n)», og «r = cΔt/Δx».
-3. Ved «stokk om»: «2U_i^n − U_i^{n−1}» deles opp med popp til «U_i^n + (U_i^n − U_i^{n−1})». Over leddene: «nå» (kritt), «flyttet sist = fart · Δt» (turkis), «dytt fra krumningen» (oransje) over r²-leddet.
+3. Ved «de to første leddene»: «2U_i^n − U_i^{n−1}» deles opp med popp til «U_i^n + (U_i^n − U_i^{n−1})». Over leddene: «nå» (kritt), «flyttet sist = fart · Δt» (turkis), «dytt fra krumningen» (oransje) over r²-leddet.
 4. Ett punkt på strengen, sett fra siden: en prikk ved nivå n − 1 og n, en stiplet pil som forlenger bevegelsen («samme fart»), og en oransje pil som bøyer den av («dytt») til nivå n + 1.
 5. Ved «eksplisitt»: U_i^{n+1} står alene til venstre, alt til høyre lyser som kjent – lappen «eksplisitt» (samme som for varmeligningen).
 6. Et rom–tid-rutenett: fem prikker (tre i rad n, én i rad n − 1) sender piler opp til det nye punktet i rad n + 1. En liten tegnet frosk hopper fra rad n − 1 over rad n til rad n + 1 og setter «hendene» ned på punktet i rad n midt i hoppet (lyd: «boing»). Rad n lyser kort som «støtte». Lapp: «leapfrog = bukken».
