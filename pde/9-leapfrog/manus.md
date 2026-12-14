@@ -51,7 +51,7 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
 > Men for å starte trenger vi to tidsnivåer, og vi kjenner bare formen strengen har når vi slipper den.
-> Det neste nivået finner vi akkurat som for en ball i fritt fall: posisjonen nå, pluss farten ganger delta t, pluss en halv ganger akselerasjonen ganger delta t i andre. Farten er null når vi slipper. Og akselerasjonen? Den gir bølgeligningen selv: c i andre ganger krumningen.
+> Det neste nivået finner vi med Taylorpolynomet – de tre første leddene: posisjonen nå, pluss farten ganger delta t, pluss en halv ganger akselerasjonen ganger delta t i andre. Det er samme formel som for en ball i fritt fall: Over ett lite tidssteg endrer akselerasjonen seg nesten ikke. Farten er null når vi slipper. Og akselerasjonen? Den gir bølgeligningen selv: c i andre ganger krumningen.
 
 **[Du: ved «slipper den»: plukk og slipp strikken. Ved «fritt fall»: slipp noe lite (en penn) fra hånda. Ved «akselerasjonen»: pek på den grønne boksen.]**
 *På skjermen:*
