@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!-- Tavla til «Endelig volum – stasjonær varme» (PDE film 11). Bygges til anim.html med klipp/bygg.py (setter inn KART og TEMPO).
+     Alle tider er KILDETIDER i opptaket «11_take1.mov» (s); M(T) gir tid i tavlevideoen. Kald start bruker tv direkte. -->
+<html lang="no"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:AD;src:url(../../_verktoy/ArchitectsDaughter-Norsk.ttf)}
+@font-face{font-family:Mont;font-weight:900;src:url(../../_verktoy/Montserrat-Black.ttf)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0d1110}
+#bg{position:absolute;inset:0;background:url(../../_verktoy/tavle-bakgrunn.webp) center/cover;opacity:.09}
+#logo{position:absolute;right:30px;bottom:26px;height:135px}
+#fh{display:none;position:absolute;left:760px;top:930px;height:70px;opacity:0}
+canvas{position:absolute;left:0;top:0}
+#sone{position:absolute;left:1300px;top:420px;width:620px;height:660px;border:4px dashed #f19c2c;box-sizing:border-box;display:none}
+</style></head><body>
+<div id="bg"></div>
+<canvas id="c" width="1920" height="1080"></canvas>
+<img id="logo" src="../../_verktoy/ben/ben-neon-skarp.svg">
+<img id="fh" src="../../_verktoy/fh-logo-linje.png">
+<div id="sone"></div>
+<div style="position:absolute;left:-999px;font-family:AD">Aa λξη</div><div style="position:absolute;left:-999px;font:900 20px Mont">Aa</div>
+<script>
+const KART=/*KART*/[], TEMPO=/*TEMPO*/1;
+const LENGDE=/*LENGDE*/300;
+// kildetid → videotid
+function M(T){for(const pass of [0,1])for(const [a,b,c,d,s] of KART){if(s==='K'||(pass===0)===(s==='X'))continue;if(T>=c&&T<=d)return (a+(T-c)*(b-a)/(d-c))/TEMPO}
+ let best=null;for(const [a,b,c,d,s] of KART){if(s==='B')continue;if(c>T&&(!best||c<best[2]))best=[a,b,c]}return best?best[0]/TEMPO:LENGDE;}
+window.S=[['hele',LENGDE]];
+const C=document.getElementById('c'),g=C.getContext('2d');
+const KRITT='#ecefe6',GRONN='#6ef04a',ORANSJE='#f19c2c',GUL='#eee462',TURKIS='#56d7b8',ROD='#e0573d',GRA='#b3bdb6',LILLA='#b48cff';
+const F='AD';
+let T=0; // kildetid nå
+const kl=x=>Math.max(0,Math.min(1,x)), ease=x=>{x=kl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+// p(t0,d): fremdrift fra kildetid t0 over d sekunder (i videotid)
+const p=(t0,d=0.6)=>kl((M(T)-M(t0))/d*1);
+const pv=(t0,d)=>kl((tv-M(t0))/d);
+let tv=0; // videotid nå
+// synlighet: inn ved t0, ut ved t1 (kildetider)
+const UT=0.45; // innhold blir stående UT s etter t1 mens det glir/tones ut
+// 1 s-pausene foran hvert nytt steg (kilde: start, slutt). Der dekker overgang.py hele bildet; det som hører til forrige steg,
+// skal være borte bak overgangen (ellers står f.eks. NUMERIKK igjen når papiret er krøllet vekk).
+const PAUSER=/*PAUSER*/[];
+function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
+function fersk(t0){FASTE.add(t0);return t0}  // grunnfigur som blir stående gjennom overgangene (tegnes ikke på nytt)
+const FASTE=new Set();  // grunnfigurer som blir stående gjennom overganger (ikke vaskes ut og tegnes på nytt – læreren 3. desember 2026)
+function vis(t0,t1,fast=false){if(fast)FASTE.add(t0);const a=kl((tv-M(t0)+0.0)/0.35);const b=t1==null?1:kl((M(t1)+UT-tv)/UT);
+ if(t1!=null){const p=iPause();if(p&&M(t0)<M(p[0])&&M(t1)<=M(p[1])+0.6)return 0}
+ // alt som er tegnet før en overgang, er borte etter den (lærerens regel 2. desember 2026)
+ if(!FASTE.has(t0)){let sist=null;for(const [pa,pb] of PAUSER)if(tv>=M(pa)-0.02&&(sist===null||M(pa)>M(sist)))sist=pa;if(sist!==null&&M(t0)<M(sist)-0.01)return 0}
+ return Math.min(a,b);}
+const SVAMP=new Image();SVAMP.src='../../_verktoy/svamp.png';
+const DASH=new Image();DASH.src='../../_verktoy/dashman/dashman-overrasket.png';
+function pop(t0){const x=(tv-M(t0))/0.35;if(x<0)return 0;if(x>1)return 1;return 1+0.25*Math.sin(Math.PI*x)*(1-x)+ (x<0.3? -0.3*(1-x/0.3):0);}
+
+// ---- tekst med enkel matte-markup: a_{xx}, a^{2}
+function tokens(s){const out=[];let i=0;while(i<s.length){const ch=s[i];if((ch==='_'||ch==='^')&&i+1<s.length){let j=i+1,inner;if(s[j]==='{'){const k=s.indexOf('}',j);inner=s.slice(j+1,k);i=k+1}else{inner=s[j];i=j+1}out.push([ch==='_'?'sub':'sup',inner])}else{let j=i;while(j<s.length&&s[j]!=='_'&&s[j]!=='^')j++;out.push(['n',s.slice(i,j)]);i=j}}return out}
+function maal(s,sz){let w=0;for(const [k,v] of tokens(s)){g.font=`${k==='n'?sz:sz*0.62}px ${F}`;w+=g.measureText(v).width}return w}
+// skriv tekst; skriv = fremdrift 0..1 (skrives fram fra venstre)
+function tx(s,x,y,sz,col,alpha=1,skriv=1,align='left'){if(alpha<=0||skriv<=0)return 0;const w=maal(s,sz);if(align==='center')x-=w/2;if(align==='right')x-=w;
+ g.save();g.globalAlpha*=alpha;if(skriv<1){g.beginPath();g.rect(x-10,y-sz*1.3,(w+20)*skriv,sz*2.2);g.clip()}
+ g.fillStyle=col;g.textBaseline='alphabetic';let cx=x;for(const [k,v] of tokens(s)){const f=k==='n'?sz:sz*0.62;g.font=`${f}px ${F}`;const dy=k==='sub'?sz*0.28:k==='sup'?-sz*0.42:0;g.fillText(v,cx,y+dy);cx+=g.measureText(v).width}
+ g.restore();return w}
+// tekst som skrives fram når den sies
+function txt(s,x,y,sz,col,t0,t1,dur=0.9,align='left'){const a=vis(t0,t1);if(a<=0)return;tx(s,x,y,sz,col,a,pv(t0,dur),align)}
+// ligning satt sammen av deler: [[tekst,farge,alpha]], returnerer x-posisjoner
+function likn(deler,x,y,sz,alpha=1,skriv=1){let cx=x;const pos=[];const tot=deler.reduce((s,d)=>s+maal(d[0],sz),0);let brukt=0;
+ for(const d of deler){const w=maal(d[0],sz);const lok=kl((skriv*tot-brukt)/w);pos.push([cx,w]);tx(d[0],cx,y,sz,d[1],alpha*(d[2]??1),lok);cx+=w;brukt+=w}return pos}
+// lapp: liten merkelapp med strek under
+function lapp(s,x,y,col,t0,t1,sz=34){const a=vis(t0,t1);if(a<=0)return;tx(s,x,y,Math.max(sz,36),col,a,pv(t0,0.7))}
+function boks(x,y,w,h,col,alpha,glod=true){if(alpha<=0)return;g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=4;if(glod){g.shadowColor=col;g.shadowBlur=18}rr(x,y,w,h,16);g.stroke();g.restore()}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function strek(x1,y1,x2,y2,col,lw,fr=1,alpha=1){if(fr<=0||alpha<=0)return;g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=lw;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+(x2-x1)*fr,y1+(y2-y1)*fr);g.stroke();g.restore()}
+function pil(x1,y1,x2,y2,col,lw,fr=1,alpha=1,hode=18){if(fr<=0||alpha<=0)return;const ex=x1+(x2-x1)*fr,ey=y1+(y2-y1)*fr;strek(x1,y1,ex,ey,col,lw,1,alpha);const a=Math.atan2(ey-y1,ex-x1);g.save();g.globalAlpha=alpha;g.fillStyle=col;g.beginPath();g.moveTo(ex+Math.cos(a)*4,ey+Math.sin(a)*4);g.lineTo(ex-hode*Math.cos(a-0.45),ey-hode*Math.sin(a-0.45));g.lineTo(ex-hode*Math.cos(a+0.45),ey-hode*Math.sin(a+0.45));g.closePath();g.fill();g.restore()}
+function stempel(s,x,y,col,t0,t1,sz=34){const a=vis(t0,t1);if(a<=0)return;const sc=pop(t0);g.save();g.translate(x,y);g.rotate(-0.06);g.scale(sc,sc);g.globalAlpha=a;g.font=`${sz}px Mont`;g.font=`900 ${sz}px Mont`;const w=g.measureText(s).width;rr(-w/2-18,-sz*0.95,w+36,sz*1.45,10);g.fillStyle='rgba(13,17,16,0.92)';g.fill();g.strokeStyle=col;g.lineWidth=4;g.shadowColor=col;g.shadowBlur=12;g.stroke();g.shadowBlur=0;g.fillStyle=col;g.textAlign='center';g.fillText(s,0,sz*0.18);g.restore()}
+function matrise(rader,x,y,sz,col,alpha,cw=110,rh=null){if(alpha<=0)return;rh=rh||sz*1.25;const n=rader.length,m=rader[0].length;const W=cw*m,H=rh*n;g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=3.5;g.lineCap='round';
+ g.beginPath();g.moveTo(x+14,y-sz);g.lineTo(x,y-sz);g.lineTo(x,y-sz+H+10);g.lineTo(x+14,y-sz+H+10);g.stroke();g.beginPath();g.moveTo(x+W+16,y-sz);g.lineTo(x+W+30,y-sz);g.lineTo(x+W+30,y-sz+H+10);g.lineTo(x+W+16,y-sz+H+10);g.stroke();g.restore();
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++){const c=rader[i][j];if(c==null)continue;const [s,cc,aa]=Array.isArray(c)?c:[c,col,1];tx(s,x+15+cw*j+cw/2,y+i*rh+rh*0.12,sz,cc,alpha*(aa??1),1,'center')}}
+
+// ---- kartet øverst til venstre
+function kart(lys,alpha){if(alpha<=0)return;const noder=[['PDE',60],['type',190],['betingelser',330],['numerikk',530],['tid',700]];g.save();g.globalAlpha=alpha*0.9;
+ for(let i=0;i<noder.length;i++){const [s,x]=noder[i];const on=s===lys;g.font=`28px ${F}`;const w=g.measureText(s).width;g.globalAlpha=alpha*(on?1:0.38);g.strokeStyle=on?ORANSJE:GRA;g.lineWidth=on?3:2;if(on){g.shadowColor=ORANSJE;g.shadowBlur=12}rr(x,34,w+24,44,10);g.stroke();g.shadowBlur=0;g.fillStyle=on?ORANSJE:KRITT;g.fillText(s,x+12,65);
+  if(i<noder.length-1){g.globalAlpha=alpha*0.38;pil(x+w+30,56,noder[i+1][1]-6,56,GRA,2,1,1,9)}}g.restore()}
+function varmefarge(v){v=kl(v);const r=Math.round(40+215*v),gg=Math.round(90+60*Math.sin(Math.PI*v)),b=Math.round(230-200*v);return `rgb(${r},${gg},${b})`}
+function klokke(x,y,r,a,vinkel){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=KRITT;g.lineWidth=4;g.beginPath();g.arc(x,y,r,0,7);g.stroke();
+ for(let k=0;k<12;k++){const v=k*Math.PI/6;strek(x+Math.cos(v)*r*0.82,y+Math.sin(v)*r*0.82,x+Math.cos(v)*r*0.95,y+Math.sin(v)*r*0.95,KRITT,2,1,a)}
+ strek(x,y,x+Math.sin(vinkel)*r*0.75,y-Math.cos(vinkel)*r*0.75,ORANSJE,4,1,a);g.restore()}
+function akser(x0,y0,W,H,xn,yn,a,col=KRITT){pil(x0,y0,x0+W,y0,col,3,1,a,12);pil(x0,y0,x0,y0-H,col,3,1,a,12);tx(xn,x0+W-10,y0+40,32,col,a);tx(yn,x0-36,y0-H+20,32,col,a)}
+function hake(x,y,a,col=GRONN){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x+12,y+14);g.lineTo(x+36,y-18);g.stroke();g.restore()}
+function kryss(x,y,a){if(a<=0)return;strek(x,y-16,x+30,y+14,ROD,6,1,a);strek(x+30,y-16,x,y+14,ROD,6,1,a)}
+function klokke2(x,y,r,col,a,vinkel=0){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.arc(x,y,r,0,7);g.stroke();for(let k=0;k<12;k++){const v=k*Math.PI/6;strek(x+Math.cos(v)*r*0.8,y+Math.sin(v)*r*0.8,x+Math.cos(v)*r*0.92,y+Math.sin(v)*r*0.92,col,2,1,a)}g.lineCap='round';g.lineWidth=5;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.sin(vinkel)*r*0.7,y-Math.cos(vinkel)*r*0.7);g.stroke();g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-r*0.45);g.stroke();g.restore()}
+function stjerner(x,y,r,t,a,n=8){if(a<=0)return;g.save();g.globalAlpha=a;for(let k=0;k<n;k++){const v=k*2*Math.PI/n+t*0.8;const R=r*(1+0.08*Math.sin(t*5+k));const X=x+Math.cos(v)*R,Y=y+Math.sin(v)*R*0.55;g.save();g.translate(X,Y);g.rotate(t*2+k);g.fillStyle=k%2?GUL:ORANSJE;g.shadowColor=GUL;g.shadowBlur=14;g.beginPath();for(let j=0;j<10;j++){const rr2=j%2?7:18;const w=j*Math.PI/5;g.lineTo(Math.cos(w)*rr2,Math.sin(w)*rr2)}g.closePath();g.fill();g.restore()}g.restore()}
+// brøk med vannrett brøkstrek: teller/nevner er lister av [tekst,farge]; (x,y) = midten av brøkstreken
+function brok(T,N,x,y,sz,a=1,fr=1,strekcol=KRITT){if(a<=0||fr<=0)return;const wt=T.reduce((s,d)=>s+maal(d[0],sz),0),wn=N.reduce((s,d)=>s+maal(d[0],sz),0);const w=Math.max(wt,wn)+24;
+ likn(T,x-wt/2,y-sz*0.32,sz,a,fr);strek(x-w/2,y,x-w/2+w,y,strekcol,Math.max(3,sz/16),fr,a);likn(N,x-wn/2,y+sz*0.98,sz,a,fr);return w}
+function prikk(x,y,col,a,r=13){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=16;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore()}
+// sirkelpil som går rundt
+function sirkelpil(x,y,r,v,col,a){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.rotate(v);g.strokeStyle=col;g.lineWidth=7;g.lineCap='round';g.shadowColor=col;g.shadowBlur=14;g.beginPath();g.arc(0,0,r,0,1.6*Math.PI);g.stroke();
+ const e=1.6*Math.PI,ex=r*Math.cos(e),ey=r*Math.sin(e);g.fillStyle=col;g.beginPath();g.moveTo(ex+18,ey+2);g.lineTo(ex-14,ey-12);g.lineTo(ex-10,ey+20);g.closePath();g.fill();g.restore()}
+// snakkeboble
+function boble(x,y,s,col,a,sc=1){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.scale(sc,sc);g.font=`34px ${F}`;const w=g.measureText(s).width+30;g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#0d1110';rr(-w/2,-56,w,48,16);g.fill();g.stroke();
+ g.beginPath();g.moveTo(-8,-8);g.lineTo(0,10);g.lineTo(10,-8);g.fill();g.stroke();g.restore();tx(s,x,y-21,34,col,a,1,'center')}
+
+function rute(x,y,w,h,col,a){if(a<=0)return;g.save();g.globalAlpha=a*0.9;g.strokeStyle=col;g.lineWidth=3;rr(x,y,w,h,18);g.stroke();g.restore()}
+function bakke(x,y,w,h,col,a){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=5;g.beginPath();for(let k=0;k<=40;k++){const s=k/40;const X=x-w/2+s*w,Y=y-h*Math.exp(-Math.pow((s-0.5)/0.16,2));k?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();g.restore()}
+
+function qpil(x0,y0,cx,cy,x1,y1,col,fr,a,w=4){if(a<=0||fr<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.shadowColor=col;g.shadowBlur=8;g.beginPath();g.moveTo(x0,y0);const N=40;let px=x0,py=y0,qx=x0,qy=y0;for(let i=1;i<=N*fr;i++){const t=i/N;qx=px;qy=py;px=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1;py=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1;g.lineTo(px,py)}g.stroke();if(fr>=1){const an=Math.atan2(py-qy,px-qx);g.fillStyle=col;g.beginPath();g.moveTo(px+3*Math.cos(an),py+3*Math.sin(an));g.lineTo(px-18*Math.cos(an-0.45),py-18*Math.sin(an-0.45));g.lineTo(px-18*Math.cos(an+0.45),py-18*Math.sin(an+0.45));g.closePath();g.fill()}g.restore()}
+
+// ================= FILM 11: ENDELIG VOLUM – STASJONÆR VARME =================
+const BLA='#4f9fd8';
+const Q={"k_stav": 74.7, "k_fem": 78.1, "k_eksakt": 82.6, "d1": 96.1, "transport": 97.7, "stav": 103.9, "isolert": 104.8, "strøm": 115.5, "tidsledd": 117.7, "igjen": 172.2, "vegger": 174.4, "produksjon": 177.3, "null": 183.6, "p2": 191.32, "p3": 479.32, "p4": 633.88, "p5": 796.2, "p6": 868.2, "celler": 193.8, "node": 198.1, "P": 199.9, "W": 206.7, "E": 209.0, "w": 216.2, "e": 218.7, "fluks": 302.7, "kappa": 303.4, "areal": 304.8, "stigning": 305.9, "kobling": 336.3, "kappa2": 350.3, "slipper": 368.4, "balanse": 383.9, "fra øst": 385.6, "Su": 387.5, "null2": 392.6, "ordner": 434.2, "ap": 437.4, "system": 442.2, "samme": 455.9, "eksakt": 460.6, "kilder": 481.5, "avhengig": 484.0, "S": 489.9, "Su3": 492.0, "SP": 494.0, "TP": 495.8, "fast": 519.3, "følger": 522.3, "leddet": 534.3, "flytt": 535.6, "ap3": 546.2, "minus": 549.5, "sp0": 608.0, "sluk": 610.8, "varmere": 614.6, "positiv": 619.4, "d4": 635.0, "rand": 640.5, "halv": 662.8, "halvcelle": 673.4, "fluks4": 688.6, "kappa4": 689.9, "delt": 694.1, "totall": 696.3, "2a": 705.9, "gangeut": 707.5, "su4": 717.8, "sp4": 718.8, "klipp": 726.7, "kilde4": 729.7, "kjentfluks": 741.0, "isolert4": 752.7, "eks": 798.5, "100": 799.7, "500": 801.9, "fem": 805.7, "tridiag": 816.6, "løsning": 829.2, "rett": 831.3, "eksakt5": 833.7, "ekte": 847.6, "antok": 853.4, "o1": 869.6, "o2": 872.3, "o3": 873.0};   // kildetider for stikkord (fra ord.txt)
+const q=(k,d=0)=>(Q[k]??99999)+d;
+function MK(T){let best=null;for(const [a,b,c,d,s] of KART){if(s!=='K')continue;if(T>=c-0.05&&T<=d+0.05)return (a+(T-c)*(b-a)/(d-c))/TEMPO;if(c>T&&(best===null||c<best[0]))best=[c,a]}return best?best[1]/TEMPO:0}
+const pk=(t0,d=0.5)=>kl((tv-MK(t0))/d);
+function formel(deler,x,y,sz,a,fr=1,align='center'){const w=deler.reduce((s,d)=>s+maal(d[0],sz),0);if(align==='center')x-=w/2;return likn(deler,x,y,sz,a,fr)}
+function txS(s,x,y,sz,col,a=1,align='left'){if(a<=0)return 0;g.save();g.globalAlpha*=a;g.font=`600 ${sz}px "DejaVu Sans", Arial, sans-serif`;g.fillStyle=col;g.textAlign=align;g.fillText(s,x,y);const w=g.measureText(s).width;g.restore();return w}
+function stjerne(x,y,r,col,a){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=18;g.beginPath();for(let j=0;j<10;j++){const rr2=j%2?r*0.42:r;const w=-Math.PI/2+j*Math.PI/5;g.lineTo(x+Math.cos(w)*rr2,y+Math.sin(w)*rr2)}g.closePath();g.fill();g.restore()}
+// stav: x,y øvre venstre hjørne, n celler à c px, høyde h; del = hvor mange snitt som er tegnet (0..n-1); farger = liste eller null
+function stav(x,y,n,c,h,a,del=n-1,farger=null,isol=1){if(a<=0)return;g.save();g.globalAlpha=a;
+ if(farger){for(let i=0;i<n;i++){if(farger[i]==null)continue;g.fillStyle=farger[i];g.globalAlpha=a*0.55;g.fillRect(x+i*c,y,c,h)}g.globalAlpha=a}
+ g.strokeStyle=BLA;g.lineWidth=4;g.strokeRect(x,y,n*c,h);
+ if(isol>0){g.globalAlpha=a*0.5*isol;g.strokeStyle=GRA;g.lineWidth=2;for(let X=x;X<x+n*c;X+=22){g.beginPath();g.moveTo(X,y-4);g.lineTo(X+14,y-18);g.moveTo(X,y+h+18);g.lineTo(X+14,y+h+4);g.stroke()}g.globalAlpha=a}
+ g.lineWidth=2.5;g.setLineDash([9,8]);g.strokeStyle=BLA;for(let k=1;k<n;k++){const f=kl(del-(k-1));if(f<=0)continue;g.beginPath();g.moveTo(x+k*c,y);g.lineTo(x+k*c,y+h*f);g.stroke()}g.setLineDash([]);g.restore()}
+function noder(x,y,n,c,h,a,col=KRITT){for(let i=0;i<n;i++)prikk(x+(i+0.5)*c,y+h/2,col,a,9)}
+function termometer(x,y,a,niva=0.6,col=ROD){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=KRITT;g.lineWidth=3;rr(x-10,y-70,20,80,10);g.stroke();g.beginPath();g.arc(x,y+18,16,0,7);g.stroke();g.fillStyle=col;g.beginPath();g.arc(x,y+18,10,0,7);g.fill();g.fillRect(x-4,y+10-60*niva,8,60*niva);g.restore()}
+function saks(x,y,s,a,lukk){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.scale(s,s);g.strokeStyle=KRITT;g.lineWidth=4;const v=0.45*(1-lukk);
+ for(const sg of [1,-1]){g.save();g.rotate(sg*v);g.beginPath();g.moveTo(0,0);g.lineTo(70,0);g.stroke();g.beginPath();g.ellipse(-22,sg*14,16,11,0,0,7);g.stroke();g.restore()}g.restore()}
+function fjaer(x1,x2,y,col,a,n=7){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.moveTo(x1,y);const L=x2-x1;for(let k=1;k<2*n;k++)g.lineTo(x1+L*k/(2*n),y+(k%2?-12:12));g.lineTo(x2,y);g.stroke();g.restore()}
+function krull(x1,x2,y,col,a){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.moveTo(x1,y);g.quadraticCurveTo(x1,y+14,x1+12,y+14);g.lineTo((x1+x2)/2-12,y+14);g.quadraticCurveTo((x1+x2)/2,y+14,(x1+x2)/2,y+28);g.quadraticCurveTo((x1+x2)/2,y+14,(x1+x2)/2+12,y+14);g.lineTo(x2-12,y+14);g.quadraticCurveTo(x2,y+14,x2,y);g.stroke();g.restore()}
+
+function kaldstart(){ // tv 0–KS: en stav, fem celler, tall med ?, rett linje, «eksakt?!»
+ const KSv=KART.filter(qq=>qq[4]==='K').reduce((m,qq)=>Math.max(m,qq[1]),0)/TEMPO;if(tv>=KSv)return;const a=kl(tv/0.3);
+ {const k=kl((tv-0.2)/0.3),s=1+0.25*Math.sin(Math.PI*k);g.save();g.translate(640,190);g.scale(s,s);tx('Endelig volum',0,0,84,ORANSJE,a*k,1,'center');g.restore()}
+ const sa=pk(q('k_stav'),0.5);const X=140,Y=420,c=180,h=90;
+ const fl=pk(q('k_fem'),1.2)*4;const T=[140,220,300,380,460];
+ const tall=pk(q('k_fem',1.4),0.8);
+ stav(X,Y,5,c,h,a*sa,fl,tall>0?T.map(v=>varmefarge((v-100)/400)):null);
+ if(sa>0){g.save();g.globalAlpha=a*sa;const gr=g.createLinearGradient(X,0,X+5*c,0);gr.addColorStop(0,BLA);gr.addColorStop(1,ROD);g.fillStyle=gr;g.fillRect(X-30,Y,22,h);g.fillRect(X+5*c+8,Y,22,h);g.restore()}
+ T.forEach((v,i)=>{const al=a*kl((tv-MK(q('k_fem',1.4))-i*0.25)/0.3);tx(String(v),X+(i+0.5)*c,Y+h/2+14,40,KRITT,al,1,'center');tx('?',X+(i+0.5)*c,Y-40,44,GUL,al*(1-pk(q('k_eksakt'),0.4)),1,'center')});
+ const li=pk(q('k_eksakt'),0.6);if(li>0){strek(X+0.5*c,Y+250,X+0.5*c+4*c*li,Y+250-4*45*li,GRONN,5,1,a);T.forEach((v,i)=>prikk(X+(i+0.5)*c,Y+250-i*45,KRITT,a*li,9));
+  const s=pop(0)*0+1;tx('eksakt?!',640,Y+330,60,GUL,a*pk(q('k_eksakt',0.3),0.3),1,'center')}}
+
+function del1(){ // transportligningen → staven: ingen strømning, stasjonær; 1D-balansen
+ if(tv<M(q('d1'))-0.1||tv>M(q('p2'))+UT)return;
+ tx('Endelig volum: stasjonær varme',640,160,60,ORANSJE,vis(q('d1'),q('p2')),pv(q('d1'),0.9),'center');
+ const fa=vis(q('transport'),q('p2'));
+ const D=[['∂/∂t ∭ρφ dV',KRITT],[' + ',KRITT],['∯ ρφu·n̂ dS',TURKIS],[' = ',KRITT],['∯ Γ∇φ·n̂ dS',ROD],[' + ',KRITT],['∭ S_{φ} dV',GUL]];
+ const pos=formel(D,640,290,40,fa,pv(q('transport'),1.2));
+ const s1=pv(q('strøm'),0.5),s2=pv(q('tidsledd'),0.5);
+ if(fa>0){const [x2,w2]=pos[2],[x0,w0]=pos[0];strek(x2-4,278,x2+w2+4,278,ROD,5,s1,fa);tx('u = 0',x2+w2/2,232,34,ROD,fa*s1,1,'center');
+  strek(x0-4,278,x0+w0+4,278,ROD,5,s2,fa);tx('stasjonær',x0+w0/2,232,34,ROD,fa*s2,1,'center')}
+ txS('φ = T,  Γ = κ',640,360,30,GRA,vis(q('igjen'),q('p2'))*1,'center');
+ // staven, isolert langs sidene
+ const sa=vis(q('stav'),q('p2'));stav(160,440,5,180,80,sa,4,null,pv(q('isolert'),0.5));
+ if(pv(q('isolert'),0.5)>0)tx('isolert',1010,550,30,GRA,sa*pv(q('isolert'),0.5),1,'right');
+ // cella i midten: varme inn gjennom begge veggene + kilde
+ const ci=vis(q('vegger'),q('p2'));if(ci>0){g.save();g.globalAlpha=ci*0.22;g.fillStyle=GRONN;g.fillRect(520,440,180,80);g.restore();
+  pil(440,480,512,480,ROD,5,pv(q('vegger'),0.4),ci,14);pil(780,480,708,480,ROD,5,pv(q('vegger'),0.4),ci,14);tx('w',520,428,30,KRITT,ci,1,'center');tx('e',700,428,30,KRITT,ci,1,'center')}
+ stjerne(610,480,20,GUL,vis(q('produksjon'),q('p2')));
+ // 1D-balansen
+ const ba=vis(q('vegger'),q('p2'));
+ const E=[['κA (dT/dx)_{e}',ROD],[' − κA (dT/dx)_{w}',ROD],[' + S·ΔV',GUL],[' = 0',KRITT,pv(q('null'),0.4)]];
+ const p2=formel(E,610,700,44,ba,pv(q('vegger'),1.6));
+ if(ba>0){[[0,'inn gjennom e',ROD,q('vegger')],[1,'inn gjennom w',ROD,q('vegger',0.6)],[2,'kilde',GUL,q('produksjon')]].forEach(([i,s,col,t])=>{const [x,w]=p2[i];tx(s,x+w/2+(i==1?14:0),640,28,col,ba*pv(t,0.4),1,'center')})}
+}
+
+function del2(){ // celler, noder, flukser → a; én ligning per celle; bevaring eksakt
+ if(tv<M(q('p2'))-0.1||tv>M(q('p3'))+UT)return;
+ const X=160,Y=200,c=180,h=80;const sa=vis(q('celler'),q('p3'));
+ stav(X,Y,5,c,h,sa,pv(q('celler'),1.2)*4);
+ noder(X,Y,5,c,h,vis(q('node'),q('p3')));
+ const pa=vis(q('P'),q('p3'));if(pa>0){g.save();g.globalAlpha=pa*0.22;g.fillStyle=GRONN;g.fillRect(X+2*c,Y,c,h);g.restore();tx('P',X+2.5*c,Y+h+50,38,GRONN,pa,1,'center')}
+ tx('W',X+1.5*c,Y+h+50,38,KRITT,vis(q('W'),q('p3')),1,'center');tx('E',X+3.5*c,Y+h+50,38,KRITT,vis(q('E'),q('p3')),1,'center');
+ const wa=vis(q('w'),q('p3')),ea=vis(q('e'),q('p3'));
+ if(wa>0){strek(X+2*c,Y-14,X+2*c,Y+h+14,GUL,4,1,wa);tx('w',X+2*c,Y-24,30,GUL,wa,1,'center')}
+ if(ea>0){strek(X+3*c,Y-14,X+3*c,Y+h+14,GUL,4,1,ea);tx('e',X+3*c,Y-24,30,GUL,ea,1,'center')}
+ // graf: rett linje mellom T_P og T_E
+ const gr=vis(q('fluks'),q('balanse'));if(gr>0){const x0=170,y0=720;akser(x0,y0,440,280,'x','T',gr);
+  const xp=x0+100,xe=x0+320,yp=y0-90,ye=y0-210;strek(xp,y0,xp,yp,GRA,2,1,gr*0.6);strek(xe,y0,xe,ye,GRA,2,1,gr*0.6);
+  strek(xp,yp,xe,ye,GRONN,5,pv(q('fluks'),0.6),gr);prikk(xp,yp,KRITT,gr,9);prikk(xe,ye,KRITT,gr,9);tx('T_{P}',xp-14,yp-18,32,KRITT,gr,1,'right');tx('T_{E}',xe+10,ye-14,32,KRITT,gr,1);
+  strek(xp,y0+24,xe,y0+24,KRITT,2,1,gr);tx('δx',(xp+xe)/2,y0+60,32,KRITT,gr,1,'center');tx('P',xp,y0+30,26,GRA,gr,1,'center');tx('E',xe,y0+30,26,GRA,gr,1,'center')}
+ // fluks = κ·A·(T_E − T_P)/δx
+ const fa=vis(q('fluks'),q('balanse'));if(fa>0){likn([['fluks = ',KRITT],['κ',ORANSJE,pv(q('kappa'),0.3)],[' · ',KRITT,pv(q('areal'),0.3)],['A',ORANSJE,pv(q('areal'),0.3)],[' · ',KRITT,pv(q('stigning'),0.3)]],660,560,44,fa,1);
+  brok([['T_{E} − T_{P}',KRITT]],[['δx',ORANSJE]],1000,545,40,fa,pv(q('stigning'),0.8))}
+ // a = κA/δx
+ const ka=vis(q('kobling'),q('balanse'));if(ka>0){const s=pv(q('kobling',0.3),0.5);brok([['κA',ORANSJE]],[['δx',ORANSJE]],760,690,44,ka);boks(700,630,120,110,GRONN,ka*pv(q('kobling'),0.4));
+  pil(840,680,930,680,GRONN,4,s,ka,14);tx('a',990,700,64,GRONN,ka*s,1,'center');txS('κ = varmeledningsevne',920,800,26,GRA,vis(q('kappa2'),q('balanse')),'center')}
+ // a: hvor lett varmen slipper over – pulser over veggene
+ const sl=vis(q('slipper'),q('balanse'));if(sl>0){for(let k=1;k<5;k++){const f=((tv*0.8+k*0.3)%1);pil(X+k*c-30+f*20,Y+h/2,X+k*c+10+f*20,Y+h/2,ROD,4,1,sl*(1-f)*0.9,12)}}
+ // balansen for celle P
+ const ba=vis(q('balanse'),q('p3'));if(ba>0){
+  pil(X+1.5*c+20,Y+h/2,X+2*c+40,Y+h/2,ROD,5,pv(q('balanse'),0.4),ba,14);pil(X+3.5*c-20,Y+h/2,X+3*c-40,Y+h/2,ROD,5,pv(q('fra øst'),0.4),ba,14);stjerne(X+2.5*c,Y+h/2,18,GUL,vis(q('Su'),q('p3')));
+  const B=[['a_{W}(T_{W} − T_{P})',ROD,pv(q('balanse'),0.5)],[' + a_{E}(T_{E} − T_{P})',ROD,pv(q('fra øst'),0.5)],[' + S^{u}',GUL,pv(q('Su'),0.4)],[' = 0',KRITT,pv(q('null2'),0.4)]];
+  const pb=formel(B,640,450,42,ba*(1-0.55*pv(q('ordner'),0.5)),1);
+  [[0,'inn fra vest',q('balanse')],[1,'inn fra øst',q('fra øst')],[2,'kilde',q('Su')]].forEach(([i,s,t])=>{const [x,w]=pb[i];tx(s,x+w/2,390,28,i==2?GUL:ROD,ba*pv(t,0.4)*(1-0.55*pv(q('ordner'),0.5)),1,'center')})}
+ const oa=vis(q('ordner'),q('p3'));if(oa>0){const s=pop(q('ordner'));g.save();g.translate(620,620);g.scale(s,s);
+  formel([['a_{P}T_{P}',GRONN],[' = ',KRITT],['a_{W}T_{W}',ROD],[' + ',KRITT],['a_{E}T_{E}',ROD],[' + ',KRITT],['S^{u}',GUL]],0,0,52,oa,1);boks(-330,-60,660,90,GRONN,oa);g.restore();
+  txS('',0,0,1,KRITT,0);tx('a_{P} = a_{W} + a_{E}',620,720,40,GRONN,vis(q('ap'),q('p3')),pv(q('ap'),0.6),'center')}
+ // én ligning per celle → et ligningssystem
+ const ls=vis(q('system'),q('eksakt'));for(let i=0;i<5;i++){const al=ls*kl((tv-M(q('system'))-i*0.15)/0.3);if(al<=0)continue;g.save();g.globalAlpha=al;g.strokeStyle=GRONN;g.lineWidth=3;for(let r=0;r<3;r++){g.beginPath();g.moveTo(X+i*c+40,Y-100+r*14);g.lineTo(X+i*c+c-40,Y-100+r*14);g.stroke()}g.restore()}
+ // naboene bruker samme fluks → bevaring eksakt
+ const ek=vis(q('samme'),q('p3'));if(ek>0){for(let k=1;k<5;k++){const f=((tv*0.9+k*0.25)%1);const y=Y+h/2;pil(X+k*c-36,y,X+k*c+36,y,ROD,6,1,ek,16);prikk(X+k*c-36+72*f,y,GUL,ek*(1-Math.abs(f-0.5)*2),6)}}
+ stempel('bevaring: eksakt ✓',640,860,GRONN,q('eksakt'),q('p3'),44)}
+
+function del3(){ // kilder som følger temperaturen: S_P; S_P ≤ 0
+ if(tv<M(q('p3'))-0.1||tv>M(q('p4'))+UT)return;
+ const s1=vis(q('kilder'),q('sp0'));stjerne(240,300,34,GUL,s1);termometer(320,310,vis(q('avhengig'),q('sp0')),0.4+0.3*Math.sin(tv*2));
+ const fa=vis(q('S'),q('sp0'));if(fa>0){const D=[['S',GUL],[' = ',KRITT],['S^{u}',GUL,pv(q('Su3'),0.4)],[' + ',KRITT,pv(q('SP'),0.4)],['S_{P}',ORANSJE,pv(q('SP'),0.4)],[' T_{P}',ORANSJE,pv(q('TP'),0.4)]];
+  const p=formel(D,700,320,56,fa,1);const [x2,w2]=p[2],[x4,w4]=p[4],[x5,w5]=p[5];tx('fast',x2+w2/2,390,32,GUL,fa*pv(q('fast'),0.4),1,'center');tx('følger T_{P}',x4+(w4+w5)/2,390,32,ORANSJE,fa*pv(q('følger'),0.4),1,'center')}
+ // flytt S_P T_P over til venstre
+ const la=vis(q('leddet'),q('sp0'));if(la>0){const f=ease(pv(q('flytt'),1.6));
+  const L1=[['a_{W}T_{W} + a_{E}T_{E} + S^{u}',KRITT]];
+  tx('(a_{W} + a_{E}',150,560,44,KRITT,la);const wl=maal('(a_{W} + a_{E}',44);tx(' − S_{P}',150+wl,560,44,ORANSJE,la*f);const wm=maal(' − S_{P}',44);tx(')',150+wl+wm*f,560,44,KRITT,la);
+  const xr=150+wl+wm*f+maal(')',44);tx(' T_{P} = a_{W}T_{W} + a_{E}T_{E} + S^{u}',xr,560,44,KRITT,la);const xe=xr+maal(' T_{P} = a_{W}T_{W} + a_{E}T_{E} + S^{u}',44);
+  // det vandrende leddet
+  const x0=xe+10,x1=150+wl;const xx=x0+(x1-x0)*f,yy=560-120*Math.sin(Math.PI*f);if(f<1)tx((f<0.5?' + ':' − ')+'S_{P}T_{P}',xx,yy,44,ORANSJE,la)}
+ const ap=vis(q('ap3'),q('sp0'));if(ap>0){const s=pop(q('ap3'));g.save();g.translate(560,720);g.scale(s,s);likn([['a_{P} = a_{W} + a_{E} ',GRONN],['− S_{P}',ORANSJE]],-230,0,52,ap,1);boks(-260,-62,520,92,GRONN,ap);g.restore();
+  if(pv(q('minus'),0.3)>0){g.save();g.globalAlpha=ap*(0.5+0.5*Math.sin(tv*8));g.strokeStyle=ORANSJE;g.lineWidth=3;g.beginPath();g.ellipse(700,705,60,40,0,0,7);g.stroke();g.restore()}}
+ // S_P ≤ 0: et sluk
+ const sp=vis(q('sp0'),q('p4'));if(sp>0){const s=pop(q('sp0'));g.save();g.translate(300,330);g.scale(s,s);tx('S_{P} ≤ 0',0,0,72,GUL,sp,1,'center');g.restore()}
+ const sk=vis(q('sluk'),q('p4'));if(sk>0){const varm=0.3+0.7*pv(q('varmere'),1.5);termometer(170,620,sk,varm);g.save();g.globalAlpha=sk;g.strokeStyle=BLA;g.lineWidth=4;g.beginPath();g.ellipse(340,640,80,26,0,0,7);g.stroke();g.restore();
+  for(let k=0;k<3;k++){const f=((tv*0.9+k*0.33)%1);pil(340,520+f*60,340,560+f*70,BLA,3+5*varm,1,sk*(1-f),14)}tx('sluk',340,720,36,BLA,sk,1,'center')}
+ // graf: positiv S_P stikker av
+ const ga=vis(q('positiv'),q('p4'));if(ga>0){const x0=620,y0=820,W=480,H=380;akser(x0,y0,W,H,'iterasjon','T',ga);
+  const f=pv(q('positiv'),2.5);g.save();g.globalAlpha=ga;g.lineWidth=5;g.strokeStyle=ROD;g.beginPath();for(let k=0;k<=60*f;k++){const s=k/60;const y=y0-60-40*(Math.exp(4.2*s)-1)/(Math.exp(4.2)-1)*8;if(y<y0-H)break;k?g.lineTo(x0+s*W,y):g.moveTo(x0,y)}g.stroke();
+  g.strokeStyle=GRONN;g.beginPath();for(let k=0;k<=60*f;k++){const s=k/60;const y=y0-60-130*(1-Math.exp(-5*s));k?g.lineTo(x0+s*W,y):g.moveTo(x0,y)}g.stroke();g.restore();
+  tx('S_{P} > 0',x0+200,y0-H+30,36,ROD,ga*kl(f*2-0.6),1);tx('S_{P} ≤ 0',x0+W-140,y0-120,36,GRONN,ga*kl(f*2-0.6),1)}
+}
+
+function del4(){ // randen: δx/2 → 2a → S^u og S_P; klipp koblingen; kjent fluks; isolert
+ if(tv<M(q('p4'))-0.1||tv>M(q('p5'))+UT)return;
+ const X=160,Y=200,c=180,h=80;const sa=vis(q('d4'),q('p5'));
+ stav(X,Y,5,c,h,sa,4);noder(X,Y,5,c,h,sa);
+ if(sa>0){const ra=pv(q('rand'),0.5);strek(X,Y-20,X,Y+h+20,BLA,10,1,sa*ra);tx('T_{A}',X-20,Y+h/2+14,40,BLA,sa*ra,1,'right')}
+ // δx/2
+ const ha=vis(q('halv'),q('p5'));if(ha>0){krull(X,X+c/2,Y+h+12,KRITT,ha);tx('δx/2',X+c/4,Y+h+80,34,KRITT,ha,1,'center');
+  const hc=pv(q('halvcelle'),0.4);g.save();g.globalAlpha=ha*hc*0.3;g.fillStyle=GUL;g.fillRect(X,Y,c/2,h);g.restore()}
+ // koblingen fra veggen til noden (fjær) – klippes
+ const kl1=vis(q('fluks4'),q('p5'));const ku=pv(q('klipp'),0.4);
+ if(kl1>0){if(ku<1)fjaer(X+4,X+c/2-10,Y+h/2,ROD,kl1);else{fjaer(X+4,X+c/4-8,Y+h/2-6,ROD,kl1*0.6);fjaer(X+c/4+8,X+c/2-10,Y+h/2+6,ROD,kl1*0.6)}
+  tx('2a',X+c/4,Y-26,34,GRONN,kl1*pv(q('2a'),0.4),1,'center')}
+ const sv=vis(q('klipp'),q('p5'));if(sv>0){const lk=kl((tv-M(q('klipp'))-0.2)/0.25);saks(X+c/4-40,Y+h/2,0.9,sv*(1-pv(q('klipp',1.2),0.5)),lk)}
+ stjerne(X+c/2+40,Y+h/2-20,18,GUL,vis(q('kilde4'),q('p5')));
+ // formelen
+ const fa=vis(q('fluks4'),q('p5'));if(fa>0){likn([['fluks inn = ',KRITT],['κA',ORANSJE,pv(q('kappa4'),0.4)],[' · ',KRITT]],150,480,42,fa,1);
+  brok([['T_{A} − T_{P}',KRITT]],[['δx/2',ORANSJE]],620,465,40,fa,pv(q('delt'),0.6))}
+ const f2=vis(q('totall'),q('p5'));if(f2>0){tx('= 2 ·',260,600,42,KRITT,f2);brok([['κA',ORANSJE]],[['δx',ORANSJE]],440,585,38,f2);tx('· (T_{A} − T_{P})',500,600,42,KRITT,f2);
+  const s=pop(q('totall'));g.save();g.translate(312,590);g.scale(s,s);g.globalAlpha=f2*(1-pv(q('totall',1),0.5))*0.9;g.strokeStyle=GUL;g.lineWidth=3;g.beginPath();g.ellipse(0,0,28,34,0,0,7);g.stroke();g.restore()}
+ const f3=vis(q('2a'),q('p5'));if(f3>0){likn([['= ',KRITT],['2a',GRONN],[' (T_{A} − T_{P})',KRITT]],260,710,46,f3,pv(q('2a'),0.6))}
+ const f4=vis(q('gangeut'),q('p5'));if(f4>0){const p=likn([['= ',KRITT],['2a·T_{A}',GUL],['  −  ',KRITT],['2a·T_{P}',ORANSJE]],260,820,46,f4,pv(q('gangeut'),0.8));
+  const [x1,w1]=p[1],[x3,w3]=p[3];krull(x1,x1+w1,840,GUL,f4*pv(q('su4'),0.4));tx('S^{u}',x1+w1/2,910,38,GUL,f4*pv(q('su4'),0.4),1,'center');
+  krull(x3-28,x3+w3,840,ORANSJE,f4*pv(q('sp4'),0.4));tx('S_{P} T_{P}',x3+w3/2-14,910,38,ORANSJE,f4*pv(q('sp4'),0.4),1,'center');tx('S_{P} = −2a',x3+w3+40,904,30,ORANSJE,f4*pv(q('sp4',0.6),0.4))}
+ // høyre: andre randtyper
+ const kf=vis(q('kjentfluks'),q('p5'));if(kf>0){pil(1180,200,1260,200,GUL,5,1,kf,16);tx('kjent fluks  →  S^{u}',1280,214,38,GUL,kf,pv(q('kjentfluks'),0.8))}
+ const iv=vis(q('isolert4'),q('p5'));if(iv>0){g.save();g.globalAlpha=iv;g.strokeStyle=GRA;g.lineWidth=3;for(let k=0;k<5;k++){g.beginPath();g.moveTo(1214,270+k*14);g.lineTo(1232,256+k*14);g.stroke()}strek(1222,262,1222,336,GRA,5,1,iv);g.restore();tx('isolert  →  0',1280,314,38,GRA,iv,pv(q('isolert4'),0.6))}
+}
+
+function del5(){ // eksempel: 100 °C og 500 °C, fem celler → A·T = b → rett linje
+ if(tv<M(q('p5'))-0.1||tv>M(q('p6'))+UT)return;
+ const X=260,Y=190,c=150,h=80;const sa=vis(q('eks'),q('p6'));
+ const Tl=[140,220,300,380,460];const lo=vis(q('løsning'),q('p6'));
+ const farg=lo>0?Tl.map((v,i)=>kl((tv-M(q('løsning'))-i*0.3)/0.4)>0?varmefarge((v-100)/400):null):null;
+ stav(X,Y,5,c,h,sa,4,farg);noder(X,Y,5,c,h,sa*(1-lo));
+ tx('100 °C',X-30,Y+h/2+12,38,BLA,vis(q('100'),q('p6')),1,'right');tx('500 °C',X+5*c+30,Y+h/2+12,38,ROD,vis(q('500'),q('p6')),1,'left');
+ if(vis(q('100'),q('p6'))>0)strek(X,Y-14,X,Y+h+14,BLA,9,1,vis(q('100'),q('p6')));if(vis(q('500'),q('p6'))>0)strek(X+5*c,Y-14,X+5*c,Y+h+14,ROD,9,1,vis(q('500'),q('p6')));
+ txS('κA/δx = 100',X+5*c+30,Y+h+50,26,GRA,vis(q('500'),q('p6')));
+ Tl.forEach((v,i)=>{const al=lo*kl((tv-M(q('løsning'))-i*0.3)/0.4);tx(String(v),X+(i+0.5)*c,Y+h/2+14,36,KRITT,al,1,'center')});
+ // matrisa bygges rad for rad
+ const ma=vis(q('fem'),q('p6'));if(ma>0){const diag=[300,200,200,200,300];const b=['20 000','0','0','0','100 000'];
+  const R=[];for(let i=0;i<5;i++){const ri=kl((tv-M(q('fem'))-0.4-i*0.45)/0.3);const row=[];for(let j=0;j<5;j++){let s='0',col=GRA,aa=0.45;if(i===j){s=String(diag[i]);col=GRONN;aa=1}else if(Math.abs(i-j)===1){s='−100';col=ROD;aa=1}row.push([s,col,aa*ri])}R.push(row);
+   if(ri>0&&ri<1){g.save();g.globalAlpha=ma*(1-ri)*0.4;g.fillStyle=GRONN;g.fillRect(X+i*c,Y,c,h);g.restore()}}
+  // båndet
+  const bd=vis(q('tridiag'),q('p6'));if(bd>0){g.save();g.globalAlpha=ma*bd*0.18;g.fillStyle=GRONN;g.beginPath();const x0=120+15,y0=420,cw=100,rh=58;g.moveTo(x0,y0);g.lineTo(x0+2*cw,y0);g.lineTo(x0+5*cw,y0+3*rh);g.lineTo(x0+5*cw,y0+5*rh);g.lineTo(x0+3*cw,y0+5*rh);g.lineTo(x0,y0+2*rh);g.closePath();g.fill();g.restore();tx('tridiagonal',385,780,36,GRONN,ma*bd,pv(q('tridiag'),0.6),'center')}
+  matrise(R,120,460,32,KRITT,ma,100,58);
+  const vs=kl((tv-M(q('fem'))-2.7)/0.4);tx('·',680,590,50,KRITT,ma*vs,1,'center');
+  matrise(Tl.map((v,i)=>{const al=kl((tv-M(q('løsning'))-i*0.3)/0.4);return [[al>0?String(v):'T_{'+(i+1)+'}',al>0?GUL:KRITT,1]]}),700,460,32,KRITT,ma*vs,90,58);
+  tx('=',860,590,50,KRITT,ma*vs,1,'center');
+  matrise(b.map((s,i)=>[[s,s==='0'?GRA:GUL,kl((tv-M(q('fem'))-0.4-i*0.45)/0.3)]]),880,460,32,KRITT,ma*vs,170,58)}
+ // rett linje i en liten graf (øverst til høyre)
+ const ra=vis(q('rett'),q('p6'));if(ra>0){const x0=1260,y0=400,W=560,H=240;akser(x0,y0,W,H,'x','T',ra);
+  const xs=i=>x0+20+W*0.86*(i+0.5)/5,ys=v=>y0-10-(v-100)/400*(H-40);
+  strek(x0+20,ys(100),x0+20+W*0.86,ys(500),GRONN,5,pv(q('rett'),0.7),ra);Tl.forEach((v,i)=>prikk(xs(i),ys(v),KRITT,ra,8));
+  const ex=vis(q('ekte'),q('p6'));if(ex>0){g.save();g.globalAlpha=ex*0.9;g.setLineDash([10,10]);g.strokeStyle=GUL;g.lineWidth=3;g.beginPath();g.moveTo(x0+20,ys(100)-6);g.lineTo(x0+20+W*0.86,ys(500)-6);g.stroke();g.restore();tx('ekte',x0+W-60,ys(470)-30,30,GUL,ex,1)}
+  const an=vis(q('antok'),q('p6'));if(an>0){for(let i=0;i<4;i++){strek(xs(i),ys(Tl[i]),xs(i+1),ys(Tl[i+1]),GRONN,10,1,an*(0.5+0.5*Math.sin(tv*6-i)))}}}
+ stempel('= eksakt ✓',980,860,GRONN,q('eksakt5'),q('p6'),44)}
+
+function del6(){ // avslutning
+ if(tv<M(q('p6'))-0.1)return;const a=vis(q('o1'),null);
+ const s=pop(q('o1'));g.save();g.translate(640,380);g.scale(s,s);tx('a_{P}T_{P} = Σ a_{nb}T_{nb} + S^{u}',0,0,56,GRONN,a,1,'center');tx('a_{P} = Σ a_{nb} − S_{P}',0,90,48,GRONN,a,1,'center');boks(-460,-80,920,210,GRONN,a);g.restore();
+ const r=vis(q('o2'),null);if(r>0){stav(180,690,3,110,60,r,2);strek(180,676,180,764,BLA,9,1,r);fjaer(184,224,720,ROD,r*0.6);fjaer(240,280,728,ROD,r*0.6);
+  tx('randen',345,820,36,BLA,r,1,'center')}
+ const k=vis(q('o3'),null);if(k>0){stjerne(860,720,30,GUL,k);termometer(920,730,k,0.6);tx('kilder',880,820,36,GUL,k,1,'center')}}
+
+window.render=function(n,t){tv=t;g.clearRect(0,0,1920,1080);document.getElementById('fh').style.opacity=0;
+ kaldstart();del1();del2();del3();del4();del5();del6();
+ kart('numerikk',tv>M(q('d1'))?1:0)};
+</script></body></html>
