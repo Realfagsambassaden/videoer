@@ -1,42 +1,41 @@
 # Manus: Endelig volum – den stasjonære varmeligningen
 
-**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 4–4.5 min ferdig film (ca. 513 ord tale)**
+**Tema: Partielle differensialligninger · undertema: Bevaringslover og endelig volum-metoden i 1D · ca. 4–4.5 min ferdig film (ca. 480 ord tale)**
 **Brukes på:** (ingen side ennå – kompendiet IMAx3012 §3.5)
 **Format:** du på video foran grønnskjerm nede til høyre, tavla bak. Les sitatblokkene (nesten ordrett er greit); **[Du: …]** er ting du gjør, *På skjermen* er for meg.
 **Grunnlag:** foilene F23–F24.
 
 **Grafisk språk:** se `pde/LESMEG.md` (kartet, faste farger, formler som bygges). Gangen er alltid fra det generelle til det konkrete.
 
-Tre idéer (bygger på transportligningen, film 10): (1) stasjonær varme i en stav – endringen er null, (2) endelig volum skriver den opp for hver celle (koblinger a og kilde S^u), og bevaring blir eksakt, (3) kilder som følger temperaturen (S_P) og randen går inn i den samme ligningen.
+Tre idéer (bygger på film 10, transportligningen): (1) fra integralformen til staven – ingen strømning, stasjonær, (2) endelig volum skriver den opp for hver celle (koblinger a og kilde S^u), og bevaring blir eksakt, (3) kilder som følger temperaturen (S_P) og randen går inn i den samme ligningen.
 
 ---
 
 ### 0. Kald start (ca. 6 s)
 *Kartet:* lyser på «endelig volum».
 
-> Det som går ut av én celle, må gå inn i den neste. Det høres opplagt ut – men det er hele hemmeligheten bak metoden som de nummeriske beregningsprogram for strømning bygger på.
+> Nå skal vi faktisk regne med endelig volum: temperaturen i en stav, med bare fem celler – og svaret blir helt eksakt!
 
-**[Du: hold opp to knyttnever ved siden av hverandre som to celler; «vift» noe fra den ene over i den andre ved «går inn i den neste». Lur mine ved «hele hemmeligheten».]**
-*På skjermen:* En rad med fem celler. Røde varmepiler hopper fra celle til celle (pop-pop-pop). «ut av én = inn i neste» spretter inn.
+**[Du: hold en penn vannrett foran deg som staven; del den i fem med pekefingeren ved «fem celler». Lur mine ved «helt eksakt».]**
+*På skjermen:* En stav, blå i venstre ende og rød i høyre, deles i fem celler (svisj × 4). Tallene 140, 220, 300, 380, 460 dukker opp med «?» over – så en rett linje gjennom dem og «eksakt?!».
 
-### 1. Den stasjonære varmeligningen (0:00–0:30)
+### 1. Fra transportligningen til staven (0:00–0:35)
 *Kartet:* lyser på «endelig volum → 1D».
 
-> Vi tar det enkleste eksempelet på transportligningen: varme i en stav som er isolert langs sidene, uten strømning. For hver bit av staven sier bevaringsloven: Endring er lik inn minus ut, pluss produksjon.
+> Vi starter med transportligningen, integrert over én celle. Vi ser på varme i en stav som er isolert langs sidene. Det er ingen strømning, og temperaturen har satt seg, så tidsleddet er null. Da står det igjen: Varme inn gjennom veggene, pluss det kilden lager i cellen, er null.
 
-**[Du: vis «en bit» mellom tommel og pekefinger; pek inn fra én side og ut på den andre; knipse-gest for «produksjon».]**
-*På skjermen:* Tittel «Endelig volum: stasjonær varme» (oransje). Transportligningen i grått; «u = 0», «φ = T» setter seg inn, og den blir «ρc T_t = (κT_x)_x + S». En grå celle i en stav med en rød pil inn fra venstre «inn», en rød pil ut til høyre «ut», en gul stjerne inni «kilde S». Grønn boks: «endring = inn − ut + produksjon».
+**[Du: pek på formelen på tavla; ved «ingen strømning» og «tidsleddet er null»: stryk ut med en finger i lufta.]**
+*På skjermen:* Tittel «Endelig volum: stasjonær varme» (oransje). Den grønne boksen fra film 10 (integralformen) i grått. «u = 0» stryker ut konveksjonsleddet, «stasjonær» stryker ut tidsleddet (rød strek, lyd: «skrap»). «φ = T, Γ = κ». I 1D blir flateintegralet to vegger: «κA (dT/dx)_e − κA (dT/dx)_w + S·ΔV = 0», over leddene: «inn gjennom e», «inn gjennom w», «kilde». En grå celle med røde piler gjennom begge veggene og en gul stjerne.
 
 ### 2. Bevaring i hver celle (0:55–2:05)
 *Kartet:* lyser på «bevaring i cellen».
 
-> Vi ser på en stav der temperaturen har satt seg. Da er endringen null: Det som strømmer inn, må strømme ut.
 > Vi deler staven i celler. Midt i hver celle er det vi kaller en node. Det er punktene hvor vi vil finne temperaturen. Se på én celle, P. Nabocellene i vest og øst kaller vi W og E, og veggene mellom dem w og e. Fluksen gjennom en vegg tilnærmer vi med en rett linje mellom nodene. Varmen går fra varmt til kaldt, så fluksen er temperaturforskjellen ganger en kobling, a: hvor lett varmen slipper over til naboen.
 > Varme inn fra vest, pluss varme inn fra øst, pluss det kilden lager i cellen – S u – blir null. Ordner vi det, får vi én ligning per celle: a P T P er lik a W T W pluss a E T E pluss S u. Her er a P summen av koblingene.
-> Og det fine: Fluksen gjennom en flate regnes ut med samme formel fra begge sider. Det som går ut av én celle, går nøyaktig inn i neste. Bevaringen er eksakt – uansett hvor grovt gitteret er.
+> Og naboene bruker samme fluks gjennom veggen de deler, så bevaringen er eksakt – uansett hvor grovt gitteret er.
 
 **[Du: pek på cellene på tavla; vis en pil fra varmt til kaldt med hånda. Ved «samme formel fra begge sider»: før hånda over en tenkt flate og tilbake. Armene opp ved «eksakt».]**
-*På skjermen:* Ved «satt seg»: «endring = 0» (gult), så «inn = ut + … »-vekten balanserer. Staven deles i fem celler (svisj for hvert snitt), prikker midt i cellene, stiplede flater. Én celle lyser: nodene W, P, E (prikker) og veggene w, e (stiplet, merket). En graf med en rett linje mellom T_P og T_E og stigningen «(T_E − T_P)/δx». Formelen bygges med «popp»: «κA(T_E − T_P)/δx − κA(T_P − T_W)/δx + S·ΔV = 0» (over de tre leddene: «inn», «ut», «produksjon») → grønn boks «a_P T_P = a_W T_W + a_E T_E + S^u» med «a = κA/δx», «S^u = S·ΔV» og lappen «a = kobling = κA/δx: hvor lett varmen slipper over»; «a_P = a_W + a_E» og «S^u = det kilden lager» (gul stjerne). Så de fem cellene igjen med like store røde piler over hver flate, som hopper videre: «bevaring: eksakt ✓».
+*På skjermen:* Staven deles i fem celler (svisj for hvert snitt), prikker midt i cellene, stiplede flater. Én celle lyser: nodene W, P, E (prikker) og veggene w, e (stiplet, merket). En graf med en rett linje mellom T_P og T_E og stigningen «(T_E − T_P)/δx». Formelen bygges med «popp»: de deriverte i formelen fra del 1 byttes med stigningene (popp): «κA(T_E − T_P)/δx − κA(T_P − T_W)/δx + S·ΔV = 0» → grønn boks «a_P T_P = a_W T_W + a_E T_E + S^u» med «a = κA/δx», «S^u = S·ΔV» og lappen «a = kobling = κA/δx: hvor lett varmen slipper over»; «a_P = a_W + a_E» og «S^u = det kilden lager» (gul stjerne). Så de fem cellene igjen med like store røde piler over hver flate, som hopper videre: «bevaring: eksakt ✓».
 
 ### 3. Randen og kilder (2:05–3:15)
 *Kartet:* lyser på «1D (rand og kilder)».
