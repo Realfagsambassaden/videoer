@@ -1,0 +1,13 @@
+{
+ "tema": "Matematikk · PDE",
+ "tittel": "LEAPFROG",
+ "undertittel": "Hoppe bukk!",
+ "formel": "r = cΔt/Δx ≤ 1",
+ "person": "person.png",
+ "person_hoyde": 680,
+ "tegning": "tegning.png",
+ "tittel_bredde": 620,
+ "person_hoyre": -150,
+ "tegning_bredde": 560,
+ "tegning_hoyde": 420
+}

@@ -1,0 +1,36 @@
+# Klippeliste for «Varmeligningen i tid» fra «8_take1.mov» (kildetider i s, 25 fps). § = nytt steg med overgang. 'K' kald start.
+B=[
+(30.3,38.62,'K','hittil har ingenting endret seg i tid – nå setter vi klokka i gang og ser hva som skjer når vi går litt for fort'),
+(54.0,63.6,'1','§varmeligningen har både rom og tid – trikset er å behandle dem hver for seg'),
+(84.9,101.1,'1','først rommet: diskretiserer staven som før, bytter u_xx med differansen'),
+(130.6,137.2,'1','da har hvert punkt sin egen temperatur som kun avhenger av tida'),
+(149.2,158.9,'1','temperaturen endrer seg avhengig av hvor mye den avviker fra nabopunktene'),
+(177.6,181.62,'1','vi har altså fått en vanlig differensialligning for hvert punkt'),
+(349.3,368.2,'2','§så tida: Eulers metode med små tidssteg; ny = gammel + r · differansen; r = Δt/h²'),
+(443.3,457.4,'2','alt på høyre side kjenner vi; den nye verdien står alene – punkt for punkt – eksplisitt'),
+(564.6,568.45,'3','§men pass på nå: hvis vi stokker om denne formelen litt'),
+(569.75,575.7,'3','så ser vi at den nye temperaturen er et vektet gjennomsnitt («ja, sånn ja» kuttet)'),
+(590.6,604.7,'3','så lenge vektene er positive: ingen lokale topper – alt jevner seg ut'),
+(606.1,617.3,'3','men hvis r > ½: vekta på punktet selv blir negativ – Houston, we got a problem'),
+(627.4,636.2,'3','svingninger: jo varmere nå, desto kaldere neste gang – eksploderer'),
+(647.8,656.7,'3','r = 0.4 glattes pent ut; r = 0.6 sagtenner'),
+(663.1,667.4,'3','etter 40 steg: 2 millioner'),
+(691.5,702.1,'3','i 2D: fire naboer, r < ¼'),
+(715.6,723.4,'4','§men det er mulig å slippe grensen: implisitt'),
+(742.4,746.0,'4','så må du bruke verdiene i neste tidssteg'),
+(769.8,778.3,'4','kostnaden: den nye verdien står ikke alene – tre ukjente i en ligning'),
+(787.4,791.1,'4','punktet selv og de to nye naboene'),
+(827.3,835.1,'4','kun gitt implisitt via et ligningssystem – i hvert eneste steg'),
+(841.4,842.95,'5','§men hvorfor er det stabilt?'),
+(917.9,919.3,'5','jo, ta stokk om den her da'),
+(869.4,877.1,'5','den nye verdien er den gamle pluss r ganger de nye naboene'),
+(886.3,888.85,'5','og alt dette delt på 1 + 2r'),
+(919.45,934.5,'5','så ser du at også her er det et vektet gjennomsnitt – med naboer i nytt tidssteg – kun positive vekter, uansett'),
+(954.6,971.1,'5','eksplisitt ser på naboene slik de var – implisitt tar høyde for hvor de lander – stabilt'),
+(1008.5,1019.25,'5','sagtannformen som eksploderte, krymper nå – om du så har r = 5'),
+(1067.8,1080.1,'6','§oppsummering: eksplisitt billig, små tidssteg; implisitt store tidssteg, stabilt'),
+(1084.9,1086.9,'6','da tror jeg det var på tide med noen oppgaver'),
+]
+PAUSE={}
+START={}
+OVERGANG={349.28:'svamp',564.6:'knurv',715.6:'svamp',841.4:'sveip',1067.8:'svamp'}
