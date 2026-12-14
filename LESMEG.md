@@ -32,6 +32,7 @@ Videoene sorteres etter **tema** (som på nettstedet), ikke etter lærebok, ford
 4. Lagre, skriv en melding i Source Control, **Commit** og **Sync Changes**.
 
 ## Lærerens stil
+- **YouTube-beskrivelser:** aldri < eller > (YouTube avviser vinkelparenteser) – skriv «over»/«under» eller ≤/≥. Gi tittel og beskrivelse i hver sin kodeblokk (kopierbart).
 
 - **Serien heter «Kosmologi med Ben»** (kommer på NRK Skole), ikke «Kosmologi til folket» (8. desember 2026). Gamle promoer med DrNormann og «Kommer på YouTube» klippes om med Ben-logoen.
 - **Luft mellom ting (film 5, 3. desember 2026):** Ingenting skal klemmes opp mot kartet øverst eller mot annet innhold. Titler og sjekklister skal ha minst 40 px luft under kartet (y ≥ 150 for en tittel). Det skal se rolig ut, ikke krampaktig.

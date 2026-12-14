@@ -7,7 +7,7 @@ Hva skjer når klokka går – og hva skjer hvis vi tar for lange tidssteg?
 Varmeligningen u_t = α·u_xx har både rom og tid. Trikset er å ta dem én om gangen: Først diskretiserer vi staven og bytter u_xx med differanser. Da får hvert punkt sin egen vanlige differensialligning i tid. Så marsjerer vi i tid med Eulers metode: den nye temperaturen er den gamle pluss r ganger differansen, der r = αΔt/h².
 
 • Eksplisitt metode: den nye verdien regnes rett ut, punkt for punkt.
-• Stokker vi om, er den nye verdien et vektet gjennomsnitt av punktet og naboene. Så lenge vektene er positive, kan det ikke oppstå nye topper. Men er r > ½, blir vekten på punktet selv negativ: jo varmere nå, jo kaldere neste gang. Med r = 0.6 er tallene oppe i nesten 2 millioner etter 40 steg. I 2D er kravet r ≤ ¼.
+• Stokker vi om, er den nye verdien et vektet gjennomsnitt av punktet og naboene. Så lenge vektene er positive, kan det ikke oppstå nye topper. Men er r over ½, blir vekten på punktet selv negativ: jo varmere nå, jo kaldere neste gang. Med r = 0.6 er tallene oppe i nesten 2 millioner etter 40 steg. I 2D er kravet r ≤ ¼.
 • Implisitt metode: bruker verdiene i neste tidssteg. Det gir et ligningssystem i hvert steg, men den nye verdien er igjen et vektet gjennomsnitt – nå med bare positive vekter, uansett tidssteg. Derfor er den stabil.
 
 Kapitler
@@ -16,7 +16,7 @@ Kapitler
 0:51 Så tiden: Eulers metode
 1:08 Eksplisitt metode
 1:22 Et vektet gjennomsnitt
-1:45 r > ½: svingninger som eksploderer
+1:45 r over ½: svingninger som eksploderer
 2:03 r = 0.4 mot r = 0.6
 2:15 To dimensjoner: r ≤ ¼
 2:25 Implisitt metode
