@@ -6,7 +6,7 @@ B=[
 (79.6,85.1,'1','for eksempel varmeligningen, bølgeligningen og Laplace'),
 (89.3,107.4,'1','typen avgjør betingelsene: elliptisk rand; parabolsk en initial; hyperbolsk to'),
 (112.8,115.4,'1','både posisjon og fart'),
-(136.9,145.3,'2','gjør den til tall: de deriverte blir endelige differanser'),
+(136.5,145.3,'2','så tar vi den og gjør den til tall: de deriverte blir endelige differanser'),
 (181.7,190.7,'2','endelig volum: små celler, bevaringsloven for hver celle'),
 (198.4,204.4,'2','det som går ut av en celle, går inn i neste'),
 (212.5,219.5,'2','to veier – begge gir en ligning per punkt'),

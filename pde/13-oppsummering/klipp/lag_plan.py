@@ -23,7 +23,7 @@ for q,f in zip(k,F):
     if cur and (n.startswith('p_') or (q[4]!='K' and cur.get('k')) or cur.get('o')!=off(q)): cur['maks']=round(cur['til'],2); cur=None
     if cur and (cur['hoyde'],cur['midt'])==(h,m) and abs(cur['til']-start)<1e-6: cur['til']=b; continue
     cur=ny(round(start,2),h,m,off(q)); cur['o']=off(q); cur['til']=b; seg.append(cur)
-    if q[4]=='K': cur['k']=1
+    if q[4]=='K': cur['k']=1; cur.pop('foran',None)   # kald start: læreren foran kartet (læreren 14. desember 2026)
     if n.startswith('p_'): cur['inn']=0.35
 for s in seg: s['til']=round(s['til'],2); s.pop('k',None); s.pop('o',None)
 json.dump(seg,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'plan.json'),'w'),indent=1); print(len(seg),'segmenter')

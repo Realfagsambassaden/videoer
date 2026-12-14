@@ -138,13 +138,13 @@ function kart13(){ // hele kartet; i kald start: alt dempet, blinker opp
  const L=(k)=>1+0.6*blink(q('kartet',k*0.25),0.6);
  if(ks){const k=kl((tv-0.2)/0.3),s=1+0.25*Math.sin(Math.PI*k);const al=KA*k*kl((MK(q('k_sammen'))+1-tv)/0.4);g.save();g.translate(600,660);g.scale(s,s);g.globalAlpha=al*0.92;g.fillStyle='#0d1110';rr(-380,-70,760,100,20);g.fill();g.restore();g.save();g.translate(600,660);g.scale(s,s);tx('PDE-er – hele kartet',0,0,64,ORANSJE,al,1,'center');g.restore()}
  // rad 1: PDE → type → betingelser
- const a1=A(q('pde'));nboks(50,110,250,150,KRITT,a1,L(0));tx('PDE',175,165,48,KRITT,a1,1,'center');tx('u(x, t)',175,225,38,GUL,ks?a1:inn(q('ukjent')),1,'center');
- const a2=A(q('type'));pil(305,185,370,185,GRA,3,1,a2,12);nboks(375,110,470,300,GRONN,a2,L(1));tx('type',610,150,34,GRA,a2,1,'center');
+ const a1=A(q('pde'));nboks(40,105,295,175,KRITT,a1,L(0));tx('PDE',187,152,44,KRITT,a1,1,'center');tx('F(x, t, u, u_{x}, u_{t}, u_{xx}, …) = 0',187,205,24,KRITT,a1,1,'center');tx('ukjent: u(x, t)',187,255,30,GUL,ks?a1:inn(q('ukjent')),1,'center');
+ const a2=A(q('type'));pil(340,185,370,185,GRA,3,1,a2,10);nboks(375,110,470,300,GRONN,a2,L(1));tx('type',610,150,34,GRA,a2,1,'center');
  [['parabolsk','varme',q('parabolsk'),q('varme')],['hyperbolsk','bølge',q('hyperbolsk'),q('bølge')],['elliptisk','Laplace',q('elliptisk'),q('laplace')]].forEach(([s,e,t,te],k)=>{const al=ks?a2:inn(t);const s2=ks?1:pop(t);g.save();g.translate(610,215+k*72);g.scale(s2,s2);tx(s,-40,0,40,GRONN,al,1,'center');g.restore();tx(e,770,215+k*72,30,GRA,ks?a2:inn(te),1,'center')});
  const a3=A(q('betingelser'));pil(850,260,915,260,GRA,3,1,a3,12);nboks(920,110,700,300,ORANSJE,a3,L(2));tx('betingelser',1270,150,34,GRA,a3,1,'center');
  [['elliptisk: ','rand',null,q('ell')],['parabolsk: ','rand + 1 initial',null,q('par')],['hyperbolsk: ','rand + 2 initial','  (u og u_{t})',q('hyp')]].forEach(([s,b,c2,t],k)=>{const al=ks?a3:inn(t);const y=220+k*72;tx(s,960,y,34,GRONN,al,1,'left');const w=maal(s,34);tx(b,960+w,y,34,ORANSJE,al,ks?1:pv(t,0.6),'left');if(c2)tx(c2,960+w+maal(b,34),y,30,TURKIS,ks?a3:inn(q('fart')),1,'left')});
  // rad 2: til tall – to veier
- const a4=A(q('tall'));pil(175,265,175,450,GRA,3,ks?1:pv(q('tall'),0.5),a4,12);tx('til tall',195,380,32,GRA,a4,1,'left');
+ const a4=A(q('tall'));pil(175,285,175,450,GRA,3,ks?1:pv(q('tall'),0.5),a4,12);tx('til tall',195,380,32,GRA,a4,1,'left');
  const a5=A(q('diff'));nboks(50,460,400,140,TURKIS,a5,L(3));tx('endelige differanser',250,505,34,TURKIS,a5,1,'center');
  if(a5>0){for(let k=0;k<3;k++)prikk(170+k*80,560,KRITT,a5,8);strek(170,560,330,550,GUL,3,1,a5)}
  const a6=A(q('volum'));nboks(560,460,420,140,TURKIS,a6,L(4));tx('endelig volum',770,505,34,TURKIS,a6,1,'center');
