@@ -207,9 +207,9 @@ function del3(){ // 414–485: to bilder, farten, hoppe bukk
  const a=vis(418.3,537.4);const U0=lf(1,3),U1=lf(1,4);
  [['n+1',BY.n1],['n',BY.n],['n−1',BY.n0]].forEach(([l,y])=>tx(l,200,y+14,40,KRITT,a,1,'right'));
  bilde(BY.n1,null,a,TURKIS,true);bilde(BY.n,U1,vis(421.2,537.4),KRITT);bilde(BY.n0,U0,vis(421.6,537.4),GRA);
- tx('nå',1070,BY.n+14,36,KRITT,vis(424.4,537.4),pv(424.4,0.4));tx('steget før',1070,BY.n0+14,36,GRA,vis(426.2,537.4),pv(426.2,0.5));
+ tx('nå',200,BY.n+56,32,KRITT,vis(424.4,537.4),pv(424.4,0.4),'right');tx('steget før',200,BY.n0+56,32,GRA,vis(426.2,537.4),pv(426.2,0.5),'right');
  // farten: små piler fra n−1 til n
- const fa=vis(445.6,537.4);if(fa>0){for(let i=2;i<NS-1;i+=3){const X=250+i*800/(NS-1),y0=BY.n0-U0[i]*90,y1=BY.n-U1[i]*90;pil(X,y0-8,X,y1+8,TURKIS,3,pv(445.6,0.6),fa*0.8,10)}tx('fart',1070,(BY.n+BY.n0)/2+14,36,TURKIS,fa,pv(445.6,0.5))}
+ const fa=vis(445.6,537.4);if(fa>0){for(let i=2;i<NS-1;i+=3){const X=250+i*800/(NS-1),y0=BY.n0-U0[i]*90,y1=BY.n-U1[i]*90;pil(X,y0-8,X,y1+8,TURKIS,3,pv(445.6,0.6),fa*0.8,10)}tx('fart',200,(BY.n+BY.n0)/2+40,32,TURKIS,fa,pv(445.6,0.5),'right')}
  // steget: bue fra n−1 til n+1 over n, med «hendene» på n
  const bu=vis(463.3,537.4);if(bu>0){qpil(150,BY.n0,40,BY.n,150,BY.n1,GUL,pv(463.3,1.2),bu,5);prikk(100,BY.n,GUL,vis(465.7,537.4)*(0.6+0.4*Math.sin(tv*6)),12)}
  // frosken hopper bukk: fra n−1 over n til n+1, hendene ned på n midt i hoppet
