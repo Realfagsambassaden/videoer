@@ -8,7 +8,7 @@
 
 **Rekvisitt:** en strikk eller et hoppetau (gitarstreng), og en penn å slippe.
 
-Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akselerasjonen er krumningen – og leapfrog er «fortsett med samme fart, pluss en dytt fra krumningen», (2) oppstart: det andre tidsnivået finnes med posisjon + fart·Δt + ½·akselerasjon·Δt², som for en ball i fritt fall, (3) stabilitet: r = cΔt/Δx ≤ 1 – bølgen må ikke rekke lenger enn én rute per steg, ellers ser ikke metoden det den trenger.
+Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akselerasjonen er krumningen – og leapfrog er «fortsett med samme fart, pluss en dytt fra krumningen», (2) oppstart: det andre tidsnivået finnes med Taylorpolynomet: startutslag + startfart·Δt + ½·akselerasjon·Δt², der akselerasjonen kommer fra bølgeligningen, (3) stabilitet: r = cΔt/Δx ≤ 1 – bølgen må ikke rekke lenger enn én rute per steg, ellers ser ikke metoden det den trenger.
 
 ---
 
