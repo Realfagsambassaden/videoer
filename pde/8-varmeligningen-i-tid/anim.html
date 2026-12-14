@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<!-- Tavla til «Varmeligningen i tid» (PDE film 8). Bygges til anim.html med klipp/bygg.py (setter inn KART og TEMPO).
+     Alle tider er KILDETIDER i opptaket «8_take1.mov» (s); M(T) gir tid i tavlevideoen. Kald start bruker tv direkte. -->
+<html lang="no"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:AD;src:url(../../_verktoy/ArchitectsDaughter-Norsk.ttf)}
+@font-face{font-family:Mont;font-weight:900;src:url(../../_verktoy/Montserrat-Black.ttf)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0d1110}
+#bg{position:absolute;inset:0;background:url(../../_verktoy/tavle-bakgrunn.webp) center/cover;opacity:.09}
+#logo{position:absolute;right:30px;bottom:26px;height:135px}
+#fh{display:none;position:absolute;left:760px;top:930px;height:70px;opacity:0}
+canvas{position:absolute;left:0;top:0}
+#sone{position:absolute;left:1300px;top:420px;width:620px;height:660px;border:4px dashed #f19c2c;box-sizing:border-box;display:none}
+</style></head><body>
+<div id="bg"></div>
+<canvas id="c" width="1920" height="1080"></canvas>
+<img id="logo" src="../../_verktoy/ben/ben-neon-skarp.svg">
+<img id="fh" src="../../_verktoy/fh-logo-linje.png">
+<div id="sone"></div>
+<div style="position:absolute;left:-999px;font-family:AD">Aa λξη</div><div style="position:absolute;left:-999px;font:900 20px Mont">Aa</div>
+<script>
+const KART=[[0, 8.28, 30.32, 38.6, "K"], [8.28, 13.52, 54.0, 59.24, "1"], [13.52, 17.4, 59.72, 63.6, "1"], [17.4, 22.08, 84.88, 89.56, "1"], [22.08, 29.44, 93.76, 101.12, "1"], [29.44, 36.04, 130.6, 137.2, "1"], [36.04, 45.72, 149.2, 158.88, "1"], [45.72, 49.72, 177.6, 181.6, "1"], [49.72, 51.64, 348.28, 350.2, "2"], [51.64, 56.36, 350.6, 355.32, "2"], [56.36, 68.6, 355.96, 368.2, "2"], [68.6, 82.72, 443.28, 457.4, "2"], [82.72, 87.56, 563.6, 568.44, "3"], [87.56, 93.52, 569.76, 575.72, "3"], [93.52, 107.64, 590.6, 604.72, "3"], [107.64, 115.96, 606.08, 614.4, "3"], [115.96, 118.12, 615.12, 617.28, "3"], [118.12, 126.92, 627.4, 636.2, "3"], [126.92, 135.84, 647.8, 656.72, "3"], [135.84, 140.12, 663.12, 667.4, "3"], [140.12, 150.68, 691.52, 702.08, "3"], [150.68, 159.48, 714.6, 723.4, "4"], [159.48, 163.08, 742.4, 746.0, "4"], [163.08, 171.6, 769.8, 778.32, "4"], [171.6, 175.32, 787.4, 791.12, "4"], [175.32, 183.16, 827.28, 835.12, "4"], [183.16, 185.72, 840.4, 842.96, "5"], [185.72, 187.08, 917.92, 919.28, "5"], [187.08, 194.8, 869.4, 877.12, "5"], [194.8, 197.32, 886.32, 888.84, "5"], [197.32, 207.0, 919.44, 929.12, "5"], [207.0, 211.6, 929.88, 934.48, "5"], [211.6, 228.12, 954.6, 971.12, "5"], [228.12, 238.88, 1008.48, 1019.24, "5"], [238.88, 246.08, 1066.8, 1074.0, "6"], [246.08, 251.76, 1074.4, 1080.08, "6"], [251.76, 253.72, 1084.92, 1086.88, "6"]], TEMPO=1;
+const LENGDE=253.72;
+// kildetid → videotid
+function M(T){for(const pass of [0,1])for(const [a,b,c,d,s] of KART){if(s==='K'||(pass===0)===(s==='X'))continue;if(T>=c&&T<=d)return (a+(T-c)*(b-a)/(d-c))/TEMPO}
+ let best=null;for(const [a,b,c,d,s] of KART){if(s==='B')continue;if(c>T&&(!best||c<best[2]))best=[a,b,c]}return best?best[0]/TEMPO:LENGDE;}
+window.S=[['hele',LENGDE]];
+const C=document.getElementById('c'),g=C.getContext('2d');
+const KRITT='#ecefe6',GRONN='#6ef04a',ORANSJE='#f19c2c',GUL='#eee462',TURKIS='#56d7b8',ROD='#e0573d',GRA='#b3bdb6',LILLA='#b48cff';
+const F='AD';
+let T=0; // kildetid nå
+const kl=x=>Math.max(0,Math.min(1,x)), ease=x=>{x=kl(x);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+// p(t0,d): fremdrift fra kildetid t0 over d sekunder (i videotid)
+const p=(t0,d=0.6)=>kl((M(T)-M(t0))/d*1);
+const pv=(t0,d)=>kl((tv-M(t0))/d);
+let tv=0; // videotid nå
+// synlighet: inn ved t0, ut ved t1 (kildetider)
+const UT=0.45; // innhold blir stående UT s etter t1 mens det glir/tones ut
+// 1 s-pausene foran hvert nytt steg (kilde: start, slutt). Der dekker overgang.py hele bildet; det som hører til forrige steg,
+// skal være borte bak overgangen (ellers står f.eks. NUMERIKK igjen når papiret er krøllet vekk).
+const PAUSER=[[348.28, 349.28], [563.6, 564.6], [714.6, 715.6], [840.4, 841.4], [1066.8, 1067.8]];
+function iPause(){for(const [a,b] of PAUSER){if(tv>=M(a)-0.02&&tv<M(b))return [a,b]}return null}
+function fersk(t0){FASTE.add(t0);return t0}  // grunnfigur som blir stående gjennom overgangene (tegnes ikke på nytt)
+const FASTE=new Set();  // grunnfigurer som blir stående gjennom overganger (ikke vaskes ut og tegnes på nytt – læreren 3. desember 2026)
+function vis(t0,t1,fast=false){if(fast)FASTE.add(t0);const a=kl((tv-M(t0)+0.0)/0.35);const b=t1==null?1:kl((M(t1)+UT-tv)/UT);
+ if(t1!=null){const p=iPause();if(p&&M(t0)<M(p[0])&&M(t1)<=M(p[1])+0.6)return 0}
+ // alt som er tegnet før en overgang, er borte etter den (lærerens regel 2. desember 2026)
+ if(!FASTE.has(t0)){let sist=null;for(const [pa,pb] of PAUSER)if(tv>=M(pa)-0.02&&(sist===null||M(pa)>M(sist)))sist=pa;if(sist!==null&&M(t0)<M(sist)-0.01)return 0}
+ return Math.min(a,b);}
+const SVAMP=new Image();SVAMP.src='../../_verktoy/svamp.png';
+const DASH=new Image();DASH.src='../../_verktoy/dashman/dashman-overrasket.png';
+function pop(t0){const x=(tv-M(t0))/0.35;if(x<0)return 0;if(x>1)return 1;return 1+0.25*Math.sin(Math.PI*x)*(1-x)+ (x<0.3? -0.3*(1-x/0.3):0);}
+
+// ---- tekst med enkel matte-markup: a_{xx}, a^{2}
+function tokens(s){const out=[];let i=0;while(i<s.length){const ch=s[i];if((ch==='_'||ch==='^')&&i+1<s.length){let j=i+1,inner;if(s[j]==='{'){const k=s.indexOf('}',j);inner=s.slice(j+1,k);i=k+1}else{inner=s[j];i=j+1}out.push([ch==='_'?'sub':'sup',inner])}else{let j=i;while(j<s.length&&s[j]!=='_'&&s[j]!=='^')j++;out.push(['n',s.slice(i,j)]);i=j}}return out}
+function maal(s,sz){let w=0;for(const [k,v] of tokens(s)){g.font=`${k==='n'?sz:sz*0.62}px ${F}`;w+=g.measureText(v).width}return w}
+// skriv tekst; skriv = fremdrift 0..1 (skrives fram fra venstre)
+function tx(s,x,y,sz,col,alpha=1,skriv=1,align='left'){if(alpha<=0||skriv<=0)return 0;const w=maal(s,sz);if(align==='center')x-=w/2;if(align==='right')x-=w;
+ g.save();g.globalAlpha*=alpha;if(skriv<1){g.beginPath();g.rect(x-10,y-sz*1.3,(w+20)*skriv,sz*2.2);g.clip()}
+ g.fillStyle=col;g.textBaseline='alphabetic';let cx=x;for(const [k,v] of tokens(s)){const f=k==='n'?sz:sz*0.62;g.font=`${f}px ${F}`;const dy=k==='sub'?sz*0.28:k==='sup'?-sz*0.42:0;g.fillText(v,cx,y+dy);cx+=g.measureText(v).width}
+ g.restore();return w}
+// tekst som skrives fram når den sies
+function txt(s,x,y,sz,col,t0,t1,dur=0.9,align='left'){const a=vis(t0,t1);if(a<=0)return;tx(s,x,y,sz,col,a,pv(t0,dur),align)}
+// ligning satt sammen av deler: [[tekst,farge,alpha]], returnerer x-posisjoner
+function likn(deler,x,y,sz,alpha=1,skriv=1){let cx=x;const pos=[];const tot=deler.reduce((s,d)=>s+maal(d[0],sz),0);let brukt=0;
+ for(const d of deler){const w=maal(d[0],sz);const lok=kl((skriv*tot-brukt)/w);pos.push([cx,w]);tx(d[0],cx,y,sz,d[1],alpha*(d[2]??1),lok);cx+=w;brukt+=w}return pos}
+// lapp: liten merkelapp med strek under
+function lapp(s,x,y,col,t0,t1,sz=34){const a=vis(t0,t1);if(a<=0)return;tx(s,x,y,Math.max(sz,36),col,a,pv(t0,0.7))}
+function boks(x,y,w,h,col,alpha,glod=true){if(alpha<=0)return;g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=4;if(glod){g.shadowColor=col;g.shadowBlur=18}rr(x,y,w,h,16);g.stroke();g.restore()}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function strek(x1,y1,x2,y2,col,lw,fr=1,alpha=1){if(fr<=0||alpha<=0)return;g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=lw;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+(x2-x1)*fr,y1+(y2-y1)*fr);g.stroke();g.restore()}
+function pil(x1,y1,x2,y2,col,lw,fr=1,alpha=1,hode=18){if(fr<=0||alpha<=0)return;const ex=x1+(x2-x1)*fr,ey=y1+(y2-y1)*fr;strek(x1,y1,ex,ey,col,lw,1,alpha);const a=Math.atan2(ey-y1,ex-x1);g.save();g.globalAlpha=alpha;g.fillStyle=col;g.beginPath();g.moveTo(ex+Math.cos(a)*4,ey+Math.sin(a)*4);g.lineTo(ex-hode*Math.cos(a-0.45),ey-hode*Math.sin(a-0.45));g.lineTo(ex-hode*Math.cos(a+0.45),ey-hode*Math.sin(a+0.45));g.closePath();g.fill();g.restore()}
+function stempel(s,x,y,col,t0,t1,sz=34){const a=vis(t0,t1);if(a<=0)return;const sc=pop(t0);g.save();g.translate(x,y);g.rotate(-0.06);g.scale(sc,sc);g.globalAlpha=a;g.font=`${sz}px Mont`;g.font=`900 ${sz}px Mont`;const w=g.measureText(s).width;rr(-w/2-18,-sz*0.95,w+36,sz*1.45,10);g.fillStyle='rgba(13,17,16,0.92)';g.fill();g.strokeStyle=col;g.lineWidth=4;g.shadowColor=col;g.shadowBlur=12;g.stroke();g.shadowBlur=0;g.fillStyle=col;g.textAlign='center';g.fillText(s,0,sz*0.18);g.restore()}
+function matrise(rader,x,y,sz,col,alpha,cw=110,rh=null){if(alpha<=0)return;rh=rh||sz*1.25;const n=rader.length,m=rader[0].length;const W=cw*m,H=rh*n;g.save();g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=3.5;g.lineCap='round';
+ g.beginPath();g.moveTo(x+14,y-sz);g.lineTo(x,y-sz);g.lineTo(x,y-sz+H+10);g.lineTo(x+14,y-sz+H+10);g.stroke();g.beginPath();g.moveTo(x+W+16,y-sz);g.lineTo(x+W+30,y-sz);g.lineTo(x+W+30,y-sz+H+10);g.lineTo(x+W+16,y-sz+H+10);g.stroke();g.restore();
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++){const c=rader[i][j];if(c==null)continue;const [s,cc,aa]=Array.isArray(c)?c:[c,col,1];tx(s,x+15+cw*j+cw/2,y+i*rh+rh*0.12,sz,cc,alpha*(aa??1),1,'center')}}
+
+// ---- kartet øverst til venstre
+function kart(lys,alpha){if(alpha<=0)return;const noder=[['PDE',60],['type',190],['betingelser',330],['numerikk',530],['tid',700]];g.save();g.globalAlpha=alpha*0.9;
+ for(let i=0;i<noder.length;i++){const [s,x]=noder[i];const on=s===lys;g.font=`28px ${F}`;const w=g.measureText(s).width;g.globalAlpha=alpha*(on?1:0.38);g.strokeStyle=on?ORANSJE:GRA;g.lineWidth=on?3:2;if(on){g.shadowColor=ORANSJE;g.shadowBlur=12}rr(x,34,w+24,44,10);g.stroke();g.shadowBlur=0;g.fillStyle=on?ORANSJE:KRITT;g.fillText(s,x+12,65);
+  if(i<noder.length-1){g.globalAlpha=alpha*0.38;pil(x+w+30,56,noder[i+1][1]-6,56,GRA,2,1,1,9)}}g.restore()}
+function varmefarge(v){v=kl(v);const r=Math.round(40+215*v),gg=Math.round(90+60*Math.sin(Math.PI*v)),b=Math.round(230-200*v);return `rgb(${r},${gg},${b})`}
+function klokke(x,y,r,a,vinkel){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=KRITT;g.lineWidth=4;g.beginPath();g.arc(x,y,r,0,7);g.stroke();
+ for(let k=0;k<12;k++){const v=k*Math.PI/6;strek(x+Math.cos(v)*r*0.82,y+Math.sin(v)*r*0.82,x+Math.cos(v)*r*0.95,y+Math.sin(v)*r*0.95,KRITT,2,1,a)}
+ strek(x,y,x+Math.sin(vinkel)*r*0.75,y-Math.cos(vinkel)*r*0.75,ORANSJE,4,1,a);g.restore()}
+function akser(x0,y0,W,H,xn,yn,a,col=KRITT){pil(x0,y0,x0+W,y0,col,3,1,a,12);pil(x0,y0,x0,y0-H,col,3,1,a,12);tx(xn,x0+W-10,y0+40,32,col,a);tx(yn,x0-36,y0-H+20,32,col,a)}
+function hake(x,y,a,col=GRONN){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x+12,y+14);g.lineTo(x+36,y-18);g.stroke();g.restore()}
+function kryss(x,y,a){if(a<=0)return;strek(x,y-16,x+30,y+14,ROD,6,1,a);strek(x+30,y-16,x,y+14,ROD,6,1,a)}
+function klokke2(x,y,r,col,a,vinkel=0){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.arc(x,y,r,0,7);g.stroke();for(let k=0;k<12;k++){const v=k*Math.PI/6;strek(x+Math.cos(v)*r*0.8,y+Math.sin(v)*r*0.8,x+Math.cos(v)*r*0.92,y+Math.sin(v)*r*0.92,col,2,1,a)}g.lineCap='round';g.lineWidth=5;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.sin(vinkel)*r*0.7,y-Math.cos(vinkel)*r*0.7);g.stroke();g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-r*0.45);g.stroke();g.restore()}
+function stjerner(x,y,r,t,a,n=8){if(a<=0)return;g.save();g.globalAlpha=a;for(let k=0;k<n;k++){const v=k*2*Math.PI/n+t*0.8;const R=r*(1+0.08*Math.sin(t*5+k));const X=x+Math.cos(v)*R,Y=y+Math.sin(v)*R*0.55;g.save();g.translate(X,Y);g.rotate(t*2+k);g.fillStyle=k%2?GUL:ORANSJE;g.shadowColor=GUL;g.shadowBlur=14;g.beginPath();for(let j=0;j<10;j++){const rr2=j%2?7:18;const w=j*Math.PI/5;g.lineTo(Math.cos(w)*rr2,Math.sin(w)*rr2)}g.closePath();g.fill();g.restore()}g.restore()}
+// brøk med vannrett brøkstrek: teller/nevner er lister av [tekst,farge]; (x,y) = midten av brøkstreken
+function brok(T,N,x,y,sz,a=1,fr=1,strekcol=KRITT){if(a<=0||fr<=0)return;const wt=T.reduce((s,d)=>s+maal(d[0],sz),0),wn=N.reduce((s,d)=>s+maal(d[0],sz),0);const w=Math.max(wt,wn)+24;
+ likn(T,x-wt/2,y-sz*0.32,sz,a,fr);strek(x-w/2,y,x-w/2+w,y,strekcol,Math.max(3,sz/16),fr,a);likn(N,x-wn/2,y+sz*0.98,sz,a,fr);return w}
+function prikk(x,y,col,a,r=13){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=16;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore()}
+// sirkelpil som går rundt
+function sirkelpil(x,y,r,v,col,a){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.rotate(v);g.strokeStyle=col;g.lineWidth=7;g.lineCap='round';g.shadowColor=col;g.shadowBlur=14;g.beginPath();g.arc(0,0,r,0,1.6*Math.PI);g.stroke();
+ const e=1.6*Math.PI,ex=r*Math.cos(e),ey=r*Math.sin(e);g.fillStyle=col;g.beginPath();g.moveTo(ex+18,ey+2);g.lineTo(ex-14,ey-12);g.lineTo(ex-10,ey+20);g.closePath();g.fill();g.restore()}
+// snakkeboble
+function boble(x,y,s,col,a,sc=1){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.scale(sc,sc);g.font=`34px ${F}`;const w=g.measureText(s).width+30;g.strokeStyle=col;g.lineWidth=3;g.fillStyle='#0d1110';rr(-w/2,-56,w,48,16);g.fill();g.stroke();
+ g.beginPath();g.moveTo(-8,-8);g.lineTo(0,10);g.lineTo(10,-8);g.fill();g.stroke();g.restore();tx(s,x,y-21,34,col,a,1,'center')}
+
+function rute(x,y,w,h,col,a){if(a<=0)return;g.save();g.globalAlpha=a*0.9;g.strokeStyle=col;g.lineWidth=3;rr(x,y,w,h,18);g.stroke();g.restore()}
+function bakke(x,y,w,h,col,a){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=5;g.beginPath();for(let k=0;k<=40;k++){const s=k/40;const X=x-w/2+s*w,Y=y-h*Math.exp(-Math.pow((s-0.5)/0.16,2));k?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();g.restore()}
+// ================= FILM 8: VARMELIGNINGEN I TID =================
+const BLA='#4f9fd8', VARM='#ff6a3d';
+const NPT=11;
+function startU(){const U=new Array(NPT).fill(0);for(let i=3;i<=7;i++)U[i]=100;return U}
+function stegEx(U,r){const V=U.slice();for(let i=1;i<NPT-1;i++)V[i]=U[i]+r*(U[i+1]-2*U[i]+U[i-1]);return V}
+function stegIm(U,r){const n=NPT-2,a=-r,b=1+2*r,c=-r;const cp=[],dp=[];for(let i=0;i<n;i++){const d=U[i+1];if(i===0){cp[i]=c/b;dp[i]=d/b}else{const m=b-a*cp[i-1];cp[i]=c/m;dp[i]=(d-a*dp[i-1])/m}}
+ const x=new Array(n);x[n-1]=dp[n-1];for(let i=n-2;i>=0;i--)x[i]=dp[i]-cp[i]*x[i+1];const V=new Array(NPT).fill(0);for(let i=0;i<n;i++)V[i+1]=x[i];return V}
+const CACHE={};function sim(type,r,n){const k=type+r;if(!CACHE[k])CACHE[k]=[startU()];const A=CACHE[k];while(A.length<=n)A.push(type==='ex'?stegEx(A[A.length-1],r):stegIm(A[A.length-1],r));return A[n]}
+// jevn overgang mellom steg n og n+1 (overgangen tar 0.35 av steget)
+function simT(type,r,s){s=Math.max(0,s);const n=Math.floor(s),f=s-n;const A=sim(type,r,n),B=sim(type,r,n+1);const e=ease(kl(f/0.35));return A.map((v,i)=>v+(B[i]-v)*e)}
+const SX0=150,SW=950,sx=i=>SX0+i*SW/(NPT-1);
+// stavplott: prikker med høyde ∝ U (sk px per grad), farget etter temperatur, med linje mellom; klipp = [x,y,w,h]
+function stavplott(x0,W,y0,U,sk,a,{r=11,lin=ROD,klipp=null,ring=null}={}){if(a<=0)return;const dx=W/(U.length-1);g.save();if(klipp){g.beginPath();g.rect(...klipp);g.clip()}
+ strek(x0-20,y0,x0+W+20,y0,GRA,2,1,a*0.5);
+ g.globalAlpha=a;g.strokeStyle=lin;g.lineWidth=4;g.lineJoin='round';g.shadowColor=lin;g.shadowBlur=8;g.beginPath();U.forEach((v,i)=>{const X=x0+i*dx,Y=y0-v*sk;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();g.shadowBlur=0;
+ U.forEach((v,i)=>{const X=x0+i*dx,Y=y0-v*sk;g.fillStyle=v<0?BLA:varmefarge(kl(v/100));g.beginPath();g.arc(X,Y,r,0,7);g.fill();g.strokeStyle=ring&&ring[i]?ring[i]:KRITT;g.lineWidth=ring&&ring[i]?5:2;g.stroke()});g.restore()}
+// ring rundt et punkt
+function ring(x,y,r,col,a,lw=5){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=lw;g.shadowColor=col;g.shadowBlur=16;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.restore()}
+// tom/fylt node i rutenettet
+function node(x,y,v,a,tom=false,col=KRITT,r=15){if(a<=0)return;g.save();g.globalAlpha=a;if(!tom){g.fillStyle=v<0?BLA:varmefarge(kl(v/100));g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.strokeStyle=col;g.lineWidth=tom?3:2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.restore()}
+// søyler for vektene: verdier v[], baseline y0, skala sk (px per 1), bredde
+function soyler(x0,y0,v,sk,a,lab,{bw=90,gap=40,farge=null}={}){if(a<=0)return;v.forEach((w,i)=>{const X=x0+i*(bw+gap);const H=w*sk;const neg=w<0;const col=farge?farge[i]:(neg?ROD:GUL);
+ g.save();g.globalAlpha=a*0.85;g.fillStyle=col;if(neg){g.shadowColor=ROD;g.shadowBlur=20}g.fillRect(X,neg?y0:y0-H,bw,Math.abs(H));g.restore();
+ if(lab)tx(lab[i],X+bw/2,y0+(neg?Math.abs(H)+48:48),36,KRITT,a,1,'center')});strek(x0-20,y0,x0+v.length*(bw+gap)-gap+20,y0,KRITT,3,1,a)}
+// glidebryter for r
+function glider(x,y,w,r,rmax,a,col=GUL,marker=null){if(a<=0)return;strek(x,y,x+w,y,GRA,4,1,a);if(marker!=null){const X=x+w*marker/rmax;strek(X,y-16,X,y+16,ROD,4,1,a);tx(String(marker).replace('0.5','½'),X,y+46,30,ROD,a,1,'center')}
+ const X=x+w*Math.min(r,rmax)/rmax;g.save();g.globalAlpha=a;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=14;g.beginPath();g.arc(X,y,13,0,7);g.fill();g.restore();tx('r = '+r.toFixed(2),x+w+30,y+12,40,col,a)}
+// sagtann-panel: utslag A (kan vokse), ramme
+function sagpanel(x,y,w,h,A,a,col,lab){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=GRA;g.lineWidth=2;rr(x,y,w,h,14);g.stroke();g.beginPath();g.rect(x,y,w,h);g.clip();
+ const m=y+h/2;strek(x+10,m,x+w-10,m,GRA,1.5,1,a*0.6);g.strokeStyle=col;g.lineWidth=4;g.shadowColor=col;g.shadowBlur=10;g.beginPath();const n=9;for(let i=0;i<=n;i++){const X=x+20+i*(w-40)/n,Y=m-((i%2)?-1:1)*A*h*0.4;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke();g.restore();
+ if(lab)tx(lab,x+w/2,y-16,36,col,a,1,'center')}
+// siren
+function sirene(x,y,a,t){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.fillStyle=ROD;g.shadowColor=ROD;g.shadowBlur=30+20*Math.sin(t*14);g.beginPath();g.arc(0,0,40,Math.PI,0);g.lineTo(40,20);g.lineTo(-40,20);g.closePath();g.fill();g.shadowBlur=0;
+ for(let k=0;k<6;k++){const v=t*8+k*Math.PI/3;g.strokeStyle=`rgba(224,87,61,${0.5+0.5*Math.sin(t*14)})`;g.lineWidth=5;strek(Math.cos(v)*55,-10+Math.sin(v)*55*0.6,Math.cos(v)*80,-10+Math.sin(v)*80*0.6,ROD,5,1,a*(0.5+0.5*Math.sin(t*14)))}g.restore()}
+// pluss-stensil (2D)
+function plussStensil(x,y,s,a,col=GRONN){if(a<=0)return;[[-s,0],[s,0],[0,-s],[0,s]].forEach(([dx,dy])=>{strek(x,y,x+dx,y+dy,col,3,1,a*0.7);prikk(x+dx,y+dy,col,a,7)});prikk(x,y,GUL,a,9)}
+// fottrinn (små/store steg)
+function fot(x,y,s,a,col){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.ellipse(x,y,9*s,16*s,0.2,0,7);g.fill();for(let k=0;k<4;k++){g.beginPath();g.arc(x-6*s+k*4.5*s,y-20*s-(k===0?2*s:0),3*s,0,7);g.fill()}g.restore()}
+function vekt(x,y,a,tilt=0){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.strokeStyle=KRITT;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(0,-70);g.stroke();g.rotate(tilt);g.beginPath();g.moveTo(-70,-70);g.lineTo(70,-70);g.stroke();
+ for(const s of [-1,1]){g.beginPath();g.moveTo(s*70,-70);g.lineTo(s*50,-30);g.lineTo(s*90,-30);g.closePath();g.stroke()}g.restore();strek(x-30,y,x+30,y,KRITT,4,1,a)}
+
+const FY=250; // formellinja øverst
+// formler som deler [tekst,farge]
+const EKS=[['U_i^{n+1}',TURKIS],[' = ',KRITT],['U_i^n',KRITT],[' + r(',KRITT],['U_{i+1}^n − 2U_i^n + U_{i−1}^n',ORANSJE],[')',KRITT]];
+function formel(deler,x,y,sz,a,fr=1,align='center'){const w=deler.reduce((s,d)=>s+maal(d[0],sz),0);if(align==='center')x-=w/2;return likn(deler,x,y,sz,a,fr)}
+
+function kaldstart(){ // tv 0–KS: «Hittil har ingenting endret seg i tid. Nå setter vi klokka i gang – og ser hva som skjer når vi går litt for fort.»
+ const KSv=KART.filter(q=>q[4]==='K').reduce((m,q)=>Math.max(m,q[1]),0)/TEMPO;if(tv>=KSv)return;const a=kl(tv/0.3);
+ {const k=kl((tv-0.2)/0.3),s=1+0.25*Math.sin(Math.PI*k);g.save();g.translate(640,190);g.scale(s,s);tx('Varmeligningen i tid',0,0,84,ORANSJE,a*k,1,'center');g.restore()}
+ const ka=a*kl((tv-2.1)/0.3);klokke2(1120,330,62,TURKIS,ka,tv>2.1?(tv-2.1)*3:0);
+ // til 5.3 s: pent (r = 0.4); fra ca. 6.0 s («litt for fort»): r = 0.6, raskt – sagtakket og flyr ut av bildet
+ let U;if(tv<2.4)U=startU();else if(tv<5.9)U=simT('ex',0.4,(tv-2.4)*3);else U=simT('ex',0.6,(tv-5.9)*16);
+ stavplott(SX0,SW,760,U,2.6,a,{klipp:[0,330,1180,750]});
+ const q=a*kl((tv-7.2)/0.3);if(q>0){g.save();g.globalAlpha=q*0.9;g.fillStyle='#0d1110';g.beginPath();g.arc(640,510,120,0,7);g.fill();g.restore();const s=pop(0)>0?1+0.3*Math.sin(Math.PI*kl((tv-7.2)/0.4)):1;g.save();g.translate(640,560);g.scale(s,s);tx('?!',0,0,170,GUL,q,1,'center');g.restore()}}
+
+function del1(){ // 54–181.6: rommet først – én ODE per punkt
+ if(tv<M(53.9)-0.1||tv>M(348.28)+UT)return;
+ const a=vis(54.1,348.28);
+ // u_t = u_xx, tid (turkis) og rom (oransje)
+ {const s=pop(54.1);g.save();g.translate(420,FY);g.scale(s,s);likn([['u_t',TURKIS],[' = ',KRITT],['u_{xx}',ORANSJE]],-150,0,84,a);g.restore()}
+ tx('tid',300,FY+70,40,TURKIS,vis(56.7,130.6),pv(56.7,0.5),'center');tx('rom',530,FY+70,40,ORANSJE,vis(56.1,130.6),pv(56.1,0.5),'center');
+ // «én om gangen»: 1 over rom, 2 over tid
+ const n1=vis(61.8,348.28),n2=vis(62.3,348.28);if(n1>0){const s=pop(61.8);g.save();g.translate(530,FY-110);g.scale(s,s);ring(0,-14,28,GUL,n1,4);tx('1',0,0,40,GUL,n1,1,'center');g.restore()}
+ if(n2>0){const s=pop(62.3);g.save();g.translate(300,FY-110);g.scale(s,s);ring(0,-14,28,GUL,n2,4);tx('2',0,0,40,GUL,n2,1,'center');g.restore()}
+ // staven: varm firkant i midten; punktene diskretiseres ett for ett
+ const st=vis(85.0,348.28);if(st>0){const tt=tv>M(134.4)?(tv-M(134.4))*0.9:0;const U=simT('ex',0.1,Math.min(tt,40));
+  const nP=Math.floor(kl((tv-M(87.4))/1.2)*NPT+0.001);
+  if(nP<NPT){g.save();g.globalAlpha=st;g.strokeStyle=ROD;g.lineWidth=4;g.beginPath();g.moveTo(SX0-20,640);g.lineTo(sx(2.5),640);g.lineTo(sx(2.5),640-260);g.lineTo(sx(7.5),640-260);g.lineTo(sx(7.5),640);g.lineTo(SX0+SW+20,640);g.stroke();g.restore()}
+  if(nP>0)stavplott(SX0,SW,640,U,2.6,st*kl(nP/NPT*3),{});
+  pil(SX0-20,690,SX0+SW+60,690,ORANSJE,3,pv(85.0,0.6),st,12);tx('x',SX0+SW+70,702,40,ORANSJE,st);
+  const h=vis(89.0,348.28);if(h>0){const y=730;pil(sx(4),y,sx(5),y,GUL,3,1,h,10);pil(sx(5),y,sx(4),y,GUL,3,1,h,10);tx('h',(sx(4)+sx(5))/2,y+46,40,GUL,h,1,'center')}
+  // u_xx byttes med differansen (de tre punktene rundt i = 5 får ringer)
+  const d=vis(95.6,348.28);if(d>0){const i=5;[4,5,6].forEach(j=>ring(sx(j),640-U[j]*2.6,20,GUL,d*(tv<M(130.7)?1:0.0)));
+   tx('u_{xx} ≈',1010,FY+10,48,ORANSJE,d,pv(95.6,0.5),'right');brok([['U_{i+1} − 2U_i + U_{i−1}',ORANSJE]],[['h²',KRITT]],1230,FY-4,44,d,pv(99.7,0.9))}
+  // hvert punkt sin egen klokke: U_i(t)
+  const kk=vis(130.7,348.28);if(kk>0){for(let j=1;j<NPT-1;j++){const q=kl((tv-M(131.5)-j*0.08)/0.3);klokke2(sx(j),640-U[j]*2.6-48,16,TURKIS,kk*q,tv*2+j)}
+   tx('U_i(t)',sx(5)+30,640-U[5]*2.6-80,44,TURKIS,vis(133.2,348.28),pv(133.2,0.6))}
+  // naboene drar: piler fra naboene inn mot punktet
+  const nb=vis(154.4,348.28);if(nb>0){const i=5,Y=640-U[i]*2.6;pil(sx(4),640-U[4]*2.6,sx(5)-16,Y,GUL,4,pv(156.4,0.6),nb,12);pil(sx(6),640-U[6]*2.6,sx(5)+16,Y,GUL,4,pv(156.4,0.6),nb,12)}
+  // ODE per punkt
+  const o=vis(178.9,348.28);if(o>0){tx('dU_i/dt =',560,935,52,TURKIS,o,pv(178.9,0.5),'right');brok([['U_{i+1} − 2U_i + U_{i−1}',ORANSJE]],[['h²',KRITT]],800,918,48,o,pv(179.3,0.8));boks(250,840,800,150,GRONN,vis(180.2,348.28));
+   tx('én ODE per punkt',650,1040,40,GRONN,vis(180.6,348.28),pv(180.6,0.6),'center')}}
+}
+
+// rutenett i rom og tid: kolonner i, rader n (y = 780) og n + 1 (y = 560)
+const RN=780,RN1=560;
+function rutenett(a,akse=true){if(a<=0)return;if(akse){pil(45,860,45,450,TURKIS,3,1,a,12);tx('t',30,440,40,TURKIS,a,1,'right');pil(90,860,SX0+SW+60,860,ORANSJE,3,1,a,12);tx('x',SX0+SW+70,872,40,ORANSJE,a)}
+ g.save();g.globalAlpha=a*0.5;g.setLineDash([8,10]);g.strokeStyle=GRA;g.lineWidth=2;[RN,RN1].forEach(y=>{g.beginPath();g.moveTo(SX0-20,y);g.lineTo(SX0+SW+30,y);g.stroke()});g.restore();
+ tx('n',SX0-38,RN+14,40,KRITT,a,1,'right');tx('n+1',SX0-38,RN1+14,40,KRITT,a,1,'right')}
+const UN=simT('ex',0.1,20); // tilstanden i rad n (etter litt utjevning)
+const UN1=stegEx(UN,0.4);
+
+function del2(){ // 348–457: så tiden – Euler: eksplisitt formel, punkt for punkt
+ if(tv<M(348.28)-0.1||tv>M(563.6)+UT)return;
+ const a=vis(349.4,563.6);rutenett(a);
+ for(let i=0;i<NPT;i++)node(sx(i),RN,UN[i],a);
+ // Δt mellom radene
+ const dt=vis(354.3,563.6);if(dt>0){const X=SX0+SW+40;pil(X,RN,X,RN1,TURKIS,3,1,dt,10);pil(X,RN1,X,RN,TURKIS,3,1,dt,10);tx('Δt',X+14,(RN+RN1)/2+14,40,TURKIS,dt)}
+ // formelen bygges: «den nye verdien» = «den gamle» + «r ganger differansen»
+ const f1=vis(358.6,563.6),f2=vis(360.8,563.6),f3=vis(362.3,563.6);const sz=52,w=EKS.reduce((s,d)=>s+maal(d[0],sz),0),x0=660-w/2;
+ const kj=vis(443.5,563.6),al=vis(447.1,563.6);
+ if(f1>0){let x=x0;EKS.forEach(([d,c],k)=>{const ak=k<2?f1:(k<3?f2:f3);const col=(kj>0&&k>=2)?KRITT:c;
+   if(k===0&&al>0){g.save();g.globalAlpha=al*0.35*(0.6+0.4*Math.sin(tv*5));g.fillStyle=GUL;g.shadowColor=GUL;g.shadowBlur=30;g.beginPath();g.ellipse(x+maal(d,sz)/2,FY-16,maal(d,sz)/2+20,40,0,0,7);g.fill();g.restore()}
+   tx(d,x,FY,sz,col,ak,k<2?pv(358.6,0.6):(k<3?pv(360.8,0.5):pv(362.3+0.3*(k-3),0.6)));x+=maal(d,sz)});
+  boks(x0-30,FY-70,w+60,105,GRONN,vis(364.0,563.6));
+  if(kj>0){const xr=x0+maal('U_i^{n+1} = ',sz);g.save();g.globalAlpha=kj*0.18;g.fillStyle=KRITT;rr(xr-8,FY-58,w-(xr-x0)+16,82,12);g.fill();g.restore();tx('kjent (rad n)',xr+(w-(xr-x0))/2,FY+80,38,GRA,kj,pv(443.5,0.6),'center')}}
+ // r = Δt/h²
+ const r=vis(365.4,563.6);if(r>0){tx('r =',1450,FY+12,52,GUL,r,pv(365.4,0.4),'right');brok([['Δt',TURKIS]],[['h²',ORANSJE]],1520,FY-4,52,r,pv(366.2,0.8))}
+ // rad n + 1: tom til den fylles punkt for punkt (450–453), med stensilet som flytter seg
+ const t0=M(449.9),t1=M(453.0),q=kl((tv-t0)/(t1-t0))*9;
+ for(let i=0;i<NPT;i++){const fylt=(i===0||i===NPT-1)?tv>t0:(i<=q);node(sx(i),RN1,UN1[i],a,!fylt,fylt?KRITT:GRA)}
+ if(tv>=t0&&tv<t1+0.4){const i=Math.min(9,1+Math.floor(q));const e=kl(((tv-t0)/(t1-t0)*9)%1*2.5);[i-1,i,i+1].forEach(j=>pil(sx(j),RN-18,sx(i)+(j-i)*8,RN1+22,GUL,4,e,a,12))}
+ // eksplisitt
+ if(vis(456.0,563.6)>0)stempel('eksplisitt',660,440,GUL,456.0,563.6,52);
+}
+
+function del3(){ // 563–702: vektet gjennomsnitt, r ≤ ½, sagtenner, 1D og 2D
+ if(tv<M(563.6)-0.1||tv>M(714.6)+UT)return;
+ const a=vis(564.8,714.6);
+ // formelen stokkes om (fra den eksplisitte)
+ const om=ease(pv(567.3,0.9)),sz=50;
+ const NY=[['U_i^{n+1}',TURKIS],[' = ',KRITT],['r',GUL],['·U_{i−1}^n + ',KRITT],['(1 − 2r)',GUL],['·U_i^n + ',KRITT],['r',GUL],['·U_{i+1}^n',KRITT]];
+ if(om<0.5)formel(EKS,660,FY,sz,a*(1-2*om));if(om>=0.5){g.save();const s=1+0.12*Math.sin(Math.PI*om);g.translate(660,FY);g.scale(s,s);formel(NY,0,0,sz,a*(2*om-1));g.restore()}
+ const vg=vis(574.2,714.6);if(vg>0){tx('vektet gjennomsnitt',660,FY+80,42,GUL,vg,pv(574.2,0.6),'center');tx('r + (1 − 2r) + r = 1',660,FY+130,36,GRA,vis(575.0,714.6),pv(575.0,0.8),'center')}
+ // søylene og glidebryteren (til 647.8)
+ const sv=vis(590.8,647.6);
+ let r=0.4;{const u=ease(kl((tv-M(607.6))/(M(609.6)-M(607.6))));r=0.4+0.3*u}
+ if(sv>0){const w=[r,1-2*r,r];soyler(170,700,w,260,sv,['r','1 − 2r','r']);glider(170,900,360,r,1,sv,GUL,0.5);
+   const pos=vis(591.4,606.3);if(pos>0)hake(560,560,pos);}
+ // ingen nye topper: en topp som blir krysset ut og flates ut
+ const bk=vis(595.7,606.3);if(bk>0){const fl=1-0.75*ease(pv(602.6,1.2));bakke(860,640,260,140*fl,KRITT,bk);kryss(845,520,vis(596.4,602.6)*(1-ease(pv(602.6,0.4))))}
+ // r > ½: midtsøylen blir negativ
+ const neg=vis(611.1,647.6);if(neg>0)tx('negativ!',350,1020,44,ROD,neg,pv(611.1,0.6),'center');
+ if(vis(614.0,647.6)>0)sirene(1080,560,vis(614.0,620.0),tv);
+ // r ≤ ½ (1D) i boks øverst til høyre
+ const hb=vis(609.2,714.6);if(hb>0){const s=pop(609.2);g.save();g.translate(1580,FY);g.scale(s,s);tx('1D: r ≤ ½',0,0,52,GRONN,hb,1,'center');boks(-150,-60,300,90,GRONN,hb);g.restore()}
+ // sagtann: jo varmere nå, jo kaldere neste gang – × (1 − 4r) per steg
+ const sg=vis(629.4,647.6);if(sg>0){const k=Math.max(0,Math.floor((tv-M(629.6))/0.55));const A=0.18*Math.pow(1.4,k)*((k%2)?-1:1);sagpanel(700,480,540,300,Math.max(-1.2,Math.min(1.2,A)),sg,ROD,'r = 0.6: × (−1.4) per steg')}
+ // to ruter side om side: r = 0.4 og r = 0.6, 40 steg (648.9–667)
+ const pa=vis(647.9,714.6);if(pa>0){const t0=M(648.9),t1=M(666.4);const n=Math.min(40,Math.max(0,(tv-t0)/(t1-t0)*40));
+   const L=simT('ex',0.4,n),R=simT('ex',0.6,n);const mx=Math.max(100,...R.map(Math.abs));const skR=230/mx;
+   rute(110,470,540,430,GRA,pa);rute(700,470,540,430,GRA,pa);
+   stavplott(140,480,800,L,2.3,pa,{r:9,klipp:[110,470,540,430]});stavplott(730,480,800,R,skR*1.0,pa,{r:9,klipp:[700,470,540,430]});
+   tx('r = 0.4',380,455,44,GRONN,pa,1,'center');tx('r = 0.6',970,455,44,ROD,vis(652.7,714.6),1,'center');
+   tx(`steg ${Math.floor(n)}`,640,950,40,GRA,pa*kl((tv-t0)/0.3),1,'center');
+   const mk=vis(652.9,714.6);if(mk>0){const v=Math.max(...R.map(Math.abs));const e=Math.floor(Math.log10(v));const s=v<1e4?String(Math.round(v)):(v/Math.pow(10,e)).toFixed(1)+' · 10'+String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');tx('maks: '+s,970,1010,44,ROD,mk,1,'center')}
+   if(vis(666.4,714.6)>0)stempel('1.8 · 10⁶ !',970,560,ROD,666.4,714.6,60)}
+ // 2D: fire naboer – r ≤ ¼
+ const d2=vis(695.8,714.6);if(d2>0){plussStensil(1450,355,40,d2);tx('2D:',1520,370,46,GRONN,d2);const s=pop(700.2);g.save();g.translate(1600,370);g.scale(s,s);tx('r ≤ ¼',0,0,50,GRONN,vis(700.2,714.6));g.restore()}
+}
+
+function del4(){ // 714–835: implisitt – tre ukjente, ligningssystem
+ if(tv<M(714.6)-0.1||tv>M(840.4)+UT)return;
+ const a=vis(715.8,840.4);
+ // ord: implisitt
+ tx('implisitt',660,190,72,GUL,vis(721.8,840.4),pv(721.8,0.6),'center');
+ // formel med verdiene i neste tidssteg (turkis = ukjent)
+ const IM=[['U_i^{n+1}',TURKIS],[' = ',KRITT],['U_i^n',KRITT],[' + r(',KRITT],['U_{i+1}^{n+1} − 2U_i^{n+1} + U_{i−1}^{n+1}',TURKIS],[')',KRITT]];
+ const f=vis(743.2,840.4);if(f>0)formel(IM,660,FY+60,46,f,pv(743.7,1.0));
+ // rutenett: 7 kolonner til venstre
+ const X0=130,DX=68,xs=i=>X0+i*DX,R0=830,R1=650;
+ const rg=vis(742.6,840.4);if(rg>0){tx('n',X0-40,R0+14,40,KRITT,rg,1,'right');tx('n+1',X0-40,R1+14,40,KRITT,rg,1,'right');
+  for(let i=0;i<7;i++){node(xs(i),R0,UN[i+2],rg);node(xs(i),R1,0,rg,true,TURKIS)}
+  // stensilet: én kjent i rad n, tre ukjente i rad n+1
+  const i=3;pil(xs(i),R0-18,xs(i),R1+20,KRITT,4,pv(744.8,0.5),vis(744.8,840.4),12);
+  const uk=vis(775.7,840.4);if(uk>0){[2,3,4].forEach((j,k)=>{const q=kl((tv-M([788.0,789.8,790.2][k]))/0.3);ring(xs(j),R1,24,TURKIS,uk*Math.max(0.5,q));tx('?',xs(j),R1-34,40,TURKIS,uk,1,'center')});strek(xs(2),R1,xs(4),R1,TURKIS,4,1,uk*0.8)}
+  // hele rad n+1 lenkes sammen
+  const kj=vis(830.8,840.4);if(kj>0){strek(xs(0),R1,xs(6),R1,TURKIS,4,pv(830.8,0.8),kj)}}
+ // står ikke alene: U_i^{n+1} får selskap
+ const ia=vis(772.4,840.4);if(ia>0)tx('står ikke alene',660,FY+130,40,GRA,ia,pv(772.4,0.6),'center');
+ // ligningssystem: tridiagonal matrise
+ const m=vis(830.8,840.4);if(m>0){const s=pop(830.8);g.save();g.translate(590,560);g.scale(s*0.9,s*0.9);const R=[];for(let i=0;i<4;i++){const r=[];for(let j=0;j<4;j++)r.push(i===j?['1+2r',GUL,1]:(Math.abs(i-j)===1?['−r',GUL,1]:['·',GRA,0.5]));R.push(r)}
+   matrise(R,0,0,34,KRITT,m,78);tx('·',345,80,40,KRITT,m);matrise(['U_1','U_2','U_3','U_4'].map(u=>[[u,TURKIS,1]]),365,0,34,KRITT,m,72);tx('=',475,80,40,KRITT,m);matrise(['U_1^n','U_2^n','U_3^n','U_4^n'].map(u=>[[u,KRITT,1]]),500,0,34,KRITT,m,80);
+   tx('n+1',405,-50,30,TURKIS,m,1,'center');g.restore()}
+ const hs=vis(833.6,840.4);if(hs>0){sirkelpil(960,860,46,tv*3,GUL,hs);tx('hvert steg',960,960,38,GUL,hs,1,'center')}
+}
+
+function del5(){ // 840–1019: hvorfor stabilt – vektet gjennomsnitt med nye naboer; var/havner; sagtann krymper
+ if(tv<M(840.4)-0.1||tv>M(1066.8)+UT)return;
+ tx('hvorfor stabilt?',660,190,66,GUL,vis(841.7,954.6),pv(841.7,0.6),'center');
+ // omstokkingen
+ const a1=vis(918.2,954.6);if(a1>0){const T=[['U_i^n',KRITT],[' + r·',GUL],['U_{i−1}^{n+1}',TURKIS],[' + r·',GUL],['U_{i+1}^{n+1}',TURKIS]];
+   tx('U_i^{n+1} =',360,FY+92,52,TURKIS,a1,pv(869.6,0.5),'right');
+   brok(T,[['1 + 2r',GUL]],690,FY+76,50,a1,pv(870.2,3.5));
+   // nevneren først skjult til «delt på 1 pluss 2r»
+   if(tv<M(887.4)){g.save();g.fillStyle='#0d1110';g.fillRect(420,FY+80,560,80);g.restore()}
+   boks(140,FY-10,1060,190,GRONN,vis(888.3,954.6))}
+ // vektsøyler eksplisitt og implisitt med glidebryter r: 0 → 5
+ const sv=vis(923.1,954.6);if(sv>0){const u=ease(kl((tv-M(925.3))/(M(932.5)-M(925.3))));const r=0.4+4.6*u;
+   const E=[r,1-2*r,r].map(v=>Math.max(-1.0,Math.min(1.5,v))),I=[r/(1+2*r),1/(1+2*r),r/(1+2*r)];
+   soyler(160,760,E,150,sv,['r','1 − 2r','r'],{bw:70,gap:24});soyler(720,760,I,150,sv,['r/(1+2r)','1/(1+2r)','r/(1+2r)'].map(s=>''),{bw:70,gap:24});
+   tx('eksplisitt',300,505,44,KRITT,sv,1,'center');tx('implisitt',860,505,44,TURKIS,sv,1,'center');
+   glider(250,1045,420,r,5,sv,GUL,0.5);hake(1050,700,vis(933.0,954.6))}
+ // var / havner
+ const vh=vis(954.7,1008.4);if(vh>0){const yN=860,yN1=660;
+   [[260,'slik de var',956.8,KRITT],[860,'hvor de havner',965.6,TURKIS]].forEach(([cx,s,t,c],k)=>{const q=vis(t,1008.4);if(q<=0)return;for(let j=-1;j<=1;j++){node(cx+j*120,yN,50,q);node(cx+j*120,yN1,0,q,true,TURKIS)}
+     if(k===0){[-1,0,1].forEach(j=>pil(cx+j*120,yN-18,cx+j*12,yN1+22,KRITT,4,pv(t,0.6),q,12))}
+     else{pil(cx,yN-18,cx,yN1+22,KRITT,4,pv(t,0.6),q,12);pil(cx-120+18,yN1,cx-24,yN1,TURKIS,4,pv(t+0.4,0.6),q,12);pil(cx+120-18,yN1,cx+24,yN1,TURKIS,4,pv(t+0.4,0.6),q,12)}
+     tx(s,cx,yN1-60,44,c,q,pv(t,0.6),'center')});
+   const ek=vis(959.8,1008.4);if(ek>0)kryss(400,760,ek);hake(1000,760,vis(969.8,1008.4))}
+ // sagtann: eksplisitt vokser, implisitt krymper
+ const sg=vis(1008.6,1066.8);if(sg>0){const k=Math.max(0,Math.floor((tv-M(1009.2))/0.6));const Ae=0.2*Math.pow(1.4,k)*((k%2)?-1:1),Ai=0.8*Math.pow(0.05,Math.min(k,6));
+   sagpanel(110,470,520,360,Math.max(-1.2,Math.min(1.2,Ae)),sg,ROD,'eksplisitt, r = 0.6: × (−1.4)');
+   const ia=vis(1013.9,1066.8);sagpanel(700,470,520,360,k<1?0.8:Ai,ia,TURKIS,'implisitt, r = 5: × 0.05');
+   const gb=vis(1018.8,1066.8);if(gb>0){const s=pop(1018.8);g.save();g.translate(660,960);g.scale(s,s);tx('implisitt: stabil for alle Δt',0,14,50,GRONN,gb,1,'center');boks(-370,-50,740,90,GRONN,gb);hake(380,10,gb);g.restore()}}
+}
+
+function del6(){ // 1066–: oppsummering
+ if(tv<M(1066.8)-0.1)return;
+ const e=vis(1069.7,null),i=vis(1074.6,null);
+ tx('eksplisitt',380,300,64,KRITT,e,pv(1069.7,0.6),'center');
+ if(vis(1070.6,null)>0){const s=pop(1070.6);g.save();g.translate(380,440);g.scale(s,s);g.globalAlpha=vis(1070.6,null);g.fillStyle=GUL;g.shadowColor=GUL;g.shadowBlur=20;g.beginPath();g.arc(0,0,44,0,7);g.fill();g.restore();tx('kr',380,456,40,'#0d1110',vis(1070.6,null),1,'center')}
+ const sm=vis(1072.7,null);if(sm>0){for(let k=0;k<6;k++)fot(230+k*55,620-(k%2)*30,0.8,sm*kl((tv-M(1072.7)-k*0.1)/0.2),KRITT);tx('små Δt',380,720,44,KRITT,sm,1,'center')}
+ tx('implisitt',940,300,64,TURKIS,i,pv(1074.6,0.6),'center');
+ if(i>0){const R=[];for(let a=0;a<3;a++){const r=[];for(let b=0;b<3;b++)r.push(a===b?['■',TURKIS,1]:(Math.abs(a-b)===1?['■',TURKIS,0.6]:['·',GRA,0.5]));R.push(r)}matrise(R,860,400,32,KRITT,vis(1075.1,null),55)}
+ const st=vis(1076.9,null);if(st>0){for(let k=0;k<3;k++)fot(820+k*130,620-(k%2)*40,1.6,st*kl((tv-M(1076.9)-k*0.15)/0.2),TURKIS);tx('stor Δt',940,720,44,TURKIS,st,1,'center')}
+ hake(1100,690,vis(1079.1,null));
+}
+
+window.render=function(n,t){tv=t;g.clearRect(0,0,1920,1080);document.getElementById('fh').style.opacity=0;
+ kaldstart();del1();del2();del3();del4();del5();del6();
+ kart('tid',tv>M(53.9)?1:0)};
+</script></body></html>
