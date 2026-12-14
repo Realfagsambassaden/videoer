@@ -37,7 +37,7 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 
 > Vi bruker sentraldifferansen for den andrederiverte to ganger: i rommet for krumningen, og i tiden for akselerasjonen. Løser vi for den nye verdien, får vi: to ganger verdien nå, minus verdien forrige gang, pluss r i andre ganger differansen i rommet. Her er r lik c delta t delt på delta x.
 > Stokk om: To ganger nå minus forrige gang er det samme som *nå*, pluss *hvor langt vi flyttet oss sist*. Altså: Fortsett med samme fart – og få en dytt fra krumningen.
-> Den nye verdien står alene, så metoden er eksplisitt. Men den trenger *to* tidligere nivåer: nå og forrige gang. Steget går fra forrige gang til neste gang – over nivået i midten, og med støtte i det. Akkurat som når barn leker bukken: Du hopper over den i midten, med hendene på ryggen hans. Derfor heter metoden leapfrog.
+> Den nye verdien står alene, så metoden er eksplisitt. Men legg merke til: For å finne neste bilde av strengen trenger vi *to* bilder – slik den ser ut nå, og slik den så ut ett steg tidligere. Forskjellen mellom dem er farten. Steget går fra forrige bilde til neste – over nivået i midten, og med støtte i det. Akkurat som når barn leker bukken: Du hopper over den i midten, med hendene på ryggen hans. Derfor heter metoden leapfrog.
 
 **[Du: ved «samme fart»: før hånda jevnt fremover; ved «dytt»: et lite puff med den andre hånda. Ved «leker bukken»: et lite hopp (eller en hånd som hopper over den andre).]**
 *På skjermen:*
