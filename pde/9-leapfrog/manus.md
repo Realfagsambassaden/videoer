@@ -15,7 +15,7 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 ### 0. Kald start (ca. 6 s)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> Vi skal regne ut hvordan en gitarstreng svinger – med datamaskin, ett lite tidssteg om gangen. Men gjør vi tidssteget bare litt for langt, eksploderer svaret!
+> Hvordan beregner en datamaskin hvordan en gitarstreng svinger? Jo, ved å løse bølgelikningen, ett tidssteg av gangen. Men gjør vi tidssteget bare litt for langt, eksploderer svaret!
 
 **[Du: hold en ekte strikk stramt mellom hendene, foran deg (godt synlig). Plukk på den ved «gitarstreng svinger». Ved «eksploderer»: se bakover på tavla, der den tegnede strengen eksploderer, og rist på hodet.]**
 *På skjermen:* En tegnet streng som svinger pent, med en liten teller «steg 1, 2, 3 …» – så blir den sagtakket og flyr ut av bildet (lyd: «BOING» + knus). «?!».
@@ -36,7 +36,7 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 ### 2. Fortsett med samme fart – pluss en dytt (0:50–1:50)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> Vi bruker sentraldifferansen for den andrederiverte to ganger: i rommet for krumningen, og i tiden for akselerasjonen. Løser vi for den nye verdien, får vi: to ganger verdien nå, minus verdien forrige gang, pluss r i andre ganger differansen i rommet. Her er r lik c delta t delt på delta x.
+> I stedet må vi bruke sentraldifferansen for den andrederiverte to ganger: i rommet for krumningen, og i tiden for akselerasjonen. Løser vi for den nye verdien, får vi: *dette* , hvor r er gitt ved *dette*. 
 > Stokk om: To ganger nå minus forrige gang er det samme som *nå*, pluss *hvor langt vi flyttet oss sist*. Altså: Fortsett med samme fart – og få en dytt fra krumningen.
 > Den nye verdien står alene, så metoden er eksplisitt. Men legg merke til: For å finne neste bilde av strengen trenger vi *to* bilder – slik den ser ut nå, og slik den så ut ett steg tidligere. Forskjellen mellom dem er farten. Steget går fra forrige bilde til neste – over nivået i midten, og med støtte i det. Akkurat som når barn leker bukken: Du hopper over den i midten, med hendene på ryggen hans. Derfor heter metoden leapfrog.
 
