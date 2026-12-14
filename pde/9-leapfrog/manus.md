@@ -15,10 +15,10 @@ Tre idéer: (1) bølgeligningen er Newtons lov for hver bit av strengen – akse
 ### 0. Kald start (ca. 6 s)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
 
-> Hvordan får en datamaskin en gitarstreng til å svinge? Steg for steg i tid. Men tar vi ett bitte lite steg for langt – eksploderer strengen!
+> Vi skal regne ut hvordan en gitarstreng svinger – med datamaskin, ett lite tidssteg om gangen. Men gjør vi tidssteget bare litt for langt, eksploderer svaret!
 
 **[Du: plukk på strikken ved «svinge»; ved «eksploderer»: slipp den og rist på hånda.]**
-*På skjermen:* En streng som svinger pent – så blir den sagtakket og flyr ut av bildet (lyd: «BOING» + knus). «?!».
+*På skjermen:* En tegnet streng som svinger pent, med en liten teller «steg 1, 2, 3 …» – så blir den sagtakket og flyr ut av bildet (lyd: «BOING» + knus). «?!».
 
 ### 1. Akselerasjon er krumning (0:00–0:50)
 *Kartet:* lyser på «tid: eksplisitt · implisitt».
