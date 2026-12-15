@@ -1,0 +1,40 @@
+TITTEL
+Transportligningen og divergensteoremet – én ligning for nesten all strømning
+
+BESKRIVELSE
+Masse, energi, temperatur, bevegelsesmengde – nesten all fysikk som har med strømning å gjøre, kan skrives som én og samme ligning. Og ett teorem gjør den om til noe en datamaskin kan regne på.
+
+Vi ser på en boks i rommet (et kontrollvolum) der et fluid strømmer gjennom. Mengden av en størrelse φ per volum er ρφ, der ρ er massetettheten. Mengden i boksen kan endre seg på tre måter:
+• konveksjon – strømmen fører φ med seg inn og ut
+• diffusjon – φ sprer seg fra der det er mye til der det er lite
+• produksjon – en kilde inni boksen
+
+Det gir en bevaringslov på integralform. Deler vi boksen i mange små bokser og krever at det som går ut av én, går inn i naboen, kommer vi til divergensteoremet: volumintegralet av divergensen er lik fluksen ut gjennom overflaten.
+
+Brukes teoremet på flateintegralene, havner alt under samme volumintegral – og siden det skal gjelde for hver eneste boks, må integranden være null. Det er transportligningen, en PDE. Endelig volum-metoden går den andre veien: den integrerer PDE-en over hver celle og bruker teoremet baklengs, så divergensleddene blir flukser gjennom celleveggene. Fordi naboene bruker samme fluks, er bevaringen eksakt.
+
+Med riktig valg av φ og Γ får vi massebevaring, Navier–Stokes, energiligningen og varmeligningen – alt i én ligning.
+
+Kapitler
+0:00 Én ligning for nesten all strømning
+0:20 Et kontrollvolum og størrelsen φ
+0:41 Tre måter å endre seg på: konveksjon, diffusjon, produksjon
+1:10 Fluks gjennom veggene og normalvektoren
+1:36 Bevaringsloven på integralform
+1:49 Fra overflaten til hvert punkt
+2:00 Mange små bokser
+2:31 Divergens og divergensteoremet
+3:04 Leddene gjennom teoremet
+3:15 Integranden må være null – eksakt
+3:34 Transportligningen
+3:40 Endelig volum går den andre veien
+4:11 Én ligning for alt
+4:29 Oppsummering
+
+Dette er video 10 i serien «PDE-er og numerikk», for deg som tar ingeniørmatematikk, matematikk 4 eller fysikk på universitet eller høgskole.
+Forrige video, «Bølgeligningen og leapfrog»: LENKE
+Hele serien: https://www.youtube.com/playlist?list=PLBvlQmi5MNVI
+
+Flere videoer og oppgaver: matematikkhjelp.no
+
+#PDE #transportligningen #divergensteoremet #endeligvolum #numerikk #matematikk #ingeniørmatematikk
