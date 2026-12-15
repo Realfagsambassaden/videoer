@@ -27,7 +27,7 @@ B=[
 (838.6,847.6,'3','gjelder for hver eneste boks'),
 (857.6,862.9,'3','uttrykket i integralet må være null – eksakt'),
 (877.2,886.0,'3','transportligningen – PDE-en vi kan løse med endelig volum'),
-(932.7,955.2,'3','endelig volum går andre veien: integrer over hver celle, teoremet baklengs'),
+(933.08,955.2,'3','[uten «For»] endelig volum går andre veien: integrer over hver celle, teoremet baklengs'),
 (961.9,965.1,'3','divergensleddene blir flukser gjennom celleveggene'),
 (969.6,974.9,'3','naboene bruker samme fluks – bevaringen er intakt'),
 (992.7,1026.2,'3','gamma, phi og kilde: massebevaring, energi, Navier–Stokes, varmeligningen – én ligning, én metode'),

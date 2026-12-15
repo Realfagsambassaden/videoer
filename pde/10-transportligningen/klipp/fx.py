@@ -31,7 +31,7 @@ SMOKK=[576.1+k*0.35 for k in range(4)]
 spor=[(t,KV[n%3],0.7,0) for n,t in enumerate(sorted(KNURV))]+[(t,sv,0.5,0) for t in SVEIP]+[(t+0.1,sw,0.55,0) for t in SVAMP]+[(t,po,0.25,0) for t in POP]+[(t,pl,0.35,0) for t in PLING]
 spor+=[(t,sm,0.3,0) for t in SMOKK]+[(840.3,bo,0.25,0)]
 # ledd gjennom divergensteoremet: svisj når leddet går inn (læreren 15. desember 2026); «eksakt»: integralet forsvinner med et pop
-spor+=[(815.9,sw,0.45,-0.72),(815.9,sw,0.45,-2.42),(953.6,sw,0.45,-0.72),(953.6,sw,0.45,-2.42),(861.5,po,0.3,0)]
+spor+=[(815.9,sw,0.45,-0.56),(815.9,sw,0.45,-1.86),(953.6,sw,0.45,-0.72),(953.6,sw,0.45,-2.42),(861.5,po,0.3,0)]
 for tt,y,v in [(0.4,po,0.2),(2.6,po,0.2),(9.6,pl,0.3)]:   # kald start (videotid)
     i=int(tt*sr); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v
 for t,y,v,fo in spor:

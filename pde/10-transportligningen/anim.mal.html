@@ -250,7 +250,7 @@ const EQ={
 const EY=300,ESZ=34,THY=470,THSZ=40;
 const EC=new Map();function EL(k){if(!EC.has(k))EC.set(k,lay(EQ[k],640,EY,ESZ));return EC.get(k)}
 // [kildetid, ekstra videotid, fra, til, varighet, passeringer gjennom teoremet]
-const STEG3=[[815.9,0,'0','1',1.6,[['cv','cvV','inn']]],[815.9,1.7,'1','2',1.6,[['df','dfV','inn']]],[821.9,0,'2','3',0.8],[822.6,0,'3','4',0.9],[824.3,0,'4','5',1.2],
+const STEG3=[[815.9,0,'0','1',1.25,[['cv','cvV','inn']]],[815.9,1.3,'1','2',1.25,[['df','dfV','inn']]],[821.9,0.25,'2','3',0.8],[822.6,0,'3','4',0.9],[824.3,0,'4','5',1.2],
  [861.5,0,'5','6',0.5],[878.4,0,'6','7',0.9],[950.8,0,'7','8',0.9],[953.6,0,'8','9',1.6,[['cvV','cv','ut']]],[953.6,1.7,'9','10',1.6,[['dfV','df','ut']]],[953.6,3.5,'10','11',0.8]];
 const FRA3={a2:'a1',lb:'a2',e1:'a2',e2:'cvV',e3:'dfV',e4:'sr',rb:'sr'};const FRA3b={a2:'e1',cvV:'e2',dfV:'e3',sr:'e4',a1:'a2'};
 function teorem(a){if(a<=0)return null;const T=[['∭ div F dV',KRITT],['  =  ',KRITT],['∯ n̂·F dS',GUL]];const w=T.reduce((s,d)=>s+maal(d[0],THSZ),0),x0=640-w/2;const pos=likn(T,x0,THY,THSZ,a);
