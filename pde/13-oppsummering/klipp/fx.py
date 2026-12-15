@@ -26,7 +26,7 @@ KV=[last(f'knurv_ekte_{i}.wav') for i in (1,2,3)]
 KNURV=[t for t,y in TYP.items() if y=='knurv']; SVEIP=[t for t,y in TYP.items() if y=='sveip']; SVAMP=[t for t,y in TYP.items() if y=='svamp']
 tk,al,sp=last('tikk.wav'),last('alarm.wav'),last('slapp.wav')
 POP=[49.3,74.5,75.2,76.5,89.8,95.9,99.4,104.1,143.7,182.7,450.0,455.8,481.4,514.7]
-PLING=[217.4,525.4]+[540.0+k*0.25 for k in range(8)]
+PLING=[217.4,525.4,540.0]   # bare ett pling på slutten (læreren 15. desember 2026: for mye plinging)
 spor=[(t,po,0.25,0) for t in POP]+[(t,pl,0.3,0) for t in PLING]
 spor+=[(500.2,bo,0.3,0),(463.4,sw,0.3,0)]+[(467.0+k*0.5,tk,0.25,0) for k in range(4)]
 for tt,y,v in [(0.3,sw,0.3),(1.0,pl,0.25)]:   # kald start (videotid)
