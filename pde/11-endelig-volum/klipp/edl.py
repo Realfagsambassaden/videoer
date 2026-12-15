@@ -1,11 +1,10 @@
 # Klippeliste for «Endelig volum – stasjonær varme» fra «11_take1.mov» (proxy i skyen; kildetider i s, 25 fps). § = nytt steg. 'K' kald start.
 B=[
-(66.3,78.6,'K','nå bruker vi endelig volum på varme i en stav, delt i fem'),
-(80.1,84.0,'K','da gir endelig volum faktisk et eksakt svar'),
+(66.3,84.0,'K','nå bruker vi endelig volum på varme i en stav, delt i fem biter – da gir endelig volum faktisk et eksakt svar'),
 (96.0,106.9,'1','§transportligningen integrert over en celle; varme i en stav isolert langs sidene'),
 (114.7,124.0,'1','ingen strømning, tidsleddet kansellert – temperaturen har satt seg'),
 (171.4,184.4,'1','det som står igjen: varme inn gjennom veggene + produksjon = 0'),
-(192.3,202.6,'2','§staven i celler, node midt i hver, P'),
+(192.3,202.6,'2','staven i celler, node midt i hver, P'),
 (202.8,222.1,'2','vestnoden W, østnoden E, veggene w og e'),
 (302.6,311.5,'2','fluksen = ledningsevne · areal · stigningstall = temperaturforskjell / δx'),
 (332.4,338.5,'2','alt foran temperaturforskjellen samler vi i en kobling a'),
@@ -35,7 +34,8 @@ B=[
 (828.9,836.0,'5','løsningen blir en rett linje – som den eksakte løsningen'),
 (846.1,855.7,'5','uten kilde er den ekte temperaturen lineær – akkurat det vi antok'),
 (869.2,875.9,'6','§én ligning per celle – rand og kilder behandles likt'),
+(878.9,880.5,'6','prøv deg på en oppgave'),   # avslutter med en avsluttende setning (læreren 15. desember 2026)
 ]
 PAUSE={}
 START={}
-OVERGANG={192.32:'svamp',480.32:'knurv',634.88:'sveip',797.2:'svamp',869.2:'knurv'}
+OVERGANG={480.32:'knurv',634.88:'sveip',797.2:'svamp',869.2:'knurv'}

@@ -138,28 +138,92 @@ function kaldstart(){ // tv 0–KS: en stav, fem celler, tall med ?, rett linje,
  const li=pk(q('k_eksakt'),0.6);if(li>0){strek(X+0.5*c,Y+250,X+0.5*c+4*c*li,Y+250-4*45*li,GRONN,5,1,a);T.forEach((v,i)=>prikk(X+(i+0.5)*c,Y+250-i*45,KRITT,a*li,9));
   const s=pop(0)*0+1;tx('eksakt?!',640,Y+330,60,GUL,a*pk(q('k_eksakt',0.3),0.3),1,'center')}}
 
+let LOFT=new Set(['awP','aeP','z0','e0','aw','pw']);
+// ---- ligninger som flyttes rundt: oppsett med id-er, og glidning mellom to oppsett (læreren 14. desember 2026: animer omformingene)
+function rw(L){return L.reduce((s,i)=>s+maal(i.s,LSZ),0)}
+let LSZ=46;
+function lay(items,cx,y,sz){LSZ=sz;const W=it=>it.frac?Math.max(rw(it.num),rw(it.den))+24:maal(it.s,sz);const tot=items.reduce((s,i)=>s+W(i),0);let x=cx-tot/2;const R={};
+ for(const it of items){const w=W(it);
+  if(it.frac){let xn=x+(w-rw(it.num))/2;for(const n of it.num){R[n.id]={x:xn,y:y-sz*0.32,s:n.s,col:n.col,sz};xn+=maal(n.s,sz)}
+   let xd=x+(w-rw(it.den))/2;for(const n of it.den){R[n.id]={x:xd,y:y+sz*0.98,s:n.s,col:n.col,sz};xd+=maal(n.s,sz)}
+   R[it.id]={bar:true,x,w,y,col:it.col||KRITT,sz}}
+  else R[it.id]={x,y:y+sz*0.3,s:it.s,col:it.col,sz};
+  x+=w}
+ return R}
+// tegner overgangen A → B (u = 0..1); fra: id som fødes ut av en annen id; dim: id → alfa; returnerer posisjonene
+function glid(A,B,u,alpha,fra={},dim={}){const e=ease(u);const P={};const ids=[...new Set([...Object.keys(A),...Object.keys(B)])];
+ for(const id of ids){let a=A[id],b=B[id];if(!a&&b&&fra[id]&&A[fra[id]])a={...A[fra[id]],s:b.s,col:b.col,w:b.w};
+  let p,al;if(a&&b){const lang=LOFT.has(id)&&Math.abs(b.x-a.x)>60;p={...b,x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e-(lang?Math.sin(Math.PI*e)*45:0),col:e<0.5?a.col:b.col};if(a.bar)p.w=a.w+(b.w-a.w)*e;al=1}
+  else if(a){p=a;al=1-kl(u*2.5)}else{p=b;al=kl(u*2.5-1.5)}
+  const d=dim[id]??1;P[id]=p;if(al<=0)continue;
+  if(p.bar)strek(p.x,p.y,p.x+p.w,p.y,p.col,Math.max(3,p.sz/16),1,alpha*al*d);else tx(p.s,p.x,p.y,p.sz,p.col,alpha*al*d)}
+ return P}
+function glHver(P,ids,col,v){ids.forEach(id=>gl(P,[id],col,v))}
+function gl(P,ids,col,v){if(v<=0)return;let x0=1e9,x1=-1e9,y=0,sz=40;for(const id of ids){const p=P[id];if(!p)continue;x0=Math.min(x0,p.x);x1=Math.max(x1,p.x+(p.bar?p.w:maal(p.s,p.sz)));y=p.y;sz=p.sz}if(x1<x0)return;
+ g.save();g.globalAlpha=v*(0.30+0.12*Math.sin(tv*6));g.fillStyle=col;g.shadowColor=col;g.shadowBlur=20;g.beginPath();g.ellipse((x0+x1)/2,y-sz*0.32,(x1-x0)/2+14,sz*0.78,0,0,7);g.fill();g.restore()}
+function kant(P,ids){let x0=1e9,x1=-1e9;for(const id of ids){const p=P[id];if(!p)continue;x0=Math.min(x0,p.x);x1=Math.max(x1,p.x+(p.bar?p.w:maal(p.s,p.sz)))}return [x0,x1]}
+const rnd=(i,k=0)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const E_=(id,s,col=KRITT)=>({id,s,col});
+// ---- integralligningen → 1D-balansen, ett steg av gangen (læreren 15. desember 2026)
+const D1L={0:[E_('t1','∂/∂t ∭ρφ dV'),E_('p1',' + '),E_('cv','∯ ρφu·n̂ dS',TURKIS),E_('eq',' = '),E_('df','∯ Γ∇φ·n̂ dS',ROD),E_('p2',' + '),E_('sr','∭ S_{φ} dV',GUL)],
+ 1:[E_('z','0'),E_('eq',' = '),E_('df','∯ Γ∇φ·n̂ dS',ROD),E_('p2',' + '),E_('sr','∭ S_{φ} dV',GUL)]};
+const BAL={0:[E_('z0','0'),E_('e0',' = '),E_('ke','κA (dT/dx)_{e}',ROD),E_('kw',' − κA (dT/dx)_{w}',ROD),E_('sv',' + S·ΔV',GUL)],
+ 1:[E_('z0','0'),E_('e0',' = '),E_('ke','κA (dT/dx)_{e}',ROD),E_('pw',' + ',ROD),E_('aw','a_{W}(T_{W} − T_{P})',ROD),E_('sv',' + S·ΔV',GUL)],
+ 2:[E_('z0','0'),E_('e0',' = '),E_('ae','a_{E}(T_{E} − T_{P})',ROD),E_('pw',' + ',ROD),E_('aw','a_{W}(T_{W} − T_{P})',ROD),E_('sv',' + S·ΔV',GUL)],
+ 3:[E_('z0','0'),E_('e0',' = '),E_('ae','a_{E}(T_{E} − T_{P})',ROD),E_('pw',' + ',ROD),E_('aw','a_{W}(T_{W} − T_{P})',ROD),E_('ps',' + ',GUL),E_('su','S^{u}',GUL)],
+ 4:[E_('aw','a_{W}(T_{W} − T_{P})',ROD),E_('pw',' + ',ROD),E_('ae','a_{E}(T_{E} − T_{P})',ROD),E_('ps',' + ',GUL),E_('su','S^{u}',GUL),E_('e0',' = '),E_('z0','0')],
+ 5:[E_('awT','a_{W}T_{W}',ROD),E_('m1',' − ',ROD),E_('awP','a_{W}T_{P}',ROD),E_('pw',' + ',ROD),E_('aeT','a_{E}T_{E}',ROD),E_('m2',' − ',ROD),E_('aeP','a_{E}T_{P}',ROD),E_('ps',' + ',GUL),E_('su','S^{u}',GUL),E_('e0',' = '),E_('z0','0')],
+ 6:[E_('awP','a_{W}T_{P}',GRONN),E_('p3',' + ',GRONN),E_('aeP','a_{E}T_{P}',GRONN),E_('e0',' = '),E_('awT','a_{W}T_{W}',ROD),E_('pw',' + ',ROD),E_('aeT','a_{E}T_{E}',ROD),E_('ps',' + ',GUL),E_('su','S^{u}',GUL)],
+ 7:[E_('lp','(',GRONN),E_('aw2','a_{W}',GRONN),E_('p3',' + ',GRONN),E_('ae2','a_{E}',GRONN),E_('rp',')',GRONN),E_('tp','T_{P}',GRONN),E_('e0',' = '),E_('awT','a_{W}T_{W}',ROD),E_('pw',' + ',ROD),E_('aeT','a_{E}T_{E}',ROD),E_('ps',' + ',GUL),E_('su','S^{u}',GUL)],
+ 8:[E_('ap','a_{P}',GRONN),E_('tp','T_{P}',GRONN),E_('e0',' = '),E_('awT','a_{W}T_{W}',ROD),E_('pw',' + ',ROD),E_('aeT','a_{E}T_{E}',ROD),E_('ps',' + ',GUL),E_('su','S^{u}',GUL)]};
+const LC1=new Map();function LL(tab,k,cx,y,sz){const key=tab+k+'|'+cx+'|'+y+'|'+sz;if(!LC1.has(key))LC1.set(key,lay((tab==='D'?D1L:BAL)[k],cx,y,sz));return LC1.get(key)}
+const BX=640,BY=700,BSZ=44,RX=1600,RY=300,RSZ=28;   // 1D-balansen og plassen over hodet (referanse)
+function fly(s,x0,y0,x1,y1,u,sz,col,a,bue=60){if(u<=0||u>=1||a<=0)return;const e=ease(u);tx(s,x0+(x1-x0)*e,y0+(y1-y0)*e-Math.sin(Math.PI*e)*bue,sz,col,a,1,'center')}
+function poff(x,y,u,a){if(u<=0||u>=1)return;for(let k=0;k<12;k++){const v=k*Math.PI/6+rnd(k,9);const r=10+50*ease(u);prikk(x+Math.cos(v)*r,y+Math.sin(v)*r*0.6,KRITT,a*(1-u)*0.8,5*(1-u)+2)}}
+// referansen: 1D-balansen står over hodet til læreren fra den er ferdig til den generelle ligningen tar over
+function referanse(){const t0=M(183.6)+0.75;if(tv<t0)return;const u=kl((tv-t0)/0.9);const slutt=vis(99999,q('balanse'),false);
+ const a=tv<M(q('ordner'))+3.6?1:kl(1-(tv-M(q('ordner'))-3.6)/0.4);if(a<=0)return;
+ const P=glid(LL('B','0',BX,BY,BSZ),LL('B','0',RX,RY,RSZ),u,a);if(u>=1){const [x0,x1]=kant(P,['z0','sv']);g.save();g.globalAlpha=a*0.6;g.strokeStyle=GRA;g.lineWidth=2;rr(x0-16,RY-34,x1-x0+32,50,10);g.stroke();g.restore()}}
+
 function del1(){ // transportligningen → staven: ingen strømning, stasjonær; 1D-balansen
  if(tv<M(q('d1'))-0.1||tv>M(q('p2'))+UT)return;
  tx('Endelig volum: stasjonær varme',640,160,60,ORANSJE,vis(q('d1'),q('p2')),pv(q('d1'),0.9),'center');
  const fa=vis(q('transport'),q('p2'));
- const D=[['∂/∂t ∭ρφ dV',KRITT],[' + ',KRITT],['∯ ρφu·n̂ dS',TURKIS],[' = ',KRITT],['∯ Γ∇φ·n̂ dS',ROD],[' + ',KRITT],['∭ S_{φ} dV',GUL]];
- const pos=formel(D,640,290,40,fa,pv(q('transport'),1.2));
- const s1=pv(q('strøm'),0.5),s2=pv(q('tidsledd'),0.5);
- if(fa>0){const [x2,w2]=pos[2],[x0,w0]=pos[0];strek(x2-4,278,x2+w2+4,278,ROD,5,s1,fa);tx('u = 0',x2+w2/2,232,34,ROD,fa*s1,1,'center');
-  strek(x0-4,278,x0+w0+4,278,ROD,5,s2,fa);tx('stasjonær',x0+w0/2,232,34,ROD,fa*s2,1,'center')}
- txS('φ = T,  Γ = κ',640,360,30,GRA,vis(q('igjen'),q('p2'))*1,'center');
+ // integralformen; leddene som faller bort strykes, står et par sekunder og poppes vekk – så blir venstresiden 0
+ const sk=pv(q('transport'),1.2);const u1=kl((tv-M(121.4))/0.8);
+ const P=(u1<=0)?LL('D','0',640,290,40):glid(LL('D','0',640,290,40),LL('D','1',640,290,40),u1,fa,{z:'cv'},{df:tv>M(176.4)?0.35:1,sr:tv>M(177.3)?0.35:1,z:tv>M(183.6)?0.35:1});
+ if(u1<=0)for(const p of Object.values(LL('D','0',640,290,40)))tx(p.s,p.x,p.y,p.sz,p.col,fa,sk);
+ if(fa>0&&u1<1){const D=LL('D','0',640,290,40);const s1=pv(q('strøm'),0.5),s2=pv(q('tidsledd'),0.5);
+  for(const [id,s,lab] of [['cv',s1,'u = 0'],['t1',s2,'stasjonær']]){const p=D[id],w=maal(p.s,p.sz);strek(p.x-4,278,p.x+w+4,278,ROD,5,s,fa*(1-u1));tx(lab,p.x+w/2,232,34,ROD,fa*s*(1-u1),1,'center')}}
+ {const D=LL('D','0',640,290,40);for(const id of ['t1','cv']){const p=D[id];poff(p.x+maal(p.s,p.sz)/2,p.y-12,kl((tv-M(121.4))/0.6),fa)}}
+ // φ = T og Γ = κ: symbolene flyr gjennom definisjonene
+ const de=vis(172.5,q('p2'));const PH=[440,385],GA=[660,385];
+ if(de>0){[[PH,'φ = T'],[GA,'Γ = κ']].forEach(([[x,y],s])=>{txS(s,x,y,30,KRITT,de,'center');g.save();g.globalAlpha=de*0.7;g.strokeStyle=GRA;g.lineWidth=2;rr(x-62,y-30,124,44,10);g.stroke();g.restore()})}
  // staven, isolert langs sidene
  const sa=vis(q('stav'),q('p2'));stav(160,440,5,180,80,sa,4,null,pv(q('isolert'),0.5));
- if(pv(q('isolert'),0.5)>0)tx('isolert',1010,550,30,GRA,sa*pv(q('isolert'),0.5),1,'right');
+ if(pv(q('isolert'),0.5)>0)tx('isolert',170,580,30,GRA,sa*pv(q('isolert'),0.5),1,'left');
+ // A = areal: tverrsnittet av staven
+ const ar=vis(175.6,q('p2'));if(ar>0){g.save();g.globalAlpha=ar*0.35;g.fillStyle=GUL;g.fillRect(1052,440,10,80);g.restore();qpil(1190,392,1130,380,1068,452,GUL,pv(175.6,0.6),ar,4);tx('A = areal',1200,400,32,GUL,ar,pv(175.6,0.6),'left')}
  // cella i midten: varme inn gjennom begge veggene + kilde
  const ci=vis(q('vegger'),q('p2'));if(ci>0){g.save();g.globalAlpha=ci*0.22;g.fillStyle=GRONN;g.fillRect(520,440,180,80);g.restore();
   pil(440,480,512,480,ROD,5,pv(q('vegger'),0.4),ci,14);pil(780,480,708,480,ROD,5,pv(q('vegger'),0.4),ci,14);tx('w',520,428,30,KRITT,ci,1,'center');tx('e',700,428,30,KRITT,ci,1,'center')}
  stjerne(610,480,20,GUL,vis(q('produksjon'),q('p2')));
- // 1D-balansen
- const ba=vis(q('vegger'),q('p2'));
- const E=[['κA (dT/dx)_{e}',ROD],[' − κA (dT/dx)_{w}',ROD],[' + S·ΔV',GUL],[' = 0',KRITT,pv(q('null'),0.4)]];
- const p2=formel(E,610,700,44,ba,pv(q('vegger'),1.6));
- if(ba>0){[[0,'inn gjennom e',ROD,q('vegger')],[1,'inn gjennom w',ROD,q('vegger',0.6)],[2,'kilde',GUL,q('produksjon')]].forEach(([i,s,col,t])=>{const [x,w]=p2[i];tx(s,x+w/2+(i==1?14:0),640,28,col,ba*pv(t,0.4),1,'center')})}
+ // flyturene ned til 1D-balansen
+ const B0=LL('B','0',BX,BY,BSZ),D1=LL('D','1',640,290,40);const df=D1.df,sr=D1.sr;
+ const kx=['ke','kw'].map(id=>B0[id]);
+ const ttFly=(t,s,x0,y0,xm,ym,s2,targets,col)=>{const u=(tv-M(t))/0.6;fly(s,x0,y0,xm,ym,u,40,col,fa,40);if(u>=1){targets.forEach(([X,Y])=>fly(s2,xm,ym,X,Y,u-1,44,col,fa,30))}};
+ if(tv<M(177.3)){
+  ttFly(174.4,'Γ',df.x+maal('∯ ',40)+10,df.y,GA[0]-40,GA[1],'κ',kx.map(p=>[p.x+(p.id==='kw'?maal(' − ',44):0)+12,p.y]),ROD);
+  ttFly(174.8,'φ',df.x+maal('∯ Γ∇',40)+10,df.y,PH[0]-40,PH[1],'T',kx.map(p=>[p.x+(p.id==='kw'?maal(' − ',44):0)+maal('κA (d',44)+10,p.y]),ROD);
+  ttFly(175.2,'∯ … n̂ dS',df.x+maal(df.s,40)/2,df.y,1057,480,'A',kx.map(p=>[p.x+(p.id==='kw'?maal(' − ',44):0)+maal('κ',44)+12,p.y]),GUL)}
+ // kilden: ∭ S dV ≈ S·ΔV mens den flyr ned
+ {const u=(tv-M(177.3))/1.4;if(u>0&&u<1){const B=B0.sv;const s=u<0.5?'∭ S_{φ} dV':'∭ S dV ≈ S·ΔV';fly(s,sr.x+maal(sr.s,40)/2,sr.y,B.x+maal(B.s,BSZ)/2,B.y,u,40,GUL,fa,50)}}
+ // 0 og = flyr ned dit de hører hjemme
+ {const u=(tv-M(183.6))/0.7;if(u>0&&u<1){fly('0',D1.z.x+12,D1.z.y,B0.z0.x+12,B0.z0.y,u,44,KRITT,fa,40);fly('=',D1.eq.x+20,D1.eq.y,B0.e0.x+20,B0.e0.y,u,44,KRITT,fa,40)}}
+ // 1D-balansen bygges når bitene kommer fram (ligger deretter som referanse)
+ if(tv<M(183.6)+0.75){const al={ke:kl((tv-M(176.4))/0.4),kw:kl((tv-M(176.4))/0.4),sv:kl((tv-M(178.7))/0.3),z0:kl((tv-M(184.3))/0.2),e0:kl((tv-M(184.3))/0.2)};
+  for(const [id,p] of Object.entries(B0))tx(p.s,p.x,p.y,p.sz,p.col,fa*(al[id]||0),1)
+  ;[['ke','inn gjennom e',ROD,176.4],['kw','inn gjennom w',ROD,176.6],['sv','kilde',GUL,178.7]].forEach(([id,s,col,t])=>{const p=B0[id];tx(s,p.x+maal(p.s,BSZ)/2,BY-62,28,col,vis(t,183.6),1,'center')})}
 }
 
 function del2(){ // celler, noder, flukser → a; én ligning per celle; bevaring eksakt
@@ -177,25 +241,31 @@ function del2(){ // celler, noder, flukser → a; én ligning per celle; bevarin
   const xp=x0+100,xe=x0+320,yp=y0-90,ye=y0-210;strek(xp,y0,xp,yp,GRA,2,1,gr*0.6);strek(xe,y0,xe,ye,GRA,2,1,gr*0.6);
   strek(xp,yp,xe,ye,GRONN,5,pv(q('fluks'),0.6),gr);prikk(xp,yp,KRITT,gr,9);prikk(xe,ye,KRITT,gr,9);tx('T_{P}',xp-14,yp-18,32,KRITT,gr,1,'right');tx('T_{E}',xe+10,ye-14,32,KRITT,gr,1);
   strek(xp,y0+24,xe,y0+24,KRITT,2,1,gr);tx('δx',(xp+xe)/2,y0+60,32,KRITT,gr,1,'center');tx('P',xp,y0+30,26,GRA,gr,1,'center');tx('E',xe,y0+30,26,GRA,gr,1,'center')}
- // fluks = κ·A·(T_E − T_P)/δx
- const fa=vis(q('fluks'),q('balanse'));if(fa>0){likn([['fluks = ',KRITT],['κ',ORANSJE,pv(q('kappa'),0.3)],[' · ',KRITT,pv(q('areal'),0.3)],['A',ORANSJE,pv(q('areal'),0.3)],[' · ',KRITT,pv(q('stigning'),0.3)]],660,560,44,fa,1);
-  brok([['T_{E} − T_{P}',KRITT]],[['δx',ORANSJE]],1000,545,40,fa,pv(q('stigning'),0.8))}
+ // fluks: Fouriers lov fra referansen, og stigningstallet blir (T_E − T_P)/δx
+ const FL={0:[E_('fl','fluks = '),E_('kA','κA',ORANSJE),E_('dd',' (dT/dx)_{e}',KRITT)],1:[E_('fl','fluks = '),E_('kA','κA',ORANSJE),E_('dot',' · '),{id:'br',frac:true,num:[E_('nm','T_{E} − T_{P}')],den:[E_('dx','δx',ORANSJE)]}]};
+ const fa=vis(q('fluks'),q('balanse'));if(fa>0){const F0=lay(FL[0],860,560,44),F1=lay(FL[1],860,560,44);const R=LL('B','0',RX,RY,RSZ).ke;
+  const uf=(tv-M(q('fluks')))/0.7;if(uf<1){fly('κA (dT/dx)_{e}',R.x+maal(R.s,RSZ)/2,R.y,F0.kA.x+maal('κA (dT/dx)_{e}',44)/2,F0.kA.y,uf,44,ROD,fa,60);tx('fluks = ',F0.fl.x,F0.fl.y,44,KRITT,fa,kl(uf))}
+  else{const u=kl((tv-M(307.7))/0.8);const P=glid(F0,F1,u,fa);gl(P,['kA'],GUL,vis(q('kappa'),304.6));gl(P,['kA'],GUL,vis(q('areal'),305.7));gl(P,['dd'],GUL,vis(q('stigning'),307.6));gl(P,['nm'],GUL,vis(307.7,309.3));gl(P,['dx'],GUL,vis(309.9,311.0))}
+  txS('Fouriers lov',860,470,24,GRA,fa*kl(uf-0.3),'center')}
  // a = κA/δx
  const ka=vis(q('kobling'),q('balanse'));if(ka>0){const s=pv(q('kobling',0.3),0.5);brok([['κA',ORANSJE]],[['δx',ORANSJE]],760,690,44,ka);boks(700,630,120,110,GRONN,ka*pv(q('kobling'),0.4));
   pil(840,680,930,680,GRONN,4,s,ka,14);tx('a',990,700,64,GRONN,ka*s,1,'center');txS('κ = varmeledningsevne',920,800,26,GRA,vis(q('kappa2'),q('balanse')),'center')}
  // a: hvor lett varmen slipper over – pulser over veggene
  const sl=vis(q('slipper'),q('balanse'));if(sl>0){for(let k=1;k<5;k++){const f=((tv*0.8+k*0.3)%1);pil(X+k*c-30+f*20,Y+h/2,X+k*c+10+f*20,Y+h/2,ROD,4,1,sl*(1-f)*0.9,12)}}
- // balansen for celle P
+ // balansen for celle P: referansen kopieres ned, og hvert ledd blir til sin nye form mens det sies
  const ba=vis(q('balanse'),q('p3'));if(ba>0){
   pil(X+1.5*c+20,Y+h/2,X+2*c+40,Y+h/2,ROD,5,pv(q('balanse'),0.4),ba,14);pil(X+3.5*c-20,Y+h/2,X+3*c-40,Y+h/2,ROD,5,pv(q('fra øst'),0.4),ba,14);stjerne(X+2.5*c,Y+h/2,18,GUL,vis(q('Su'),q('p3')));
-  const B=[['a_{W}(T_{W} − T_{P})',ROD,pv(q('balanse'),0.5)],[' + a_{E}(T_{E} − T_{P})',ROD,pv(q('fra øst'),0.5)],[' + S^{u}',GUL,pv(q('Su'),0.4)],[' = 0',KRITT,pv(q('null2'),0.4)]];
-  const pb=formel(B,640,450,42,ba*(1-0.55*pv(q('ordner'),0.5)),1);
-  [[0,'inn fra vest',q('balanse')],[1,'inn fra øst',q('fra øst')],[2,'kilde',q('Su')]].forEach(([i,s,t])=>{const [x,w]=pb[i];tx(s,x+w/2,390,28,i==2?GUL:ROD,ba*pv(t,0.4)*(1-0.55*pv(q('ordner'),0.5)),1,'center')})}
- const oa=vis(q('ordner'),q('p3'));if(oa>0){const s=pop(q('ordner'));g.save();g.translate(620,620);g.scale(s,s);
-  formel([['a_{P}T_{P}',GRONN],[' = ',KRITT],['a_{W}T_{W}',ROD],[' + ',KRITT],['a_{E}T_{E}',ROD],[' + ',KRITT],['S^{u}',GUL]],0,0,52,oa,1);boks(-330,-60,660,90,GRONN,oa);g.restore();
-  txS('',0,0,1,KRITT,0);tx('a_{P} = a_{W} + a_{E}',620,720,40,GRONN,vis(q('ap'),q('p3')),pv(q('ap'),0.6),'center')}
- // én ligning per celle → et ligningssystem
- const ls=vis(q('system'),q('eksakt'));for(let i=0;i<5;i++){const al=ls*kl((tv-M(q('system'))-i*0.15)/0.3);if(al<=0)continue;g.save();g.globalAlpha=al;g.strokeStyle=GRONN;g.lineWidth=3;for(let r=0;r<3;r++){g.beginPath();g.moveTo(X+i*c+40,Y-100+r*14);g.lineTo(X+i*c+c-40,Y-100+r*14);g.stroke()}g.restore()}
+  const ST=[[384.5,'0','1',0.5],[385.6,'1','2',0.5],[387.5,'2','3',0.5],[392.2,'3','4',0.8],[434.2,'4','5',0.7],[435.0,'5','6',0.9],[436.0,'6','7',0.6],[436.8,'7','8',0.6]];
+  const ud=kl((tv-M(q('balanse')))/0.6);let A='0',Bs='0',u=1;for(const [t0,fa2,til,d] of ST){if(tv>=M(t0)){A=fa2;Bs=til;u=kl((tv-M(t0))/d)}}
+  const fra={awT:'aw',awP:'aw',aeT:'ae',aeP:'ae',aw2:'awP',ae2:'aeP',ap:'aw2',aw:'kw',ae:'ke',su:'sv',ps:'sv'};
+  const P=ud<1?glid(LL('B','0',RX,RY,RSZ),LL('B','0',640,450,42),ud,ba):glid(LL('B',A,640,450,42),LL('B',Bs,640,450,42),u,ba,fra);
+  gl(P,['aw'],GUL,vis(384.5,385.4));gl(P,['ae'],GUL,vis(385.6,386.8));gl(P,['su'],GUL,vis(387.5,389.0));gl(P,['z0'],GUL,vis(392.6,393.6));
+  if(+Bs<=4)[['aw','inn fra vest',ROD,384.5],['ae','inn fra øst',ROD,385.6],['su','kilde',GUL,387.5]].forEach(([id,s,col,t])=>{if(!P[id])return;const [x0,x1]=kant(P,[id]);tx(s,(x0+x1)/2,392,28,col,ba*pv(t,0.4)*(1-pv(434.2,0.4)),1,'center')});
+  // ordnet: a_P T_P = a_W T_W + a_E T_E + S^u
+  const oa=vis(q('ap'),q('p3'));if(oa>0&&Bs==='8'){const [x0,x1]=kant(P,['ap','su']);boks(x0-30,450-50,x1-x0+60,84,GRONN,oa);tx('a_{P} = a_{W} + a_{E}',640,540,40,GRONN,oa,pv(q('ap'),0.6),'center')}}
+ // én ligning per celle → et ligningssystem: en liten ligning over hver celle
+ const ls=vis(q('system'),q('eksakt'));for(let i=0;i<5;i++){const al=ls*kl((tv-M(q('system'))-i*0.15)/0.3);if(al<=0)continue;tx(`a_{${i+1}}T_{${i+1}} = …`,X+i*c+c/2,Y-50,26,GRONN,al,1,'center')}
+ if(ls>0)tx('5 celler → 5 ligninger',X+5*c+30,Y-50,28,GRONN,ls*kl((tv-M(q('system'))-0.9)/0.3),1,'left');
  // naboene bruker samme fluks → bevaring eksakt
  const ek=vis(q('samme'),q('p3'));if(ek>0){for(let k=1;k<5;k++){const f=((tv*0.9+k*0.25)%1);const y=Y+h/2;pil(X+k*c-36,y,X+k*c+36,y,ROD,6,1,ek,16);prikk(X+k*c-36+72*f,y,GUL,ek*(1-Math.abs(f-0.5)*2),6)}}
  stempel('bevaring: eksakt ✓',640,860,GRONN,q('eksakt'),q('p3'),44)}
@@ -206,14 +276,16 @@ function del3(){ // kilder som følger temperaturen: S_P; S_P ≤ 0
  const fa=vis(q('S'),q('sp0'));if(fa>0){const D=[['S',GUL],[' = ',KRITT],['S^{u}',GUL,pv(q('Su3'),0.4)],[' + ',KRITT,pv(q('SP'),0.4)],['S_{P}',ORANSJE,pv(q('SP'),0.4)],[' T_{P}',ORANSJE,pv(q('TP'),0.4)]];
   const p=formel(D,700,320,56,fa,1);const [x2,w2]=p[2],[x4,w4]=p[4],[x5,w5]=p[5];tx('fast',x2+w2/2,390,32,GUL,fa*pv(q('fast'),0.4),1,'center');tx('følger T_{P}',x4+(w4+w5)/2,390,32,ORANSJE,fa*pv(q('følger'),0.4),1,'center')}
  // flytt S_P T_P over til venstre
- const la=vis(q('leddet'),q('sp0'));if(la>0){const f=ease(pv(q('flytt'),1.6));
+ // ved S_P ≤ 0 flyttes den generelle ligningen opp og blir stående (læreren 15. desember 2026)
+ const mv=ease(pv(607.0,0.9));
+ const la=vis(q('leddet'),q('p4'));if(la>0){const f=ease(pv(q('flytt'),1.6));g.save();g.translate(150+(120-150)*mv,560+(150-560)*mv);g.scale(1-0.25*mv,1-0.25*mv);g.translate(-150,-560);
   const L1=[['a_{W}T_{W} + a_{E}T_{E} + S^{u}',KRITT]];
   tx('(a_{W} + a_{E}',150,560,44,KRITT,la);const wl=maal('(a_{W} + a_{E}',44);tx(' − S_{P}',150+wl,560,44,ORANSJE,la*f);const wm=maal(' − S_{P}',44);tx(')',150+wl+wm*f,560,44,KRITT,la);
   const xr=150+wl+wm*f+maal(')',44);tx(' T_{P} = a_{W}T_{W} + a_{E}T_{E} + S^{u}',xr,560,44,KRITT,la);const xe=xr+maal(' T_{P} = a_{W}T_{W} + a_{E}T_{E} + S^{u}',44);
   // det vandrende leddet
-  const x0=xe+10,x1=150+wl;const xx=x0+(x1-x0)*f,yy=560-120*Math.sin(Math.PI*f);if(f<1)tx((f<0.5?' + ':' − ')+'S_{P}T_{P}',xx,yy,44,ORANSJE,la)}
- const ap=vis(q('ap3'),q('sp0'));if(ap>0){const s=pop(q('ap3'));g.save();g.translate(560,720);g.scale(s,s);likn([['a_{P} = a_{W} + a_{E} ',GRONN],['− S_{P}',ORANSJE]],-230,0,52,ap,1);boks(-260,-62,520,92,GRONN,ap);g.restore();
-  if(pv(q('minus'),0.3)>0){g.save();g.globalAlpha=ap*(0.5+0.5*Math.sin(tv*8));g.strokeStyle=ORANSJE;g.lineWidth=3;g.beginPath();g.ellipse(700,705,60,40,0,0,7);g.stroke();g.restore()}}
+  const x0=xe+10,x1=150+wl;const xx=x0+(x1-x0)*f,yy=560-120*Math.sin(Math.PI*f);if(f<1)tx((f<0.5?' + ':' − ')+'S_{P}T_{P}',xx,yy,44,ORANSJE,la);g.restore()}
+ const ap=vis(q('ap3'),q('p4'));if(ap>0){const s=pop(q('ap3'))*(1-0.3*mv);g.save();g.translate(560+(1600-560)*mv,720+(250-720)*mv);g.scale(s,s);likn([['a_{P} = a_{W} + a_{E} ',GRONN],['− S_{P}',ORANSJE]],-230,0,52,ap,1);boks(-260,-62,520,92,GRONN,ap);g.restore();
+  if(pv(q('minus'),0.3)>0){g.save();g.globalAlpha=ap*(0.5+0.5*Math.sin(tv*8))*(1-pv(551.5,0.3));g.strokeStyle=ORANSJE;g.lineWidth=3;g.beginPath();g.ellipse(700,705,60,40,0,0,7);g.stroke();g.restore()}}
  // S_P ≤ 0: et sluk
  const sp=vis(q('sp0'),q('p4'));if(sp>0){const s=pop(q('sp0'));g.save();g.translate(300,330);g.scale(s,s);tx('S_{P} ≤ 0',0,0,72,GUL,sp,1,'center');g.restore()}
  const sk=vis(q('sluk'),q('p4'));if(sk>0){const varm=0.3+0.7*pv(q('varmere'),1.5);termometer(170,620,sk,varm);g.save();g.globalAlpha=sk;g.strokeStyle=BLA;g.lineWidth=4;g.beginPath();g.ellipse(340,640,80,26,0,0,7);g.stroke();g.restore();
@@ -290,6 +362,6 @@ function del6(){ // avslutning
  const k=vis(q('o3'),null);if(k>0){stjerne(860,720,30,GUL,k);termometer(920,730,k,0.6);tx('kilder',880,820,36,GUL,k,1,'center')}}
 
 window.render=function(n,t){tv=t;g.clearRect(0,0,1920,1080);document.getElementById('fh').style.opacity=0;
- kaldstart();del1();del2();del3();del4();del5();del6();
+ kaldstart();del1();referanse();del2();del3();del4();del5();del6();
  kart('numerikk',tv>M(q('d1'))?1:0)};
 </script></body></html>
