@@ -1,0 +1,37 @@
+TITTEL
+Endelig volum-metoden – varme i en stav, og hvorfor svaret blir eksakt
+
+BESKRIVELSE
+Vi bruker endelig volum-metoden på et enkelt problem: stasjonær varme i en stav, delt i bare fem celler. Svaret blir likevel eksakt.
+
+Vi starter med transportligningen integrert over én celle. Staven er isolert langs sidene, det er ingen strømning, og temperaturen har satt seg. Da står det igjen: varme inn gjennom veggene pluss det kilden lager i cellen er null.
+
+• Hver celle har en node P i midten, med naboene W og E og veggene w og e.
+• Fluksen gjennom en vegg er ledningsevnen κ ganger arealet A ganger temperaturforskjellen delt på δx. Det som står foran temperaturforskjellen, samler vi i en kobling a = κA/δx.
+• Det gir én ligning per celle: a_P T_P = a_W T_W + a_E T_E + S_u.
+• Naboene bruker samme fluks gjennom veggen de deler, så bevaringen er eksakt uansett hvor grovt gitteret er.
+• Kilder som avhenger av temperaturen skrives som S_u + S_P T_P. S_P må være null eller negativ, ellers gjør varmt enda varmere, og løsningen kan stikke av.
+• Ved randen er avstanden fra noden til veggen bare en halv celle, så koblingen blir 2a. Randen legges inn som en kilde. En kjent fluks er en fast kilde, og en isolert vegg gir ingenting.
+
+Eksempel: 100 °C i den ene enden og 500 °C i den andre gir fem ligninger med en tridiagonal matrise. Løsningen er en rett linje, akkurat som den eksakte løsningen.
+
+Kapitler
+0:00 Fem celler og et eksakt svar
+0:21 Fra transportligningen til staven
+0:52 Celler, noder og naboer
+1:13 Fluksen og koblingen a
+1:43 Én ligning per celle
+2:03 Bevaringen er eksakt
+2:14 Kilder som følger temperaturen
+2:54 Randen: en halv celle
+3:33 Kjent fluks og isolert vegg
+3:44 Eksempel: stav med fem celler
+4:18 Oppsummering
+
+Dette er video 11 i serien «PDE-er og numerikk», for deg som tar ingeniørmatematikk, matematikk 4 eller fysikk på universitet eller høgskole.
+Forrige video, «Transportligningen og divergensteoremet»: LENKE
+Hele serien: https://www.youtube.com/playlist?list=PLBvlQmi5MNVI
+
+Flere videoer og oppgaver: matematikkhjelp.no
+
+#PDE #endeligvolum #varmeledning #numerikk #matematikk #ingeniørmatematikk
