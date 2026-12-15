@@ -222,13 +222,21 @@ function del2(){ // tid: varmeligningen → cellebalansen i tid; eksplisitt; vek
  const ka=vis(q('d2'),q('p3'));klokke2(1700,250,80,KRITT,ka,tv*2.5);
  if(ka>0){pil(140,170,1100,170,KRITT,3,1,ka,14);[[300,'t_{n}'],[700,'t_{n+1}']].forEach(([x,s])=>{strek(x,158,x,182,KRITT,3,1,ka);tx(s,x,220,34,KRITT,ka,1,'center')});tx('Δt',500,150,34,GUL,ka,1,'center')}
  // knaggen: varmeligningen
- const vl=vis(698.0,q('p3'));if(vl>0){tx('varmeligningen:',140,300,30,GRA,vl);tx('ρc ∂T/∂t = ∇·(k∇T) + S',400,300,34,KRITT,vl,pv(698.0,1.2))}
+ // (læreren 15. desember 2026: vis at ligningen under kommer fra den over) – leddene har samme farge over og under, og hvert ledd får sin pil ned
+ const VLP=lay([E_('v1','ρc ∂T/∂t',ORANSJE),E_('ve',' = '),E_('v2','∇·(k∇T)',ROD),E_('vp',' + '),E_('v3','S',GUL)],640,300,36);
+ const vl=vis(698.0,q('p3'));if(vl>0){tx('varmeligningen:',140,300,30,GRA,vl);for(const p of Object.values(VLP))tx(p.s,p.x,p.y,p.sz,p.col,vl,pv(698.0,1.2))}
  // cellebalansen: først stasjonær (som før), så tar endringen plassen til 0
  const ca=vis(700.6,q('p3'));if(ca>0){const ST=[[703.6,'0','1',0.6],[754.5,'1','2',0.8],[784.0,'2','3',0.7],[837.6,'3','4',0.9],[839.9,'4','5',0.9],[843.7,'5','6',0.8]];
   let A='0',B='0',u=0;for(const [t0,fa,til,d] of ST){if(tv>=M(t0)){A=fa;B=til;u=kl((tv-M(t0))/d)}}
   const fra={dt:'l0',cc:'dt',br:'dt',dn:'dt',dd:'dt',fn:'fl',t1:'dn',fa:'cc',wp:'tp',wn:'fn',tn:'fn',wP:'wp',wn2:'wn'};
   let P;if(A==='0'&&B==='0'){P=CL('0');for(const p of Object.values(P))tx(p.s,p.x,p.y,p.sz,p.col,ca,pv(700.6,1.0))}else P=glid(CL(A),CL(B),u,ca,fra);
   const lab=+B===0||(B==='1'&&u<0.5)?'stasjonær cellebalanse (som før)':'varmeligningen for én celle';tx(lab,620,520,28,GRA,ca*(tv<M(784.0)?1:0),1,'center');
+  // pilene: integrer hvert ledd over én celle (én pil av gangen; de står til ligningen skrives om med n og n+1)
+  const midt=(Q,id)=>{const [a,b]=kant(Q,[id]);return (a+b)/2};
+  const IP=[[700.9,'v2','fl',ROD,'fluks gjennom veggene'],[701.9,'v3','su',GUL,'· ΔV'],[704.3,'v1','dt',ORANSJE,'· ΔV']];
+  const ia=vis(700.6,783.9);if(ia>0)tx('integrert over én celle:',140,372,26,GRA,ia*vis(700.9,783.9),pv(700.9,0.6));
+  for(const [t0,fra_,til_,col,lab] of IP){const a=vis(t0,783.9);if(a<=0||!P[til_])continue;const x0=midt(VLP,fra_),x1=midt(P,til_);
+   qpil(x0,314,(x0+x1)/2+30,352,x1,396,col,pv(t0,0.6),a,3);tx(lab,Math.max(x0,x1)+24,360,24,col,a*vis(t0+0.4,783.9),pv(t0+0.4,0.5))}
   gl(P,['dt','cc'],ORANSJE,vis(751.5,752.8));gl(P,['dn'],GUL,vis(753.3,754.4));
   if(+B===3||(+B===2&&u>=1)){} 
   const kj=vis(787.1,837.6);if(kj>0&&P.fn){const [x0,x1]=kant(P,['fn']);strek(x0,462,x1,462,GUL,4,pv(787.1,0.4),kj);tx('kjent nå',(x0+x1)/2,520,28,GUL,kj*pv(787.1,0.4),1,'center')}

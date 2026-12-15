@@ -2,14 +2,14 @@
 # Kildetider i s, 25 fps. § = nytt steg. 'K' kald start.
 B=[
 (23.04,35.4,'K','endelig volum på ei plate i 2D, så med tid – hva skjer når vi går litt for fort?'),
-(47.8,51.6,'1','§utvidelsen fra én til to dimensjoner'),
+(47.8,55.88,'1','§utvidelsen fra én til to dimensjoner er at hver node får fire naboer (tatt med igjen 15. desember 2026 – uten den hang «det er vest og øst» i lufta)'),
 (56.56,60.3,'1','det er vest og øst, nord og sør'),
 (65.8,70.2,'1','ligningen blir den samme, bare med to naboer til'),
 (140.7,145.5,'1','langs veggene klipper vi koblingene som i 1D'),
 (176.1,189.7,'1','ny type randcelle: hjørnene – bidrag fra to vegger'),
 (341.0,366.9,'1','plate 3×4: kjent varmefluks inn fra vest → S^u; øst og sør isolert, nord 100 grader'),
-(380.3,388.3,'1','varmest der varmen kommer inn: 260 grader'),
-(396.2,402.4,'1','kaldest ved den kalde nordveggen, 100 grader'),
+(380.3,386.96,'1','varmest der varmen kommer inn: 260 grader (slutter før «og kaldest», som ellers sies to ganger – læreren 15. desember 2026)'),
+(396.2,400.96,'1','kaldest ved den kalde nordveggen, den som holdes ved 100 grader (slutter før «eller den som vil være 100 grader»)'),
 (444.0,452.6,'1','sjekken: fire celler tar inn 500 W hver, totalt 2000 W'),
 (542.5,547.8,'1','nordveggen: også der går det 2000 W ut'),
 (552.7,557.9,'1','energien er bevart – en fin konsistenssjekk'),

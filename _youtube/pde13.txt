@@ -1,0 +1,31 @@
+TITTEL
+PDE-er på ett kart – fra ligning til tall på to minutter
+
+BESKRIVELSE
+Alt om PDE-er og numerikk samlet på ett kart, og hvordan det henger sammen.
+
+Vi starter med en PDE: en ligning for en ukjent funksjon av flere variabler. En andreordens PDE er parabolsk, hyperbolsk eller elliptisk, for eksempel varmeligningen, bølgeligningen og Laplace-ligningen. Typen avgjør hvilke betingelser vi trenger:
+• elliptisk: bare randbetingelser
+• parabolsk: randbetingelser og én initialbetingelse
+• hyperbolsk: randbetingelser og to initialbetingelser, for eksempel både posisjon og fart
+
+Så gjør vi PDE-en om til tall. Med endelige differanser byttes de deriverte ut med differanser. Med endelig volum deler vi området i små celler og skriver bevaringsloven for hver celle, slik at det som går ut av én celle, går inn i naboen. Begge veier gir én ligning per punkt.
+
+Er problemet stasjonært, blir det et ligningssystem A·U = b som vi løser direkte eller iterativt (Jacobi, Gauss–Seidel). Med tidsutvikling løser vi enten eksplisitt (raskt, for eksempel leapfrog, men tidssteget kan ikke være for stort) eller implisitt (et ligningssystem for hvert tidssteg, men stabilt uansett tidssteg).
+
+Kapitler
+0:00 Alt på ett kart
+0:10 PDE-en og de tre typene
+0:24 Typen avgjør betingelsene
+0:46 Fra PDE til tall: endelige differanser og endelig volum
+1:14 Stasjonært: A·U = b, direkte eller iterativt
+1:31 Med tid: eksplisitt eller implisitt
+2:02 Hele kartet
+
+Dette er siste video i serien «PDE-er og numerikk», for deg som tar ingeniørmatematikk, matematikk 4 eller fysikk på universitet eller høgskole.
+Forrige video, «Endelig volum i 2D og i tid»: LENKE
+Hele serien: https://www.youtube.com/playlist?list=PLBvlQmi5MNVI
+
+Flere videoer og oppgaver: matematikkhjelp.no
+
+#PDE #numerikk #endeligedifferanser #endeligvolum #matematikk #ingeniørmatematikk

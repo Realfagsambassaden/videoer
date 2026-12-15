@@ -40,6 +40,6 @@ for t,y,v,fo in spor:
     i=max(0,int((M(t)-fo)*sr)); n=min(len(y),len(x)-i); x[i:i+n]+=y[:n]*v
 # «ustabilt» (kilde 993.96) følges rett av «For …» i opptaket: ton ut de siste 25 ms av biten, så det ikke høres et klikk eller en bit av neste ord
 for a,b,c,d,s in k:
-    if abs(d-993.96)<0.01:
+    if any(abs(d-e)<0.01 for e in (993.96,400.96,386.96)):   # også «… 100 grader» | «eller …» og «260 grader» | «og kaldest»
         j=int(b*sr); m=int(0.025*sr); x[j-m:j]*=np.linspace(1,0,m,dtype='float32')
 sf.write('opptak_lyd_fx.wav',x,sr,subtype='PCM_24'); print('ok')
