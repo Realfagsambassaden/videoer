@@ -27,7 +27,7 @@ B=[
 (939.8,943.3,'3','naboenes vekter vokser med tidssteget'),
 (948.7,951.6,'3','blir tidssteget for stort'),
 (960.2,964.8,'3','blir til slutt cellens egen vekt negativ'),
-(981.3,985.7,'3','varm nå → for kald neste gang'),
+(981.3,985.12,'3','varm nå → for kald neste gang'),
 (989.6,993.96,'3','så for varm igjen – ustabilt, sagtenner'),
 (1045.7,1053.2,'3','randcellen er koblet med 2a: totalt 3a'),
 (1079.6,1085.2,'3','det som er koblet sterkest tåler dårligst store tidssteg'),
