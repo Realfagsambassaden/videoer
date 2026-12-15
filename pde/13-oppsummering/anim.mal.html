@@ -157,8 +157,8 @@ function kart13(){ // hele kartet; i kald start: alt dempet, blinker opp
  txS('Jacobi · Gauss–Seidel',360,1025,20,GRA,ks?a8:inn(q('jacobi')),'center');
  const a9=A(q('tid'));pil(600,770,760,815,GRA,3,ks?1:pv(q('tid'),0.5),a9,12);nboks(510,820,660,230,KRITT,a9,L(7));tx('tid',840,860,32,GRA,a9,1,'center');
  if(a9>0){strek(560,880,1120,880,GRA,2,1,a9*0.5);for(let k=0;k<8;k++){const x=580+k*70;strek(x,872,x,888,GRA,2,1,a9*0.5)}}
- const e1=ks?a9:inn(q('eksplisitt'));tx('eksplisitt',680,930,36,GUL,e1,1,'center');txS('ny fra gamle (f.eks. leapfrog)',680,965,22,KRITT,ks?a9:inn(q('neste')),'center');
- txS('rask',620,1000,22,GRONN,ks?a9:inn(q('rask')),'center');tx('Δt lite nok!',705,1035,28,ROD,ks?a9:inn(q('stort')),1,'center');
+ const e1=ks?a9:inn(q('eksplisitt'));tx('eksplisitt',680,930,36,GUL,e1,1,'center');txS('ny fra gamle',680,965,22,KRITT,ks?a9:inn(q('neste')),'center');
+ txS('rask (f.eks. leapfrog)',620,1000,22,GRONN,ks?a9:inn(q('rask')),'center');tx('Δt lite nok!',705,1035,28,ROD,ks?a9:inn(q('stort')),1,'center');
  const i1=ks?a9:inn(q('implisitt'));tx('implisitt',1000,930,36,GRONN,i1,1,'center');txS('A · U = b hvert steg',1000,965,22,KRITT,ks?a9:inn(q('system')),'center');
  txS('dyrere per steg',1000,1000,22,ROD,ks?a9:inn(q('kostnad')),'center');tx('stabil for alle Δt',1000,1035,28,GRONN,ks?a9:inn(q('stabil')),1,'center');
  if(!ks){const st=inn(q('stabil',0.5));hake(1120,1020,st)}
