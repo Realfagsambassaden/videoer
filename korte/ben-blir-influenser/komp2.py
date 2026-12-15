@@ -108,6 +108,33 @@ def legg(dst, rgba, x, y, alfa=1.0):
     src = rgba[y0 - y:y1 - y, x0 - x:x1 - x]; a = src[..., 3:4].astype(np.float32) / 255 * alfa
     reg = dst[y0:y1, x0:x1]; dst[y0:y1, x0:x1] = (reg * (1 - a) + src[..., :3] * a).astype(np.uint8)
 
+
+# --- formler når «fysikken» sies
+FST = 31.1; FSLUTT = 35.0
+def formelbilde(txt, farge, size):
+    f = ImageFont.truetype(FONT, size); w = int(f.getlength(txt)) + 40
+    im = Image.new('RGBA', (w, int(size * 1.6)), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((20, 8), txt, font=f, fill=farge, stroke_width=5, stroke_fill=(0, 0, 0, 255))
+    return im
+FORMLER = []
+for k, (txt, x, y, farge, vinkel, size) in enumerate([
+        ('F = ma', 520, 80, (236, 239, 230, 255), -6, 78),
+        ('p = mv', 420, 200, (238, 228, 98, 255), 4, 70),
+        ('E = mc²', 690, 195, (110, 240, 74, 255), 5, 82),
+        ('F = GMm/r²', 440, 295, (86, 215, 184, 255), -3, 66)]):
+    im = formelbilde(txt, farge, size).rotate(vinkel, expand=True, resample=Image.BICUBIC)
+    FORMLER.append((FST + 0.2 * k, x, y, im))
+def formler(ut, t):
+    if not (FST <= t < FSLUTT): return
+    ut_a = min(1, (FSLUTT - t) / 0.4)
+    for t0, x, y, im in FORMLER:
+        if t < t0: continue
+        q = (t - t0) / 0.28
+        s = 1.0 if q >= 1 else (0.3 + 0.95 * q if q < 0.8 else 1.06 - 0.3 * (q - 0.8))
+        w, h = max(2, int(im.width * s)), max(2, int(im.height * s))
+        a = np.asarray(im.resize((w, h), Image.BICUBIC))
+        legg(ut, a, int(x + (im.width - w) / 2), int(y + (im.height - h) / 2), ut_a)
+
 # --- bakgrunner
 STJ = cv2.cvtColor(cv2.imread(FB + 'stars.png'), cv2.COLOR_BGR2RGB)
 def stjerner(t):
@@ -214,6 +241,7 @@ def komponer(n, fr):
         legg(ut, LOGO, S - 150 - 24, 22)
     if T0 <= t < T1 and not gronn(t):
         legg(ut, TITTEL, 0, 120, min(1, (t - T0) / 0.3, (T1 - t) / 0.4))
+    formler(ut, t)
     for a0, a1, im in TB:
         if a0 <= t < a1: legg(ut, im, 0, S - im.shape[0] - 46)
     return ut
@@ -244,14 +272,18 @@ if len(sys.argv) > 1:
 
 # --- full film
 src = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', 's.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-lyd = ['-i', 's.mp4', '-i', V + 'ben/intro-ring.wav', '-i', V + 'lyd/svisj.wav']
+lyd = ['-i', 's.mp4', '-i', V + 'ben/intro-ring.wav', '-i', V + 'lyd/svisj.wav', '-i', V + 'lyd/pop.wav']
 fl = [f'[1:a]atrim=0:{LB},highpass=f=80,loudnorm=I=-14:TP=-1.5,afade=t=out:st={LB - 0.25}:d=0.25,aresample=48000[v]',
       f'[2:a]adelay={int(TOUT * 1000)}|{int(TOUT * 1000)},volume=0.9,aresample=48000[r]']
 mix = ['[v]', '[r]']
 for k, s in enumerate(SEG):
     if s[4] in SFX:
         fl.append(f'[3:a]volume={SFX[s[4]]},adelay={int(s[0] * 1000)}|{int(s[0] * 1000)},aresample=48000[s{k}]'); mix.append(f'[s{k}]')
+for k, (t0, *_r) in enumerate(FORMLER):
+    fl.append(f'[4:a]volume=0.22,adelay={int(t0 * 1000)}|{int(t0 * 1000)},aresample=48000[p{k}]'); mix.append(f'[p{k}]')
 fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=longest,atrim=0:{L}[a]')
+for k, (t0, *_r) in enumerate(FORMLER):
+    pass
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{S}x{S}', '-r', str(FPS), '-i', '-'] + lyd +
                        ['-filter_complex', ';'.join(fl), '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium',
                         '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', f'{L}', 'ben_blir_influenser_v2.mp4'], stdin=subprocess.PIPE)
