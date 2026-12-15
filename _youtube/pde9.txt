@@ -1,0 +1,38 @@
+TITTEL
+Bølgeligningen og leapfrog – hvorfor vi trenger to bilder, og hvorfor r ≤ 1
+
+BESKRIVELSE
+Hvordan regner en datamaskin ut en streng som svinger – og hvorfor eksploderer det hvis tidssteget blir for stort?
+
+Bølgeligningen u_tt = c²·u_xx er Newtons andre lov i forkledning: u_tt er akselerasjon, u_xx er krumning. Derfor holder ikke Eulers metode. Vi bruker sentraldifferanser to ganger, i tid og i rom, og løser for den nye verdien.
+
+• Den nye verdien = nå + (hvor langt punktet flyttet seg sist) + dytt fra krumningen. Uten krumningsleddet fortsetter strengen med samme fart.
+• Vi trenger to bilder: posisjonen nå og steget før – forskjellen mellom dem er farten. Steget hopper fra forrige bilde til neste med støtte i bildet i midten, derfor heter metoden leapfrog (hoppe bukk).
+• Komme i gang: initialbetingelsene gir posisjon og fart ved t = 0. Det første steget finner vi med en Taylor-utvikling, der akselerasjonen byttes ut med c²·u_xx fra bølgeligningen.
+• Stabilitet: r = cΔt/Δx må være høyst 1. Den nye verdien henter bare informasjon fra nabopunktene, så bølgen kan ikke flytte seg mer enn én rute per tidssteg. Med r = 1.1 eksploderer løsningen. I 2D er kravet r ≤ 1/√2.
+
+Kapitler
+0:00 Hva skjer i datamaskinen?
+0:18 Bølgeligningen er Newtons andre lov
+0:37 Hvorfor ikke Eulers metode
+0:43 Sentraldifferanser i tid og rom
+0:53 Formelen for neste steg
+1:04 Nå + flyttet sist + dytt fra krumningen
+1:21 Samme fart uten krumning
+1:42 To bilder: posisjon og fart
+1:57 Hoppe bukk – leapfrog
+2:15 Hvordan kommer vi i gang?
+2:39 Det første steget med Taylor
+3:08 Marsjere i tid
+3:14 Stabilitet: r ≤ 1
+3:29 Hvorfor: informasjon fra naboene
+3:53 r = 1.1 eksploderer
+4:14 To dimensjoner: r ≤ 1/√2
+
+Dette er video 9 i serien «PDE-er og numerikk», for deg som tar ingeniørmatematikk, matematikk 4 eller fysikk på universitet eller høgskole.
+Forrige video, «Varmeligningen i tid»: LENKE
+Hele serien: https://www.youtube.com/playlist?list=PLBvlQmi5MNVI
+
+Flere videoer og oppgaver: matematikkhjelp.no
+
+#PDE #bølgeligningen #leapfrog #numerikk #endeligedifferanser #matematikk #ingeniørmatematikk
