@@ -228,11 +228,11 @@ function del2(){ // tid: varmeligningen → cellebalansen i tid; eksplisitt; vek
   let A='0',B='0',u=0;for(const [t0,fa,til,d] of ST){if(tv>=M(t0)){A=fa;B=til;u=kl((tv-M(t0))/d)}}
   const fra={dt:'l0',cc:'dt',br:'dt',dn:'dt',dd:'dt',fn:'fl',t1:'dn',fa:'cc',wp:'tp',wn:'fn',tn:'fn',wP:'wp',wn2:'wn'};
   let P;if(A==='0'&&B==='0'){P=CL('0');for(const p of Object.values(P))tx(p.s,p.x,p.y,p.sz,p.col,ca,pv(700.6,1.0))}else P=glid(CL(A),CL(B),u,ca,fra);
-  const lab=+B===0||(B==='1'&&u<0.5)?'stasjonær cellebalanse (som før)':'varmeligningen for én celle';tx(lab,620,500,28,GRA,ca*(+B<=3?1:0),1,'center');
+  const lab=+B===0||(B==='1'&&u<0.5)?'stasjonær cellebalanse (som før)':'varmeligningen for én celle';tx(lab,620,520,28,GRA,ca*(tv<M(784.0)?1:0),1,'center');
   gl(P,['dt','cc'],ORANSJE,vis(751.5,752.8));gl(P,['dn'],GUL,vis(753.3,754.4));
   if(+B===3||(+B===2&&u>=1)){} 
-  const kj=vis(787.1,837.6);if(kj>0&&P.fn){const [x0,x1]=kant(P,['fn']);strek(x0,462,x1,462,GUL,4,pv(787.1,0.4),kj);tx('kjent nå',(x0+x1)/2,500,28,GUL,kj*pv(787.1,0.4),1,'center')}
-  const cv=vis(751.5,837.6);if(cv>0)tx('C = ρcΔV = varmekapasiteten til cella',620,560,28,ORANSJE,cv,pv(751.5,0.8),'center');
+  const kj=vis(787.1,837.6);if(kj>0&&P.fn){const [x0,x1]=kant(P,['fn']);strek(x0,462,x1,462,GUL,4,pv(787.1,0.4),kj);tx('kjent nå',(x0+x1)/2,520,28,GUL,kj*pv(787.1,0.4),1,'center')}
+  const cv=vis(751.5,837.6);if(cv>0)tx('C = ρcΔV = varmekapasiteten til cella',620,580,28,ORANSJE,cv,pv(751.5,0.8),'center');
   // vektene
   const vd=vis(843.7,q('p3'));if(vd>0&&B==='6'){const [x0,x1]=kant(P,['t1','su']);boks(x0-26,440-50,x1-x0+52,84,GRONN,vd);tx('w_{P} = 1 − (Δt/C)Σa_{nb}',400,540,32,GRONN,vd,pv(843.7,0.6),'center');tx('w_{nb} = (Δt/C)a_{nb}',860,540,32,ROD,vis(844.7,q('p3')),pv(844.7,0.6),'center')}}
  const da=vis(q('direkte'),q('ordner'));if(da>0){pil(640,700,780,700,GRONN,5,pv(q('direkte'),0.5),da,16);tx('n',600,712,40,KRITT,da,1,'center');tx('n+1',830,712,40,GRONN,da,1,'center');tx('eksplisitt',710,780,40,GRONN,da*pv(q('eksplisitt'),0.5),1,'center')}
