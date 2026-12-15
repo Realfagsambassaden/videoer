@@ -41,4 +41,6 @@ B=[
 ]
 PAUSE={}
 START={}
+# Slutter som flyttes så halen av siste ord kommer med (læreren 15. desember 2026: ikke klipp lyden noe sted). Nøkkel = sluttid i biter_plan.json.
+SLUTT={547.8:548.08,840.52:840.84,889.28:889.48,1156.6:1156.8,1214.4:1214.6,1248.16:1248.36,351.76:351.84,990.96:991.04}
 OVERGANG={47.8:'svamp',696.6:'knurv',918.6:'sveip',1131.0:'svamp',1293.0:'knurv'}

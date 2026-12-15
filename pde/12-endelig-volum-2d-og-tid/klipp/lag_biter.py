@@ -13,6 +13,10 @@ if sys.argv[1]=='plan':
         if 'romtone' in m or len(idx)==0: biter.append([F(a),F(b),s,m]); continue
         ts=a+idx[0]*0.02; on55=np.where(db[i0:i1]>-55)[0]; te=a+on55[-1]*0.02
         start=max(a,ts-0.2); slutt=b if s=='K' else min(b,te+0.3)
+        # minst 0.3 s etter siste lyd (læreren 15. desember 2026: «sjekk at du ikke klipper lyden noe sted»): er det stille i opptaket etter b, forlenges biten
+        if s!='K' and te+0.3>b:
+            j0,j1=int(b*50),int((te+0.42)*50)
+            if j1<=len(db) and (db[j0:j1]<-55).all(): slutt=te+0.32
         if 'START' in globals() and a in START: start=START[a]
         run=0; kutt=[]
         for k,v in enumerate(on):
@@ -25,6 +29,10 @@ if sys.argv[1]=='plan':
             if p0<=cur: continue
             biter.append([F(cur),F(p0+0.25),s,m]); cur=p1-0.25
         biter.append([F(cur),F(slutt),s,m])
+    if 'SLUTT' in globals():   # håndsatte slutter (edl.py): halen av ordet går forbi der planen ellers ville kuttet
+        for q in biter:
+            for b0,b1 in SLUTT.items():
+                if abs(q[1]-b0)<0.03: q[1]=F(b1)
     with open('kutt.sh','w') as k:
         k.write('# Kjøres i _arbeidsfiler/pde9 på Macen: bash kutt.sh <fra> <til>\nS=../../9_take1.mov\n')
         for i,q in enumerate(biter):
