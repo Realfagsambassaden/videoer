@@ -248,8 +248,10 @@ function del2(){ // celler, noder, flukser → a; én ligning per celle; bevarin
   else{const u=kl((tv-M(307.7))/0.8);const P=glid(F0,F1,u,fa);gl(P,['kA'],GUL,vis(q('kappa'),304.6));gl(P,['kA'],GUL,vis(q('areal'),305.7));gl(P,['dd'],GUL,vis(q('stigning'),307.6));gl(P,['nm'],GUL,vis(307.7,309.3));gl(P,['dx'],GUL,vis(309.9,311.0))}
   txS('Fouriers lov',860,470,24,GRA,fa*kl(uf-0.3),'center')}
  // a = κA/δx
- const ka=vis(q('kobling'),q('balanse'));if(ka>0){const s=pv(q('kobling',0.3),0.5);brok([['κA',ORANSJE]],[['δx',ORANSJE]],760,690,44,ka);boks(700,630,120,110,GRONN,ka*pv(q('kobling'),0.4));
-  pil(840,680,930,680,GRONN,4,s,ka,14);tx('a',990,700,64,GRONN,ka*s,1,'center');txS('κ = varmeledningsevne',920,800,26,GRA,vis(q('kappa2'),q('balanse')),'center')}
+ const ka=vis(q('kobling'),q('ordner'));   // a-definisjonen blir stående mens den brukes (læreren 15. desember 2026)
+if(ka>0){const s=pv(q('kobling',0.3),0.5);brok([['κA',ORANSJE]],[['δx',ORANSJE]],760,690,44,ka);boks(700,630,120,110,GRONN,ka*pv(q('kobling'),0.4));
+  pil(840,680,930,680,GRONN,4,s,ka,14);tx('a',990,700,64,GRONN,ka*s,1,'center');txS('κ = varmeledningsevne',920,800,26,GRA,vis(q('kappa2'),q('ordner')),'center');
+  {const gv=Math.max(vis(384.5,385.5),vis(385.6,386.6));if(gv>0){g.save();g.globalAlpha=gv*(0.3+0.12*Math.sin(tv*6));g.fillStyle=GRONN;g.shadowColor=GRONN;g.shadowBlur=24;g.fillRect(692,622,330,126);g.restore()}}}
  // a: hvor lett varmen slipper over – pulser over veggene
  const sl=vis(q('slipper'),q('balanse'));if(sl>0){for(let k=1;k<5;k++){const f=((tv*0.8+k*0.3)%1);pil(X+k*c-30+f*20,Y+h/2,X+k*c+10+f*20,Y+h/2,ROD,4,1,sl*(1-f)*0.9,12)}}
  // balansen for celle P: referansen kopieres ned, og hvert ledd blir til sin nye form mens det sies
@@ -259,7 +261,11 @@ function del2(){ // celler, noder, flukser → a; én ligning per celle; bevarin
   const ud=kl((tv-M(q('balanse')))/0.6);let A='0',Bs='0',u=1;for(const [t0,fa2,til,d] of ST){if(tv>=M(t0)){A=fa2;Bs=til;u=kl((tv-M(t0))/d)}}
   const fra={awT:'aw',awP:'aw',aeT:'ae',aeP:'ae',aw2:'awP',ae2:'aeP',ap:'aw2',aw:'kw',ae:'ke',su:'sv',ps:'sv'};
   const P=ud<1?glid(LL('B','0',RX,RY,RSZ),LL('B','0',640,450,42),ud,ba):glid(LL('B',A,640,450,42),LL('B',Bs,640,450,42),u,ba,fra);
-  gl(P,['aw'],GUL,vis(384.5,385.4));gl(P,['ae'],GUL,vis(385.6,386.8));gl(P,['su'],GUL,vis(387.5,389.0));gl(P,['z0'],GUL,vis(392.6,393.6));
+  gl(P,['aw'],GUL,vis(384.5,385.4));gl(P,['ae'],GUL,vis(385.6,386.8));
+  // pil fra a-definisjonen til leddet som bruker den
+  for(const [id,t0] of [['aw',384.5],['ae',385.6]]){const v=vis(t0,t0+1.2);if(v>0&&P[id]){const [x0,x1]=kant(P,[id]);qpil(990,640,(x0+x1)/2+40,580,(x0+x1)/2,478,GRONN,pv(t0,0.4),v,4)}}
+  // S^u er kildeleddet skrevet om
+  if(P.su&&+Bs>=3&&+Bs<=4){const [x0,x1]=kant(P,['su']);tx('S^{u} = S·ΔV  (kildeleddet)',(x0+x1)/2,518,28,GUL,ba*vis(387.6,434.2),pv(387.6,0.6),'center')}gl(P,['su'],GUL,vis(387.5,389.0));gl(P,['z0'],GUL,vis(392.6,393.6));
   if(+Bs<=4)[['aw','inn fra vest',ROD,384.5],['ae','inn fra øst',ROD,385.6],['su','kilde',GUL,387.5]].forEach(([id,s,col,t])=>{if(!P[id])return;const [x0,x1]=kant(P,[id]);tx(s,(x0+x1)/2,392,28,col,ba*pv(t,0.4)*(1-pv(434.2,0.4)),1,'center')});
   // ordnet: a_P T_P = a_W T_W + a_E T_E + S^u
   const oa=vis(q('ap'),q('p3'));if(oa>0&&Bs==='8'){const [x0,x1]=kant(P,['ap','su']);boks(x0-30,450-50,x1-x0+60,84,GRONN,oa);tx('a_{P} = a_{W} + a_{E}',640,540,40,GRONN,oa,pv(q('ap'),0.6),'center')}}
@@ -337,15 +343,18 @@ function del5(){ // eksempel: 100 °C og 500 °C, fem celler → A·T = b → re
  Tl.forEach((v,i)=>{const al=lo*kl((tv-M(q('løsning'))-i*0.3)/0.4);tx(String(v),X+(i+0.5)*c,Y+h/2+14,36,KRITT,al,1,'center')});
  // matrisa bygges rad for rad
  const ma=vis(q('fem'),q('p6'));if(ma>0){const diag=[300,200,200,200,300];const b=['20 000','0','0','0','100 000'];
-  const R=[];for(let i=0;i<5;i++){const ri=kl((tv-M(q('fem'))-0.4-i*0.45)/0.3);const row=[];for(let j=0;j<5;j++){let s='0',col=GRA,aa=0.45;if(i===j){s=String(diag[i]);col=GRONN;aa=1}else if(Math.abs(i-j)===1){s='−100';col=ROD;aa=1}row.push([s,col,aa*ri])}R.push(row);
+  // først med symboler (a_P, −a_W, −a_E, S^u), så settes tallene inn rad for rad (læreren 15. desember 2026)
+  const tall=i=>kl((tv-M(813.9)-i*0.3)/0.5);
+  const R=[],RS=[];for(let i=0;i<5;i++){const ri=kl((tv-M(q('fem'))-0.4-i*0.45)/0.3);const row=[],rs=[];for(let j=0;j<5;j++){let s='0',ss='0',col=GRA,aa=0.45;if(i===j){s=String(diag[i]);ss='a_{P}';col=GRONN;aa=1}else if(j===i-1){s='−100';ss='−a_{W}';col=ROD;aa=1}else if(j===i+1){s='−100';ss='−a_{E}';col=ROD;aa=1}row.push([s,col,aa*ri*tall(i)]);rs.push([ss,col,aa*ri*(1-tall(i))])}R.push(row);RS.push(rs);
    if(ri>0&&ri<1){g.save();g.globalAlpha=ma*(1-ri)*0.4;g.fillStyle=GRONN;g.fillRect(X+i*c,Y,c,h);g.restore()}}
   // båndet
   const bd=vis(q('tridiag'),q('p6'));if(bd>0){g.save();g.globalAlpha=ma*bd*0.18;g.fillStyle=GRONN;g.beginPath();const x0=120+15,y0=420,cw=100,rh=58;g.moveTo(x0,y0);g.lineTo(x0+2*cw,y0);g.lineTo(x0+5*cw,y0+3*rh);g.lineTo(x0+5*cw,y0+5*rh);g.lineTo(x0+3*cw,y0+5*rh);g.lineTo(x0,y0+2*rh);g.closePath();g.fill();g.restore();tx('tridiagonal',385,780,36,GRONN,ma*bd,pv(q('tridiag'),0.6),'center')}
-  matrise(R,120,460,32,KRITT,ma,100,58);
+  matrise(R,120,460,32,KRITT,ma,100,58);matrise(RS,120,460,32,KRITT,ma,100,58);
   const vs=kl((tv-M(q('fem'))-2.7)/0.4);tx('·',680,590,50,KRITT,ma*vs,1,'center');
   matrise(Tl.map((v,i)=>{const al=kl((tv-M(q('løsning'))-i*0.3)/0.4);return [[al>0?String(v):'T_{'+(i+1)+'}',al>0?GUL:KRITT,1]]}),700,460,32,KRITT,ma*vs,90,58);
   tx('=',860,590,50,KRITT,ma*vs,1,'center');
-  matrise(b.map((s,i)=>[[s,s==='0'?GRA:GUL,kl((tv-M(q('fem'))-0.4-i*0.45)/0.3)]]),880,460,32,KRITT,ma*vs,170,58)}
+  const bs=['S_{1}^{u}','0','0','0','S_{5}^{u}'];
+  matrise(b.map((x,i)=>[[x,x==='0'?GRA:GUL,kl((tv-M(q('fem'))-0.4-i*0.45)/0.3)*tall(i)]]),880,460,32,KRITT,ma*vs,170,58);matrise(bs.map((x,i)=>[[x,x==='0'?GRA:GUL,kl((tv-M(q('fem'))-0.4-i*0.45)/0.3)*(1-tall(i))]]),880,460,32,KRITT,ma*vs,170,58)}
  // rett linje i en liten graf (øverst til høyre)
  const ra=vis(q('rett'),q('p6'));if(ra>0){const x0=1260,y0=400,W=560,H=240;akser(x0,y0,W,H,'x','T',ra);
   const xs=i=>x0+20+W*0.86*(i+0.5)/5,ys=v=>y0-10-(v-100)/400*(H-40);
