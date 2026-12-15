@@ -110,7 +110,7 @@ def legg(dst, rgba, x, y, alfa=1.0):
 
 
 # --- formler når «fysikken» sies
-FST = 31.1; FSLUTT = 35.0
+FST = 31.1; FSLUTT = 33.75
 def formelbilde(txt, farge, size):
     f = ImageFont.truetype(FONT, size); w = int(f.getlength(txt)) + 40
     im = Image.new('RGBA', (w, int(size * 1.6)), (0, 0, 0, 0))
@@ -134,6 +134,47 @@ def formler(ut, t):
         w, h = max(2, int(im.width * s)), max(2, int(im.height * s))
         a = np.asarray(im.resize((w, h), Image.BICUBIC))
         legg(ut, a, int(x + (im.width - w) / 2), int(y + (im.height - h) / 2), ut_a)
+
+
+# --- Tenkeren og 42 (på «de store spørsmålene»), Big Bang-smell
+_tk = Image.open('tenkeren.png').convert('RGBA'); _h = 330
+TENK = _tk.resize((int(_tk.width * _h / _tk.height), _h), Image.LANCZOS)
+TK0, TK1, T42 = 33.72, 37.7, 34.35
+def _42():
+    f = ImageFont.truetype(MONT, 150); im = Image.new('RGBA', (300, 210), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.text((20, 10), '42', font=f, fill=(238, 228, 98, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255)); return im
+TALL42 = _42()
+def pop(im, t, t0, x, y, alfa, dst):
+    q = (t - t0) / 0.3
+    s = 1.0 if q >= 1 else (0.3 + 0.95 * q if q < 0.8 else 1.06 - 0.3 * (q - 0.8))
+    w, h = max(2, int(im.width * s)), max(2, int(im.height * s))
+    legg(dst, np.asarray(im.resize((w, h), Image.BICUBIC)), int(x + (im.width - w) / 2), int(y + (im.height - h) / 2), alfa)
+def tenker(bg, t):
+    if not (TK0 <= t < TK1): return
+    al = min(1, (TK1 - t) / 0.4)
+    pop(TENK, t, TK0, 480, 18, al, bg)
+    if t >= T42: pop(TALL42, t, T42, 790, 190, al, bg)
+TBB = 52.55; BBX, BBY = 830, 330
+_rng = np.random.default_rng(7); GNIST = [(_rng.uniform(0, 2 * math.pi), _rng.uniform(250, 620), _rng.uniform(2, 5)) for _ in range(46)]
+def bigbang(bg, t):
+    q = t - TBB
+    if not (0 <= q < 1.3): return bg
+    lag = np.zeros((S, S, 3), np.float32)
+    inten = min(1, q / 0.08) * math.exp(-max(0, q - 0.08) * 3.0)
+    r = 40 + 380 * (1 - math.exp(-q * 5))
+    yy, xx = np.ogrid[:S, :S]; d2 = ((xx - BBX) ** 2 + (yy - BBY) ** 2) / (r * 0.45) ** 2
+    g = np.exp(-d2) * inten
+    lag += g[..., None] * np.array([255, 235, 170], np.float32) * 1.6
+    ring = np.zeros((S, S), np.uint8); cv2.circle(ring, (BBX, BBY), int(r * 1.25), 255, 10, cv2.LINE_AA)
+    ring = cv2.GaussianBlur(ring, (0, 0), 6).astype(np.float32) / 255 * inten
+    lag += ring[..., None] * np.array([255, 190, 90], np.float32) * 1.4
+    gn = np.zeros((S, S, 3), np.uint8)
+    for v, fart, b in GNIST:
+        d = fart * (1 - math.exp(-q * 3)); d0 = max(0, d - 60)
+        p1 = (int(BBX + d0 * math.cos(v)), int(BBY + d0 * math.sin(v))); p2 = (int(BBX + d * math.cos(v)), int(BBY + d * math.sin(v)))
+        c = int(255 * max(0, 1 - q / 1.2)); cv2.line(gn, p1, p2, (c, int(c * 0.85), int(c * 0.5)), int(b), cv2.LINE_AA)
+    lag += cv2.GaussianBlur(gn, (0, 0), 1.5).astype(np.float32) + gn
+    return cv2.add(bg, np.clip(lag, 0, 255).astype(np.uint8))
 
 # --- bakgrunner
 STJ = cv2.cvtColor(cv2.imread(FB + 'stars.png'), cv2.COLOR_BGR2RGB)
@@ -221,7 +262,7 @@ def komponer(n, fr):
         ut = stjerner(98.4 + (t - 98.4))
         return ut
     bg = np.empty((S, S, 3), np.uint8); bg[:] = GRONN
-    if not gronn(t): bg = bakgrunn(t, n).copy()
+    if not gronn(t): bg = bakgrunn(t, n).copy(); tenker(bg, t); bg = bigbang(bg, t)
     sc, cx = layout(t)
     f, a = ben_lag(fr, maske(n, fr), sc)
     if BORTE[0] <= t:                                 # flimrer bort
@@ -272,7 +313,7 @@ if len(sys.argv) > 1:
 
 # --- full film
 src = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', 's.mp4', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-lyd = ['-i', 's.mp4', '-i', V + 'ben/intro-ring.wav', '-i', V + 'lyd/svisj.wav', '-i', V + 'lyd/pop.wav']
+lyd = ['-i', 's.mp4', '-i', V + 'ben/intro-ring.wav', '-i', V + 'lyd/svisj.wav', '-i', V + 'lyd/pop.wav', '-i', 'boom.wav']
 fl = [f'[1:a]atrim=0:{LB},highpass=f=80,loudnorm=I=-14:TP=-1.5,afade=t=out:st={LB - 0.25}:d=0.25,aresample=48000[v]',
       f'[2:a]adelay={int(TOUT * 1000)}|{int(TOUT * 1000)},volume=0.9,aresample=48000[r]']
 mix = ['[v]', '[r]']
@@ -281,6 +322,9 @@ for k, s in enumerate(SEG):
         fl.append(f'[3:a]volume={SFX[s[4]]},adelay={int(s[0] * 1000)}|{int(s[0] * 1000)},aresample=48000[s{k}]'); mix.append(f'[s{k}]')
 for k, (t0, *_r) in enumerate(FORMLER):
     fl.append(f'[4:a]volume=0.22,adelay={int(t0 * 1000)}|{int(t0 * 1000)},aresample=48000[p{k}]'); mix.append(f'[p{k}]')
+for k, tt in enumerate((TK0, T42)):
+    fl.append(f'[4:a]volume=0.22,adelay={int(tt * 1000)}|{int(tt * 1000)},aresample=48000[q{k}]'); mix.append(f'[q{k}]')
+fl.append(f'[5:a]volume=0.4,adelay={int(TBB * 1000)}|{int(TBB * 1000)},aresample=48000[bb]'); mix.append('[bb]')
 fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=longest,atrim=0:{L}[a]')
 for k, (t0, *_r) in enumerate(FORMLER):
     pass
