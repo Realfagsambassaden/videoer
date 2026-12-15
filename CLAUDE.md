@@ -104,6 +104,8 @@ Læreren tar ofte ting på nytt og improviserer. Da må opptaket høres gjennom 
 
 ## Regler for animasjonen
 
+- **Én bevegelse av gangen, og ikke for mye i én film** (læreren 15. desember 2026, se «Lærerens stil» i LESMEG.md). Sjekk dette i punkt 6 i «Før hver levering»: skjer det to ting samtidig noe sted, del dem opp eller dropp den ene.
+
 - 1920×1080, 30 bilder/s. Myk inn- og uttoning mellom scener (0.4 s).
 - **Presentatørsonen x ≥ 1300 og y ≥ 420 skal alltid være tom** – der står læreren. Det gjelder også ting som beveger seg. Lærerens tegninger har ofte ting nede til høyre; flytt dem.
 - Tavlestil: bakgrunn `#0d1110` med `_verktoy/tavle-bakgrunn.webp` svakt (opacity ca. 0.09), kritt `#ecefe6`, grønn `#6ef04a`, oransje `#f19c2c`, gul `#eee462`, turkis `#56d7b8`.
