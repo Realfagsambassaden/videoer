@@ -5,7 +5,8 @@ pluss korte TikTok-klipp (15–25 s, går i loop) klippet fra samme opptak.
 
 **Opptak:** grønnskjerm, **stående mobil i 4K** (eller liggende 4K), klypemikrofon, godt lys i ansiktet.
 Si hver del i ett pust, ta en liten pause (1 s) mellom delene, og klapp før omtak.
-Bakgrunn: NASAs egne bilder fra Roman (fritt å bruke) bak deg.
+Bakgrunn: NASAs egne bilder fra Roman (fritt å bruke) bak deg. **Ben trenger ikke være i bildet hele tiden** (16. desember 2026): la NASA-bildene og teleskopet fylle hele skjermen i deler av filmen, med Ben bare som stemme der.
+Kilder hentet: de sju første bildene (deep-zoom fra stsci-opo.org), koronagraf-videoen av Beta Carinae, og (når tilgang) Roman 360-animasjonen fra svs.gsfc.nasa.gov/14360. Kreditering: NASA, STScI, Caltech/IPAC.
 
 Fakta (sjekket 16. desember 2026): skutt opp 30. august 2026 med Falcon Heavy; ved L2, ca. 1.5 millioner km unna;
 første bilder vist 7. desember 2026; hovedspeil 2.4 m (samme som Hubble), et av to speil som ble gitt bort av
