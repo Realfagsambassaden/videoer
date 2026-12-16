@@ -250,6 +250,26 @@ def logo():
     return LOGO
 KRED = None
 
+
+def K(t):
+    """ny tid -> gammel k-tid (None i et kutt)"""
+    for a, b, n in KART['kart']:
+        if n - 1e-6 <= t <= n + (b - a) / FART + 1e-6: return a + (t - n) * FART
+    return None
+# fingertuppen (src-piksler) målt i opptaket -> ut-piksler: x' = 1.5x - 330, y' = 840 + 1.5y; planeten litt over tuppen
+def _u(x, y, s): return (1.5 * x - 330, 840 + 1.5 * y - 75 * s, s)
+PBANE = [(70.6, 1180, 600, 1.0), (71.4, 760, 560, 1.0), (72.2, 260, 860, 0.9), (72.9, *_u(310, 420, 0.55)[:2], 0.55),
+         (73.2, *_u(380, 430, 0.55)[:2], 0.55), (73.5, *_u(496, 430, 0.55)[:2], 0.55), (73.8, *_u(596, 440, 0.55)[:2], 0.55),
+         (74.1, *_u(690, 410, 0.55)[:2], 0.55), (74.5, 840, 1250, 0.75), (75.5, 1250, 900, 1.0)]
+def bane(k):
+    P = PBANE
+    for i in range(len(P) - 1):
+        if P[i][0] <= k <= P[i + 1][0]: break
+    u = (k - P[i][0]) / (P[i + 1][0] - P[i][0])
+    p0 = P[max(0, i - 1)]; p1 = P[i]; p2 = P[i + 1]; p3 = P[min(len(P) - 1, i + 2)]
+    def cr(a, b, c, d): return 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u ** 3)
+    return tuple(cr(p0[j], p1[j], p2[j], p3[j]) for j in (1, 2, 3))
+
 T_HOPP = M(81.28); T_PL = M(66.7); T_LONE = M(70.6); T_MORK = M(45.96); T_SLUTT = LEN
 def komponer(t, fr):
     global KRED
@@ -269,12 +289,11 @@ def komponer(t, fr):
         if name == 'MORK': sk *= 1 + 0.12 * min(1, max(0, (t - T_MORK) / 0.5))
         if name == 'orion2' and t >= T_HOPP: sk *= 1.07          # hoppkutt skjules med litt innzoom
         ben_paa(out, rgb, a, BSK * sk, dx, dy, rot, al)
-    if name == 'PLAN' and t >= T_LONE:          # den ensomme planeten driver FORAN Ben, dit han peker
-        q = min(1.0, (t - T_LONE) / 4.4)
-        P0, P1, P2 = np.array([1180., 640.]), np.array([180., 620.]), np.array([240., 1400.])
-        if q < 0.65: u = q / 0.65; P = (1 - u) ** 2 * P0 + 2 * u * (1 - u) * P1 + u * u * P2
-        else: u = (q - 0.65) / 0.35; P = P2 + u * np.array([-420., 200.])
-        pop(out, LONE, P[0], P[1], 99, 0, min(1, (t - T_LONE) / 0.3))
+    if name == 'PLAN':                          # planeten suser inn, lander på fingeren, følger den og driver bort
+        k = K(t)
+        if k is not None and PBANE[0][0] <= k <= PBANE[-1][0]:
+            x, y, s = bane(k)
+            pop(out, LONE, x, y, 99, 0, min(1, (k - PBANE[0][0]) / 0.3, (PBANE[-1][0] - k) / 0.3), s)
     for a0, a1, tx, y in TITLER:
         if a0 <= t < a1:
             if tx not in TIMG: TIMG[tx] = tittel(tx)
