@@ -11,7 +11,7 @@ som argument for et lite, endelig univers (1610), Olbers ville ha et uendelig un
 absorberes underveis – og alle forklaringene faller i to grupper: universet er begrenset i størrelse, eller i tid.
 
 Fakta (sjekket): Kepler, *Dissertatio cum Nuncio Sidereo* (1610). Olbers' artikkel kom i 1823 (han levde 1758–1840).
-Absorpsjon løser det ikke: stoffet som stjeler lyset, varmes opp over tid og lyser selv. Universets alder ca. 13.8 milliarder år.
+Absorpsjon løser det ikke: stoffet som stjeler lyset, varmes opp over tid og lyser selv. Universets alder ca. 13.8 milliarder år. Poe antydet svaret (lyset fra den fjerne bakgrunnen har ikke rukket fram) i *Eureka* (1848); Kelvin regnet på det i 1901.
 
 ### 1. Krok (0:00–0:05)
 > Hvorfor er det mørkt om natta? Svaret er at universet har en begynnelse.
@@ -33,10 +33,10 @@ Absorpsjon løser det ikke: stoffet som stjeler lyset, varmes opp over tid og ly
 
 *På skjermen:* to valg: «begrenset i størrelse» / «begrenset i tid» ✓, «13.8 milliarder år», lys som ikke rekker fram.
 
-### 5. Avslutning (0:42–0:47)
-> Så neste gang du ser opp på en mørk vinterhimmel: Mørket er et spor av begynnelsen.
+### 5. Avslutning (0:42–0:51)
+> Så neste gang du ser opp på en mørk vinterhimmel: Mørket er et spor av begynnelsen. Og den første som skjønte det, var ikke en astronom – men en forfatter av grøssere: Edgar Allan Poe.
 
-*På skjermen:* mørk himmel med stjerner.
+*På skjermen:* mørk himmel med stjerner, så «Edgar Allan Poe · Eureka, 1848 😮».
 
 **Ord:** ca. 140 ord tale ≈ 50 s etter 1.12× fart (ca. 37 s uten del 3).
 
