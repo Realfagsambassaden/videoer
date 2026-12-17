@@ -286,6 +286,58 @@ def solhoyde(out, t, t0):
     vis(out, 'tre', lambda: tittel('Trondheim nå: 3°', 74, (120, 200, 255)), 300, t0 + 0.5, P['vo2'][1] + 0.2)
     vis(out, 'femti', lambda: tittel('Om sommeren: ca. 50°', 74, ORANSJ), 420, t0 + 4.7, P['vo2'][1] + 0.2)
 
+FRYS = {}
+def frys_bilde():
+    if 'img' not in FRYS:
+        tf = P['forklaring'][1] - 0.06
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{tf + 0.08:.3f}', '-i', SRC, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+        fr = np.frombuffer(r, np.uint8).reshape(720, 1280, 3)
+        o = np.clip(HIMMEL, 0, 255).astype(np.uint8).copy()
+        sk, dx, dy, rot, sp = ben_bev(tf); rgb, a = ben_lag(fr, False); ben_paa(o, rgb, a, BSK * sk, dx, dy, rot, False)
+        skt = BSK * sk; x0 = 540 - BCX * skt + dx
+        FRYS['img'] = o; FRYS['pt'] = (x0 + (192 - CX0) * skt, H - 720 * skt + 322 * skt)
+    return FRYS['img'], FRYS['pt']
+JC, JR = np.array([560.0, 760.0]), 250.0
+def ease(a, b, q): return a + (b - a) * q
+def kamera(t):
+    """-> (S, theta, fokus, mål) for VO-delen"""
+    v0, v1 = P['vo'][0], P['vo'][1]
+    _, (px, py) = frys_bilde(); orange = np.array([px, py])
+    tau = tau_at(t); n, N = norge(tau)
+    th_lok = math.atan2(-1, 0) - math.atan2(n[1], n[0])          # roter n til (0,-1)
+    th_lok = (th_lok + math.pi) % (2 * math.pi) - math.pi
+    q1 = ss((t - v0 - 0.5) / 1.2); q2 = ss((t - v0 - 4.2) / 2.0)
+    S = math.exp(ease(math.log(0.17), 0.0, q1)); S = math.exp(ease(math.log(S), math.log(5.5), q2))
+    th = ease(0.0, th_lok, q2)
+    fok = ease(JC, N, q2); mal = ease(ease(orange, JC, q1), np.array([540.0, 1080.0]), q2)
+    return S, th, fok, mal
+def tau_at(t):
+    return 23.4 - 46.8 * ss((t - P['vo'][1] - 4.3) / 1.4)
+def norge(tau_deg):
+    tau = math.radians(tau_deg); u = np.array([math.sin(tau), -math.cos(tau)]); e = np.array([-math.cos(tau), -math.sin(tau)])
+    phi = math.radians(63.4); n = math.cos(phi) * e + math.sin(phi) * u; return n, JC + JR * n
+def scene(out, t, alfa):
+    S, th, fok, mal = kamera(t); c, sn = math.cos(th), math.sin(th)
+    def w2s(p): d = (np.asarray(p, float) - fok) * S; return (int(mal[0] + c * d[0] - sn * d[1]), int(mal[1] + sn * d[0] + c * d[1]))
+    tau = tau_at(t); taur = math.radians(tau); u = np.array([math.sin(taur), -math.cos(taur)]); n, N = norge(tau)
+    ov = out.copy(); Cs = w2s(JC); Rs = int(JR * S)
+    cv2.circle(ov, Cs, Rs, (60, 120, 230), -1, cv2.LINE_AA)
+    cv2.ellipse(ov, Cs, (Rs, Rs), math.degrees(th), -90, 90, (20, 40, 90), -1, cv2.LINE_AA)
+    cv2.line(ov, w2s(JC - u * (JR + 70)), w2s(JC + u * (JR + 70)), (240, 240, 240), max(2, int(4 * min(S, 1.5))), cv2.LINE_AA)
+    # strålebunt (fast bredde) fra sola mot Norge
+    tg = np.array([-n[1], n[0]]); sinalt = max(0.03, -n[0]); w = 9.0; Lf = w / sinalt
+    a_ = N - tg * Lf; b_ = N + tg * Lf
+    o2 = ov.copy(); cv2.fillPoly(o2, [np.int32([w2s((a_[0] - 3000, a_[1])), w2s((b_[0] - 3000, b_[1])), w2s(b_), w2s(a_)])], (255, 225, 110))
+    ov = cv2.addWeighted(o2, 0.55, ov, 0.45, 0)
+    cv2.line(ov, w2s(a_), w2s(b_), (255, 245, 160), max(3, int(3 * S)), cv2.LINE_AA)
+    cv2.circle(ov, w2s(N), max(5, int(4 * S)), (255, 80, 80), -1, cv2.LINE_AA)
+    out[:] = cv2.addWeighted(ov, alfa, out, 1 - alfa, 0)
+    return S, w2s(N), w2s(a_), w2s((N[0] - 3000, N[1])), math.degrees(math.asin(min(1, sinalt)))
+def sol_ikon(out, x, y, a=1.0):
+    ov = out.copy()
+    for r, al in [(80, 0.15), (60, 0.3), (44, 1.0)]:
+        o2 = ov.copy(); cv2.circle(o2, (int(x), int(y)), r, (255, 200, 60), -1, cv2.LINE_AA); ov = cv2.addWeighted(o2, al, ov, 1 - al, 0)
+    out[:] = cv2.addWeighted(ov, a, out, 1 - a, 0)
 def komponer(t, fr):
     vis.t = t
     out = np.clip(HIMMEL, 0, 255).astype(np.uint8).copy()
@@ -299,16 +351,48 @@ def komponer(t, fr):
     if not TT or True:
         popp(out, 'sor', lambda: tekst('Sørpol ⬇️  Nordpol ⬆️', 70, GUL), 540, 300, S0_('appelsin'), P['appelsin'][1])
         popp(out, 'norge', lambda: tittel('Norge 🇳🇴', 96), 540, 470, S0_('appelsin', 1), P['appelsin'][1])
-    if P['forklaring'][0] <= t < P['forklaring'][1] + 0.3:
+    if P['forklaring'][0] <= t < P['forklaring'][1] - 1.4:
         vint = t < S0_('forklaring', 2)
-        a = ss((t - P['forklaring'][0]) / 0.5) * min(1, (P['forklaring'][1] + 0.3 - t) / 0.3)
+        a = ss((t - P['forklaring'][0]) / 0.5) * min(1, (P['forklaring'][1] - 1.4 - t) / 0.3)
         jordakse(out, 600, 560, vint, a)
         vis(out, 'vin', lambda: tittel('Vinter ❄️', 90, (120, 200, 255)), 230, P['forklaring'][0], S0_('forklaring', 2))
         popp(out, 'skraa', lambda: tekst('Lyset kommer skrått inn og spres over en større flate', 62, GUL, maxw=900), 540, 830, S0_('forklaring', 1), S0_('forklaring', 2))
-        vis(out, 'som', lambda: tittel('Sommer ☀️', 90, ORANSJ), 230, S0_('forklaring', 2), P['forklaring'][1] + 0.3)
-    if P['vo'][0] <= t < P['vo'][1] + 0.2:
-        lommelykt(out, t, P['vo'][0]); vis(out, 'skraatit', lambda: tittel('Det viktigste: vinkelen', 80), 260, P['vo'][0] + 0.2, P['vo'][1] + 0.2)
-    if P['vo2'][0] <= t < P['vo2'][1] + 0.2: solhoyde(out, t, P['vo2'][0])
+        vis(out, 'som', lambda: tittel('Sommer ☀️', 90, ORANSJ), 230, S0_('forklaring', 2), P['forklaring'][1] - 1.4)
+    v0, v1, v2 = P['vo'][0], P['vo'][1], P['vo2'][1]
+    a1f = P['forklaring'][1]
+    if a1f - 1.4 <= t < v0:                                # stråle fra sola mot mandarinen før frysen
+        _, (px, py) = frys_bilde(); q = ss((t - a1f + 1.4) / 0.5)
+        sol_ikon(out, 330, 330, q)
+        e = min(1, (t - a1f + 1.0) / 0.6) if t > a1f - 1.0 else 0; ex, ey = 330 + (px - 330) * e, 330 + (py - 330) * e
+        if e > 0: cv2.line(out, (330, 330), (int(ex), int(ey)), (255, 225, 110), 8, cv2.LINE_AA)
+    if v0 <= t < v2 + 0.3:
+        fade = min(1, (v2 + 0.3 - t) / 0.3)
+        if t < v0 + 1.2:                                   # frosset Ben toner ut, bare mandarin/jord og stråle igjen
+            img, (px, py) = frys_bilde(); b = 1 - ss((t - v0) / 0.6)
+            out[:] = cv2.addWeighted(img, b, out, 1 - b, 0)
+        S, Ns, as_, bs_, alt = scene(out, t, ss((t - v0 - 0.2) / 0.5) * fade)
+        if t < v0 + 4.5:
+            q = ss((t - v0 - 1.4) / 0.8); sol_ikon(out, 330 + (110 - 330) * q, 330 + (Ns[1] - 330) * q)
+            if t < v0 + 1.4: cv2.line(out, (330, 330), Ns, (255, 225, 110), 8, cv2.LINE_AA)
+        else:
+            d = np.array(bs_, float) - np.array(Ns, float); d /= np.linalg.norm(d) + 1e-9
+            sx, sy = Ns[0] + d[0] * 560, Ns[1] + d[1] * 560
+            sx = min(max(sx, 70), W - 70); sy = min(max(sy, 300), H)
+            sol_ikon(out, sx, sy, ss((t - v0 - 5.5) / 0.6) * fade)
+            # vinkelbue og gradtall
+            ang = math.degrees(math.atan2(-d[1], -d[0])) if d[0] > 0 else math.degrees(math.atan2(-d[1], d[0]))
+            cv2.ellipse(out, Ns, (150, 150), 0, 180, 180 + alt, (255, 255, 255), 3, cv2.LINE_AA)
+            fa = ss((t - v0 - 6.0) / 0.4) * fade
+            if fa > 0:
+                lbl = f'{alt:.0f}°'
+                if lbl not in TIMG: TIMG[lbl] = tekst(lbl, 96, (255, 255, 255))
+                im = TIMG[lbl]; legg(out, im, int(Ns[0] - 240 - W / 2 + 0), int(Ns[1] - 120 - im.shape[0] / 2), fa)
+        vis(out, 'skr', lambda: tittel('Lyset kommer skrått inn – og spres', 70), 230, v0 + 1.6, v1)
+        if t >= v0 + 6.0:
+            navn = 'VINTER' if tau_at(t) > 0 else 'SOMMER'
+            vis(out, 'lbl_' + navn, lambda: tittel(navn, 110, (120, 200, 255) if navn == 'VINTER' else ORANSJ), 1260, v0 + 6.0 if navn == 'VINTER' else v1 + 5.0, (v1 + 5.0) if navn == 'VINTER' else v2 + 0.3)
+        vis(out, 'g3', lambda: tittel('Trondheim nå: sola 3° opp', 70, (120, 200, 255)), 230, v1, v1 + 5.0)
+        vis(out, 'g50', lambda: tittel('Om sommeren: ca. 50°', 70, ORANSJ), 230, v1 + 5.0, v2 + 0.3)
     vis(out, 'snu', lambda: tittel('Solsnu: mandag 21. des. kl. 21.50', 74, ORANSJ), 400, P['mandag'][0] + 0.3, (P['solverv'][0] + 0.2) if TT else (P['solverv'][1] + 0.3))
     if not TT:
         vis(out, 'kald', lambda: tittel('Hvorfor kaldest i januar–februar? 🥶', 76, (120, 200, 255)), 400, P['kaldest'][0], P['kaldest'][1])
@@ -326,10 +410,7 @@ def komponer(t, fr):
 
 def ben_bev(t):
     v0, v1 = P['vo'][0], P['vo2'][1]
-    if v0 <= t < v1: 
-        q = (t - v0) / 0.5
-        if q >= 1: return None
-        e = q * q; return (1 - 0.92 * e, -620 * e, -1350 * e, 35 * e, False)
+    if v0 <= t < v1: return None
     if v1 <= t < v1 + 0.5:
         q = (t - v1) / 0.5; e = 1 - (1 - q) ** 3
         return (1 + math.sin(q * math.pi) * 0.06, 0, (1 - e) * 1300, 0, False)
@@ -339,7 +420,7 @@ def ben_bev(t):
         return (1 - 0.92 * e, 620 * e, -1350 * e, -35 * e, False)
     # under forklaringen holder Ben appelsinen langt ut: vis hele bredden
     a0, a1 = P['forklaring']
-    q = min(ss((t - a0 + 0.2) / 0.5), ss((a1 + 0.3 - t) / 0.5))
+    q = ss((t - a0 + 0.2) / 0.5) if t < a1 else 0
     if q > 0:
         f = 1 - 0.32 * q; skt = BSK * f
         mal = (W - 1035 * skt) / 2 - 540 + BCX * skt
@@ -351,7 +432,7 @@ def ben_bev(t):
             return (k, 90 - 90 * k, 855 * k - 855, 0, False)
     return (1.0, 0, 0, 0, False)
 
-LYD = [(LEN, 'svisj.wav', 0.5), (P['vo'][0], 'svisj.wav', 0.45), (P['vo2'][1] + 0.25, 'boing.wav', 0.3), (SUB['tall'][0] + 0.8, 'pop.wav', 0.3), (SUB['tall'][-1] + 1.2, 'pop.wav', 0.3), (P['ikke'][0], 'knake.wav', 0.35),
+LYD = [(LEN, 'svisj.wav', 0.5), (P['vo'][0] + 0.2, 'svisj.wav', 0.4), (P['vo'][1] + 4.3, 'svisj.wav', 0.3), (P['vo2'][1] + 0.25, 'boing.wav', 0.3), (SUB['tall'][0] + 0.8, 'pop.wav', 0.3), (SUB['tall'][-1] + 1.2, 'pop.wav', 0.3), (P['ikke'][0], 'knake.wav', 0.35),
        (SUB['ikke'][1] + 0.5, 'pling.wav', 0.3), (SUB['appelsin'][0], 'pop.wav', 0.3), (SUB['appelsin'][-1], 'tromme.wav', 0.3), (P['mandag'][0] + 0.3, 'svisj.wav', 0.3)]
 if not TT: LYD += [(P['kaldest'][0], 'boing.wav', 0.3), (SUB['havet'][0] + 2.5, 'pop.wav', 0.3)]
 if __name__ == '__main__':
