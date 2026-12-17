@@ -12,6 +12,8 @@ synlig ca. 70 dager i 5 f.Kr.; Mark Matney (NASA-forsker, privat arbeid), J. Bri
 banen til kometen fra 5 f.Kr. kan ha gått svært nær jorda i juni 5 f.Kr., så den sett fra den roterende jorda kunne se ut til å stå
 nesten stille på himmelen i noen timer («midlertidig geosynkron bevegelse»). Matney sier selv at han ikke beviser at det var
 Betlehemsstjerna. Supernova er lite sannsynlig (ingen andre kilder, ingen rest).
+Matteus 2,7: Herodes spør vismennene nøyaktig når stjerna viste seg – han hadde altså ikke sett den selv.
+Kepler mente selv at konjunksjonen varslet en ny stjerne (slik han hadde sett i 1604), ikke at konjunksjonen var stjerna.
 
 ---
 
@@ -23,25 +25,25 @@ Betlehemsstjerna. Supernova er lite sannsynlig (ingen andre kilder, ingen rest).
 
 ### 2. Kilden (0:06–0:17)
 
-> Den nevnes bare i ett av evangeliene, hos Matteus. Og det rare er: Herodes og hele Jerusalem la ikke merke til noe. Det var bare noen stjernetydere fra øst som så den.
+> Den nevnes bare i ett av evangeliene, hos Matteus. Og det rare er: Kong Herodes hadde ikke sett noe. Han måtte spørre stjernetyderne fra øst når stjerna hadde vist seg.
 
 *På skjermen:* «Matteus 2», vismenn (silhuett) som ser opp.
 
 ### 3. Kepler (0:17–0:30)  ← kan kuttes i TikTok
 
-> For fire hundre år siden foreslo Johannes Kepler at det var Jupiter og Saturn som møttes på himmelen – hele tre ganger – i år sju før Kristus. Ikke spesielt spektakulært å se på. Men for stjernetydere: et tegn på en ny konge.
+> For fire hundre år siden regnet Johannes Kepler ut at Jupiter og Saturn møttes på himmelen – hele tre ganger – i år sju før Kristus. Ikke spesielt spektakulært å se på. Men for stjernetydere kunne det bety at en ny konge var født.
 
 *På skjermen:* Jupiter og Saturn som går forbi hverandre tre ganger, «7 f.Kr.», «Kepler 1606».
 
 ### 4. Kineserne (0:30–0:40)
 
-> Men kinesiske astronomer skrev ned noe helt annet: i år fem før Kristus dukket det opp en ny «stjerne» som var synlig i sytti dager. Trolig en komet.
+> Men kinesiske astronomer skrev ned noe helt annet: i år fem før Kristus dukket det opp en ny «stjerne» som var synlig i sytti dager. Trolig en komet – kineserne kalte det en kost-stjerne.
 
 *På skjermen:* kinesiske tegn/skriftrull (egen tegning), «5 f.Kr. · 70 dager», kometen.
 
 ### 5. NASA-forskeren (0:40–0:54)
 
-> Og nå har en NASA-forsker regnet på den kometen. Hvis den kom veldig nær jorda, kunne den se ut til å stå helt stille på himmelen i noen timer. Akkurat som Matteus skriver: den ble stående over stedet der barnet var.
+> Og nå har en NASA-forsker regnet på den kometen. Hvis den kom veldig nær jorda, kunne den se ut til å stå nesten stille på himmelen i flere timer. Akkurat som Matteus skriver: den ble stående over stedet der barnet var.
 
 *På skjermen:* kometen som stopper opp over et lite hus/en stall; «Matney, 2025».
 
