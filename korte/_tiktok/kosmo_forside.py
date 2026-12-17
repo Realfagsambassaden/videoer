@@ -41,7 +41,7 @@ img.alpha_composite(gl, (cx - ben.width // 2, by)); img.alpha_composite(ben, (cx
 
 # tittel
 f = ImageFont.truetype(V + 'Montserrat-Black.ttf', o.get('str', 96)); d0 = ImageDraw.Draw(img)
-lag = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lag); y = o.get('tittel_y', 600)
+lag = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lag); y = o.get('tittel_y', 650)
 for linje in o['tittel']:
     deler = linje.split('*'); total = sum(f.getlength(p) for p in deler); x = (W - total) / 2
     for i, p in enumerate(deler):
@@ -63,6 +63,10 @@ dm.rounded_rectangle((bx, y, bx + bw, y + bh), radius=26, fill=GRONN + (255,))
 dm.text((bx + pad, y + 26 - bb2[1]), hoved, font=fh, fill=(13, 17, 16, 255))
 gm = ml.split()[3].filter(ImageFilter.GaussianBlur(24)); g3 = Image.new('RGBA', (W, H), GRONN + (0,)); g3.putalpha(gm.point(lambda v: int(v * 0.75)))
 ben_lg = Image.open(V + 'ben/ben-neon-transparent-1920.png').convert('RGBA'); ben_lg = ben_lg.crop(ben_lg.getbbox())
-ben_lg = ben_lg.resize((int(ben_lg.width * 130 / ben_lg.height), 130), Image.LANCZOS)
-img.alpha_composite(g3); img.alpha_composite(ml); img.alpha_composite(ben_lg, (int(bx + bw - ben_lg.width * 0.6), int(y + bh - 40)))
+ben_lg = ben_lg.resize((int(ben_lg.width * 105 / ben_lg.height), 105), Image.LANCZOS)
+img.alpha_composite(g3); img.alpha_composite(ml)
+ly = int(y + bh + 14); lx = int(bx + bw - ben_lg.width)
+fmed = ImageFont.truetype(V + 'ArchitectsDaughter-Norsk.ttf', 52)
+ImageDraw.Draw(img).text((lx - fmed.getlength('med') - 16, ly + 34), 'med', font=fmed, fill=(255, 255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0, 255))
+img.alpha_composite(ben_lg, (lx, ly))
 img.convert('RGB').save(sys.argv[2], quality=92)
