@@ -265,7 +265,7 @@ def komponer(t, fr):
     # grafikk bak Ben
     if VER == 'reel':
         vis(out, 'tit_spm', lambda: tittel('Hvorfor er nattehimmelen mørk?', 80), 330, 0.0, P['sur'][1])
-        vis(out, 'skeptisk', lambda: tittel('Skeptiske Ben', 64, ORANSJ, GUL), 760, P['sur'][0] + 0.15, P['sur'][1])
+        vis(out, 'skeptisk', lambda: tittel('Trønder-Ben', 70, ORANSJ, GUL), 760, P['sur'][0] + 0.15, P['sur'][1])
     else:
         vis(out, 'tit_krok', lambda: tittel('Hvorfor er det mørkt om natta?', 80), 330, 0.0, P['krok2'][1])
         vis(out, 'svaret', lambda: tittel('Universet har en begynnelse', 70, ORANSJ), 560, P['krok2'][0] + 1.3, P['krok2'][1])
@@ -317,11 +317,11 @@ if __name__ == '__main__':
         os.makedirs(f'stills_{VER}', exist_ok=True)
         for ts in sys.argv[2].split(','):
             t = float(ts); k = min(t, LEN - 0.05)
-            r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{k:.3f}', '-i', SRC, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{k + 0.08:.3f}', '-i', SRC, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
             fr = np.frombuffer(r, np.uint8).reshape(720, 1280, 3)
             cv2.imwrite(f'stills_{VER}/{t:06.2f}.jpg', cv2.cvtColor(komponer(t, fr), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
         sys.exit()
-    src = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    src = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', '0.08', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     inn = ['-i', SRC]; fl = ['[1:a]highpass=f=80,loudnorm=I=-14:TP=-1.5,aresample=48000,apad[v]']; mix = ['[v]']
     for j, (tt, fil, vol) in enumerate(LYD):
         inn += ['-i', V + 'lyd/' + fil]
