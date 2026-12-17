@@ -24,7 +24,7 @@ Absorpsjon løser det ikke: stoffet som stjeler lyset, varmes opp over tid og ly
 *På skjermen:* skog av trær – blikket treffer alltid en stamme → stjerner overalt, himmelen blir hvit.
 
 ### 3. Kepler og Olbers (0:16–0:30)  ← kan kuttes i TikTok
-> Kepler brukte allerede i sekstenhundreogti det mørke nattmørket til å si at universet må være lite. Olbers, som paradokset er oppkalt etter, mente det motsatte: Universet er uendelig, men noe underveis sluker lyset. Det holder ikke. Det som sluker lyset, blir varmt og begynner å lyse selv.
+> Kepler brukte allerede i sekstenhundreogti den mørke nattehimmelen til å si at universet må være lite. Olbers, som paradokset er oppkalt etter, mente det motsatte: Universet er uendelig, men noe underveis sluker lyset. Det holder ikke. Det som sluker lyset, blir varmt og begynner å lyse selv.
 
 *På skjermen:* «Kepler 1610: lite univers», «Olbers 1823: noe sluker lyset» → støvsky som gløder.
 
