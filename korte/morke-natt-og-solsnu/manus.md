@@ -24,7 +24,7 @@ Absorpsjon løser det ikke: stoffet som stjeler lyset, varmes opp over tid og ly
 *På skjermen:* skog av trær – blikket treffer alltid en stamme → stjerner overalt, himmelen blir hvit.
 
 ### 3. Kepler og Olbers (0:16–0:30)  ← kan kuttes i TikTok
-> Allerede i sekstenhundreogti brukte Kepler den mørke nattehimmelen som bevis på at stjernene må ta slutt et sted. Olbers, som paradokset er oppkalt etter, mente det motsatte: Universet er uendelig, men noe underveis sluker lyset. Det holder ikke. Det som sluker lyset, blir varmt og begynner å lyse selv.
+> Allerede i sekstenhundreogti brukte Kepler den mørke nattehimmelen som bevis på at stjernene må ta slutt et sted. Olbers, som paradokset er oppkalt etter, mente det motsatte: Universet er uendelig, men noe underveis sluker lyset. Men det løser ikke problemet. I et evig univers ville støvet som sluker lyset, bli varmet opp helt til det lyste like sterkt selv.
 
 *På skjermen:* «Kepler 1610: stjernene tar slutt», «Olbers 1823: noe sluker lyset» → støvsky som gløder.
 
