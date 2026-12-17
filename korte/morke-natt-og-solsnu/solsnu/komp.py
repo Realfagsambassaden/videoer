@@ -181,19 +181,24 @@ def cap_img(g):
     d.rounded_rectangle((4, 8, w + 60, 104), 22, fill=(0, 0, 0, 90))
     d.rounded_rectangle((0, 0, w + 56, 96), 22, fill=(255, 255, 255, 255))
     d.text((28, 12), g, font=f, fill=(15, 15, 15, 255)); return np.asarray(im)
+def CAP_Y(t):
+    if not TT and 'havet' in P:
+        b0 = P['havet'][0] + 3.14; z = min(ss((t - b0 + 0.2) / 0.3), ss((b0 + 3.2 - t) / 0.3))
+        return int(1585 + 240 * z)
+    return 1585
 def teksting(dst, t):
     for i, (a, b, g) in enumerate(BITER):
         nxt = BITER[i + 1][0] if i + 1 < len(BITER) else b + 0.4
         if a - 0.05 <= t < min(nxt - 0.05, b + 0.45):
             if g not in BIT_IMG: BIT_IMG[g] = cap_img(g)
             im = BIT_IMG[g]; q = min(1, (t - a + 0.05) / 0.12); s = 0.85 + 0.15 * q
-            w, h = int(im.shape[1] * s), int(im.shape[0] * s); x = (W - w) // 2; y = 1585 - h // 2
+            w, h = int(im.shape[1] * s), int(im.shape[0] * s); x = (W - w) // 2; cy_ = CAP_Y(t); y = cy_ - h // 2
             legg(dst, cv2.resize(im, (w, h)), x, y)
             e = next((em for k, em in EMO if k.lower() in (' ' + g + ' ').lower()), None)
             if e:
                 q2 = (t - a + 0.05) / 0.3; sk = 1.0 if q2 >= 1 else (0.3 + 0.95 * q2 if q2 < 0.8 else 1.06 - 0.3 * (q2 - 0.8))
                 ei = emoji(e); ew, eh = max(2, int(ei.shape[1] * sk)), max(2, int(ei.shape[0] * sk))
-                ex = min(W - ew - 20, x + w + 10); legg(dst, cv2.resize(ei, (ew, eh)), ex, 1585 - h // 2 - eh // 2 - 30)
+                ex = min(W - ew - 20, x + w + 10); legg(dst, cv2.resize(ei, (ew, eh)), ex, cy_ - h // 2 - eh // 2 - 30)
             return
 
 def ss(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
@@ -230,7 +235,7 @@ def flagg(img, x, y, s=1.0, speil=False):
     cv2.rectangle(img, (x0, y0 + h // 2 - int(4 * s)), (x0 + w, y0 + h // 2 + int(4 * s)), (255, 255, 255), -1)
     cv2.rectangle(img, (kx - int(2 * s), y0), (kx + int(2 * s), y0 + h), (0, 40, 120), -1)
     cv2.rectangle(img, (x0, y0 + h // 2 - int(2 * s)), (x0 + w, y0 + h // 2 + int(2 * s)), (0, 40, 120), -1)
-def jordakse(out, cx, cy, vinter, a):
+def jordakse(out, cx, cy, vinter, a, flip=True):
     """jorda med 23.4° helning, sollys fra venstre, Norge markert"""
     ov = out.copy(); r = 120
     cv2.circle(ov, (cx, cy), r, (60, 120, 230), -1, cv2.LINE_AA)
@@ -242,15 +247,16 @@ def jordakse(out, cx, cy, vinter, a):
     us = np.array([math.sin(tilt), -math.cos(tilt)]); vs = np.array([math.cos(tilt), math.sin(tilt)])
     phi = math.radians(62); sc = np.array([cx, cy]) + us * r * math.sin(phi); rr = r * math.cos(phi)
     cv2.ellipse(ov, (int(sc[0]), int(sc[1])), (int(rr), int(rr * 0.25)), math.degrees(tilt), 0, 180, (200, 220, 255), 2, cv2.LINE_AA)
-    ph = (-vis.t * 2.2) % (2 * math.pi)             # (speiles etterpå: framsida går mot høyre = mot klokka sett fra nord)
+    ph = ((-1 if flip else 1) * vis.t * 2.2) % (2 * math.pi)             # (speiles etterpå: framsida går mot høyre = mot klokka sett fra nord)
     p = sc + vs * rr * math.sin(ph) + us * 0 + np.array([-math.sin(tilt), math.cos(tilt)]) * rr * 0.25 * math.cos(ph)
     if math.cos(ph) > 0: flagg(ov, p[0], p[1], 0.9, speil=True)
     else: cv2.circle(ov, (int(p[0]), int(p[1])), 9, (150, 70, 90), 2, cv2.LINE_AA)
     # rotasjonspil rundt aksen over nordpolen
     pc = np.array([cx, cy]) + us * (r + 28)
-    cv2.ellipse(ov, (int(pc[0]), int(pc[1])), (42, 11), math.degrees(tilt), 20, 300, (255, 255, 255), 3, cv2.LINE_AA)
-    endv = pc + vs * 42 * math.cos(math.radians(300)) + np.array([-math.sin(tilt), math.cos(tilt)]) * 11 * math.sin(math.radians(300))
-    endv2 = pc + vs * 42 * math.cos(math.radians(330)) + np.array([-math.sin(tilt), math.cos(tilt)]) * 11 * math.sin(math.radians(330))
+    a0, a1_, a2 = (20, 300, 330) if flip else (340, 60, 30)
+    cv2.ellipse(ov, (int(pc[0]), int(pc[1])), (42, 11), math.degrees(tilt), min(a0, a1_) if flip else 60, max(a0, a1_) if flip else 340, (255, 255, 255), 3, cv2.LINE_AA)
+    endv = pc + vs * 42 * math.cos(math.radians(a1_)) + np.array([-math.sin(tilt), math.cos(tilt)]) * 11 * math.sin(math.radians(a1_))
+    endv2 = pc + vs * 42 * math.cos(math.radians(a2)) + np.array([-math.sin(tilt), math.cos(tilt)]) * 11 * math.sin(math.radians(a2))
     cv2.arrowedLine(ov, (int(endv[0]), int(endv[1])), (int(endv2[0]), int(endv2[1])), (255, 255, 255), 3, cv2.LINE_AA, tipLength=1.2)
     for k in range(5):                                           # solstråler fra venstre
         y = cy - 140 + k * 70; cv2.arrowedLine(ov, (cx - 330, y), (cx - r - 20, y), (255, 210, 80), 4, cv2.LINE_AA, tipLength=0.12)
@@ -337,7 +343,7 @@ def tau_at(t):
 def norge(tau_deg):
     tau = math.radians(tau_deg); u = np.array([math.sin(tau), -math.cos(tau)]); e = np.array([-math.cos(tau), -math.sin(tau)])
     phi = math.radians(63.4); n = math.cos(phi) * e + math.sin(phi) * u; return n, JC + JR * n
-def scene(out, t, alfa):
+def scene(out, t, alfa, sol_fra=None, qsol=1.0):
     S, th, fok, mal = kamera(t); c, sn = math.cos(th), math.sin(th)
     def w2s(p):
         d = (np.asarray(p, float) - fok) * S; d[0] = -d[0]
@@ -350,12 +356,20 @@ def scene(out, t, alfa):
     # strålebunt (fast bredde) fra sola mot Norge
     tg = np.array([-n[1], n[0]]); sinalt = max(0.03, -n[0]); w = 9.0; Lf = w / sinalt
     a_ = N - tg * Lf; b_ = N + tg * Lf
-    o2 = ov.copy(); cv2.fillPoly(o2, [np.int32([w2s((a_[0] - 3000, a_[1])), w2s((b_[0] - 3000, b_[1])), w2s(b_), w2s(a_)])], (255, 225, 110))
+    Ns = np.array(w2s(N), float); dvec = np.array(w2s((N[0] - 1000, N[1])), float) - Ns; dvec /= np.linalg.norm(dvec) + 1e-9
+    sol = Ns + dvec * 560; sol[0] = min(max(sol[0], 80), W - 80); sol[1] = min(max(sol[1], 320), H - 80)
+    if sol_fra is not None:
+        off0 = np.array(sol_fra[0], float) - np.array(sol_fra[1], float)      # hodet relativt til mandarinen
+        sol = Ns + off0 + ((sol - Ns) - off0) * qsol
+    perp = np.array([-dvec[1], dvec[0]]); hw = max(3.0, w * S * 0.5)
+    o2 = ov.copy(); cv2.fillPoly(o2, [np.int32([sol + perp * hw, sol - perp * hw, w2s(b_), w2s(a_)])], (255, 225, 110))
     ov = cv2.addWeighted(o2, 0.55, ov, 0.45, 0)
+    SCN['sol'] = sol; SCN['dvec'] = dvec
     cv2.line(ov, w2s(a_), w2s(b_), (255, 245, 160), max(3, int(3 * S)), cv2.LINE_AA)
     flagg(ov, *w2s(N), s=min(2.2, 0.6 + 0.3 * S))
     out[:] = cv2.addWeighted(ov, alfa, out, 1 - alfa, 0)
     return S, w2s(N), w2s(a_), w2s((N[0] - 3000, N[1])), math.degrees(math.asin(min(1, sinalt)))
+SCN = {}
 def sol_ikon(out, x, y, a=1.0):
     ov = out.copy()
     for r, al in [(80, 0.15), (60, 0.3), (44, 1.0)]:
@@ -377,8 +391,8 @@ def komponer(t, fr):
     if P['forklaring'][0] <= t < P['forklaring'][1] - 1.4:
         vint = t < S0_('forklaring', 2)
         a = ss((t - P['forklaring'][0]) / 0.5) * min(1, (P['forklaring'][1] - 1.4 - t) / 0.3)
-        jordakse(out, 600, 560, vint, a)
-        out[330:800, 150:1050] = out[330:800, 150:1050][:, ::-1]
+        jordakse(out, 600, 560, vint, a, flip=not vint)
+        if not vint: out[330:800, 150:1050] = out[330:800, 150:1050][:, ::-1]
         vis(out, 'vin', lambda: tittel('Vinter ❄️', 90, (120, 200, 255)), 230, P['forklaring'][0], S0_('forklaring', 2))
         popp(out, 'skraa', lambda: tekst('Lyset kommer skrått inn og spres over en større flate', 62, GUL, maxw=900), 540, 830, S0_('forklaring', 1), S0_('forklaring', 2))
         vis(out, 'som', lambda: tittel('Sommer ☀️', 90, ORANSJ), 230, S0_('forklaring', 2), P['forklaring'][1] - 1.4)
@@ -395,17 +409,14 @@ def komponer(t, fr):
         if t < v0 + 1.2:                                   # frosset Ben toner ut, bare mandarin/jord og stråle igjen
             img, (px, py) = frys_bilde(); b = 1 - ss((t - v0) / 0.6)
             out[:] = cv2.addWeighted(img, b, out, 1 - b, 0)
-        S, Ns, as_, bs_, alt = scene(out, t, ss((t - v0 - 0.2) / 0.5) * fade)
-        if t < v0 + 4.5:
-            hx, hy = FRYS['hode']; q = ss((t - v0 - 1.4) / 0.8)
-            sx, sy = hx + (W - 110 - hx) * q, hy + (Ns[1] - hy) * q
-            sol_ikon(out, sx, sy, 0.8 + 0.2 * q)
-            if t < v0 + 1.4: cv2.line(out, (int(sx), int(sy)), Ns, (255, 225, 110), 8, cv2.LINE_AA)
-        else:
-            d = np.array(bs_, float) - np.array(Ns, float); d /= np.linalg.norm(d) + 1e-9
-            sx, sy = Ns[0] + d[0] * 560, Ns[1] + d[1] * 560
-            sx = min(max(sx, 70), W - 70); sy = min(max(sy, 300), H)
-            sol_ikon(out, sx, sy, ss((t - v0 - 5.5) / 0.6) * fade)
+        hx, hy = FRYS['hode']
+        S, Ns, as_, bs_, alt = scene(out, t, ss((t - v0 - 0.2) / 0.5) * fade, sol_fra=((hx, hy), frys_bilde()[1]), qsol=ss((t - v0 - 0.8) / 1.4))
+        if t < v0 + 0.8:
+            _, (px, py) = frys_bilde(); lo = out.copy(); cv2.line(lo, (int(hx), int(hy)), (int(px), int(py)), (255, 225, 110), 8, cv2.LINE_AA)
+            bb = 1 - ss((t - v0 - 0.3) / 0.5); out[:] = cv2.addWeighted(lo, bb, out, 1 - bb, 0)
+        sol_ikon(out, SCN['sol'][0], SCN['sol'][1], fade)
+        if t >= v0 + 4.5:
+            d = SCN['dvec']
             # vinkelbue og gradtall
             ang = math.degrees(math.atan2(-d[1], -d[0])) if d[0] > 0 else math.degrees(math.atan2(-d[1], d[0]))
             cv2.ellipse(out, Ns, (150, 150), 0, -alt, 0, (255, 255, 255), 3, cv2.LINE_AA)
