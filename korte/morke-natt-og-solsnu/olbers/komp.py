@@ -157,7 +157,8 @@ def popp(out, key, lag, cx, cy, t0, a1=1e9):
 
 # ---------- teksting: ord fordeles på talebitene (energi) innenfor hver bit
 TXT = {
-    'spm': 'Hvorfor er nattehimmelen mørk?',
+    'spm0': 'Hvorfor er egentlig nattehimmelen mørk?',
+    'spm': '',
     'sur': 'Hva er det for et spørsmål da? Det er fordi sola ikke har stått opp om natta, vel?',
     'krok': 'Hvorfor er det egentlig mørkt om natta?',
     'krok2': 'Svaret er at universet har en begynnelse.',
@@ -196,6 +197,7 @@ else:
     grupper = {}
     for k in KART['kart']: grupper.setdefault(k['navn'], []).append(k)
     for navn, kk in grupper.items():
+        if not TXT[navn]: continue
         ord_ = TXT[navn].split(); grp = []; cur = []
         for w_ in ord_:
             cur.append(w_)
@@ -214,12 +216,36 @@ else:
             BITER.append((tid(t0 + 0.01), tid(pos - 0.01), g))
     json.dump(BITER, open(f'tekst_{VER}.json', 'w'))
 BIT_IMG = {}
+EMOJI_F = ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 109)
+EMO = [('stjerne', '⭐'), ('sola', '☀️'), ('sol ', '☀️'), ('mørk', '🌙'), ('natta', '🌙'), ('spørsmål', '❓'), ('Kepler', '🔭'), ('Olbers', '🧐'),
+       ('paradoks', '🤔'), ('uendelig', '♾️'), ('evig', '⏳'), ('støv', '🌫️'), ('varmt', '🔥'), ('ikke som forklaring', '❌'), ('milliarder', '🤯'),
+       ('begynnelse', '💥'), ('tid', '⏰'), ('univers', '🌌'), ('lys', '💡'), ('menneske', '🧠'), ('1610', '📜'), ('astronom', '🔭'), ('Hvorfor', '🤔'), ('Koffer', '🤔')]
+EMO_IMG = {}
+def emoji(e):
+    if e not in EMO_IMG:
+        im = Image.new('RGBA', (160, 140), (0, 0, 0, 0)); ImageDraw.Draw(im).text((10, 5), e, font=EMOJI_F, embedded_color=True)
+        im = im.crop(im.getbbox()); EMO_IMG[e] = np.asarray(im.resize((int(im.width * 120 / im.height), 120), Image.LANCZOS))
+    return EMO_IMG[e]
+def cap_img(g):
+    f = ImageFont.truetype(V + 'Montserrat-ExtraBold.ttf', 60); w = int(f.getlength(g))
+    im = Image.new('RGBA', (w + 64, 108), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 8, w + 60, 104), 22, fill=(0, 0, 0, 90))
+    d.rounded_rectangle((0, 0, w + 56, 96), 22, fill=(255, 255, 255, 255))
+    d.text((28, 12), g, font=f, fill=(15, 15, 15, 255)); return np.asarray(im)
 def teksting(dst, t):
     for i, (a, b, g) in enumerate(BITER):
         nxt = BITER[i + 1][0] if i + 1 < len(BITER) else b + 0.4
         if a - 0.05 <= t < min(nxt - 0.05, b + 0.45):
-            if g not in BIT_IMG: BIT_IMG[g] = tekst(g)
-            im = BIT_IMG[g]; legg(dst, im, 0, 1585 - im.shape[0] // 2); return
+            if g not in BIT_IMG: BIT_IMG[g] = cap_img(g)
+            im = BIT_IMG[g]; q = min(1, (t - a + 0.05) / 0.12); s = 0.85 + 0.15 * q
+            w, h = int(im.shape[1] * s), int(im.shape[0] * s); x = (W - w) // 2; y = 1585 - h // 2
+            legg(dst, cv2.resize(im, (w, h)), x, y)
+            e = next((em for k, em in EMO if k.lower() in (' ' + g + ' ').lower()), None)
+            if e:
+                q2 = (t - a + 0.05) / 0.3; sk = 1.0 if q2 >= 1 else (0.3 + 0.95 * q2 if q2 < 0.8 else 1.06 - 0.3 * (q2 - 0.8))
+                ei = emoji(e); ew, eh = max(2, int(ei.shape[1] * sk)), max(2, int(ei.shape[0] * sk))
+                ex = min(W - ew - 20, x + w + 10); legg(dst, cv2.resize(ei, (ew, eh)), ex, 1585 - h // 2 - eh // 2 - 30)
+            return
 
 def ss(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 
@@ -260,10 +286,10 @@ def bakgrunn(t):
 
 # ---------- Ben: speilet (skeptisk) i «sur»; flyr ut på slutten
 def ben_bev(t):
-    sp = 'sur' in P and P['sur'][0] <= t < P['sur'][1]
+    sp = 'sur' in P and P['spm'][0] <= t < P['sur'][1]
     rot = 0; dx = 0; dy = 0; sk = 1.0
     if 'sur' in P:                                               # lite hopp ved hvert bytte
-        for t0 in (P['sur'][0], P['sur'][1]):
+        for t0 in (P['spm'][0], P['sur'][1]):
             q = (t - t0) / 0.3
             if 0 <= q < 1: sk *= 1 + 0.07 * math.sin(q * math.pi); dy -= 40 * math.sin(q * math.pi)
     if t >= LEN:
@@ -286,7 +312,7 @@ def komponer(t, fr):
     # grafikk bak Ben
     if VER == 'reel':
         vis(out, 'tit_spm', lambda: tittel('Hvorfor er nattehimmelen mørk?', 80), 330, 0.0, P['sur'][1])
-        vis(out, 'skeptisk', lambda: tittel('Trønder-Ben', 70, ORANSJ, GUL), 760, P['sur'][0] + 0.15, P['sur'][1])
+        vis(out, 'skeptisk', lambda: tittel('Trønder-Ben', 70, ORANSJ, GUL), 760, P['spm'][0] + 0.1, P['sur'][1])
     else:
         vis(out, 'tit_krok', lambda: tittel('Hvorfor er det mørkt om natta?', 80), 330, 0.0, P['krok2'][1])
         vis(out, 'svaret', lambda: tittel('Universet har en begynnelse', 70, ORANSJ), 560, P['krok2'][0] + 1.3, P['krok2'][1])
@@ -327,7 +353,7 @@ def komponer(t, fr):
 LYD = [(LEN, 'svisj.wav', 0.5), (E['hvorfor'], 'pop.wav', 0.35), (E['mork'], 'svisj.wav', 0.35), (P['navn'][0], 'pling.wav', 0.3),
        (E['tid'], 'pop.wav', 0.3), (E['storr'], 'pop.wav', 0.3), (E['sjekk'], 'pling.wav', 0.3), (E['alder'], 'tromme.wav', 0.3)]
 if VER == 'reel':
-    LYD += [(P['sur'][0], 'boing.wav', 0.3), (P['sur'][1], 'boing.wav', 0.3), (E['holder'], 'knake.wav', 0.35),
+    LYD += [(P['spm'][0], 'boing.wav', 0.3), (P['sur'][1], 'boing.wav', 0.3), (E['holder'], 'knake.wav', 0.35),
             (E['uendelig'], 'pop.wav', 0.3), (E['tarslutt'], 'pop.wav', 0.3), (P['kepler'][0], 'svisj.wav', 0.3), (P['olbers1'][0], 'svisj.wav', 0.3)]
 else:
     LYD += [(P['krok2'][0] + 1.3, 'pop.wav', 0.3)]
