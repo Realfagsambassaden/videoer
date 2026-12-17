@@ -16,7 +16,13 @@ GRONN = (110, 240, 74); GUL = (238, 228, 98); ORANSJ = (241, 156, 44); TURK = (8
 HALE = 2.6                                   # Ben flyr ut, Poe-tekst, ton til svart
 L = LEN + HALE
 N = int(round(L * FPS))
-P = {k['navn']: (k['start'], k['slutt']) for k in KART['kart']}
+KV1 = json.load(open(f'kart_{VER}_v1.json'))['kart']
+def _agg(kk):
+    d = {}
+    for k in kk:
+        a, b = d.get(k['navn'], (1e9, -1e9)); d[k['navn']] = (min(a, k['start']), max(b, k['slutt']))
+    return d
+P = _agg(KV1)
 OFF = P['svar1'][0]                          # svar-delen er lik i begge versjoner
 def S(t): return OFF + t                     # tid relativt til svar1
 
@@ -28,6 +34,18 @@ if VER == 'reel':
 else:
     E = dict(fyll0=6.95, fyll1=15.4, hvit0=17.39, hvit1=20.45, mork=20.91, hvorfor=20.91, navn=P['navn'][0])
 E.update(tid=S(1.0), storr=S(2.3), sjekk=S(4.9), alder=P['svar2'][0] + 0.1, lys=P['svar3'][0] + 0.2, derfor=P['svar3'][0] + 4.3)
+def _ny(t):
+    for k in KV1:
+        if k['start'] - 1e-6 <= t <= k['slutt'] + 1e-6:
+            kil, s = k['kilde'], k['fra'] + (t - k['start']) * 1.12; break
+    else: return t
+    kand = [b for b in KART['kart'] if b['kilde'] == kil and b['navn'] == k['navn']]
+    for b in kand:
+        if b['fra'] - 1e-6 <= s <= b['til'] + 1e-6: return b['start'] + (s - b['fra']) / 1.12
+    etter = [b for b in kand if b['fra'] > s]
+    return min(etter, key=lambda b: b['fra'])['start'] if etter else max(kand, key=lambda b: b['til'])['slutt']
+E = {k: _ny(v) for k, v in E.items()}
+P = _agg(KART['kart']); OFF = P['svar1'][0]
 
 # ---------- stjernehimmel
 rng = np.random.default_rng(7)
@@ -80,8 +98,9 @@ def ben_lag(fr, speil=False):
     f = fr[:, CX0:CX1].astype(np.int16)
     if speil: f = f[:, ::-1]
     g = f[..., 1] - np.maximum(f[..., 0], f[..., 2])
-    a = np.clip((60 - g) / 35, 0, 1).astype(np.float32); a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
-    mx = np.maximum(f[..., 0], f[..., 2]); f[..., 1] = np.minimum(f[..., 1], mx + 8)
+    a = np.clip((50 - g) / 35, 0, 1).astype(np.float32); a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (0, 0), 0.8)
+    mx = (f[..., 0] + f[..., 2]) // 2; f[..., 1] = np.minimum(f[..., 1], mx + 4)
+    a = cv2.erode(a, np.ones((3, 3), np.uint8)); a = cv2.GaussianBlur(a, (0, 0), 0.7)
     return np.clip(f, 0, 255).astype(np.uint8), a
 def legg_rgb(dst, rgb, a, x, y):
     h, w = rgb.shape[:2]; x0, y0 = max(0, x), max(0, y); x1, y1 = min(W, x + w), min(H, y + h)
@@ -174,13 +193,15 @@ def taleseg(a, b):
 BITER = []
 if os.path.exists(f'tekst_{VER}.json'): BITER = json.load(open(f'tekst_{VER}.json'))
 else:
-    for k in KART['kart']:
-        ord_ = TXT[k['navn']].split(); grp = []; cur = []
+    grupper = {}
+    for k in KART['kart']: grupper.setdefault(k['navn'], []).append(k)
+    for navn, kk in grupper.items():
+        ord_ = TXT[navn].split(); grp = []; cur = []
         for w_ in ord_:
             cur.append(w_)
             if len(cur) == 3 or w_[-1] in ',.?!:': grp.append(' '.join(cur)); cur = []
         if cur: grp.append(' '.join(cur))
-        seg = taleseg(k['start'], k['slutt']); tot = sum(b - a for a, b in seg); vekt = sum(len(g) + 2 for g in grp)
+        seg = sum((taleseg(k['start'], k['slutt']) for k in kk), []); tot = sum(b - a for a, b in seg); vekt = sum(len(g) + 2 for g in grp)
         pos = 0.0
         for g in grp:
             d = tot * (len(g) + 2) / vekt; t0 = pos; pos += d
@@ -285,7 +306,6 @@ def komponer(t, fr):
     popp(out, 'b_storr', lambda: boks('Begrenset i størrelse', GUL), 540, 590, E['storr'], P['svar1'][1])
     if E['sjekk'] <= vis.t < P['svar1'][1]:
         q = min(1, (vis.t - E['sjekk']) / 0.25)
-        cv2.line(out, (230, 590), (int(230 + 620 * q), 590), (220, 60, 60), 9, cv2.LINE_AA)
         p1, p2, p3 = (850, 420), (885, 455), (950, 370)
         cv2.line(out, p1, p2, GRONN, 14, cv2.LINE_AA)
         if q > 0.4: cv2.line(out, p2, (int(p2[0] + (p3[0] - p2[0]) * min(1, (q - 0.4) / 0.6)), int(p2[1] + (p3[1] - p2[1]) * min(1, (q - 0.4) / 0.6))), GRONN, 14, cv2.LINE_AA)

@@ -11,21 +11,21 @@ V = {
     'tiktok': [('k1', 20.50, 23.95, 'krok'), ('k1', 24.30, 28.45, 'krok2'), ('k1', 98.55, 115.75, 'paradoks'),
                ('k1', 119.05, 123.25, 'navn')] + SVAR,
 }
+V = {k: [tuple(x) for x in b] for k, b in json.load(open('biter.json')).items()}
 v = sys.argv[1]; kart = []; t = 0; liste = []
 for i, (k, a, e, navn) in enumerate(V[v]):
     src = K1 if k == 'k1' else K2
     n = round((e - a) * 25); d = n * 0.04
-    f = f'p_{v}_{i}.mov'
+    f = os.path.expanduser(f'~/olbtmp/p_{v}_{i}.mov')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.3f}', '-i', src, '-frames:v', str(n), '-c:v', 'prores_ks', '-profile:v', '2',
-                    '-af', f'aresample=48000,apad,atrim=end_sample={n * 1920},afade=t=in:d=0.015,afade=t=out:st={d - 0.03:.3f}:d=0.03',
+                    '-af', f'aresample=48000,apad,atrim=end_sample={n * 1920},afade=t=in:d=0.02,afade=t=out:st={d - 0.04:.3f}:d=0.04',
                     '-c:a', 'pcm_s16le', '-ar', '48000', '-ac', '1', f], check=True)
     liste.append(f"file '{f}'")
     kart.append({'navn': navn, 'kilde': k, 'fra': a, 'til': e, 'start': t / FART, 'slutt': (t + d) / FART})
     t += d
-open(f'liste_{v}.txt', 'w').write('\n'.join(liste) + '\n')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'liste_{v}.txt',
+open(os.path.expanduser(f'~/olbtmp/liste_{v}.txt'), 'w').write('\n'.join(liste) + '\n')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.expanduser(f'~/olbtmp/liste_{v}.txt'),
                 '-filter_complex', f'[0:v]setpts=PTS/{FART},fps=25[v];[0:a]atempo={FART}[a]', '-map', '[v]', '-map', '[a]',
                 '-c:v', 'libx264', '-preset', 'medium', '-crf', '12', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', f'src_{v}.mov'], check=True)
-for i in range(len(V[v])): os.remove(f'p_{v}_{i}.mov')
 json.dump({'kart': kart, 'lengde': t / FART, 'fart': FART}, open(f'kart_{v}.json', 'w'), indent=1)
 print(v, 'lengde', round(t / FART, 2))
