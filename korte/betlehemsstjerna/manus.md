@@ -1,0 +1,56 @@
+# Betlehemsstjerna – hva vet vi egentlig? (Reel / Shorts / TikTok)
+
+Spilles inn 17. desember 2026, publiseres søndag 20. desember (4. søndag i advent) kveld.
+Ett opptak, to versjoner: lang (ca. 60 s, Reels/Shorts/LinkedIn) og TikTok (bygd rundt kroken, ca. 40 s – Kepler kan kuttes).
+
+**Opptak:** grønnskjerm, **kameraet på 4K** (sist ble det 720p), klypemikrofon, godt lys. Pause ca. 1 s mellom delene, klapp før omtak.
+Gjerne en rekvisitt: en julestjerne / stjerne i papp du kan holde opp i kroken.
+
+Fakta (sjekket 17. desember 2026): stjerna nevnes bare i Matteus 2; Herodes døde trolig 4 f.Kr., så fødselen settes ofte til ca. 7–4 f.Kr.;
+Kepler (1600-tallet): Jupiter og Saturn i trippelkonjunksjon i Fiskene 7 f.Kr.; kinesiske annaler: ny «kost-stjerne» (komet) eller nova
+synlig ca. 70 dager i 5 f.Kr.; Mark Matney (NASA-forsker, privat arbeid), J. Brit. Astron. Assoc. 135 (2025) 387–406:
+banen til kometen fra 5 f.Kr. kan ha gått svært nær jorda i juni 5 f.Kr., så den sett fra den roterende jorda kunne se ut til å stå
+nesten stille på himmelen i noen timer («midlertidig geosynkron bevegelse»). Matney sier selv at han ikke beviser at det var
+Betlehemsstjerna. Supernova er lite sannsynlig (ingen andre kilder, ingen rest).
+
+---
+
+### 1. Krok (0:00–0:06)
+
+> Betlehemsstjerna. Fantes den egentlig? Jeg er kosmolog – og her er det vi faktisk vet.
+
+*På skjermen:* «Fantes Betlehemsstjerna?» – stjernehimmel, en lysende stjerne.
+
+### 2. Kilden (0:06–0:17)
+
+> Den nevnes bare i ett av evangeliene, hos Matteus. Og det rare er: Herodes og hele Jerusalem la ikke merke til noe. Det var bare noen stjernetydere fra øst som så den.
+
+*På skjermen:* «Matteus 2», vismenn (silhuett) som ser opp.
+
+### 3. Kepler (0:17–0:30)  ← kan kuttes i TikTok
+
+> For fire hundre år siden foreslo Johannes Kepler at det var Jupiter og Saturn som møttes på himmelen – hele tre ganger – i år sju før Kristus. Ikke spesielt spektakulært å se på. Men for stjernetydere: et tegn på en ny konge.
+
+*På skjermen:* Jupiter og Saturn som går forbi hverandre tre ganger, «7 f.Kr.», «Kepler 1614».
+
+### 4. Kineserne (0:30–0:40)
+
+> Men kinesiske astronomer skrev ned noe helt annet: i år fem før Kristus dukket det opp en ny «stjerne» som var synlig i sytti dager. Trolig en komet.
+
+*På skjermen:* kinesiske tegn/skriftrull (egen tegning), «5 f.Kr. · 70 dager», kometen.
+
+### 5. NASA-forskeren (0:40–0:54)
+
+> Og nå har en NASA-forsker regnet på den kometen. Hvis den kom veldig nær jorda, kunne den se ut til å stå helt stille på himmelen i noen timer. Akkurat som Matteus skriver: den ble stående over stedet der barnet var.
+
+*På skjermen:* kometen som stopper opp over et lite hus/en stall; «Matney, 2025».
+
+### 6. Avslutning (0:54–1:02)
+
+> Så hva var den? Vi vet det ikke sikkert. Men det er ganske fint at en av verdens mest kjente julefortellinger kanskje skjedde på himmelen – på ordentlig. God jul!
+
+*På skjermen:* «Hva tror du?» + stjerna; julestemning.
+
+---
+
+**Ord:** ca. 165 ord tale ≈ 60 s etter 1.12× fart.
