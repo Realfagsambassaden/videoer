@@ -118,6 +118,8 @@ TXT = {
     'ikke': 'Det er nemlig ikke avstanden som gir oss årstidene, hvis du tenkte det. Nei, det er helningen til jorda. La meg vise deg. Jorda:',
     'appelsin': 'Sørpol, Nordpol, Norge i blått. Ja, vi elsker!',
     'forklaring': 'På vinteren er aksehelningen vekk fra sola for oss her i nord. Da blir dagene korte, og det sollyset som faktisk kommer, må gå gjennom mer atmosfære. På sommeren derimot er aksehelningen inn mot sola. Sollyset står mer rett på, og dagene blir lengre.',
+    'vo': 'Og det viktigste av alt: Når sola står lavt, så kommer lyset skrått inn. Da sprer det samme lyset seg utover et mye større område, akkurat sånn som når du lyser skrått med en lommelykt.',
+    'vo2': 'Her i Trondheim, for eksempel, så står sola nå bare 3 grader over horisonten midt på dagen. Om sommeren, derimot, står den nesten 50 grader opp.',
     'mandag': 'Og mandag kveld, 21.12, klokka ti på ti på kvelden, så snur det.',
     'solverv': 'Da er det vintersolverv.',
     'kaldest': 'Men hvorfor er det kaldest i januar og februar, hvis sola allerede har snudd i desember?',
@@ -240,6 +242,50 @@ def logo():
         h = 78; LOGO = np.asarray(im.resize((int(im.width * h / im.height), h), Image.LANCZOS))
     return LOGO
 
+def lommelykt(out, t, t0):
+    a = ss((t - t0) / 0.4)
+    ov = out.copy(); gy = 900
+    for i, (cx, vinkel, navn) in enumerate([(290, 0, 'Sola høyt'), (790, 62, 'Sola lavt')]):
+        tt = t - t0 - 1.2 - 2.0 * i
+        if tt < 0: continue
+        b = ss(tt / 0.5)
+        cv2.line(ov, (cx - 220, gy), (cx + 220, gy), (180, 180, 180), 3, cv2.LINE_AA)
+        th = math.radians(vinkel); L0 = 330
+        lx, ly = cx - L0 * math.sin(th), gy - L0 * math.cos(th)
+        # lyskjegle
+        half = math.radians(14)
+        p1 = (lx, ly)
+        def treff(ang):
+            dx, dy = math.sin(ang), math.cos(ang)
+            k = (gy - ly) / dy; return (lx + k * dx, gy)
+        q1, q2 = treff(th - half), treff(th + half)
+        bredde = abs(q2[0] - q1[0]); styrke = 120 / bredde
+        o2 = ov.copy()
+        cv2.fillPoly(o2, [np.int32([p1, q1, q2])], (90, 200, 255))
+        ov = cv2.addWeighted(o2, 0.25 * b, ov, 1 - 0.25 * b, 0)
+        o3 = ov.copy()
+        cv2.ellipse(o3, (int((q1[0] + q2[0]) / 2), gy), (int(bredde / 2), 14), 0, 0, 360, (255, 245, 170), -1, cv2.LINE_AA)
+        ov = cv2.addWeighted(o3, min(1, 0.35 + 1.4 * styrke) * b, ov, 1 - min(1, 0.35 + 1.4 * styrke) * b, 0)
+        Mr = cv2.getRotationMatrix2D((lx, ly), -vinkel, 1)
+        kropp = cv2.transform(np.array([[[lx - 22, ly - 110], [lx + 22, ly - 110], [lx + 22, ly], [lx - 22, ly]]], np.float32), Mr)
+        cv2.fillPoly(ov, [np.int32(kropp)], (70, 70, 80)); cv2.polylines(ov, [np.int32(kropp)], True, (200, 200, 210), 2, cv2.LINE_AA)
+    out[:] = cv2.addWeighted(ov, a, out, 1 - a, 0)
+    vis(out, 'hoy', lambda: tekst('Sola høyt: konsentrert', 54, (255, 245, 170), maxw=480), 980, t0 + 1.4, P['vo'][1] + 0.2, x=-250)
+    vis(out, 'lav', lambda: tekst('Sola lavt: spredt utover', 54, (120, 200, 255), maxw=480), 980, t0 + 3.4, P['vo'][1] + 0.2, x=250)
+def solhoyde(out, t, t0):
+    a = ss((t - t0) / 0.4); ov = out.copy(); cx, gy, R = 540, 820, 380
+    cv2.line(ov, (80, gy), (1000, gy), (150, 190, 150), 4, cv2.LINE_AA)
+    cv2.ellipse(ov, (cx, gy), (R, R), 0, 180, 360, (90, 110, 140), 2, cv2.LINE_AA)
+    for grad, t1, farge in [(3, 0.3, (120, 200, 255)), (50, 4.5, (255, 200, 60))]:
+        if t - t0 < t1: continue
+        b = ss((t - t0 - t1) / 0.6); g = grad * b
+        sx, sy = cx - R * math.cos(math.radians(g)), gy - R * math.sin(math.radians(g))
+        cv2.circle(ov, (int(sx), int(sy)), 34, (255, 210, 70), -1, cv2.LINE_AA)
+        cv2.line(ov, (cx, gy), (int(sx), int(sy)), farge, 3, cv2.LINE_AA)
+    out[:] = cv2.addWeighted(ov, a, out, 1 - a, 0)
+    vis(out, 'tre', lambda: tittel('Trondheim nå: 3°', 74, (120, 200, 255)), 300, t0 + 0.5, P['vo2'][1] + 0.2)
+    vis(out, 'femti', lambda: tittel('Om sommeren: ca. 50°', 74, ORANSJ), 420, t0 + 4.7, P['vo2'][1] + 0.2)
+
 def komponer(t, fr):
     vis.t = t
     out = np.clip(HIMMEL, 0, 255).astype(np.uint8).copy()
@@ -260,6 +306,9 @@ def komponer(t, fr):
         vis(out, 'vin', lambda: tittel('Vinter ❄️', 90, (120, 200, 255)), 230, P['forklaring'][0], S0_('forklaring', 2))
         popp(out, 'skraa', lambda: tekst('Lyset kommer skrått inn og spres over en større flate', 62, GUL, maxw=900), 540, 830, S0_('forklaring', 1), S0_('forklaring', 2))
         vis(out, 'som', lambda: tittel('Sommer ☀️', 90, ORANSJ), 230, S0_('forklaring', 2), P['forklaring'][1] + 0.3)
+    if P['vo'][0] <= t < P['vo'][1] + 0.2:
+        lommelykt(out, t, P['vo'][0]); vis(out, 'skraatit', lambda: tittel('Det viktigste: vinkelen', 80), 260, P['vo'][0] + 0.2, P['vo'][1] + 0.2)
+    if P['vo2'][0] <= t < P['vo2'][1] + 0.2: solhoyde(out, t, P['vo2'][0])
     vis(out, 'snu', lambda: tittel('Solsnu: mandag 21. des. kl. 21.50', 74, ORANSJ), 400, P['mandag'][0] + 0.3, (P['solverv'][0] + 0.2) if TT else (P['solverv'][1] + 0.3))
     if not TT:
         vis(out, 'kald', lambda: tittel('Hvorfor kaldest i januar–februar? 🥶', 76, (120, 200, 255)), 400, P['kaldest'][0], P['kaldest'][1])
@@ -276,6 +325,14 @@ def komponer(t, fr):
     return out
 
 def ben_bev(t):
+    v0, v1 = P['vo'][0], P['vo2'][1]
+    if v0 <= t < v1: 
+        q = (t - v0) / 0.5
+        if q >= 1: return None
+        e = q * q; return (1 - 0.92 * e, -620 * e, -1350 * e, 35 * e, False)
+    if v1 <= t < v1 + 0.5:
+        q = (t - v1) / 0.5; e = 1 - (1 - q) ** 3
+        return (1 + math.sin(q * math.pi) * 0.06, 0, (1 - e) * 1300, 0, False)
     if t >= LEN:
         q = min(1, (t - LEN) / 0.5); e = q * q
         if q >= 1: return None
@@ -288,13 +345,13 @@ def ben_bev(t):
         mal = (W - 1035 * skt) / 2 - 540 + BCX * skt
         return (f, mal * q, 0, 0, False)
     if not TT:                                    # innzoom når Ben biter i mandarinen
-        b0 = 65.25; z = min(ss((t - b0) / 0.3), ss((b0 + 3.0 - t) / 0.3))
+        b0 = P['havet'][0] + 3.14; z = min(ss((t - b0) / 0.3), ss((b0 + 3.0 - t) / 0.3))
         if z > 0:
             k = 1 + 0.7 * z
             return (k, 90 - 90 * k, 855 * k - 855, 0, False)
     return (1.0, 0, 0, 0, False)
 
-LYD = [(LEN, 'svisj.wav', 0.5), (SUB['tall'][0] + 0.8, 'pop.wav', 0.3), (SUB['tall'][-1] + 1.2, 'pop.wav', 0.3), (P['ikke'][0], 'knake.wav', 0.35),
+LYD = [(LEN, 'svisj.wav', 0.5), (P['vo'][0], 'svisj.wav', 0.45), (P['vo2'][1] + 0.25, 'boing.wav', 0.3), (SUB['tall'][0] + 0.8, 'pop.wav', 0.3), (SUB['tall'][-1] + 1.2, 'pop.wav', 0.3), (P['ikke'][0], 'knake.wav', 0.35),
        (SUB['ikke'][1] + 0.5, 'pling.wav', 0.3), (SUB['appelsin'][0], 'pop.wav', 0.3), (SUB['appelsin'][-1], 'tromme.wav', 0.3), (P['mandag'][0] + 0.3, 'svisj.wav', 0.3)]
 if not TT: LYD += [(P['kaldest'][0], 'boing.wav', 0.3), (SUB['havet'][0] + 2.5, 'pop.wav', 0.3)]
 if __name__ == '__main__':
