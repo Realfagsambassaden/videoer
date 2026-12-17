@@ -183,7 +183,7 @@ def cap_img(g):
     d.text((28, 12), g, font=f, fill=(15, 15, 15, 255)); return np.asarray(im)
 def CAP_Y(t):
     if not TT and 'havet' in P:
-        b0 = P['havet'][0] + 3.14; z = min(ss((t - b0 + 0.2) / 0.3), ss((b0 + 3.2 - t) / 0.3))
+        b0 = P['havet'][0] + 4.68; z = min(ss((t - b0 + 0.1) / 0.2), ss((b0 + 1.45 - t) / 0.2))
         return int(1585 + 240 * z)
     return 1585
 def teksting(dst, t):
@@ -463,11 +463,13 @@ def ben_bev(t):
         f = 1 - 0.32 * q; skt = BSK * f
         mal = (W - 1035 * skt) / 2 - 540 + BCX * skt
         return (f, mal * q, 0, 0, False)
-    if not TT:                                    # innzoom når Ben biter i mandarinen
-        b0 = P['havet'][0] + 3.14; z = min(ss((t - b0) / 0.3), ss((b0 + 3.0 - t) / 0.3))
+    if not TT:                                    # kraftig innzoom på munnen når Ben biter i mandarinen
+        b0 = P['havet'][0] + 4.68; z = min(ss((t - b0) / 0.2), ss((b0 + 1.35 - t) / 0.2))
         if z > 0:
-            k = 1 + 0.7 * z
-            return (k, 90 - 90 * k, 855 * k - 855, 0, False)
+            k = 1 + 1.6 * z; mx, my = 595 - CX0, 250
+            dx = (540 - 540 + BCX * BSK * k - mx * BSK * k) * 1.0
+            dy = 1000 - (H - 720 * BSK * k + my * BSK * k)
+            return (k, dx * z, dy * z, 0, False)
     return (1.0, 0, 0, 0, False)
 
 LYD = [(LEN, 'svisj.wav', 0.5), (P['vo'][0] + 0.2, 'svisj.wav', 0.4), (P['vo'][1] + 4.3, 'svisj.wav', 0.3), (P['vo2'][1] + 0.25, 'boing.wav', 0.3), (SUB['tall'][0] + 0.8, 'pop.wav', 0.3), (SUB['tall'][-1] + 1.2, 'pop.wav', 0.3), (P['ikke'][0], 'knake.wav', 0.35),
