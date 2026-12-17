@@ -215,10 +215,21 @@ def bane(out, t, t0):
     for r, al in [(70, 0.15), (55, 0.3), (42, 1.0)]:
         o2 = ov.copy(); cv2.circle(o2, (sx, cy), r, (255, 200, 60), -1, cv2.LINE_AA); ov = cv2.addWeighted(o2, al, ov, 1 - al, 0)
     # jorda går rundt (januar nærmest = venstre side)
-    ang = math.pi + math.pi * ss((t - t0 - 4.5) / 5.0)
+    ang = math.pi - math.pi * ss((t - t0 - 4.5) / 5.0)        # mot klokka sett ovenfra
     ex, ey = int(cx + R * math.cos(ang)), int(cy + R * 0.985 * math.sin(ang))
     cv2.circle(ov, (ex, ey), 20, (70, 140, 255), -1, cv2.LINE_AA)
     out[:] = cv2.addWeighted(ov, a, out, 1 - a, 0)
+def flagg(img, x, y, s=1.0, speil=False):
+    """lite norsk flagg på stang, foten i (x, y)"""
+    x, y = int(x), int(y); w, h = int(36 * s), int(26 * s); d = -1 if speil else 1
+    cv2.line(img, (x, y), (x, y - int(48 * s)), (230, 230, 230), max(2, int(3 * s)), cv2.LINE_AA)
+    x0 = x if not speil else x - w; y0 = y - int(48 * s)
+    cv2.rectangle(img, (x0, y0), (x0 + w, y0 + h), (200, 20, 40), -1)
+    kx = x0 + (int(w * 0.36) if not speil else w - int(w * 0.36))
+    cv2.rectangle(img, (kx - int(4 * s), y0), (kx + int(4 * s), y0 + h), (255, 255, 255), -1)
+    cv2.rectangle(img, (x0, y0 + h // 2 - int(4 * s)), (x0 + w, y0 + h // 2 + int(4 * s)), (255, 255, 255), -1)
+    cv2.rectangle(img, (kx - int(2 * s), y0), (kx + int(2 * s), y0 + h), (0, 40, 120), -1)
+    cv2.rectangle(img, (x0, y0 + h // 2 - int(2 * s)), (x0 + w, y0 + h // 2 + int(2 * s)), (0, 40, 120), -1)
 def jordakse(out, cx, cy, vinter, a):
     """jorda med 23.4° helning, sollys fra venstre, Norge markert"""
     ov = out.copy(); r = 120
@@ -231,9 +242,9 @@ def jordakse(out, cx, cy, vinter, a):
     us = np.array([math.sin(tilt), -math.cos(tilt)]); vs = np.array([math.cos(tilt), math.sin(tilt)])
     phi = math.radians(62); sc = np.array([cx, cy]) + us * r * math.sin(phi); rr = r * math.cos(phi)
     cv2.ellipse(ov, (int(sc[0]), int(sc[1])), (int(rr), int(rr * 0.25)), math.degrees(tilt), 0, 180, (200, 220, 255), 2, cv2.LINE_AA)
-    ph = (vis.t * 2.2) % (2 * math.pi)
+    ph = (-vis.t * 2.2) % (2 * math.pi)             # (speiles etterpå: framsida går mot høyre = mot klokka sett fra nord)
     p = sc + vs * rr * math.sin(ph) + us * 0 + np.array([-math.sin(tilt), math.cos(tilt)]) * rr * 0.25 * math.cos(ph)
-    if math.cos(ph) > 0: cv2.circle(ov, (int(p[0]), int(p[1])), 13, (255, 80, 80), -1, cv2.LINE_AA)
+    if math.cos(ph) > 0: flagg(ov, p[0], p[1], 0.9, speil=True)
     else: cv2.circle(ov, (int(p[0]), int(p[1])), 9, (150, 70, 90), 2, cv2.LINE_AA)
     # rotasjonspil rundt aksen over nordpolen
     pc = np.array([cx, cy]) + us * (r + 28)
@@ -342,7 +353,7 @@ def scene(out, t, alfa):
     o2 = ov.copy(); cv2.fillPoly(o2, [np.int32([w2s((a_[0] - 3000, a_[1])), w2s((b_[0] - 3000, b_[1])), w2s(b_), w2s(a_)])], (255, 225, 110))
     ov = cv2.addWeighted(o2, 0.55, ov, 0.45, 0)
     cv2.line(ov, w2s(a_), w2s(b_), (255, 245, 160), max(3, int(3 * S)), cv2.LINE_AA)
-    cv2.circle(ov, w2s(N), max(5, int(4 * S)), (255, 80, 80), -1, cv2.LINE_AA)
+    flagg(ov, *w2s(N), s=min(2.2, 0.6 + 0.3 * S))
     out[:] = cv2.addWeighted(ov, alfa, out, 1 - alfa, 0)
     return S, w2s(N), w2s(a_), w2s((N[0] - 3000, N[1])), math.degrees(math.asin(min(1, sinalt)))
 def sol_ikon(out, x, y, a=1.0):
@@ -409,7 +420,7 @@ def komponer(t, fr):
             vis(out, 'lbl_' + navn, lambda: tittel(navn, 110, (120, 200, 255) if navn == 'VINTER' else ORANSJ), 1260, v0 + 6.0 if navn == 'VINTER' else v1 + 5.0, (v1 + 5.0) if navn == 'VINTER' else v2 + 0.3)
         vis(out, 'g3', lambda: tittel('Trondheim nå: sola 3° opp', 70, (120, 200, 255)), 230, v1, v1 + 5.0)
         vis(out, 'g50', lambda: tittel('Om sommeren: ca. 50°', 70, ORANSJ), 230, v1 + 5.0, v2 + 0.3)
-    vis(out, 'snu', lambda: tittel('Solsnu: mandag 21. des. kl. 21.50', 74, ORANSJ), 400, P['mandag'][0] + 0.3, (P['solverv'][0] + 0.2) if TT else (P['solverv'][1] + 0.3))
+    vis(out, 'snu', lambda: tittel('Vintersolverv: mandag 21. des. kl. 21.50', 70, ORANSJ), 400, P['mandag'][0] + 0.3, (P['solverv'][0] + 0.2) if TT else (P['solverv'][1] + 0.3))
     if not TT:
         vis(out, 'kald', lambda: tittel('Hvorfor kaldest i januar–februar? 🥶', 76, (120, 200, 255)), 400, P['kaldest'][0], P['kaldest'][1])
         popp(out, 'hav', lambda: tittel('Havet lagrer varme 🌊', 84), 540, 400, S0_('havet') + 2.5, P['havet'][1])
