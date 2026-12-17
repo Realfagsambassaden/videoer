@@ -6,28 +6,39 @@ Samme oppsett: grønnskjerm, **4K**, klypemikrofon, 1 s pause mellom delene, kla
 
 ## A. Hvorfor er det mørkt om natta? (Olbers' paradoks) – publiseres i kveld, torsdag 17. desember
 
-Fakta: Olbers' paradoks (Heinrich Olbers 1823, men kjent før ham): i et uendelig stort, evig og uforanderlig univers fylt med stjerner
-ville hver siktlinje ende på en stjerne, og himmelen ville vært like lys som sola. Løsning: universet har en begynnelse (ca. 13.8 milliarder
-år), så lys fra de fjerneste stjernene har ikke rukket fram; i tillegg strekkes lyset (rødforskyvning) når universet utvider seg.
-Edgar Allan Poe antydet den første delen av svaret i prosadiktet *Eureka* (1848).
+Vinklingen følger Bens egen fremstilling (kapittel 19 i boka hans): paradokset er dårlig navngitt, Kepler brukte mørket
+som argument for et lite, endelig univers (1610), Olbers ville ha et uendelig univers og forklarte mørket med at lyset
+absorberes underveis – og alle forklaringene faller i to grupper: universet er begrenset i størrelse, eller i tid.
+
+Fakta (sjekket): Kepler, *Dissertatio cum Nuncio Sidereo* (1610). Olbers' artikkel kom i 1823 (han levde 1758–1840).
+Absorpsjon løser det ikke: stoffet som stjeler lyset, varmes opp over tid og lyser selv. Universets alder ca. 13.8 milliarder år.
 
 ### 1. Krok (0:00–0:05)
-> Hvorfor er det mørkt om natta? Det er faktisk et av de dypeste spørsmålene i kosmologien.
+> Hvorfor er det mørkt om natta? Svaret er at universet har en begynnelse.
 
-### 2. Paradokset (0:05–0:20)
-> Tenk deg et univers som er uendelig stort, og fullt av stjerner. Hvor du enn ser, vil blikket ditt til slutt treffe en stjerne. Da skulle hele himmelen lyse like sterkt som sola – også om natta.
+*På skjermen:* mørk himmel, «Hvorfor er det mørkt om natta?»
 
-*På skjermen:* en skog av trær: uansett hvor du ser, treffer blikket en stamme → stjerner overalt, himmelen blir hvit.
+### 2. Paradokset (0:05–0:16)
+> Det finnes utrolig mange stjerner. Hvis universet var uendelig stort og evig, ville blikket ditt treffe en stjerne uansett hvor du så. Da skulle hele himmelen lyse like sterkt som sola.
 
-### 3. Svaret (0:20–0:38)
-> Men det gjør den ikke. Og grunnen er at universet har en begynnelse. Det er bare tretten komma åtte milliarder år gammelt, så lyset fra de aller fjerneste stjernene har rett og slett ikke rukket fram til oss ennå. Og universet utvider seg, så lyset strekkes ut og blir svakere på veien.
+*På skjermen:* skog av trær – blikket treffer alltid en stamme → stjerner overalt, himmelen blir hvit.
 
-*På skjermen:* «13.8 milliarder år», lys som ikke rekker fram, lys som strekkes (blått → rødt).
+### 3. Kepler og Olbers (0:16–0:30)  ← kan kuttes i TikTok
+> Kepler brukte allerede i sekstenhundreogti det mørke nattmørket til å si at universet må være lite. Olbers, som paradokset er oppkalt etter, mente det motsatte: Universet er uendelig, men noe underveis sluker lyset. Det holder ikke. Det som sluker lyset, blir varmt og begynner å lyse selv.
 
-### 4. Avslutning (0:38–0:46)
-> Så neste gang du ser opp på en mørk vinterhimmel: Mørket er et bevis på at universet har en begynnelse. Og den første som skjønte det … var forfatteren Edgar Allan Poe.
+*På skjermen:* «Kepler 1610: lite univers», «Olbers 1823: noe sluker lyset» → støvsky som gløder.
 
-*På skjermen:* mørk himmel, «Poe, 1848 😮».
+### 4. Svaret (0:30–0:42)
+> Så enten er universet begrenset i størrelse, eller i tid. Og i dag vet vi: Det har en begynnelse, for tretten komma åtte milliarder år siden. Lyset fra de fjerneste stjernene har rett og slett ikke rukket fram ennå.
+
+*På skjermen:* to valg: «begrenset i størrelse» / «begrenset i tid» ✓, «13.8 milliarder år», lys som ikke rekker fram.
+
+### 5. Avslutning (0:42–0:47)
+> Så neste gang du ser opp på en mørk vinterhimmel: Mørket er et spor av begynnelsen.
+
+*På skjermen:* mørk himmel med stjerner.
+
+**Ord:** ca. 140 ord tale ≈ 50 s etter 1.12× fart (ca. 37 s uten del 3).
 
 ---
 
