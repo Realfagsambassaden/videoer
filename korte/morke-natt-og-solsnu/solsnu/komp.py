@@ -227,10 +227,20 @@ def jordakse(out, cx, cy, vinter, a):
     tilt = math.radians(23.4) * (1 if vinter else -1)
     dx, dy = math.sin(tilt) * (r + 50), -math.cos(tilt) * (r + 50)
     cv2.line(ov, (int(cx - dx), int(cy - dy)), (int(cx + dx), int(cy + dy)), (240, 240, 240), 4, cv2.LINE_AA)
-    # Norge på ca. 62° nord
-    phi = math.radians(62); nx = cx + r * math.cos(phi) * math.cos(tilt) * (-0.3) + r * math.sin(phi) * math.sin(tilt)
-    ny = cy - r * math.sin(phi) * math.cos(tilt) + 0
-    cv2.circle(ov, (int(nx), int(ny)), 13, (255, 80, 80), -1, cv2.LINE_AA)
+    # Norge snurrer rundt aksen langs breddesirkelen sin (62° nord)
+    us = np.array([math.sin(tilt), -math.cos(tilt)]); vs = np.array([math.cos(tilt), math.sin(tilt)])
+    phi = math.radians(62); sc = np.array([cx, cy]) + us * r * math.sin(phi); rr = r * math.cos(phi)
+    cv2.ellipse(ov, (int(sc[0]), int(sc[1])), (int(rr), int(rr * 0.25)), math.degrees(tilt), 0, 180, (200, 220, 255), 2, cv2.LINE_AA)
+    ph = (vis.t * 2.2) % (2 * math.pi)
+    p = sc + vs * rr * math.sin(ph) + us * 0 + np.array([-math.sin(tilt), math.cos(tilt)]) * rr * 0.25 * math.cos(ph)
+    if math.cos(ph) > 0: cv2.circle(ov, (int(p[0]), int(p[1])), 13, (255, 80, 80), -1, cv2.LINE_AA)
+    else: cv2.circle(ov, (int(p[0]), int(p[1])), 9, (150, 70, 90), 2, cv2.LINE_AA)
+    # rotasjonspil rundt aksen over nordpolen
+    pc = np.array([cx, cy]) + us * (r + 28)
+    cv2.ellipse(ov, (int(pc[0]), int(pc[1])), (42, 11), math.degrees(tilt), 20, 300, (255, 255, 255), 3, cv2.LINE_AA)
+    endv = pc + vs * 42 * math.cos(math.radians(300)) + np.array([-math.sin(tilt), math.cos(tilt)]) * 11 * math.sin(math.radians(300))
+    endv2 = pc + vs * 42 * math.cos(math.radians(330)) + np.array([-math.sin(tilt), math.cos(tilt)]) * 11 * math.sin(math.radians(330))
+    cv2.arrowedLine(ov, (int(endv[0]), int(endv[1])), (int(endv2[0]), int(endv2[1])), (255, 255, 255), 3, cv2.LINE_AA, tipLength=1.2)
     for k in range(5):                                           # solstråler fra venstre
         y = cy - 140 + k * 70; cv2.arrowedLine(ov, (cx - 330, y), (cx - r - 20, y), (255, 210, 80), 4, cv2.LINE_AA, tipLength=0.12)
     out[:] = cv2.addWeighted(ov, a, out, 1 - a, 0)
