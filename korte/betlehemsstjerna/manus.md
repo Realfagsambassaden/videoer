@@ -31,7 +31,7 @@ Betlehemsstjerna. Supernova er lite sannsynlig (ingen andre kilder, ingen rest).
 
 > For fire hundre år siden foreslo Johannes Kepler at det var Jupiter og Saturn som møttes på himmelen – hele tre ganger – i år sju før Kristus. Ikke spesielt spektakulært å se på. Men for stjernetydere: et tegn på en ny konge.
 
-*På skjermen:* Jupiter og Saturn som går forbi hverandre tre ganger, «7 f.Kr.», «Kepler 1614».
+*På skjermen:* Jupiter og Saturn som går forbi hverandre tre ganger, «7 f.Kr.», «Kepler 1606».
 
 ### 4. Kineserne (0:30–0:40)
 
@@ -54,3 +54,14 @@ Betlehemsstjerna. Supernova er lite sannsynlig (ingen andre kilder, ingen rest).
 ---
 
 **Ord:** ca. 165 ord tale ≈ 60 s etter 1.12× fart.
+
+---
+
+## Kilder (til teksten i innlegget)
+
+- Bibelen: Matteus 2,1–12 (vismennene og stjerna) og 4. Mosebok 24,17 («en stjerne stiger fram fra Jakob»).
+- Johannes Kepler: *De stella nova in pede Serpentarii* (Praha, 1606) – Jupiter–Saturn-konjunksjonen 7 f.Kr.
+- D.H. Clark, J.H. Parkinson & F.R. Stephenson: «An Astronomical Re-Appraisal of the Star of Bethlehem – A Nova in 5 BC», *Quarterly Journal of the Royal Astronomical Society* 18 (1977) 443–449.
+- C.J. Humphreys: «The Star of Bethlehem – a Comet in 5 BC – and the Date of the Birth of Christ», *QJRAS* 32 (1991) 389–407. https://ui.adsabs.harvard.edu/abs/1991QJRAS..32..389H
+- M. Matney: «The star that stopped: The Star of Bethlehem & the comet of 5 BCE», *Journal of the British Astronomical Association* 135 (2025) 387–406 (åpen tilgang). https://doi.org/10.64150/193njt
+- M.R. Molnar: *The Star of Bethlehem: The Legacy of the Magi* (Rutgers University Press, 1999) – den astrologiske tolkningen.
